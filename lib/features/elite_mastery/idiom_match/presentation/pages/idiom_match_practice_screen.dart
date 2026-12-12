@@ -5,7 +5,7 @@ import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_board.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
@@ -141,14 +141,14 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
               _controller.advanceBoard(onComplete: _completePracticePhase),
           child: isLoading
               ? const GameShimmerLoading(
-                  primaryColor: AppColors.amber500,
+                  primaryColor: CategoryColors.eliteMastery,
                   includeHeader: false,
                   includeFooter: false,
                 )
               : (err != null || board == null)
               ? GameErrorView(
                   message: err ?? 'Unable to load practice boards.',
-                  primaryColor: AppColors.amber500,
+                  primaryColor: CategoryColors.eliteMastery,
                   onRetry: _controller.load,
                 )
               : PhaseScrollbar(

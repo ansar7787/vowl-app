@@ -5,10 +5,11 @@ import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Step 2 of Practice: Tap the 1 sabotaged word inside a realistic sentence
-/// to repair the fixed idiom and unlock the scaffold CTA.
+/// Step 2 of Practice: Tap the 1 wrong word inside a realistic sentence
+/// to fix the idiom and unlock the scaffold CTA.
 class IdiomWordRepairCard extends StatelessWidget {
   final IdiomPracticeBoard board;
   final bool isSolved;
@@ -31,15 +32,12 @@ class IdiomWordRepairCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald400,
       AppColors.emerald600,
-    );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
     );
     final roseInk = ElitePhaseHelper.accentInk(
       context,
@@ -54,9 +52,11 @@ class IdiomWordRepairCard extends StatelessWidget {
       child: Container(
         key: const Key('idiom_word_repair_card'),
         padding: EdgeInsets.all(16.r),
-        decoration: ElitePhaseHelper.cardDecoration(
+        decoration: IdiomSurfaceStyle.flatCard(
           context,
-          borderAccent: isSolved ? AppColors.emerald500 : AppColors.indigo500,
+          borderColor: (isSolved ? AppColors.emerald500 : catAccent).withValues(
+            alpha: 0.42,
+          ),
           radius: 16,
         ),
         child: Column(
@@ -67,7 +67,7 @@ class IdiomWordRepairCard extends StatelessWidget {
                 Icon(
                   isSolved ? Icons.verified_rounded : Icons.build_rounded,
                   size: 18.sp,
-                  color: isSolved ? emeraldInk : indigoInk,
+                  color: isSolved ? emeraldInk : catTextInk,
                 ),
                 SizedBox(width: 8.w),
                 Expanded(
@@ -75,20 +75,15 @@ class IdiomWordRepairCard extends StatelessWidget {
                     isSolved
                         ? context.tr(
                             'games.idiom_match_idiom_repaired',
-                            fallback: 'IDIOM REPAIRED!',
+                            fallback: 'Fixed!',
                           )
                         : context.tr(
                             'games.idiom_match_tap_broken_word',
-                            fallback:
-                                'STEP 2 • TAP THE 1 BROKEN WORD TO FIX IT',
+                            fallback: 'Tap the word that sounds wrong',
                           ),
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isSolved ? emeraldInk : indigoInk,
-                      letterSpacing: 0.6,
+                    style: IdiomSurfaceStyle.eyebrowStyle(
+                      isSolved ? emeraldInk : catTextInk,
                     ),
                   ),
                 ),
@@ -144,7 +139,7 @@ class IdiomWordRepairCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isSolved && isTarget
                               ? AppColors.emerald500.withValues(
-                                  alpha: dark ? 0.2 : 0.12,
+                                  alpha: dark ? 0.18 : 0.1,
                                 )
                               : ElitePhaseHelper.subCardColor(context),
                           borderRadius: BorderRadius.circular(11.r),
@@ -152,7 +147,7 @@ class IdiomWordRepairCard extends StatelessWidget {
                             color: isSolved && isTarget
                                 ? AppColors.emerald500
                                 : ElitePhaseHelper.subCardBorderColor(context),
-                            width: isSolved && isTarget ? 1.8 : 1.0,
+                            width: isSolved && isTarget ? 1.6 : 1.0,
                           ),
                         ),
                         child: Row(
@@ -163,7 +158,7 @@ class IdiomWordRepairCard extends StatelessWidget {
                                 board.repairSentenceWords[i],
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
-                                  fontSize: 13.sp,
+                                  fontSize: 13.5.sp,
                                   color: roseInk,
                                   decoration: TextDecoration.lineThrough,
                                 ),
@@ -176,8 +171,8 @@ class IdiomWordRepairCard extends StatelessWidget {
                                 fontFamily: 'Outfit',
                                 fontSize: 14.5.sp,
                                 fontWeight: isSolved && isTarget
-                                    ? FontWeight.w800
-                                    : FontWeight.w600,
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
                                 color: isSolved && isTarget
                                     ? emeraldInk
                                     : primaryInk,
@@ -209,12 +204,7 @@ class IdiomWordRepairCard extends StatelessWidget {
                       Text(
                         feedbackText!,
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.5.sp,
-                          color: primaryInk,
-                          height: 1.4,
-                        ),
+                        style: IdiomSurfaceStyle.bodyStyle(primaryInk),
                       ),
                       if (isSolved)
                         ElitePhaseHelper.buildTranslateBar(

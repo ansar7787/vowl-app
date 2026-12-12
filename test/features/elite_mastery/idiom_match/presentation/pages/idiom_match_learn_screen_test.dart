@@ -126,7 +126,7 @@ void main() {
       expect(find.byType(IdiomXrayTokenPanel), findsOneWidget);
       expect(find.byType(IdiomMisuseBusterCard), findsOneWidget);
       expect(find.byKey(const Key('learn_reply_audio_button')), findsOneWidget);
-      expect(find.text('WHEN TO AVOID IT'), findsOneWidget);
+      expect(find.text('When to skip it'), findsOneWidget);
 
       // Toggle speed Normal -> Slow
       expect(find.text('Normal'), findsOneWidget);
@@ -160,7 +160,7 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('learn_buster_broken')));
       await tester.tap(find.byKey(const Key('learn_buster_broken')));
       await tester.pump();
-      expect(find.text('MISTAKE BUSTED!'), findsOneWidget);
+      expect(find.text('Good catch!'), findsOneWidget);
 
       await tester.tap(find.text('Start Practice'));
       await tester.pump();

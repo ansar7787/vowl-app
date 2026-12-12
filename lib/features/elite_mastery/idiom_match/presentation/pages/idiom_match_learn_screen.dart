@@ -4,7 +4,7 @@ import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_misuse_buster_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_quote_card.dart';
@@ -111,14 +111,14 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
               _controller.nextItem(onComplete: _completeLearnPhase),
           child: isLoading
               ? const GameShimmerLoading(
-                  primaryColor: AppColors.indigo500,
+                  primaryColor: CategoryColors.eliteMastery,
                   includeHeader: false,
                   includeFooter: false,
                 )
               : (err != null || item == null)
               ? GameErrorView(
                   message: err ?? 'Unable to load idioms for this level.',
-                  primaryColor: AppColors.indigo500,
+                  primaryColor: CategoryColors.eliteMastery,
                   onRetry: _controller.load,
                 )
               : PhaseScrollbar(

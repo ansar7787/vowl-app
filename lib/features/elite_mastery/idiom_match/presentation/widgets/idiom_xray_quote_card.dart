@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Displays the target idiom, CEFR/register tags, natural quote with bolded
@@ -33,28 +34,22 @@ class IdiomXrayQuoteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = ElitePhaseHelper.isDark(context);
+    final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
-    final cyanInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.cyan400,
-      const Color(0xFF0891B2),
-    );
+    final mutedInk = ElitePhaseHelper.mutedInk(context);
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
 
     return RepaintBoundary(
       child: Container(
         key: const Key('idiom_xray_quote_card'),
         width: double.infinity,
         padding: EdgeInsets.all(16.r),
-        decoration: ElitePhaseHelper.heroCardDecoration(
+        decoration: IdiomSurfaceStyle.flatCard(
           context,
-          accentColor: AppColors.indigo500,
-          radius: 18,
+          borderColor: catAccent.withValues(alpha: dark ? 0.45 : 0.38),
+          borderWidth: 1.5,
+          radius: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,13 +61,13 @@ class IdiomXrayQuoteCard extends StatelessWidget {
               children: [
                 _TagBadge(
                   label: '${currentIndex + 1}/$totalCount • ${item.cefr}',
-                  color: AppColors.indigo500,
-                  textColor: indigoInk,
+                  bgColor: catAccent.withValues(alpha: 0.14),
+                  textColor: catTextInk,
                 ),
                 _TagBadge(
                   label: item.registerTag,
-                  color: AppColors.cyan400,
-                  textColor: cyanInk,
+                  bgColor: dark ? AppColors.slate800 : AppColors.slate100,
+                  textColor: mutedInk,
                 ),
               ],
             ),
@@ -86,10 +81,10 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                     softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 21.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w700,
                       color: primaryInk,
-                      height: 1.25,
+                      height: 1.28,
                     ),
                   ),
                 ),
@@ -108,12 +103,12 @@ class IdiomXrayQuoteCard extends StatelessWidget {
               width: double.infinity,
               padding: EdgeInsets.all(14.r),
               decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.slate950.withValues(alpha: 0.6)
+                color: dark
+                    ? AppColors.slate950.withValues(alpha: 0.55)
                     : AppColors.slate50,
                 borderRadius: BorderRadius.circular(14.r),
                 border: Border.all(
-                  color: isDark ? AppColors.slate700 : AppColors.slate200,
+                  color: dark ? AppColors.slate700 : AppColors.slate200,
                 ),
               ),
               child: Column(
@@ -123,7 +118,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                     quote: item.naturalQuote,
                     idiom: item.idiom,
                     textColor: primaryInk,
-                    highlightColor: indigoInk,
+                    highlightColor: catTextInk,
                   ),
                   SizedBox(height: 10.h),
                   Wrap(
@@ -155,15 +150,15 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: isSlowSpeed
-                                    ? AppColors.amber500.withValues(alpha: 0.16)
-                                    : AppColors.slate500.withValues(
-                                        alpha: 0.12,
-                                      ),
+                                    ? catAccent.withValues(alpha: 0.14)
+                                    : (dark
+                                          ? AppColors.slate800
+                                          : AppColors.slate100),
                                 borderRadius: BorderRadius.circular(12.r),
                                 border: Border.all(
                                   color: isSlowSpeed
-                                      ? AppColors.amber500
-                                      : (isDark
+                                      ? catAccent
+                                      : (dark
                                             ? AppColors.slate600
                                             : AppColors.slate300),
                                 ),
@@ -175,7 +170,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                                     Icons.speed_rounded,
                                     size: 16.sp,
                                     color: isSlowSpeed
-                                        ? AppColors.amber600
+                                        ? catTextInk
                                         : primaryInk,
                                   ),
                                   SizedBox(width: 6.w),
@@ -183,8 +178,8 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                                     isSlowSpeed ? 'Slow' : 'Normal',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.5.sp,
+                                      fontWeight: FontWeight.w600,
                                       color: primaryInk,
                                     ),
                                   ),
@@ -202,7 +197,7 @@ class IdiomXrayQuoteCard extends StatelessWidget {
             ElitePhaseHelper.buildTranslateBar(
               context,
               text: '${item.idiom}: ${item.realMeaning}',
-              accentColor: indigoInk,
+              accentColor: catTextInk,
             ),
           ],
         ),
@@ -213,12 +208,12 @@ class IdiomXrayQuoteCard extends StatelessWidget {
 
 class _TagBadge extends StatelessWidget {
   final String label;
-  final Color color;
+  final Color bgColor;
   final Color textColor;
 
   const _TagBadge({
     required this.label,
-    required this.color,
+    required this.bgColor,
     required this.textColor,
   });
 
@@ -227,7 +222,7 @@ class _TagBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
+        color: bgColor,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Text(
@@ -235,8 +230,8 @@ class _TagBadge extends StatelessWidget {
         softWrap: true,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w700,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
           color: textColor,
         ),
       ),
@@ -262,8 +257,8 @@ class _AudioActionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final dark = ElitePhaseHelper.isDark(context);
-    final accent = AppColors.indigo500;
-    final fg = dark ? AppColors.indigo400 : AppColors.indigo600;
+    final accent = IdiomSurfaceStyle.categoryAccent(context);
+    final fg = IdiomSurfaceStyle.categoryTextInk(context);
 
     final iconWidget = Icon(icon, size: 18.sp, color: fg);
 
@@ -277,10 +272,10 @@ class _AudioActionChip extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
             decoration: BoxDecoration(
-              color: accent.withValues(alpha: dark ? 0.22 : 0.12),
+              color: accent.withValues(alpha: dark ? 0.18 : 0.12),
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                color: accent.withValues(alpha: isPlaying ? 0.85 : 0.3),
+                color: accent.withValues(alpha: isPlaying ? 0.9 : 0.38),
               ),
             ),
             child: Row(
@@ -300,8 +295,8 @@ class _AudioActionChip extends StatelessWidget {
                   label,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5.sp,
+                    fontWeight: FontWeight.w600,
                     color: fg,
                   ),
                 ),
@@ -358,9 +353,9 @@ class _HighlightedQuoteText extends StatelessWidget {
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
       fontSize: 15.sp,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w400,
       color: textColor,
-      height: 1.45,
+      height: 1.48,
     );
 
     if (start < 0) {
@@ -379,7 +374,7 @@ class _HighlightedQuoteText extends StatelessWidget {
           TextSpan(
             text: match,
             style: baseStyle.copyWith(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               color: highlightColor,
               decoration: TextDecoration.underline,
               decorationColor: highlightColor.withValues(alpha: 0.45),

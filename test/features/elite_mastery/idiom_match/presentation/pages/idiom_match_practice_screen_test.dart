@@ -146,7 +146,7 @@ void main() {
       await tester.ensureVisible(find.text('on thin ice'));
       await tester.tap(find.text('on thin ice'));
       await tester.pump(const Duration(milliseconds: 220));
-      expect(find.text('WATCH THAT TRAP'), findsOneWidget);
+      expect(find.text('Look closely'), findsOneWidget);
 
       // Match all 3 pairs by text
       final pairs = [
@@ -163,7 +163,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 220));
       }
 
-      expect(find.text('BOARD CLEARED'), findsOneWidget);
+      expect(find.text('All pairs matched'), findsOneWidget);
       expect(find.byType(IdiomWordRepairCard), findsOneWidget);
       expect(find.text('Tap the Broken Word'), findsOneWidget);
 
@@ -182,7 +182,7 @@ void main() {
       await tester.tap(find.byKey(const Key('practice_repair_word_4')));
       await tester.pump();
 
-      expect(find.text('IDIOM REPAIRED!'), findsOneWidget);
+      expect(find.text('Fixed!'), findsOneWidget);
       expect(find.text('Start Mastery'), findsOneWidget);
 
       await tester.tap(find.text('Start Mastery'));

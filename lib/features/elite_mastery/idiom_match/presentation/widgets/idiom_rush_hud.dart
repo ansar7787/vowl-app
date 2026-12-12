@@ -5,8 +5,9 @@ import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_tim
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 
-/// Top Rush HUD displaying difficulty tier, solve speed / PB / streak pills,
+/// Top Rush HUD displaying category topic tag, solve speed / PB / streak pills,
 /// and depleting [SpeedChallengeTimer] bar.
 class IdiomRushHud extends StatelessWidget {
   final GlobalKey<SpeedChallengeTimerState> timerKey;
@@ -36,8 +37,10 @@ class IdiomRushHud extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
     final hasStreak = comboStreak >= 2;
-    final tierLabel = (difficultyTier ?? 'Elite Rush').trim();
+    final tierLabel = (difficultyTier ?? 'Everyday idioms').trim();
 
     Widget streakBadge = _HudPill(
       key: const Key('idiom_rush_streak_pill'),
@@ -45,22 +48,22 @@ class IdiomRushHud extends StatelessWidget {
           ? Icons.local_fire_department_rounded
           : Icons.bolt_rounded,
       label: hasStreak
-          ? '${comboStreak}x Streak'
+          ? '${comboStreak}x streak'
           : (comboStreak == 1
-                ? '1x Streak'
+                ? '1x streak'
                 : context.tr(
                     'games.idiom_match_fast_target',
                     fallback: 'Fast < 8s',
                   )),
       bg: hasStreak
-          ? AppColors.amber500.withValues(alpha: isDark ? 0.22 : 0.15)
+          ? catAccent.withValues(alpha: isDark ? 0.2 : 0.14)
           : (isDark ? AppColors.slate800 : AppColors.slate100),
       border: hasStreak
-          ? AppColors.amber500
+          ? catAccent
           : (isDark ? AppColors.slate700 : AppColors.slate300),
       fg: hasStreak
-          ? (isDark ? AppColors.amber400 : AppColors.amber600)
-          : (isDark ? AppColors.slate200 : AppColors.slate800),
+          ? catTextInk
+          : (isDark ? AppColors.slate200 : AppColors.slate700),
     );
 
     if (!reduceMotion && hasStreak) {
@@ -77,13 +80,11 @@ class IdiomRushHud extends StatelessWidget {
     return RepaintBoundary(
       child: Container(
         key: const Key('idiom_rush_hud'),
-        padding: EdgeInsets.all(12.r),
-        decoration: BoxDecoration(
-          color: isDark ? AppColors.slate900 : Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: primaryColor.withValues(alpha: isDark ? 0.32 : 0.24),
-          ),
+        padding: EdgeInsets.all(14.r),
+        decoration: IdiomSurfaceStyle.flatCard(
+          context,
+          borderColor: catAccent.withValues(alpha: isDark ? 0.35 : 0.3),
+          radius: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,19 +101,13 @@ class IdiomRushHud extends StatelessWidget {
                     vertical: 5.h,
                   ),
                   decoration: BoxDecoration(
-                    color: primaryColor.withValues(alpha: 0.14),
+                    color: catAccent.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10.r),
                   ),
                   child: Text(
-                    tierLabel.toUpperCase(),
+                    tierLabel,
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.5.sp,
-                      fontWeight: FontWeight.w800,
-                      color: primaryColor,
-                      letterSpacing: 0.7,
-                    ),
+                    style: IdiomSurfaceStyle.eyebrowStyle(catTextInk),
                   ),
                 ),
                 Wrap(
@@ -126,7 +121,7 @@ class IdiomRushHud extends StatelessWidget {
                         label:
                             'Fast! ${(lastSolveMs! / 1000).toStringAsFixed(1)}s',
                         bg: AppColors.emerald500.withValues(
-                          alpha: isDark ? 0.22 : 0.14,
+                          alpha: isDark ? 0.2 : 0.12,
                         ),
                         border: AppColors.emerald500,
                         fg: isDark
@@ -139,9 +134,9 @@ class IdiomRushHud extends StatelessWidget {
                         icon: Icons.timer_outlined,
                         label:
                             '${context.tr('games.idiom_match_best_time', fallback: 'Best')} ${(bestSolveMs! / 1000).toStringAsFixed(1)}s',
-                        bg: primaryColor.withValues(alpha: 0.12),
-                        border: primaryColor.withValues(alpha: 0.4),
-                        fg: primaryColor,
+                        bg: catAccent.withValues(alpha: 0.12),
+                        border: catAccent.withValues(alpha: 0.4),
+                        fg: catTextInk,
                       ),
                     streakBadge,
                   ],
@@ -152,7 +147,7 @@ class IdiomRushHud extends StatelessWidget {
             SpeedChallengeTimer(
               key: timerKey,
               durationSeconds: durationSeconds,
-              primaryColor: primaryColor,
+              primaryColor: catAccent,
               onTimeUp: onTimeUp,
             ),
           ],
@@ -196,8 +191,8 @@ class _HudPill extends StatelessWidget {
             label,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.5.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
               color: fg,
             ),
           ),

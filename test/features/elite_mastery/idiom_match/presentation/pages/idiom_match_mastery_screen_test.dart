@@ -347,7 +347,7 @@ void main() {
         find.byType(SpeedChallengeTimer),
       );
       expect(timerState.isTimerActive, isTrue);
-      expect(find.text('Opening half'), findsOneWidget);
+      expect(find.text('First half'), findsOneWidget);
 
       // Now complete match -> Stage 2 Speak
       await tester.ensureVisible(find.text('under the'));
@@ -358,9 +358,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 550));
 
-      expect(find.text('IDIOM LINKED — NOW SAY IT ALOUD'), findsOneWidget);
+      expect(find.text('Matched — now say it aloud'), findsOneWidget);
       expect(find.byKey(const Key('idiom_rush_speed_badge')), findsOneWidget);
-      expect(find.textContaining('IN FLOW:'), findsOneWidget);
+      expect(find.textContaining('In conversation:'), findsOneWidget);
       expect(
         find.byKey(const Key('mastery_metaphor_origin_card')),
         findsOneWidget,

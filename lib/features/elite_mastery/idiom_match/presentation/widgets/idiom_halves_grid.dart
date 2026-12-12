@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 
 /// Responsive 2-column (1-column on extreme font scale/narrow width) grid of
 /// competing idiom halves for Mastery Rush.
@@ -35,6 +36,8 @@ class IdiomHalvesGrid extends StatelessWidget {
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1.0);
     final removedSet = removedOriginalIndices.toSet();
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final onSolid = IdiomSurfaceStyle.onCategorySolid(context);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -79,22 +82,20 @@ class IdiomHalvesGrid extends StatelessWidget {
                           color: isSelected
                               ? (isLocked
                                     ? AppColors.emerald500.withValues(
-                                        alpha: isDark ? 0.24 : 0.14,
+                                        alpha: isDark ? 0.2 : 0.12,
                                       )
-                                    : primaryColor.withValues(
-                                        alpha: isDark ? 0.24 : 0.14,
+                                    : catAccent.withValues(
+                                        alpha: isDark ? 0.2 : 0.12,
                                       ))
-                              : (isDark ? AppColors.slate900 : Colors.white),
+                              : IdiomSurfaceStyle.cardBg(context),
                           borderRadius: BorderRadius.circular(14.r),
                           border: Border.all(
                             color: isSelected
-                                ? (isLocked
-                                      ? AppColors.emerald500
-                                      : primaryColor)
+                                ? (isLocked ? AppColors.emerald500 : catAccent)
                                 : (isDark
                                       ? AppColors.slate700
                                       : AppColors.slate200),
-                            width: isSelected ? 1.8 : 1.2,
+                            width: isSelected ? 1.6 : 1.1,
                           ),
                         ),
                         child: Row(
@@ -104,21 +105,21 @@ class IdiomHalvesGrid extends StatelessWidget {
                             if (isFirst && !isLocked) ...[
                               Container(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 6.w,
+                                  horizontal: 7.w,
                                   vertical: 2.h,
                                 ),
                                 margin: EdgeInsets.only(right: 6.w),
                                 decoration: BoxDecoration(
-                                  color: primaryColor,
+                                  color: catAccent,
                                   borderRadius: BorderRadius.circular(6.r),
                                 ),
                                 child: Text(
                                   '1st',
                                   style: TextStyle(
                                     fontFamily: 'Outfit',
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
+                                    fontSize: 11.5.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: onSolid,
                                   ),
                                 ),
                               ),
@@ -131,7 +132,7 @@ class IdiomHalvesGrid extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 15.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: isDark
                                       ? Colors.white
                                       : AppColors.slate900,

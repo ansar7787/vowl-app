@@ -7,10 +7,11 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_connections_feedback.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Step 1 of Practice: Face-Up Connections Clear board matching 3 situations
-/// to 3 idioms (+1 decoy) with collapse-on-match and trap-specific feedback.
+/// Step 1 of Practice: Match 3 situations to 3 idioms (+1 decoy)
+/// with collapse-on-match and clear trap feedback.
 class IdiomConnectionsBoard extends StatelessWidget {
   final IdiomPracticeBoard board;
   final List<int> situationOrder;
@@ -52,20 +53,12 @@ class IdiomConnectionsBoard extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final mutedInk = ElitePhaseHelper.mutedInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
-    );
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald400,
       AppColors.emerald600,
-    );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
     );
 
     final unmatchedSituations = situationOrder
@@ -95,9 +88,10 @@ class IdiomConnectionsBoard extends StatelessWidget {
         children: [
           Container(
             padding: EdgeInsets.all(14.r),
-            decoration: ElitePhaseHelper.cardDecoration(
+            decoration: IdiomSurfaceStyle.flatCard(
               context,
-              borderAccent: allDone ? AppColors.emerald500 : AppColors.amber500,
+              borderColor: (allDone ? AppColors.emerald500 : catAccent)
+                  .withValues(alpha: 0.45),
               radius: 16,
             ),
             child: Column(
@@ -112,39 +106,30 @@ class IdiomConnectionsBoard extends StatelessWidget {
                       label: allDone
                           ? context.tr(
                               'games.idiom_match_board_cleared',
-                              fallback: 'BOARD CLEARED',
+                              fallback: 'All pairs matched',
                             )
                           : (selectedSituationIdx != null
-                                ? 'NOW PICK THE MATCHING IDIOM'
+                                ? 'Now pick its matching idiom'
                                 : (selectedChoiceIdx != null
-                                      ? 'NOW PICK THE MATCHING SITUATION'
-                                      : 'PAIR SITUATION + IDIOM (${matchedPairIndices.length}/${board.pairs.length})')),
-                      color: allDone
-                          ? AppColors.emerald500
-                          : (selectedSituationIdx != null ||
-                                    selectedChoiceIdx != null
-                                ? AppColors.indigo500
-                                : AppColors.amber500),
-                      textColor: allDone
-                          ? emeraldInk
-                          : (selectedSituationIdx != null ||
-                                    selectedChoiceIdx != null
-                                ? indigoInk
-                                : amberInk),
+                                      ? 'Now pick its matching situation'
+                                      : 'Match each situation (${matchedPairIndices.length}/${board.pairs.length})')),
+                      bgColor: (allDone ? AppColors.emerald500 : catAccent)
+                          .withValues(alpha: 0.14),
+                      textColor: allDone ? emeraldInk : catTextInk,
                     ),
                     _PillBadge(
                       label: '${board.cefr} • ${board.boardTitle}',
-                      color: AppColors.indigo500,
-                      textColor: indigoInk,
+                      bgColor: dark ? AppColors.slate800 : AppColors.slate100,
+                      textColor: mutedInk,
                     ),
                     if (allDone && boardMistakes == 0)
                       _PillBadge(
                         key: const Key('practice_clean_sweep_badge'),
                         label: context.tr(
                           'games.idiom_match_clean_sweep',
-                          fallback: 'CLEAN SWEEP',
+                          fallback: 'No mistakes',
                         ),
-                        color: AppColors.emerald500,
+                        bgColor: AppColors.emerald500.withValues(alpha: 0.14),
                         textColor: emeraldInk,
                       ),
                   ],
@@ -164,15 +149,9 @@ class IdiomConnectionsBoard extends StatelessWidget {
           if (!allDone) ...[
             SizedBox(height: 12.h),
             Text(
-              '1. TAP A SITUATION',
+              '1. Pick a situation',
               softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                color: mutedInk,
-                letterSpacing: 0.6,
-              ),
+              style: IdiomSurfaceStyle.eyebrowStyle(mutedInk),
             ),
             SizedBox(height: 6.h),
             for (final sIdx in unmatchedSituations) ...[
@@ -196,24 +175,22 @@ class IdiomConnectionsBoard extends StatelessWidget {
                         padding: EdgeInsets.all(14.r),
                         decoration: BoxDecoration(
                           color: selectedSituationIdx == sIdx
-                              ? AppColors.indigo500.withValues(
-                                  alpha: dark ? 0.22 : 0.1,
-                                )
-                              : (dark ? AppColors.slate900 : Colors.white),
+                              ? catAccent.withValues(alpha: dark ? 0.18 : 0.1)
+                              : IdiomSurfaceStyle.cardBg(context),
                           borderRadius: BorderRadius.circular(14.r),
                           border: Border.all(
                             color: selectedSituationIdx == sIdx
-                                ? AppColors.indigo500
+                                ? catAccent
                                 : (hintedPairIdx == sIdx
-                                      ? AppColors.amber500
+                                      ? catAccent.withValues(alpha: 0.75)
                                       : (dark
                                             ? AppColors.slate700
                                             : AppColors.slate200)),
                             width:
                                 selectedSituationIdx == sIdx ||
                                     hintedPairIdx == sIdx
-                                ? 1.8
-                                : 1.0,
+                                ? 1.6
+                                : 1.1,
                           ),
                         ),
                         child: Text(
@@ -221,12 +198,12 @@ class IdiomConnectionsBoard extends StatelessWidget {
                           softWrap: true,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 14.sp,
+                            fontSize: 14.5.sp,
                             fontWeight: selectedSituationIdx == sIdx
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                             color: primaryInk,
-                            height: 1.38,
+                            height: 1.42,
                           ),
                         ),
                       ),
@@ -237,15 +214,9 @@ class IdiomConnectionsBoard extends StatelessWidget {
             ],
             SizedBox(height: 8.h),
             Text(
-              '2. TAP ITS MATCHING IDIOM (1 DECOY HIDING)',
+              '2. Pick its matching idiom (1 decoy)',
               softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w800,
-                color: mutedInk,
-                letterSpacing: 0.6,
-              ),
+              style: IdiomSurfaceStyle.eyebrowStyle(mutedInk),
             ),
             SizedBox(height: 8.h),
             Wrap(
@@ -273,23 +244,21 @@ class IdiomConnectionsBoard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: selectedChoiceIdx == entry.choiceIdx
-                                ? AppColors.amber500.withValues(
-                                    alpha: dark ? 0.22 : 0.14,
-                                  )
+                                ? catAccent.withValues(alpha: dark ? 0.2 : 0.12)
                                 : ElitePhaseHelper.subCardColor(context),
                             borderRadius: BorderRadius.circular(14.r),
                             border: Border.all(
                               color: selectedChoiceIdx == entry.choiceIdx
-                                  ? AppColors.amber500
+                                  ? catAccent
                                   : (hintedPairIdx != null &&
                                             entry.item.pairIndex ==
                                                 hintedPairIdx
-                                        ? AppColors.amber500
+                                        ? catAccent.withValues(alpha: 0.75)
                                         : ElitePhaseHelper.subCardBorderColor(
                                             context,
                                           )),
                               width: selectedChoiceIdx == entry.choiceIdx
-                                  ? 1.8
+                                  ? 1.6
                                   : 1.2,
                             ),
                           ),
@@ -298,8 +267,8 @@ class IdiomConnectionsBoard extends StatelessWidget {
                             softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 14.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: primaryInk,
                             ),
                           ),
@@ -325,31 +294,31 @@ class IdiomConnectionsBoard extends StatelessWidget {
 
 class _PillBadge extends StatelessWidget {
   final String label;
-  final Color color;
+  final Color bgColor;
   final Color textColor;
 
   const _PillBadge({
     super.key,
     required this.label,
-    required this.color,
+    required this.bgColor,
     required this.textColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(8.r),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(10.r),
       ),
       child: Text(
         label,
         softWrap: true,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 10.5.sp,
-          fontWeight: FontWeight.w700,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
           color: textColor,
         ),
       ),

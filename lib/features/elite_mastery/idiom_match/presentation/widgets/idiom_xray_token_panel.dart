@@ -5,10 +5,11 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_meaning_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Interactive word-by-word X-Ray explorer + Literal Trap vs Real Meaning contrast.
+/// Interactive word-by-word note explorer + Literal vs Real Meaning card.
 class IdiomXrayTokenPanel extends StatelessWidget {
   final IdiomLearnItem item;
   final Set<int> revealedIndices;
@@ -35,11 +36,9 @@ class IdiomXrayTokenPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
+    final onSolid = IdiomSurfaceStyle.onCategorySolid(context);
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald400,
@@ -58,9 +57,9 @@ class IdiomXrayTokenPanel extends StatelessWidget {
         Container(
           key: const Key('idiom_xray_token_panel'),
           padding: EdgeInsets.all(16.r),
-          decoration: ElitePhaseHelper.cardDecoration(
+          decoration: IdiomSurfaceStyle.flatCard(
             context,
-            borderAccent: AppColors.cyan400,
+            borderColor: catAccent.withValues(alpha: dark ? 0.35 : 0.3),
             radius: 16,
           ),
           child: Column(
@@ -73,26 +72,21 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                     child: Text(
                       context.tr(
                         'games.idiom_match_tap_xray',
-                        fallback: 'TAP EACH WORD TO X-RAY',
+                        fallback: 'Tap each word to see how it works',
                       ),
                       softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
-                        color: indigoInk,
-                        letterSpacing: 0.7,
-                      ),
+                      style: IdiomSurfaceStyle.eyebrowStyle(catTextInk),
                     ),
                   ),
+                  SizedBox(width: 8.w),
                   Text(
                     revealedIndices.length >= tokens.length
                         ? 'All ${tokens.length} explored'
                         : '${revealedIndices.length}/${tokens.length}',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w600,
                       color: emeraldInk,
                     ),
                   ),
@@ -127,22 +121,22 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: isActive
-                                ? AppColors.indigo500
+                                ? catAccent
                                 : (isRevealed
                                       ? AppColors.emerald500.withValues(
-                                          alpha: dark ? 0.18 : 0.12,
+                                          alpha: dark ? 0.16 : 0.1,
                                         )
                                       : ElitePhaseHelper.subCardColor(context)),
                             borderRadius: BorderRadius.circular(14.r),
                             border: Border.all(
                               color: isActive
-                                  ? AppColors.indigo400
+                                  ? catAccent
                                   : (isRevealed
                                         ? AppColors.emerald500
                                         : ElitePhaseHelper.subCardBorderColor(
                                             context,
                                           )),
-                              width: isActive ? 1.8 : 1.2,
+                              width: isActive ? 1.6 : 1.2,
                             ),
                           ),
                           child: Row(
@@ -153,8 +147,8 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 15.sp,
-                                  fontWeight: FontWeight.w700,
-                                  color: isActive ? Colors.white : primaryInk,
+                                  fontWeight: FontWeight.w600,
+                                  color: isActive ? onSolid : primaryInk,
                                 ),
                               ),
                               SizedBox(width: 6.w),
@@ -162,10 +156,10 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                                 isRevealed
                                     ? Icons.check_circle_rounded
                                     : Icons.search_rounded,
-                                size: 15.sp,
+                                size: 16.sp,
                                 color: isActive
-                                    ? Colors.white
-                                    : (isRevealed ? emeraldInk : indigoInk),
+                                    ? onSolid
+                                    : (isRevealed ? emeraldInk : catTextInk),
                               ),
                             ],
                           ),
@@ -182,38 +176,25 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                   width: double.infinity,
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(
-                      alpha: dark ? 0.14 : 0.08,
-                    ),
+                    color: catAccent.withValues(alpha: dark ? 0.12 : 0.08),
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: AppColors.indigo500.withValues(alpha: 0.25),
+                      color: catAccent.withValues(alpha: 0.28),
                     ),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        safeActive.role.toUpperCase(),
+                        safeActive.role,
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 10.sp,
-                          fontWeight: FontWeight.w800,
-                          color: indigoInk,
-                          letterSpacing: 0.6,
-                        ),
+                        style: IdiomSurfaceStyle.eyebrowStyle(catTextInk),
                       ),
                       SizedBox(height: 4.h),
                       Text(
                         safeActive.note,
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          color: primaryInk,
-                          height: 1.4,
-                        ),
+                        style: IdiomSurfaceStyle.bodyStyle(primaryInk),
                       ),
                     ],
                   ),

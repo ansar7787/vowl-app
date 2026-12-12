@@ -147,12 +147,12 @@ class IdiomMasteryArena extends StatelessWidget {
                               displayText: expectedIdiom,
                               title: context.tr(
                                 'games.idiom_match_speak_title',
-                                fallback: 'SPEAK THE IDIOM',
+                                fallback: 'Say it aloud',
                               ),
                               subtitle: context.tr(
                                 'games.idiom_match_speak_subtitle',
                                 fallback:
-                                    'Say the completed idiom aloud to lock it in',
+                                    'Say the full idiom clearly to lock it in',
                               ),
                               displayFontSize: 16.sp,
                               displayFontWeight: FontWeight.w700,

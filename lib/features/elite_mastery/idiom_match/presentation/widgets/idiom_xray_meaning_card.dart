@@ -4,10 +4,11 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_learn_models.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// Real Meaning, Literal Trap, Pronunciation Tip, Natural Reply (+ audio),
-/// and Avoid-When boundaries for one Learn item.
+/// Real Meaning (with active-recall shutter), Literal contrast, Pronunciation tip,
+/// Natural Reply (+ audio), and When-to-Skip notes for one Learn item.
 class IdiomXrayMeaningCard extends StatelessWidget {
   final IdiomLearnItem item;
   final bool meaningRevealed;
@@ -29,28 +30,19 @@ class IdiomXrayMeaningCard extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
     final secondaryInk = ElitePhaseHelper.secondaryInk(context);
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
     final emeraldInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.emerald400,
       AppColors.emerald600,
     );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
-    );
 
     return Container(
       key: const Key('idiom_xray_meaning_card'),
       padding: EdgeInsets.all(16.r),
-      decoration: ElitePhaseHelper.cardDecoration(
+      decoration: IdiomSurfaceStyle.flatCard(
         context,
-        borderAccent: AppColors.emerald500,
+        borderColor: AppColors.emerald500.withValues(alpha: dark ? 0.35 : 0.3),
         radius: 16,
       ),
       child: Column(
@@ -89,31 +81,25 @@ class IdiomXrayMeaningCard extends StatelessWidget {
                             Text(
                               context.tr(
                                 'games.idiom_match_real_meaning',
-                                fallback: 'REAL MEANING',
+                                fallback: 'Real meaning',
                               ),
                               softWrap: true,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.sp,
-                                fontWeight: FontWeight.w800,
-                                color: emeraldInk,
-                                letterSpacing: 0.6,
-                              ),
+                              style: IdiomSurfaceStyle.eyebrowStyle(emeraldInk),
                             ),
                             SizedBox(height: 3.h),
                             Text(
                               context.tr(
                                 'games.idiom_match_guess_meaning',
                                 fallback:
-                                    'Picture what this means from the quote above — tap to reveal',
+                                    'Picture what this means from the quote above, then tap to reveal',
                               ),
                               softWrap: true,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 13.5.sp,
+                                fontWeight: FontWeight.w500,
                                 color: primaryInk,
-                                height: 1.35,
+                                height: 1.4,
                               ),
                             ),
                           ],
@@ -129,7 +115,7 @@ class IdiomXrayMeaningCard extends StatelessWidget {
               icon: Icons.lightbulb_rounded,
               label: context.tr(
                 'games.idiom_match_real_meaning',
-                fallback: 'REAL MEANING',
+                fallback: 'Real meaning',
               ),
               body: item.realMeaning,
               accent: emeraldInk,
@@ -140,10 +126,10 @@ class IdiomXrayMeaningCard extends StatelessWidget {
             icon: Icons.warning_amber_rounded,
             label: context.tr(
               'games.idiom_match_literal_trap',
-              fallback: 'LITERAL TRAP (NOT THIS)',
+              fallback: 'Not literal',
             ),
             body: item.literalTrap,
-            accent: amberInk,
+            accent: catTextInk,
             bodyColor: secondaryInk,
           ),
           if (item.sayItTip.trim().isNotEmpty) ...[
@@ -152,10 +138,10 @@ class IdiomXrayMeaningCard extends StatelessWidget {
               icon: Icons.graphic_eq_rounded,
               label: context.tr(
                 'games.idiom_match_how_to_say',
-                fallback: 'HOW TO SAY IT',
+                fallback: 'How to say it',
               ),
               body: item.sayItTip,
-              accent: indigoInk,
+              accent: catTextInk,
               bodyColor: secondaryInk,
             ),
           ],
@@ -165,7 +151,7 @@ class IdiomXrayMeaningCard extends StatelessWidget {
               icon: Icons.forum_rounded,
               label: context.tr(
                 'games.idiom_match_natural_reply',
-                fallback: 'HOW A NATIVE REPLIES',
+                fallback: 'How a native replies',
               ),
               body: '"${item.naturalReply}"',
               accent: emeraldInk,
@@ -196,12 +182,12 @@ class IdiomXrayMeaningCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.emerald500.withValues(
-                            alpha: dark ? 0.18 : 0.11,
+                            alpha: dark ? 0.16 : 0.1,
                           ),
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
                             color: AppColors.emerald500.withValues(
-                              alpha: isPlayingReply ? 0.9 : 0.35,
+                              alpha: isPlayingReply ? 0.9 : 0.38,
                             ),
                           ),
                         ),
@@ -221,8 +207,8 @@ class IdiomXrayMeaningCard extends StatelessWidget {
                               ),
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 12.5.sp,
+                                fontWeight: FontWeight.w600,
                                 color: emeraldInk,
                               ),
                             ),
@@ -241,10 +227,10 @@ class IdiomXrayMeaningCard extends StatelessWidget {
               icon: Icons.do_not_disturb_on_rounded,
               label: context.tr(
                 'games.idiom_match_avoid_when',
-                fallback: 'WHEN TO AVOID IT',
+                fallback: 'When to skip it',
               ),
               body: item.avoidWhen,
-              accent: amberInk,
+              accent: catTextInk,
               bodyColor: secondaryInk,
             ),
           ],
@@ -286,24 +272,13 @@ class _ContrastLine extends StatelessWidget {
               Text(
                 label,
                 softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w800,
-                  color: accent,
-                  letterSpacing: 0.6,
-                ),
+                style: IdiomSurfaceStyle.eyebrowStyle(accent),
               ),
               SizedBox(height: 3.h),
               Text(
                 body,
                 softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.5.sp,
-                  color: bodyColor,
-                  height: 1.4,
-                ),
+                style: IdiomSurfaceStyle.bodyStyle(bodyColor),
               ),
             ],
           ),

@@ -6,9 +6,10 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
+import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
-/// 1-tap Misuse Buster check where learners spot and strike out the broken phrasing.
+/// Quick check where learners spot and cross out the unnatural wording.
 class IdiomMisuseBusterCard extends StatelessWidget {
   final IdiomLearnItem item;
   final bool isBusted;
@@ -31,6 +32,8 @@ class IdiomMisuseBusterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
     final primaryInk = ElitePhaseHelper.primaryInk(context);
+    final catAccent = IdiomSurfaceStyle.categoryAccent(context);
+    final catTextInk = IdiomSurfaceStyle.categoryTextInk(context);
     final roseInk = ElitePhaseHelper.accentInk(
       context,
       AppColors.rose500,
@@ -40,11 +43,6 @@ class IdiomMisuseBusterCard extends StatelessWidget {
       context,
       AppColors.emerald400,
       AppColors.emerald600,
-    );
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
     );
 
     // Deterministic order per item ID so broken phrase isn't always first or second.
@@ -84,12 +82,14 @@ class IdiomMisuseBusterCard extends StatelessWidget {
             ? Duration.zero
             : VowlMotion.fast,
         padding: EdgeInsets.all(16.r),
-        decoration: ElitePhaseHelper.cardDecoration(
+        decoration: IdiomSurfaceStyle.flatCard(
           context,
-          borderAccent: isBusted
+          borderColor: isBusted
               ? AppColors.emerald500
-              : (showNudge ? AppColors.amber500 : AppColors.rose500),
-          borderWidth: showNudge ? 2.0 : 1.3,
+              : (showNudge ? catAccent : AppColors.rose500).withValues(
+                  alpha: showNudge ? 0.9 : 0.4,
+                ),
+          borderWidth: showNudge ? 1.8 : 1.3,
           radius: 16,
         ),
         child: Column(
@@ -100,7 +100,7 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                 Icon(
                   isBusted ? Icons.verified_rounded : Icons.rule_rounded,
                   size: 18.sp,
-                  color: isBusted ? emeraldInk : amberInk,
+                  color: isBusted ? emeraldInk : catTextInk,
                 ),
                 SizedBox(width: 8.w),
                 Expanded(
@@ -108,19 +108,15 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                     isBusted
                         ? context.tr(
                             'games.idiom_match_mistake_busted',
-                            fallback: 'MISTAKE BUSTED!',
+                            fallback: 'Good catch!',
                           )
                         : context.tr(
                             'games.idiom_match_spot_broken',
-                            fallback: 'SPOT THE BROKEN VERSION TO CONTINUE',
+                            fallback: 'Which sentence sounds off?',
                           ),
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isBusted ? emeraldInk : amberInk,
-                      letterSpacing: 0.6,
+                    style: IdiomSurfaceStyle.eyebrowStyle(
+                      isBusted ? emeraldInk : catTextInk,
                     ),
                   ),
                 ),
@@ -134,8 +130,8 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                   button: true,
                   enabled: !isBusted,
                   label: opt.isBroken
-                      ? 'Broken phrasing option: ${opt.text}'
-                      : 'Natural phrasing option: ${opt.text}',
+                      ? 'Awkward sentence option: ${opt.text}'
+                      : 'Natural sentence option: ${opt.text}',
                   child: ScaleButton(
                     key: Key(
                       opt.isBroken
@@ -157,10 +153,10 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                           color: isBusted
                               ? (opt.isBroken
                                     ? AppColors.rose500.withValues(
-                                        alpha: dark ? 0.16 : 0.08,
+                                        alpha: dark ? 0.14 : 0.07,
                                       )
                                     : AppColors.emerald500.withValues(
-                                        alpha: dark ? 0.16 : 0.1,
+                                        alpha: dark ? 0.14 : 0.09,
                                       ))
                               : ElitePhaseHelper.subCardColor(context),
                           borderRadius: BorderRadius.circular(12.r),
@@ -181,10 +177,11 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'Outfit',
                                   fontSize: 14.5.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w500,
                                   color: isBusted && opt.isBroken
                                       ? roseInk
                                       : primaryInk,
+                                  height: 1.4,
                                   decoration: isBusted && opt.isBroken
                                       ? TextDecoration.lineThrough
                                       : null,
@@ -215,21 +212,14 @@ class IdiomMisuseBusterCard extends StatelessWidget {
                   key: const Key('learn_buster_feedback'),
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color:
-                        (isBusted ? AppColors.emerald500 : AppColors.amber500)
-                            .withValues(alpha: dark ? 0.14 : 0.1),
+                    color: (isBusted ? AppColors.emerald500 : catAccent)
+                        .withValues(alpha: dark ? 0.14 : 0.09),
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
                     feedbackText!,
                     softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w500,
-                      color: primaryInk,
-                      height: 1.4,
-                    ),
+                    style: IdiomSurfaceStyle.bodyStyle(primaryInk),
                   ),
                 ),
               ),
