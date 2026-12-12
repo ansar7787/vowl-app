@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
@@ -168,10 +170,61 @@ class _SpeedSpellingPracticeScreenState
             ValueListenableBuilder<bool>(
               valueListenable: _controller.showHint,
               builder: (context, showHint, _) {
-                if (!showHint || _controller.isVerifiedCorrect.value) {
+                if (!showHint ||
+                    _controller.isVerifiedCorrect.value ||
+                    item.hint.trim().isEmpty) {
                   return const SizedBox.shrink();
                 }
-                return ElitePhaseHelper.buildHintBanner(context, item.hint);
+                final amberInk = ElitePhaseHelper.accentInk(
+                  context,
+                  AppColors.amber400,
+                  AppColors.amber600,
+                );
+                return Container(
+                  key: const Key('practice_hint_banner'),
+                  margin: EdgeInsets.only(bottom: 12.h),
+                  padding: EdgeInsets.all(12.r),
+                  decoration: ElitePhaseHelper.cardDecoration(
+                    context,
+                    borderAccent: AppColors.amber500,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.lightbulb_rounded,
+                            size: 16.sp,
+                            color: amberInk,
+                          ),
+                          SizedBox(width: 8.w),
+                          Expanded(
+                            child: Text(
+                              item.hint,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.5.sp,
+                                color: ElitePhaseHelper.primaryInk(context),
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 4.h),
+                      PhaseTranslateBar(
+                        buttonKey: const Key('practice_hint_translate_button'),
+                        originalText: item.hint,
+                        accentColor: amberInk,
+                        label: 'Translate hint',
+                        minTouchTarget: 48,
+                        stopAudioOnToggle: true,
+                      ),
+                    ],
+                  ),
+                );
               },
             ),
             ListenableBuilder(

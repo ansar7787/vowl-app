@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -120,15 +121,24 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                                     color: primaryInk,
                                   ),
                                 ),
-                                if (entry.rule.isNotEmpty)
+                                if (entry.rule.isNotEmpty) ...[
+                                  SizedBox(height: 2.h),
                                   Text(
                                     entry.rule,
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 11.sp,
+                                      fontSize: 11.5.sp,
                                       color: mutedInk,
                                     ),
                                   ),
+                                  PhaseTranslateBar(
+                                    originalText: entry.rule,
+                                    accentColor: amberInk,
+                                    label: 'Translate rule',
+                                    minTouchTarget: 48,
+                                    stopAudioOnToggle: true,
+                                  ),
+                                ],
                               ],
                             ),
                           ),

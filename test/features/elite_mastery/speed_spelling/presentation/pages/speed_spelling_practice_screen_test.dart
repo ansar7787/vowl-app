@@ -232,10 +232,16 @@ void main() {
     await tester.tap(find.byIcon(Icons.lightbulb_outline_rounded));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('practice_hint_banner')), findsOneWidget);
+    expect(
+      find.byKey(const Key('practice_hint_translate_button')),
+      findsOneWidget,
+    );
 
     // Snap p, wrong 'a', n -> CHECK WORD
+    await tester.ensureVisible(find.byKey(const Key('practice_chunk_tile_0')));
     await tester.tap(find.byKey(const Key('practice_chunk_tile_0')));
     await tester.tap(find.byKey(const Key('practice_chunk_tile_1')));
+    await tester.ensureVisible(find.byKey(const Key('practice_chunk_tile_2')));
     await tester.tap(find.byKey(const Key('practice_chunk_tile_2')));
     await tester.pumpAndSettle();
 

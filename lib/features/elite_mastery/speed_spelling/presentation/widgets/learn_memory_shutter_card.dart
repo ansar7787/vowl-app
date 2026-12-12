@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -222,6 +223,17 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                     color: secondaryInk,
                                     height: 1.35,
                                   ),
+                                ),
+                                SizedBox(height: 6.h),
+                                PhaseTranslateBar(
+                                  buttonKey: const Key(
+                                    'learn_shutter_translate_button',
+                                  ),
+                                  originalText: item.shutterPrompt.question,
+                                  accentColor: categoryInk,
+                                  label: 'Translate question',
+                                  minTouchTarget: 48,
+                                  stopAudioOnToggle: true,
                                 ),
                                 SizedBox(height: 10.h),
                                 Wrap(

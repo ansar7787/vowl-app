@@ -288,6 +288,10 @@ void main() {
     await tester.tap(find.byKey(const Key('learn_shutter_toggle_button')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('learn_shutter_choice_e')), findsOneWidget);
+    expect(
+      find.byKey(const Key('learn_shutter_translate_button')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('learn_shutter_choice_e')));
     await tester.pumpAndSettle();
