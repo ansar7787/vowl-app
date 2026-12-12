@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 
 /// Mastery-only live rush voice pad with compact Quiet/Compare fallback.
 class AccentShadowingRushPad extends StatelessWidget {
@@ -150,6 +151,14 @@ class AccentShadowingRushPad extends StatelessWidget {
                 ),
               ),
             ),
+            if (listening) ...[
+              SizedBox(height: 8.h),
+              ShadowVoiceLevelBars(
+                soundLevel: controller.soundLevel,
+                active: true,
+                color: AppColors.rose500,
+              ),
+            ],
             if (spoken.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Text(
@@ -173,7 +182,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.amber500,
+                  color: isDark ? AppColors.amber400 : AppColors.amber600,
                 ),
               ),
             ] else ...[
@@ -263,6 +272,14 @@ class AccentShadowingRushPad extends StatelessWidget {
                 ),
               ),
             ),
+            if (recording) ...[
+              SizedBox(height: 8.h),
+              ShadowVoiceLevelBars(
+                soundLevel: controller.soundLevel,
+                active: true,
+                color: AppColors.rose500,
+              ),
+            ],
             if (hasRec) ...[
               SizedBox(height: 10.h),
               OutlinedButton.icon(
@@ -286,7 +303,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Outfit',
                   fontSize: 12.sp,
-                  color: AppColors.amber500,
+                  color: isDark ? AppColors.amber400 : AppColors.amber600,
                 ),
               ),
             ],

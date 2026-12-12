@@ -116,17 +116,39 @@ class AccentShadowingPacingStrip extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
 
-          // Horizontal Tempo Sweep Ribbon
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6.r),
-            child: LinearProgressIndicator(
-              value: isSweepActive ? sweepProgress.clamp(0.0, 1.0) : 0.0,
-              minHeight: 6.h,
-              backgroundColor: dark ? AppColors.slate800 : AppColors.slate200,
-              valueColor: AlwaysStoppedAnimation<Color>(
-                isPass2 ? AppColors.amber500 : AppColors.indigo500,
+          // Horizontal Tempo Sweep Ribbon + Pass Progress Dots
+          Row(
+            children: [
+              _PassStepDot(
+                active: true,
+                done: isPass2,
+                color: AppColors.indigo500,
+                label: '1 Sweep',
               ),
-            ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6.r),
+                  child: LinearProgressIndicator(
+                    value: isSweepActive ? sweepProgress.clamp(0.0, 1.0) : 0.0,
+                    minHeight: 6.h,
+                    backgroundColor: dark
+                        ? AppColors.slate800
+                        : AppColors.slate200,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      isPass2 ? AppColors.amber500 : AppColors.indigo500,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              _PassStepDot(
+                active: isPass2,
+                done: false,
+                color: AppColors.amber500,
+                label: '2 Echo',
+              ),
+            ],
           ),
           SizedBox(height: 14.h),
 
@@ -287,6 +309,47 @@ class AccentShadowingPacingStrip extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _PassStepDot extends StatelessWidget {
+  final bool active;
+  final bool done;
+  final Color color;
+  final String label;
+
+  const _PassStepDot({
+    required this.active,
+    required this.done,
+    required this.color,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          done
+              ? Icons.check_circle_rounded
+              : (active ? Icons.circle : Icons.circle_outlined),
+          size: 11.sp,
+          color: active ? color : secondaryInk,
+        ),
+        SizedBox(width: 4.w),
+        Text(
+          label,
+          style: TextStyle(
+            fontFamily: 'Outfit',
+            fontSize: 10.sp,
+            fontWeight: FontWeight.w700,
+            color: active ? color : secondaryInk,
+          ),
+        ),
+      ],
     );
   }
 }

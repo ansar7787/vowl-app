@@ -73,8 +73,10 @@ class AccentShadowingFluencyRing extends StatelessWidget {
         border: Border.all(
           color: isAnswered
               ? ringColor
-              : primaryColor.withValues(alpha: isDark ? 0.35 : 0.22),
-          width: isAnswered ? 2 : 1.5,
+              : (isListening
+                    ? AppColors.rose500
+                    : primaryColor.withValues(alpha: isDark ? 0.35 : 0.22)),
+          width: isAnswered || isListening ? 2 : 1.5,
         ),
         boxShadow: isDark
             ? const []
@@ -107,6 +109,20 @@ class AccentShadowingFluencyRing extends StatelessWidget {
                 color: AppColors.amber500,
                 isDark: isDark,
               ),
+              if (isListening)
+                _InfoPill(
+                  icon: Icons.graphic_eq_rounded,
+                  label: 'LIVE MIC',
+                  color: AppColors.rose500,
+                  isDark: isDark,
+                )
+              else
+                _InfoPill(
+                  icon: Icons.check_circle_outline_rounded,
+                  label: '${matchedWordIndices.length}/${words.length} WORDS',
+                  color: AppColors.emerald500,
+                  isDark: isDark,
+                ),
             ],
           ),
           SizedBox(height: 16.h),
@@ -118,62 +134,67 @@ class AccentShadowingFluencyRing extends StatelessWidget {
             spacing: 18.w,
             runSpacing: 12.h,
             children: [
-              RepaintBoundary(
-                child: SizedBox(
-                  width: ringSide,
-                  height: ringSide,
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween<double>(
-                      begin: 0,
-                      end: fluency.clamp(0.0, 1.0),
-                    ),
-                    duration: reduceMotion
-                        ? Duration.zero
-                        : const Duration(milliseconds: 240),
-                    builder: (context, value, _) {
-                      return CustomPaint(
-                        painter: _FluencyArcPainter(
-                          progress: value,
-                          activeColor: ringColor,
-                          trackColor: isDark
-                              ? AppColors.slate800
-                              : AppColors.slate200,
-                        ),
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    '$percent%',
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w900,
-                                      color: isDark
-                                          ? Colors.white
-                                          : AppColors.slate900,
+              Semantics(
+                liveRegion: true,
+                label:
+                    'Fluency $percent percent, ${matchedWordIndices.length} of ${words.length} words locked',
+                child: RepaintBoundary(
+                  child: SizedBox(
+                    width: ringSide,
+                    height: ringSide,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: 0,
+                        end: fluency.clamp(0.0, 1.0),
+                      ),
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : const Duration(milliseconds: 240),
+                      builder: (context, value, _) {
+                        return CustomPaint(
+                          painter: _FluencyArcPainter(
+                            progress: value,
+                            activeColor: ringColor,
+                            trackColor: isDark
+                                ? AppColors.slate800
+                                : AppColors.slate200,
+                          ),
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      '$percent%',
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 20.sp,
+                                        fontWeight: FontWeight.w900,
+                                        color: isDark
+                                            ? Colors.white
+                                            : AppColors.slate900,
+                                      ),
                                     ),
-                                  ),
-                                  Text(
-                                    paceLabel,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
-                                      fontWeight: FontWeight.w700,
-                                      color: ringColor,
+                                    Text(
+                                      paceLabel,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 10.sp,
+                                        fontWeight: FontWeight.w700,
+                                        color: ringColor,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),

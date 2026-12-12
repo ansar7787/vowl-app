@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -250,6 +251,57 @@ class MouthCueNoteCard extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Lightweight 5-bar real-time voice level visualizer driven by [soundLevel].
+class ShadowVoiceLevelBars extends StatelessWidget {
+  final ValueListenable<double> soundLevel;
+  final bool active;
+  final Color color;
+
+  const ShadowVoiceLevelBars({
+    super.key,
+    required this.soundLevel,
+    required this.active,
+    required this.color,
+  });
+
+  static const List<double> _profile = [0.45, 0.78, 1.0, 0.78, 0.45];
+
+  @override
+  Widget build(BuildContext context) {
+    if (!active) return const SizedBox.shrink();
+    return RepaintBoundary(
+      child: ValueListenableBuilder<double>(
+        valueListenable: soundLevel,
+        builder: (context, level, _) {
+          final clamped = level.clamp(0.08, 1.0);
+          return SizedBox(
+            height: 22.h,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(_profile.length, (i) {
+                final h = (6.0 + (16.0 * clamped * _profile[i])).clamp(
+                  6.0,
+                  22.0,
+                );
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 70),
+                  width: 4.w,
+                  height: h.h,
+                  margin: EdgeInsets.symmetric(horizontal: 2.5.w),
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(4.r),
+                  ),
+                );
+              }),
+            ),
+          );
+        },
       ),
     );
   }

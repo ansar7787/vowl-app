@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Optional zero-penalty echo practice & natural-flow explanation cards for Learn phase.
@@ -154,6 +155,14 @@ class AccentShadowingLearnEchoCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (listening) ...[
+                    SizedBox(height: 8.h),
+                    ShadowVoiceLevelBars(
+                      soundLevel: voice.soundLevel,
+                      active: true,
+                      color: AppColors.rose500,
+                    ),
+                  ],
                   if (spoken.isNotEmpty) ...[
                     SizedBox(height: 6.h),
                     Text(

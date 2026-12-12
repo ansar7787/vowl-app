@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_compare_panel.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_controls.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Practice-only calm coaching pad: 0.75x/1.0x speed toggle, tempo listen,
@@ -244,18 +245,20 @@ class _LiveCoachMicBody extends StatelessWidget {
           children: [
             ScaleButton(
               key: const Key('practice_mic_button'),
-              onTap: () {
-                if (listening) {
-                  controller.stopListening();
-                } else {
-                  controller.startLiveShadowing(
-                    targetWords: targetWords,
-                    acceptedVariants: acceptedVariants,
-                    passThreshold: 0.70,
-                    onPassed: onPassed,
-                  );
-                }
-              },
+              onTap: isCleared
+                  ? null
+                  : () {
+                      if (listening) {
+                        controller.stopListening();
+                      } else {
+                        controller.startLiveShadowing(
+                          targetWords: targetWords,
+                          acceptedVariants: acceptedVariants,
+                          passThreshold: 0.70,
+                          onPassed: onPassed,
+                        );
+                      }
+                    },
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 52),
                 child: AnimatedContainer(
@@ -268,7 +271,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isCleared
                         ? AppColors.emerald500
-                        : (listening ? AppColors.rose500 : AppColors.amber500),
+                        : (listening ? AppColors.rose500 : AppColors.indigo600),
                     borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Row(
@@ -305,6 +308,14 @@ class _LiveCoachMicBody extends StatelessWidget {
                 ),
               ),
             ),
+            if (listening) ...[
+              SizedBox(height: 8.h),
+              ShadowVoiceLevelBars(
+                soundLevel: controller.soundLevel,
+                active: true,
+                color: AppColors.rose500,
+              ),
+            ],
             if (spoken.isNotEmpty) ...[
               SizedBox(height: 10.h),
               Text(
