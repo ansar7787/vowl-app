@@ -227,9 +227,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                             : (listening
                                   ? Icons.stop_rounded
                                   : Icons.mic_rounded),
-                        color: (isCleared || listening)
-                            ? Colors.white
-                            : CategoryColors.onEliteMastery,
+                        color: Colors.white,
                         size: 22.sp,
                       ),
                       SizedBox(width: 8.w),
@@ -254,9 +252,7 @@ class _LiveCoachMicBody extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
-                            color: (isCleared || listening)
-                                ? Colors.white
-                                : CategoryColors.onEliteMastery,
+                            color: Colors.white,
                           ),
                         ),
                       ),

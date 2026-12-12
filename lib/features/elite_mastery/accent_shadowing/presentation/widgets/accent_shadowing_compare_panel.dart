@@ -84,9 +84,7 @@ class AccentShadowingComparePanel extends StatelessWidget {
                         recording
                             ? Icons.stop_rounded
                             : Icons.fiber_manual_record_rounded,
-                        color: recording
-                            ? Colors.white
-                            : CategoryColors.onEliteMastery,
+                        color: Colors.white,
                         size: 18.sp,
                       ),
                       SizedBox(width: 8.w),
@@ -104,9 +102,7 @@ class AccentShadowingComparePanel extends StatelessWidget {
                           fontFamily: 'Outfit',
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
-                          color: recording
-                              ? Colors.white
-                              : CategoryColors.onEliteMastery,
+                          color: Colors.white,
                         ),
                       ),
                     ],
@@ -118,49 +114,70 @@ class AccentShadowingComparePanel extends StatelessWidget {
               SizedBox(height: 10.h),
               UserAcousticContourBar(contour: contour, isDark: dark),
               SizedBox(height: 8.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const Key('practice_compare_play_button'),
-                      onPressed: playing
-                          ? null
-                          : () => controller.playComparison(
-                              targetText: phrase,
-                              speedMultiplier: speedMultiplier,
-                            ),
-                      icon: const Icon(Icons.compare_arrows_rounded),
-                      label: Text(
-                        playing
-                            ? (who == 'user'
-                                  ? 'Playing you...'
-                                  : 'Playing example...')
-                            : context.tr(
-                                'games.accent_shadowing_compare',
-                                fallback: 'Compare',
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const Key('practice_compare_play_button'),
+                        onPressed: playing
+                            ? null
+                            : () => controller.playComparison(
+                                targetText: phrase,
+                                speedMultiplier: speedMultiplier,
                               ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      key: const Key('practice_manual_pass_button'),
-                      onPressed: onConfirmClear,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.emerald500,
-                        foregroundColor: Colors.white,
-                      ),
-                      icon: const Icon(Icons.check_rounded),
-                      label: Text(
-                        context.tr(
-                          'games.accent_shadowing_sounds_good',
-                          fallback: 'Sounds Good',
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                          textStyle: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        icon: const Icon(Icons.compare_arrows_rounded),
+                        label: Text(
+                          playing
+                              ? (who == 'user'
+                                    ? 'Playing you...'
+                                    : 'Playing example...')
+                              : context.tr(
+                                  'games.accent_shadowing_compare',
+                                  fallback: 'Compare',
+                                ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        key: const Key('practice_manual_pass_button'),
+                        onPressed: onConfirmClear,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.emerald500,
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(48),
+                          textStyle: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        icon: const Icon(Icons.check_rounded),
+                        label: Text(
+                          context.tr(
+                            'games.accent_shadowing_sounds_good',
+                            fallback: 'Sounds Good',
+                          ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ] else ...[
               if (msg != null) ...[
@@ -190,87 +207,6 @@ class AccentShadowingComparePanel extends StatelessWidget {
   }
 }
 
-/// Summary card shown after Pass 2 clears in Practice phase.
-class PracticeRhythmSummaryCard extends StatelessWidget {
-  final String targetPhrase;
-  final String explanation;
-
-  const PracticeRhythmSummaryCard({
-    super.key,
-    required this.targetPhrase,
-    required this.explanation,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final emeraldInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.emerald500,
-      AppColors.emerald600,
-    );
-    return Padding(
-      padding: EdgeInsets.only(top: 12.h),
-      child: Container(
-        key: const Key('practice_explanation_card'),
-        padding: EdgeInsets.all(14.r),
-        decoration: BoxDecoration(
-          color: AppColors.emerald500.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(
-            color: AppColors.emerald500.withValues(alpha: 0.45),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  size: 16.sp,
-                  color: emeraldInk,
-                ),
-                SizedBox(width: 6.w),
-                Expanded(
-                  child: Text(
-                    'Well done',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: emeraldInk,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (explanation.isNotEmpty) ...[
-              SizedBox(height: 6.h),
-              Text(
-                explanation,
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.sp,
-                  color: ElitePhaseHelper.primaryInk(context),
-                  height: 1.45,
-                ),
-              ),
-              SizedBox(height: 10.h),
-              buildShadowingTranslateBar(
-                context,
-                key: ValueKey('practice_note_translate_$explanation'),
-                text: explanation,
-                accentColor: emeraldInk,
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Practice top row combining Hear & Sweep playback with the 0.75x/1.0x speed toggle.
 class PracticeTempoControlBar extends StatelessWidget {
   final bool isSlowSpeed;
@@ -294,98 +230,113 @@ class PracticeTempoControlBar extends StatelessWidget {
       CategoryColors.eliteMasteryDark,
     );
 
-    return Row(
-      children: [
-        Expanded(
-          child: ScaleButton(
-            key: const Key('practice_audio_button'),
-            onTap: onPlayTempo,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                decoration: BoxDecoration(
-                  color: CategoryColors.eliteMastery.withValues(
-                    alpha: dark ? 0.16 : 0.10,
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ScaleButton(
+              key: const Key('practice_audio_button'),
+              onTap: onPlayTempo,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 10.h,
                   ),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: CategoryColors.eliteMastery.withValues(alpha: 0.35),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.play_arrow_rounded, size: 20.sp, color: goldInk),
-                    SizedBox(width: 6.w),
-                    Flexible(
-                      child: Text(
-                        context.tr(
-                          'games.accent_shadowing_hear_sweep',
-                          fallback: 'Listen',
-                        ),
-                        softWrap: true,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: goldInk,
-                        ),
+                  decoration: BoxDecoration(
+                    color: CategoryColors.eliteMastery.withValues(
+                      alpha: dark ? 0.16 : 0.10,
+                    ),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: CategoryColors.eliteMastery.withValues(
+                        alpha: 0.35,
                       ),
                     ),
-                  ],
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.play_arrow_rounded,
+                        size: 18.sp,
+                        color: goldInk,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            'games.accent_shadowing_hear_sweep',
+                            fallback: 'Listen',
+                          ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                            color: goldInk,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        SizedBox(width: 10.w),
-        Expanded(
-          child: ScaleButton(
-            key: const Key('practice_speed_toggle'),
-            onTap: onToggleSpeed,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                decoration: BoxDecoration(
-                  color: isSlowSpeed
-                      ? CategoryColors.eliteMastery.withValues(alpha: 0.16)
-                      : (dark ? AppColors.slate800 : AppColors.slate100),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: isSlowSpeed
-                        ? CategoryColors.eliteMastery.withValues(alpha: 0.45)
-                        : (dark ? AppColors.slate700 : AppColors.slate300),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: ScaleButton(
+              key: const Key('practice_speed_toggle'),
+              onTap: onToggleSpeed,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 10.h,
                   ),
-                ),
-                child: Center(
-                  child: Text(
-                    isSlowSpeed
-                        ? context.tr(
-                            'games.accent_shadowing_speed_slow',
-                            fallback: 'Slow (0.75x)',
-                          )
-                        : context.tr(
-                            'games.accent_shadowing_speed_normal',
-                            fallback: 'Normal (1.0x)',
-                          ),
-                    softWrap: true,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isSlowSpeed ? goldInk : primaryInk,
+                  decoration: BoxDecoration(
+                    color: isSlowSpeed
+                        ? CategoryColors.eliteMastery.withValues(alpha: 0.16)
+                        : (dark ? AppColors.slate800 : AppColors.slate100),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: isSlowSpeed
+                          ? CategoryColors.eliteMastery.withValues(alpha: 0.45)
+                          : (dark ? AppColors.slate700 : AppColors.slate300),
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      isSlowSpeed
+                          ? context.tr(
+                              'games.accent_shadowing_speed_slow',
+                              fallback: 'Slow (0.75x)',
+                            )
+                          : context.tr(
+                              'games.accent_shadowing_speed_normal',
+                              fallback: 'Normal (1.0x)',
+                            ),
+                      softWrap: true,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                        color: isSlowSpeed ? goldInk : primaryInk,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

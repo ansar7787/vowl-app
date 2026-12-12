@@ -9,6 +9,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Mastery top bar uniting [SpeedChallengeTimer], CEFR/pace tier badge,
 /// and a live combo streak flame badge (`2x`, `3x`).
@@ -264,7 +265,7 @@ class NativeCueListenButton extends StatelessWidget {
             children: [
               Icon(
                 Icons.volume_up_rounded,
-                color: isPlayingAudio ? CategoryColors.onEliteMastery : goldInk,
+                color: isPlayingAudio ? Colors.white : goldInk,
                 size: 24.r,
               ),
               SizedBox(height: 4.h),
@@ -278,7 +279,7 @@ class NativeCueListenButton extends StatelessWidget {
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w600,
                   color: isPlayingAudio
-                      ? CategoryColors.onEliteMastery
+                      ? Colors.white
                       : (isDark ? Colors.white : AppColors.slate900),
                 ),
               ),
@@ -286,6 +287,52 @@ class NativeCueListenButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Compact step indicator dot used alongside the Practice tempo sweep bar.
+class PassStepDot extends StatelessWidget {
+  final bool active;
+  final bool done;
+  final Color color;
+  final String label;
+
+  const PassStepDot({
+    super.key,
+    required this.active,
+    required this.done,
+    required this.color,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          done
+              ? Icons.check_circle_rounded
+              : (active ? Icons.circle : Icons.circle_outlined),
+          size: 12.sp,
+          color: active ? color : secondaryInk,
+        ),
+        SizedBox(width: 4.w),
+        Flexible(
+          child: Text(
+            label,
+            softWrap: true,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+              color: active ? color : secondaryInk,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

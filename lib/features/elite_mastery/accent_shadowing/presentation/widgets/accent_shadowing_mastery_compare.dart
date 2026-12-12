@@ -64,9 +64,7 @@ class MasteryCompareFallback extends StatelessWidget {
                 'games.accent_shadowing_record_compare',
                 fallback: 'Record & Compare',
               );
-        final fgColor = recording
-            ? Colors.white
-            : CategoryColors.onEliteMastery;
+        const fgColor = Colors.white;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -177,46 +175,63 @@ class MasteryCompareFallback extends StatelessWidget {
               ),
             ],
             SizedBox(height: 10.h),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: const Key('mastery_needs_work_button'),
-                    onPressed: isAnswered ? null : onNeedsPractice,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.rose500,
-                      side: const BorderSide(color: AppColors.rose500),
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    child: Text(
-                      context.tr(
-                        'games.accent_shadowing_needs_work',
-                        fallback: 'Try Again',
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('mastery_needs_work_button'),
+                      onPressed: isAnswered ? null : onNeedsPractice,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.rose500,
+                        side: const BorderSide(color: AppColors.rose500),
+                        minimumSize: const Size.fromHeight(48),
+                        textStyle: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'games.accent_shadowing_needs_work',
+                          fallback: 'Try Again',
+                        ),
+                        softWrap: true,
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: ElevatedButton(
-                    key: const Key('mastery_nailed_it_button'),
-                    onPressed: (isAnswered || !(hasRec && hasPlayed))
-                        ? null
-                        : onPassed,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.emerald500,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    child: Text(
-                      context.tr(
-                        'games.accent_shadowing_nailed_it',
-                        fallback: 'Sounds Good',
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: ElevatedButton(
+                      key: const Key('mastery_nailed_it_button'),
+                      onPressed: (isAnswered || !(hasRec && hasPlayed))
+                          ? null
+                          : onPassed,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.emerald500,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(48),
+                        textStyle: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      child: Text(
+                        context.tr(
+                          'games.accent_shadowing_nailed_it',
+                          fallback: 'Sounds Good',
+                        ),
+                        softWrap: true,
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         );

@@ -230,167 +230,127 @@ class HearAndShadowBar extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final secondaryInk = ElitePhaseHelper.secondaryInk(context);
 
-    return Row(
-      children: [
-        Expanded(
-          flex: 3,
-          child: ScaleButton(
-            onTap: onHearAndShadow,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 46),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-                decoration: BoxDecoration(
-                  color: accentColor.withValues(alpha: dark ? 0.16 : 0.09),
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: accentColor.withValues(alpha: 0.45),
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ScaleButton(
+              onTap: onHearAndShadow,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 10.h,
                   ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.play_circle_fill_rounded,
-                      size: 18.sp,
-                      color: accentColor,
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: dark ? 0.16 : 0.09),
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: accentColor.withValues(alpha: 0.45),
                     ),
-                    SizedBox(width: 6.w),
-                    Flexible(
-                      child: Text(
-                        context.tr(
-                          'games.accent_shadowing_hear_then_shadow',
-                          fallback: 'Listen & Speak',
-                        ),
-                        softWrap: true,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: accentColor,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.play_circle_fill_rounded,
+                        size: 18.sp,
+                        color: accentColor,
+                      ),
+                      SizedBox(width: 6.w),
+                      Flexible(
+                        child: Text(
+                          context.tr(
+                            'games.accent_shadowing_hear_then_shadow',
+                            fallback: 'Listen & Speak',
+                          ),
+                          softWrap: true,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w600,
+                            color: accentColor,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        SizedBox(width: 8.w),
-        Expanded(
-          flex: 2,
-          child: ValueListenableBuilder<bool>(
-            valueListenable: isHeadphoneMode,
-            builder: (context, headphones, _) {
-              return ScaleButton(
-                key: const Key('headphone_chorus_toggle'),
-                onTap: onToggleHeadphones,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 46),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8.w,
-                      vertical: 10.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: headphones
-                          ? AppColors.emerald500.withValues(alpha: 0.16)
-                          : (dark ? AppColors.slate800 : AppColors.slate100),
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: headphones
-                            ? AppColors.emerald500
-                            : (dark ? AppColors.slate700 : AppColors.slate300),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: isHeadphoneMode,
+              builder: (context, headphones, _) {
+                return ScaleButton(
+                  key: const Key('headphone_chorus_toggle'),
+                  onTap: onToggleHeadphones,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 10.h,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.headphones_rounded,
-                          size: 16.sp,
+                      decoration: BoxDecoration(
+                        color: headphones
+                            ? AppColors.emerald500.withValues(alpha: 0.16)
+                            : (dark ? AppColors.slate800 : AppColors.slate100),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
                           color: headphones
                               ? AppColors.emerald500
-                              : secondaryInk,
+                              : (dark
+                                    ? AppColors.slate700
+                                    : AppColors.slate300),
                         ),
-                        SizedBox(width: 4.w),
-                        Flexible(
-                          child: Text(
-                            context.tr(
-                              headphones
-                                  ? 'games.accent_shadowing_together'
-                                  : 'games.accent_shadowing_echo',
-                              fallback: headphones ? 'Together' : 'Echo',
-                            ),
-                            softWrap: true,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w600,
-                              color: headphones
-                                  ? AppColors.emerald500
-                                  : secondaryInk,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.headphones_rounded,
+                            size: 18.sp,
+                            color: headphones
+                                ? AppColors.emerald500
+                                : secondaryInk,
+                          ),
+                          SizedBox(width: 6.w),
+                          Flexible(
+                            child: Text(
+                              context.tr(
+                                headphones
+                                    ? 'games.accent_shadowing_together'
+                                    : 'games.accent_shadowing_echo',
+                                fallback: headphones ? 'Together' : 'Echo',
+                              ),
+                              softWrap: true,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w600,
+                                color: headphones
+                                    ? AppColors.emerald500
+                                    : secondaryInk,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Compact step indicator dot used alongside the Practice tempo sweep bar.
-class PassStepDot extends StatelessWidget {
-  final bool active;
-  final bool done;
-  final Color color;
-  final String label;
-
-  const PassStepDot({
-    super.key,
-    required this.active,
-    required this.done,
-    required this.color,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          done
-              ? Icons.check_circle_rounded
-              : (active ? Icons.circle : Icons.circle_outlined),
-          size: 12.sp,
-          color: active ? color : secondaryInk,
-        ),
-        SizedBox(width: 4.w),
-        Flexible(
-          child: Text(
-            label,
-            softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
-              color: active ? color : secondaryInk,
+                );
+              },
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

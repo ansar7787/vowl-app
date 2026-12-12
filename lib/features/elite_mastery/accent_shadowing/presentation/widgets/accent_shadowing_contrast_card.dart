@@ -233,28 +233,30 @@ class AccentShadowingContrastCard extends StatelessWidget {
                         color: dark ? AppColors.slate700 : AppColors.slate200,
                       ),
                     ),
-                    child: Row(
-                      children: [
-                        ContrastModeChip(
-                          label: context.tr(
-                            'games.accent_shadowing_flat_words',
-                            fallback: 'Word by Word',
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ContrastModeChip(
+                            label: context.tr(
+                              'games.accent_shadowing_flat_words',
+                              fallback: 'Word by Word',
+                            ),
+                            icon: Icons.view_week_rounded,
+                            active: !showNativeFlow,
+                            activeColor: AppColors.slate600,
                           ),
-                          icon: Icons.view_week_rounded,
-                          active: !showNativeFlow,
-                          activeColor: AppColors.slate600,
-                        ),
-                        ContrastModeChip(
-                          label: context.tr(
-                            'games.accent_shadowing_native_flow',
-                            fallback: 'Natural Flow',
+                          ContrastModeChip(
+                            label: context.tr(
+                              'games.accent_shadowing_native_flow',
+                              fallback: 'Natural Flow',
+                            ),
+                            icon: Icons.graphic_eq_rounded,
+                            active: showNativeFlow,
+                            activeColor: CategoryColors.eliteMastery,
                           ),
-                          icon: Icons.graphic_eq_rounded,
-                          active: showNativeFlow,
-                          activeColor: CategoryColors.eliteMastery,
-                          activeForegroundColor: CategoryColors.onEliteMastery,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -313,39 +315,42 @@ class AccentShadowingContrastCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 12.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: AudioContrastButton(
-                      key: const Key('learn_hear_flat_button'),
-                      label: context.tr(
-                        'games.accent_shadowing_hear_flat',
-                        fallback: 'Hear Word by Word',
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: AudioContrastButton(
+                        key: const Key('learn_hear_flat_button'),
+                        label: context.tr(
+                          'games.accent_shadowing_hear_flat',
+                          fallback: 'Hear Word by Word',
+                        ),
+                        icon: Icons.slow_motion_video_rounded,
+                        isActive: isPlayingAudio && activeAudioLabel == 'flat',
+                        accentColor: AppColors.slate600,
+                        onTap: onPlayFlat,
+                        reduceMotion: reduceMotion,
                       ),
-                      icon: Icons.slow_motion_video_rounded,
-                      isActive: isPlayingAudio && activeAudioLabel == 'flat',
-                      accentColor: AppColors.slate600,
-                      onTap: onPlayFlat,
-                      reduceMotion: reduceMotion,
                     ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: AudioContrastButton(
-                      key: const Key('learn_audio_button'),
-                      label: context.tr(
-                        'games.accent_shadowing_hear_native',
-                        fallback: 'Hear Natural',
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: AudioContrastButton(
+                        key: const Key('learn_audio_button'),
+                        label: context.tr(
+                          'games.accent_shadowing_hear_native',
+                          fallback: 'Hear Natural',
+                        ),
+                        icon: Icons.volume_up_rounded,
+                        isActive:
+                            isPlayingAudio && activeAudioLabel == 'native',
+                        accentColor: CategoryColors.eliteMastery,
+                        onTap: onPlayNative,
+                        reduceMotion: reduceMotion,
                       ),
-                      icon: Icons.volume_up_rounded,
-                      isActive: isPlayingAudio && activeAudioLabel == 'native',
-                      accentColor: CategoryColors.eliteMastery,
-                      activeForegroundColor: CategoryColors.onEliteMastery,
-                      onTap: onPlayNative,
-                      reduceMotion: reduceMotion,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               SizedBox(height: 10.h),
               buildShadowingTranslateBar(

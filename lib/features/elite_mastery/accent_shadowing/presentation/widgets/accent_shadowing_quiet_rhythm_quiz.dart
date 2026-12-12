@@ -254,3 +254,84 @@ Widget buildShadowingTranslateBar(
     stopAudioOnToggle: true,
   );
 }
+
+/// Summary card shown after Pass 2 clears in Practice phase.
+class PracticeRhythmSummaryCard extends StatelessWidget {
+  final String targetPhrase;
+  final String explanation;
+
+  const PracticeRhythmSummaryCard({
+    super.key,
+    required this.targetPhrase,
+    required this.explanation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final emeraldInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.emerald500,
+      AppColors.emerald600,
+    );
+    return Padding(
+      padding: EdgeInsets.only(top: 12.h),
+      child: Container(
+        key: const Key('practice_explanation_card'),
+        padding: EdgeInsets.all(14.r),
+        decoration: BoxDecoration(
+          color: AppColors.emerald500.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(
+            color: AppColors.emerald500.withValues(alpha: 0.45),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 16.sp,
+                  color: emeraldInk,
+                ),
+                SizedBox(width: 6.w),
+                Expanded(
+                  child: Text(
+                    'Well done',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: emeraldInk,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (explanation.isNotEmpty) ...[
+              SizedBox(height: 6.h),
+              Text(
+                explanation,
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.sp,
+                  color: ElitePhaseHelper.primaryInk(context),
+                  height: 1.45,
+                ),
+              ),
+              SizedBox(height: 10.h),
+              buildShadowingTranslateBar(
+                context,
+                key: ValueKey('practice_note_translate_$explanation'),
+                text: explanation,
+                accentColor: emeraldInk,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

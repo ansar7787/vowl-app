@@ -165,9 +165,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                     children: [
                       Icon(
                         listening ? Icons.stop_rounded : Icons.mic_rounded,
-                        color: listening
-                            ? Colors.white
-                            : CategoryColors.onEliteMastery,
+                        color: Colors.white,
                         size: 22.sp,
                       ),
                       SizedBox(width: 8.w),
@@ -187,9 +185,7 @@ class AccentShadowingRushPad extends StatelessWidget {
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w600,
-                            color: listening
-                                ? Colors.white
-                                : CategoryColors.onEliteMastery,
+                            color: Colors.white,
                           ),
                         ),
                       ),

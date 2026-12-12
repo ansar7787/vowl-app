@@ -120,6 +120,7 @@ class AudioContrastButton extends StatelessWidget {
                 child: Text(
                   label,
                   softWrap: true,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 13.sp,
