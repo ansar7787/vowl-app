@@ -3,576 +3,727 @@
   "phase": "practice",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
   "quests": [
     {
       "id": "ELT_STORYBUILDER_L1_PRACTICE_Q1",
       "level": 1,
       "phase": "practice",
-      "storyContext": "Priya filled the kettle at the sink.",
-      "prompt": "In the narrative sequence (Start, Process, Result, Enjoyment), what event must logically take place immediately after: \"Priya filled the kettle at the sink.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "The water inside began to boil.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy."
+      "cefr": "A2",
+      "storyTitle": "Making Morning Tea",
+      "realWorldUse": "Explaining a daily routine step by step",
+      "brokenStory": [
+        "Priya filled the cold kettle at the kitchen sink.",
+        "She poured it slowly over a tea bag in her mug.",
+        "Minutes later, the water inside began to boil.",
+        "Soon the tea was warm enough to sip by the window."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "The water inside began to boil.",
-      "explanation": "Water cannot boil until the kettle has been filled and heated, and it cannot be poured until it is hot. The tea is only drinkable once it has been made. Each step gives the next one something to work with.",
-      "hint": "Ask which action has to happen before the water can boil.",
-      "plotStructure": "Start, Process, Result, Enjoyment",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Line 1 starts the routine — filling the kettle comes before anything else.",
+        "Boiling the water must happen before she can pour it.",
+        "Good catch! Pouring water over the tea bag must come AFTER boiling, not before.",
+        "Sipping the warm tea is the natural finish once the mug is ready."
+      ],
+      "healExplanation": "You cannot pour boiling water over a tea bag before the water inside the kettle actually boils.",
+      "hint": "Check whether pouring happens before or after the water boils."
     },
     {
       "id": "ELT_STORYBUILDER_L1_PRACTICE_Q2",
       "level": 1,
       "phase": "practice",
-      "storyContext": "Tomás reached the bus stop with his backpack.",
-      "prompt": "In the narrative sequence (Arrival, Boarding, Journey, Destination), what event must logically take place immediately after: \"Tomás reached the bus stop with his backpack.\"?",
-      "options": [
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "A blue bus pulled up and opened its doors."
+      "cefr": "A2",
+      "storyTitle": "Catching the Morning Bus",
+      "realWorldUse": "Telling a quick everyday commute story",
+      "brokenStory": [
+        "Tomas reached the bus stop with his heavy backpack.",
+        "He tapped his travel card and took a window seat.",
+        "A blue city bus pulled up and opened its doors.",
+        "Twenty minutes later, the bus dropped him near his office."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "A blue bus pulled up and opened its doors.",
-      "explanation": "Tomás has to be at the stop before the bus can collect him. Boarding and paying come after the bus arrives, and the journey only starts once he is seated. The trip ends at his destination.",
-      "hint": "A bus can only pick up someone who is already waiting for it.",
-      "plotStructure": "Arrival, Boarding, Journey, Destination",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Line 1 sets the scene — Tomas is waiting at the bus stop.",
+        "Good catch! Tapping his travel card happens AFTER the blue bus pulls up and opens its doors.",
+        "The blue bus pulling up is what lets Tomas get on.",
+        "Arriving near his office happens at the end of the twenty-minute ride."
+      ],
+      "healExplanation": "He can only tap his travel card and sit down after the bus arrives and opens its doors.",
+      "hint": "Look closely: can Tomas tap his travel card before the bus even pulls up?"
     },
     {
       "id": "ELT_STORYBUILDER_L1_PRACTICE_Q3",
       "level": 1,
       "phase": "practice",
-      "storyContext": "Amara pressed a bean seed into a small pot of soil.",
-      "prompt": "In the narrative sequence (Planting, Care, Growth, Change), what event must logically take place immediately after: \"Amara pressed a bean seed into a small pot of soil.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "Amara gave the soil a little water each morning.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "She paused and hesitated before deciding whether to proceed with the plan."
+      "cefr": "A2",
+      "storyTitle": "Growing a Bean Plant",
+      "realWorldUse": "Describing how something develops over time",
+      "brokenStory": [
+        "Amara pressed one bean seed into a pot of soil.",
+        "She watered the dark soil gently every morning.",
+        "When it grew tall, she moved the plant to a bigger pot.",
+        "Soon a thin green shoot pushed through the surface."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "Amara gave the soil a little water each morning.",
-      "explanation": "Nothing sprouts until a seed is in the soil, and the seed needs water to wake up. Once the shoot appears, it keeps growing until the pot is too small. The story follows the natural life of a plant.",
-      "hint": "Growth can only appear after something has been planted and looked after.",
-      "plotStructure": "Planting, Care, Growth, Change",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Planting the seed in the soil is always the starting action.",
+        "Watering every morning is the ongoing care that helps it sprout.",
+        "A thin green shoot pushing up happens before the plant grows tall.",
+        "Spot on! Moving a tall plant comes LAST, not before the shoot even appears."
+      ],
+      "healExplanation": "A tiny green shoot has to sprout first before it can grow tall enough for a bigger pot.",
+      "hint": "Which line describes the plant already being tall before a shoot even appears?"
     },
     {
       "id": "ELT_STORYBUILDER_L2_PRACTICE_Q1",
       "level": 2,
       "phase": "practice",
-      "storyContext": "Elena wrote a short letter to her grandmother.",
-      "prompt": "In the narrative sequence (Creation, Preparation, Sending, Receiving), what event must logically take place immediately after: \"Elena wrote a short letter to her grandmother.\"?",
-      "options": [
-        "Elena folded the pages and slid them into an envelope.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration."
+      "cefr": "A2",
+      "storyTitle": "Mailing a Birthday Card",
+      "realWorldUse": "Explaining steps that depend on one another",
+      "brokenStory": [
+        "Elena wrote a warm message inside a birthday card.",
+        "After sticking a stamp in the corner, she dropped it in the postbox.",
+        "She slid the card into a clean white envelope.",
+        "Three days later, her grandmother smiled while reading it at breakfast."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "Elena folded the pages and slid them into an envelope.",
-      "explanation": "The writing creates the thing that can be folded and posted. Mailing comes before delivery, and the grandmother can only read the letter after it has traveled. The order follows how a letter moves from writer to reader.",
-      "hint": "A letter cannot be sealed until there is something to put inside it.",
-      "plotStructure": "Creation, Preparation, Sending, Receiving",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Writing the message inside the card is step 1.",
+        "Putting the card in the envelope happens before adding a stamp and mailing it.",
+        "Good catch! She has to put the card in the envelope BEFORE sticking a stamp and posting it.",
+        "Reading the card three days later is the warm ending after delivery."
+      ],
+      "healExplanation": "First Elena puts the card into the envelope, and only then can she stamp and mail it.",
+      "hint": "Can you stamp and drop 'it' in the postbox before putting the card in the envelope?"
     },
     {
       "id": "ELT_STORYBUILDER_L2_PRACTICE_Q2",
       "level": 2,
       "phase": "practice",
-      "storyContext": "Mr. Okafor sat down in the barber's chair.",
-      "prompt": "In the narrative sequence (Arrival, Preparation, Service, Departure), what event must logically take place immediately after: \"Mr. Okafor sat down in the barber's chair.\"?",
-      "options": [
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "The barber wrapped a cape around his shoulders.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative."
+      "cefr": "A2",
+      "storyTitle": "Getting a Haircut",
+      "realWorldUse": "Sequencing a real-world service appointment",
+      "brokenStory": [
+        "Mr. Okafor walked into the barbershop and sat in the chair.",
+        "Snip by snip, neat curls fell onto the tiled floor.",
+        "The barber clipped a black cape loosely around his shoulders.",
+        "After checking the mirror, Mr. Okafor paid and thanked the barber."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "The barber wrapped a cape around his shoulders.",
-      "explanation": "The customer has to be seated before any preparation starts, and the cape goes on before the scissors do. Payment marks the end of the service. Each event is a step the next one relies on.",
-      "hint": "Think about what the barber must do before cutting begins and what happens once the cut is done.",
-      "plotStructure": "Arrival, Preparation, Service, Departure",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Walking in and sitting down starts the visit.",
+        "Nice catch! Hair only falls to the floor AFTER the barber puts the cape on his shoulders.",
+        "Clipping the cape on comes right after he sits down.",
+        "Checking the mirror and paying finishes the appointment."
+      ],
+      "healExplanation": "The barber puts the protective cape around his shoulders before starting to cut his hair.",
+      "hint": "Should hair be falling onto the floor before the cape goes on?"
     },
     {
       "id": "ELT_STORYBUILDER_L2_PRACTICE_Q3",
       "level": 2,
       "phase": "practice",
-      "storyContext": "Hana dumped a basket of dirty clothes into the washing machine.",
-      "prompt": "In the narrative sequence (Setup, Operation, Completion, Follow-up), what event must logically take place immediately after: \"Hana dumped a basket of dirty clothes into the washing machine.\"?",
-      "options": [
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "Hana poured in the detergent and pressed the start button.",
-        "They abandoned the current procedure and started again from scratch.",
-        "She paused and hesitated before deciding whether to proceed with the plan."
+      "cefr": "A2",
+      "storyTitle": "Doing the Laundry",
+      "realWorldUse": "Explaining how machines or tools work",
+      "brokenStory": [
+        "Hana dropped a basket of gym clothes into the washing machine.",
+        "She poured in liquid soap and pressed the start button.",
+        "She hung the clean shirts on a wooden rack near the balcony.",
+        "Forty minutes later, a bright chime announced the wash had finished."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "Hana poured in the detergent and pressed the start button.",
-      "explanation": "Loading the machine has to come before starting it, and the buzzer only sounds after the cycle finishes. Damp clothes exist only once washing is over, which is why hanging them is last.",
-      "hint": "Clothes can only be hung up to dry after something has washed them.",
-      "plotStructure": "Setup, Operation, Completion, Follow-up",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Putting the dirty gym clothes into the machine comes first.",
+        "Adding soap and pressing start comes right after loading.",
+        "The chime after forty minutes has to sound before the shirts are clean.",
+        "Great spot! Hanging the clean shirts comes LAST, not before the wash finishes."
+      ],
+      "healExplanation": "The shirts are only clean after the 40-minute cycle chimes to show it is finished.",
+      "hint": "Can Hana hang up 'clean shirts' before the washing cycle has even finished?"
     },
     {
       "id": "ELT_STORYBUILDER_L3_PRACTICE_Q1",
       "level": 3,
       "phase": "practice",
-      "storyContext": "Jamal carried an armful of novels to the library desk.",
-      "prompt": "In the narrative sequence (Borrowing, Checkout, Departure, Return), what event must logically take place immediately after: \"Jamal carried an armful of novels to the library desk.\"?",
-      "options": [
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "The librarian scanned each book and stamped a due date inside."
+      "cefr": "A2",
+      "storyTitle": "Borrowing Library Books",
+      "realWorldUse": "Describing a full round-trip process",
+      "brokenStory": [
+        "Jamal carried three novels up to the library checkout desk.",
+        "Jamal tucked the books carefully into his canvas tote bag.",
+        "The librarian scanned every barcode and stamped a due date inside.",
+        "Two weeks later, he returned all three before the deadline."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "The librarian scanned each book and stamped a due date inside.",
-      "explanation": "A book cannot be borrowed until it has been checked out, and it cannot be returned before it has left the building. The due-date stamp connects the borrowing to the return. The sequence shows the full loan cycle.",
-      "hint": "Look for what has to be done at the desk before the books can leave the library.",
-      "plotStructure": "Borrowing, Checkout, Departure, Return",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Carrying the novels to the desk begins the checkout.",
+        "Packing the books happens after the librarian scans them.",
+        "Good eye! Jamal waits for the librarian to scan and stamp the books BEFORE packing his bag.",
+        "Returning them two weeks later closes the borrowing loop."
+      ],
+      "healExplanation": "The librarian needs to scan the barcodes and stamp a due date before Jamal packs the books away.",
+      "hint": "Should Jamal pack the books into his tote bag before the librarian scans them?"
     },
     {
       "id": "ELT_STORYBUILDER_L3_PRACTICE_Q2",
       "level": 3,
       "phase": "practice",
-      "storyContext": "Ingrid noticed her bicycle tire had gone flat.",
-      "prompt": "In the narrative sequence (Problem, Action, Check, Outcome), what event must logically take place immediately after: \"Ingrid noticed her bicycle tire had gone flat.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "Ingrid pumped air into the tire until it felt firm."
+      "cefr": "A2",
+      "storyTitle": "Fixing a Flat Tire",
+      "realWorldUse": "Explaining how you solved a sudden problem",
+      "brokenStory": [
+        "Ingrid noticed her bike's front tire felt soft and flat.",
+        "Next, she spun the wheel slowly to check for any slow leak.",
+        "She connected a hand pump and pushed air inside until it felt firm.",
+        "Satisfied with the pressure, she hopped back on and rode home."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Ingrid pumped air into the tire until it felt firm.",
-      "explanation": "The flat tire is the problem that starts everything. The pumping addresses it, and pressing on the tire confirms the fix worked. Only after that is it sensible to ride.",
-      "hint": "Ask what must be true about the tire before Ingrid can safely ride.",
-      "plotStructure": "Problem, Action, Check, Outcome",
-      "sequenceLogic": "Problem → Response → Result"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Noticing the flat tire is the problem that starts the story.",
+        "Right! Checking for a slow leak happens AFTER she pumps air into the tire.",
+        "Pumping air in comes immediately after spotting the flat tire.",
+        "Riding home happens once the tire passes her safety check."
+      ],
+      "healExplanation": "First Ingrid pumps air into the flat tire; only then can she test it for a slow leak.",
+      "hint": "Why would she check the pumped tire before using the hand pump?"
     },
     {
       "id": "ELT_STORYBUILDER_L3_PRACTICE_Q3",
       "level": 3,
       "phase": "practice",
-      "storyContext": "Rahul spread butter across two slices of bread.",
-      "prompt": "In the narrative sequence (Base, Filling, Assembly, Serving), what event must logically take place immediately after: \"Rahul spread butter across two slices of bread.\"?",
-      "options": [
-        "Rahul layered cheese and tomato on one of them.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "He realized he had misplaced the necessary tool and searched the room for it."
+      "cefr": "A2",
+      "storyTitle": "Ordering Coffee to Go",
+      "realWorldUse": "Handling a quick everyday purchase",
+      "brokenStory": [
+        "David stepped up to the cafe counter and ordered an iced latte.",
+        "A barista wrote his name on a cup and blended the espresso with cold milk.",
+        "He tapped his phone on the terminal to pay for the drink.",
+        "Minutes later, David picked up his cup from the pickup tray."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "Rahul layered cheese and tomato on one of them.",
-      "explanation": "Butter goes on the bread first because it is the base, and the fillings need a slice to sit on. Closing the sandwich makes it ready to cut. Serving comes last because there is nothing to serve until it is complete.",
-      "hint": "A sandwich must have all its parts before it can be cut and shared.",
-      "plotStructure": "Base, Filling, Assembly, Serving",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Stepping up and ordering comes first at any cafe.",
+        "Paying comes right after ordering so the ticket prints.",
+        "Correct! The barista makes the iced latte AFTER David orders and pays, not before he pays.",
+        "Picking up the drink at the tray is the final moment."
+      ],
+      "healExplanation": "At a counter cafe, you pay right after ordering, and then the barista prepares your cup.",
+      "hint": "Does the barista blend the drink before or after David pays at the counter?"
     },
     {
       "id": "ELT_STORYBUILDER_L4_PRACTICE_Q1",
       "level": 4,
       "phase": "practice",
-      "storyContext": "Nadia plugged her phone into the charger.",
-      "prompt": "In the narrative sequence (Start, Signal, Completion, Wrap-up), what event must logically take place immediately after: \"Nadia plugged her phone into the charger.\"?",
-      "options": [
-        "They abandoned the current procedure and started again from scratch.",
-        "The screen showed a small lightning bolt.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy."
+      "cefr": "A2",
+      "storyTitle": "Cooking Pasta Dinner",
+      "realWorldUse": "Following multi-step recipe actions",
+      "brokenStory": [
+        "Mei brought a large pot of salted water to a rolling boil.",
+        "She dropped a handful of spaghetti into the bubbling pot.",
+        "Finally, she tossed them with warm tomato sauce and fresh basil.",
+        "Ten minutes later, she drained the tender noodles in a colander."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "The screen showed a small lightning bolt.",
-      "explanation": "Plugging in starts the process, the lightning bolt confirms it is working, and time passes until the battery is full. Unplugging comes after the goal is reached.",
-      "hint": "Charging must begin before the battery can fill up.",
-      "plotStructure": "Start, Signal, Completion, Wrap-up",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Boiling salted water is step 1.",
+        "Dropping spaghetti into the bubbling water comes next.",
+        "Draining the pasta after ten minutes has to happen before adding sauce.",
+        "Spot on! 'Finally' and tossing with sauce belong at the very END, not before draining!"
+      ],
+      "healExplanation": "You must drain the boiled noodles in a colander before tossing them with tomato sauce.",
+      "hint": "Look for the word 'Finally' — should that step come before draining the pot?"
     },
     {
       "id": "ELT_STORYBUILDER_L4_PRACTICE_Q2",
       "level": 4,
       "phase": "practice",
-      "storyContext": "Mateo opened a can of white paint and stirred it.",
-      "prompt": "In the narrative sequence (Preparation, Work, Completion, Cleanup), what event must logically take place immediately after: \"Mateo opened a can of white paint and stirred it.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "Mateo dipped his brush and ran it along the first fence board."
+      "cefr": "A2",
+      "storyTitle": "Locked Out at Dusk",
+      "realWorldUse": "Explaining a minor mistake and how you solved it",
+      "brokenStory": [
+        "Leo shut his front door and heard the lock click behind him.",
+        "Thankfully, he remembered his neighbor Mrs. Chen kept a spare key.",
+        "Reaching into his coat pocket, he realized his keys were still inside.",
+        "Five minutes later, he unlocked the door and thanked her warmly."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Mateo dipped his brush and ran it along the first fence board.",
-      "explanation": "Paint has to be opened and mixed before it can be used, and painting the boards happens one at a time until the fence is done. Cleaning the brush is the last task because it would be pointless to clean it before finishing.",
-      "hint": "The brush is only cleaned once the painting job is done.",
-      "plotStructure": "Preparation, Work, Completion, Cleanup",
-      "sequenceLogic": "Preparation → Execution → Completion"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Hearing the lock click shut starts the predicament.",
+        "Nice catch! Remembering Mrs. Chen kept a spare key happens AFTER realizing his keys are inside.",
+        "Discovering his pocket is empty is what makes him think of a spare key.",
+        "Unlocking the door and thanking her resolves the problem."
+      ],
+      "healExplanation": "Leo only thinks about Mrs. Chen keeping a spare key after checking his pocket and realizing he forgot his own keys.",
+      "hint": "Which happens first: discovering his keys are missing, or remembering the spare key?"
     },
     {
       "id": "ELT_STORYBUILDER_L4_PRACTICE_Q3",
       "level": 4,
       "phase": "practice",
-      "storyContext": "Chloe arrived at the bakery before sunrise.",
-      "prompt": "In the narrative sequence (Arrival, Preparation, Waiting, Result), what event must logically take place immediately after: \"Chloe arrived at the bakery before sunrise.\"?",
-      "options": [
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "She mixed flour, water, and yeast into a soft dough."
+      "cefr": "A2",
+      "storyTitle": "Changing a Dead Battery",
+      "realWorldUse": "Debugging a household device step by step",
+      "brokenStory": [
+        "The TV remote stopped responding when Sam pressed the power button.",
+        "After snapping in a fresh pair, he clicked the cover shut again.",
+        "He slid off the back cover and spotted two old batteries.",
+        "Right away, the red indicator light blinked and the screen turned on."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "She mixed flour, water, and yeast into a soft dough.",
-      "explanation": "Chloe has to get to work before she can begin. Dough is made, left to rise, and only then baked, so the loaves cannot appear before the earlier stages. The customers arriving at the end shows the whole process took hours.",
-      "hint": "Dough needs to exist before it can rise, and it must rise before it can bake.",
-      "plotStructure": "Arrival, Preparation, Waiting, Result",
-      "sequenceLogic": "Preparation → Execution → Completion"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "The remote failing to respond is the opening symptom.",
+        "Sliding off the back cover lets him see the old batteries.",
+        "Spot on! Putting in fresh batteries happens AFTER he slides off the back cover.",
+        "The TV turning on right away proves the fix worked."
+      ],
+      "healExplanation": "You have to open the back cover and see the old batteries before snapping a fresh pair inside.",
+      "hint": "Can Sam snap fresh batteries in before sliding off the back cover?"
     },
     {
       "id": "ELT_STORYBUILDER_L5_PRACTICE_Q1",
       "level": 5,
       "phase": "practice",
-      "storyContext": "Dark clouds gathered over the market.",
-      "prompt": "In the narrative sequence (Warning, Preparation, Event, Payoff), what event must logically take place immediately after: \"Dark clouds gathered over the market.\"?",
-      "options": [
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "Farid pulled his umbrella out of his bag."
+      "cefr": "A2",
+      "storyTitle": "Rescheduling a Dentist Visit",
+      "realWorldUse": "Describing workplace or personal phone calls",
+      "brokenStory": [
+        "Nadia realized her Thursday shift overlapped with her dentist visit.",
+        "She called the clinic receptionist and asked to move the appointment.",
+        "Nadia added the new time to her phone calendar so she wouldn't forget.",
+        "Together they picked an open slot on Friday morning instead."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Farid pulled his umbrella out of his bag.",
-      "explanation": "The clouds are the warning that prompts Farid to take out his umbrella. He opens it as the rain starts, and the last sentence shows the payoff for being prepared.",
-      "hint": "Farid would not reach for an umbrella unless he had a reason to.",
-      "plotStructure": "Warning, Preparation, Event, Payoff",
-      "sequenceLogic": "Cause → Reaction → Consequence"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Spotting the shift overlap starts the whole task.",
+        "Calling the clinic receptionist comes right after noticing the conflict.",
+        "Picking Friday morning happens on the call before she updates her calendar.",
+        "Good catch! Saving 'the new time' in her calendar belongs at the END after they pick Friday!"
+      ],
+      "healExplanation": "She can only save the new time on her calendar once she and the receptionist choose Friday morning.",
+      "hint": "Wait — what is 'the new time' if they haven't picked Friday morning yet?"
     },
     {
       "id": "ELT_STORYBUILDER_L5_PRACTICE_Q2",
       "level": 5,
       "phase": "practice",
-      "storyContext": "Dr. Silva called Yusuf's name in the waiting room.",
-      "prompt": "In the narrative sequence (Call, Entry, Examination, Planning), what event must logically take place immediately after: \"Dr. Silva called Yusuf's name in the waiting room.\"?",
-      "options": [
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "Yusuf followed her into a small office with a chair.",
-        "They abandoned the current procedure and started again from scratch.",
-        "He realized he had misplaced the necessary tool and searched the room for it."
+      "cefr": "A2",
+      "storyTitle": "Returning Wrong Shoes",
+      "realWorldUse": "Handling a customer service return",
+      "brokenStory": [
+        "When Omar opened the delivery box, the sneakers were one size too small.",
+        "On his lunch break, he dropped the taped box at the post counter.",
+        "He printed the return label from the store's website.",
+        "Two days later, an email confirmed his refund had been sent."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "Yusuf followed her into a small office with a chair.",
-      "explanation": "A patient has to be called in before being examined. The dentist checks his teeth once he is seated, and the appointment for the next visit is arranged at the end, when she knows what he needs.",
-      "hint": "Ask what happens before an examination can begin and what happens after it ends.",
-      "plotStructure": "Call, Entry, Examination, Planning",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Opening the box and finding the wrong size starts the return.",
+        "Spot on! Mailing the taped box happens AFTER printing the return label.",
+        "Printing the return label prepares the box for the post counter.",
+        "The refund email two days later closes the return."
+      ],
+      "healExplanation": "Omar has to print the return label before he can drop the taped box at the post counter.",
+      "hint": "Can you drop off a taped return box before printing the return label?"
     },
     {
       "id": "ELT_STORYBUILDER_L5_PRACTICE_Q3",
       "level": 5,
       "phase": "practice",
-      "storyContext": "Lucía was lost in a quiet neighborhood.",
-      "prompt": "In the narrative sequence (Problem, Request, Answer, Success), what event must logically take place immediately after: \"Lucía was lost in a quiet neighborhood.\"?",
-      "options": [
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "She stopped a passing cyclist and asked for directions to the train station.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Rainstorm",
+      "realWorldUse": "Acting early on a weather warning",
+      "brokenStory": [
+        "Dark clouds rolled in and a weather alert warned of heavy rain.",
+        "Moments later, loud thunder shook the street as rain poured down.",
+        "Chloe quickly rolled up her car windows and brought the cushions indoors.",
+        "Safe inside, she watched puddles form without worrying about damage."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "She stopped a passing cyclist and asked for directions to the train station.",
-      "explanation": "Lucía's problem comes first, and it is what motivates her to ask. The answer supplies the information she lacks. Only with that information can she walk the route and reach the station.",
-      "hint": "Directions can only be followed after they have been given.",
-      "plotStructure": "Problem, Request, Answer, Success",
-      "sequenceLogic": "Problem → Response → Resolution"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Dark clouds and the alert trigger everything else.",
+        "Rolling up windows and bringing cushions inside prepares for the storm.",
+        "Great catch! Thunder and heavy rain hit AFTER Chloe secures her car and cushions.",
+        "Watching puddles from inside wraps up the scene."
+      ],
+      "healExplanation": "Chloe protects her windows and cushions right after the alert — just moments before the rain pours down.",
+      "hint": "Did she rush to protect her cushions before or after the heavy rain poured down?"
     },
     {
       "id": "ELT_STORYBUILDER_L6_PRACTICE_Q1",
       "level": 6,
       "phase": "practice",
-      "storyContext": "The community soccer team gathered on the field at six.",
-      "prompt": "In the narrative sequence (Gathering, Setup, Warm-up, Main Activity), what event must logically take place immediately after: \"The community soccer team gathered on the field at six.\"?",
-      "options": [
-        "They abandoned the current procedure and started again from scratch.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "The coach handed out orange vests.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy."
+      "cefr": "A2",
+      "storyTitle": "Joining a Neighborhood Gym",
+      "realWorldUse": "Narrating how you started a new habit",
+      "brokenStory": [
+        "Ben wanted to stay active after sitting at a desk all week.",
+        "He toured a local gym near his train station on Saturday morning.",
+        "By Monday evening, he felt proud finishing his very first workout.",
+        "After signing up for a monthly pass, a trainer showed him the machines."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "The coach handed out orange vests.",
-      "explanation": "The players must be on the field before the coach can give instructions. Vests come first, passing warms them up, and the match is the main activity that the earlier steps prepare for.",
-      "hint": "A team match needs teams, and teams need people who are already on the field.",
-      "plotStructure": "Gathering, Setup, Warm-up, Main Activity",
-      "sequenceLogic": "Preparation → Execution"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "His wish to stay active is the reason the story starts.",
+        "Touring the gym on Saturday comes before signing up.",
+        "Signing up and learning the machines happens on Saturday before Monday.",
+        "Good eye! Finishing Monday's workout belongs at the END, after Saturday's tour and sign-up!"
+      ],
+      "healExplanation": "Saturday's gym tour and trainer walkthrough must happen before Monday evening's first workout.",
+      "hint": "Check the days of the week: Saturday comes before Monday!"
     },
     {
       "id": "ELT_STORYBUILDER_L6_PRACTICE_Q2",
       "level": 6,
       "phase": "practice",
-      "storyContext": "Kwame pushed a wooden rod into the lake bottom and tied a line to it.",
-      "prompt": "In the narrative sequence (Setup, Trigger, Action, Catch), what event must logically take place immediately after: \"Kwame pushed a wooden rod into the lake bottom and tied a line to it.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "A fish tugged at the bait on the hook.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "They abandoned the current procedure and started again from scratch."
+      "cefr": "A2",
+      "storyTitle": "Backing Up Laptop Files",
+      "realWorldUse": "Explaining smart prevention habits",
+      "brokenStory": [
+        "Maya noticed her old laptop fan making a loud grinding noise.",
+        "She copied her family photos and work folders safely onto the drive.",
+        "Worried it might crash, she plugged in an external drive right away.",
+        "Sure enough, when the laptop froze the next day, nothing important was lost."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "A fish tugged at the bait on the hook.",
-      "explanation": "The line has to be set up before a fish can bite. The tug is what prompts Kwame to pull and reel. The fish appears on the dock as the result of his action.",
-      "hint": "Something has to grab the bait before Kwame can reel anything in.",
-      "plotStructure": "Setup, Trigger, Action, Catch",
-      "sequenceLogic": "Cause → Reaction → Consequence"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Hearing the grinding noise is the first warning sign.",
+        "Yes! Copying folders onto the drive happens AFTER plugging the external drive in.",
+        "Plugging in the external drive prepares for the backup.",
+        "The crash the next day proves how smart the backup was."
+      ],
+      "healExplanation": "Maya must plug the external drive into her laptop before she can copy photos and folders onto it.",
+      "hint": "Can you copy files 'onto the drive' before plugging the drive in?"
     },
     {
       "id": "ELT_STORYBUILDER_L6_PRACTICE_Q3",
       "level": 6,
       "phase": "practice",
-      "storyContext": "Sofia chose her best photo from the trip.",
-      "prompt": "In the narrative sequence (Selection, Submission, Confirmation, Delivery), what event must logically take place immediately after: \"Sofia chose her best photo from the trip.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "Sofia uploaded it to the shop's printing website."
+      "cefr": "A2",
+      "storyTitle": "Finding a Lost Wallet",
+      "realWorldUse": "Retelling a tense everyday moment",
+      "brokenStory": [
+        "At the train ticket gate, Tariq reached for his wallet and found an empty pocket.",
+        "A waiter smiled and handed him the leather wallet from behind the counter.",
+        "Retracing his steps, he hurried back to the coffee shop table.",
+        "Relieved, Tariq dashed back to the platform and caught the next train."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Sofia uploaded it to the shop's printing website.",
-      "explanation": "Sofia has to select a photo before she can upload it. The preview and confirmation come once the file is in the system, and the print can only arrive after everything has been confirmed.",
-      "hint": "The shop cannot print a photo it has not received.",
-      "plotStructure": "Selection, Submission, Confirmation, Delivery",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Discovering an empty pocket at the gate kicks off the search.",
+        "Hurrying back to the coffee shop is how he starts looking.",
+        "Good catch! The waiter handing back his wallet happens AFTER Tariq returns to the coffee shop.",
+        "Catching the next train relieved wraps up the story."
+      ],
+      "healExplanation": "Tariq has to walk back to the coffee shop before the waiter can hand him the wallet.",
+      "hint": "How could the waiter hand Tariq his wallet before he walked back to the coffee shop?"
     },
     {
       "id": "ELT_STORYBUILDER_L7_PRACTICE_Q1",
       "level": 7,
       "phase": "practice",
-      "storyContext": "Ayesha stood at the hotel reception with her suitcase.",
-      "prompt": "In the narrative sequence (Arrival, Verification, Completion, Access), what event must logically take place immediately after: \"Ayesha stood at the hotel reception with her suitcase.\"?",
-      "options": [
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "The clerk typed in her name and found the booking.",
-        "He realized he had misplaced the necessary tool and searched the room for it."
+      "cefr": "A2",
+      "storyTitle": "Hosting a Team Lunch",
+      "realWorldUse": "Organizing a simple workplace task",
+      "brokenStory": [
+        "Elena volunteered to order lunch for six coworkers before Friday's meeting.",
+        "Once all replies arrived, she placed a mixed sandwich order online.",
+        "She sent a quick message asking everyone for dietary allergies first.",
+        "At noon on Friday, everyone enjoyed warm food without any mix-ups."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "The clerk typed in her name and found the booking.",
-      "explanation": "A guest checks in by arriving, giving a name, and completing paperwork. The key card is the reward for finishing check-in, and only with it can she go up to the room.",
-      "hint": "A key card is issued after the clerk confirms who the guest is.",
-      "plotStructure": "Arrival, Verification, Completion, Access",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Volunteering to organize lunch sets the goal.",
+        "Asking coworkers about allergies must happen before ordering.",
+        "Good catch! Placing the order happens AFTER all replies arrive, not before asking!",
+        "Enjoying lunch at noon on Friday is the smooth finish."
+      ],
+      "healExplanation": "Elena waits until everyone replies about allergies before placing the online order.",
+      "hint": "Look for 'Once all replies arrived' — did that happen before or after sending the message?"
     },
     {
       "id": "ELT_STORYBUILDER_L7_PRACTICE_Q2",
       "level": 7,
       "phase": "practice",
-      "storyContext": "Oliver unlocked the shutters of his flower stall at dawn.",
-      "prompt": "In the narrative sequence (Opening, Display, Customer Request, Sale), what event must logically take place immediately after: \"Oliver unlocked the shutters of his flower stall at dawn.\"?",
-      "options": [
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "Oliver arranged the buckets of tulips in neat rows.",
-        "They abandoned the current procedure and started again from scratch."
+      "cefr": "A2",
+      "storyTitle": "Fixing a Spelling Error",
+      "realWorldUse": "Explaining careful work habits",
+      "brokenStory": [
+        "Mateo finished typing a cover letter for a summer internship.",
+        "Before hitting send, he read every paragraph slowly out loud.",
+        "He fixed the typo immediately and attached the clean file with confidence.",
+        "Halfway down the page, he spotted the company name spelled wrong."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Oliver arranged the buckets of tulips in neat rows.",
-      "explanation": "The stall has to open and the goods must be displayed before a customer can choose anything. Wrapping happens after a sale has been requested, so it comes last.",
-      "hint": "Think about what a shopkeeper must set up before customers can buy.",
-      "plotStructure": "Opening, Display, Customer Request, Sale",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Typing the draft comes first.",
+        "Reading it aloud is how he catches mistakes.",
+        "Spotting the misspelled name happens during his read-through.",
+        "Nice catch! Fixing the typo and attaching the file comes LAST, after he spots the error!"
+      ],
+      "healExplanation": "Mateo has to spot the misspelled company name first before he can fix it and attach the file.",
+      "hint": "Could he fix the typo before reading the page and spotting it?"
     },
     {
       "id": "ELT_STORYBUILDER_L7_PRACTICE_Q3",
       "level": 7,
       "phase": "practice",
-      "storyContext": "Lena taped the bottom of a cardboard box.",
-      "prompt": "In the narrative sequence (Setup, Filling, Sealing, Labeling), what event must logically take place immediately after: \"Lena taped the bottom of a cardboard box.\"?",
-      "options": [
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "She wrapped each glass in newspaper and placed it inside."
+      "cefr": "A2",
+      "storyTitle": "Swapping a Train Seat",
+      "realWorldUse": "Describing polite problem solving in public",
+      "brokenStory": [
+        "A mother boarded the crowded train holding a toddler and two bags.",
+        "He offered her the spot so she could sit comfortably with her child.",
+        "Sensing she needed space, Kenji stood up from his aisle seat.",
+        "Grateful for his kindness, she smiled and thanked him warmly."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "She wrapped each glass in newspaper and placed it inside.",
-      "explanation": "The bottom is taped first so items do not fall out. The glasses are wrapped before they are packed, and the box is sealed only when it is full. Labeling comes last because the box is now closed and ready to be moved.",
-      "hint": "The box has to be filled before it makes sense to seal it.",
-      "plotStructure": "Setup, Filling, Sealing, Labeling",
-      "sequenceLogic": "Preparation → Execution → Completion"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "The mother boarding with a toddler and bags starts the scene.",
+        "Spot on! Offering her the spot happens AFTER Kenji stands up from his seat.",
+        "Standing up creates the free seat to offer.",
+        "Her grateful thank-you is the natural ending."
+      ],
+      "healExplanation": "Kenji stands up from his aisle seat first so he can offer the open spot to her.",
+      "hint": "Should he offer the seat while still sitting in it, or stand up first?"
     },
     {
       "id": "ELT_STORYBUILDER_L8_PRACTICE_Q1",
       "level": 8,
       "phase": "practice",
-      "storyContext": "Idris chose a new laptop on an electronics website.",
-      "prompt": "In the narrative sequence (Selection, Purchase, Confirmation, Delivery), what event must logically take place immediately after: \"Idris chose a new laptop on an electronics website.\"?",
-      "options": [
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "Idris typed his address and payment details at the checkout page.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline."
+      "cefr": "A2",
+      "storyTitle": "Moving a Heavy Sofa",
+      "realWorldUse": "Coordinating teamwork step by step",
+      "brokenStory": [
+        "The narrow hallway made carrying the new sofa tricky for one person.",
+        "Counting to three together, they angled it carefully through the doorway.",
+        "Sara asked her brother to lift the front end while she held the back.",
+        "Once inside the living room, they set it down and high-fived."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Idris typed his address and payment details at the checkout page.",
-      "explanation": "A buyer picks an item first, provides details to purchase it, and receives confirmation. The courier is the physical result. The story follows one transaction from decision to doorstep.",
-      "hint": "A delivery can only happen once an order has been placed and confirmed.",
-      "plotStructure": "Selection, Purchase, Confirmation, Delivery",
-      "sequenceLogic": "Prerequisite Dependency"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "The narrow hallway problem explains why teamwork is needed.",
+        "Calling her brother to lift the front end sets up the carry.",
+        "Good eye! Counting to three and angling it through the door happens AFTER both grab an end.",
+        "Setting it down in the living room closes the job."
+      ],
+      "healExplanation": "Both Sara and her brother need to hold their ends of the sofa before counting to three to move it.",
+      "hint": "Wait — can they count and carry the sofa before Sara asks her brother to lift his end?"
     },
     {
       "id": "ELT_STORYBUILDER_L8_PRACTICE_Q2",
       "level": 8,
       "phase": "practice",
-      "storyContext": "Marta and her brother carried a tent to a grassy clearing.",
-      "prompt": "In the narrative sequence (Arrival, Assembly, Stabilizing, Settling In), what event must logically take place immediately after: \"Marta and her brother carried a tent to a grassy clearing.\"?",
-      "options": [
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "Marta and her brother pushed the poles through the fabric sleeves.",
-        "They abandoned the current procedure and started again from scratch."
+      "cefr": "A2",
+      "storyTitle": "Checking an Incorrect Bill",
+      "realWorldUse": "Handling a billing mistake calmly",
+      "brokenStory": [
+        "At the restaurant table, Rosa noticed two extra desserts on the paper bill.",
+        "She politely waved the server over and pointed to the wrong lines.",
+        "Moments later, he brought back an updated receipt and Rosa paid happily.",
+        "Checking the kitchen ticket, the server apologized for the typing mistake."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Marta and her brother pushed the poles through the fabric sleeves.",
-      "explanation": "Building the tent starts at the site, then the poles give it shape, and stakes hold it up. Sleeping bags need a finished tent to go in. The order follows the construction.",
-      "hint": "Furniture goes inside a tent only after the tent stands.",
-      "plotStructure": "Arrival, Assembly, Stabilizing, Settling In",
-      "sequenceLogic": "Preparation → Execution → Completion"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Noticing extra desserts on the bill starts the interaction.",
+        "Calling the server over comes next.",
+        "The server checking the ticket and apologizing must happen before printing a new receipt.",
+        "Spot on! Bringing the updated receipt and paying comes LAST, after the server checks and apologizes."
+      ],
+      "healExplanation": "The server has to verify the kitchen ticket and apologize before bringing back the corrected receipt.",
+      "hint": "Can the server bring an updated receipt before checking the kitchen ticket?"
     },
     {
       "id": "ELT_STORYBUILDER_L8_PRACTICE_Q3",
       "level": 8,
       "phase": "practice",
-      "storyContext": "Zainab sat down at her desk with a pencil.",
-      "prompt": "In the narrative sequence (Start, Understanding, Response, Review), what event must logically take place immediately after: \"Zainab sat down at her desk with a pencil.\"?",
-      "options": [
-        "Zainab read the first exam question twice.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "Unexpected complications arose that forced them to delay the scheduled timeline."
+      "cefr": "A2",
+      "storyTitle": "Studying With Timer Blocks",
+      "realWorldUse": "Explaining a practical study technique",
+      "brokenStory": [
+        "Daniel struggled to focus on his history notes for more than ten minutes.",
+        "During the quiet block, Daniel finished two full chapters cleanly.",
+        "A classmate suggested setting a twenty-five-minute timer without checking his phone.",
+        "When the alarm rang, he took a five-minute stretch break feeling refreshed."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "Zainab read the first exam question twice.",
-      "explanation": "The exam begins when Zainab is ready to work. Reading the question comes before answering, and reviewing the answer makes sense only after it has been written.",
-      "hint": "An answer needs a question, and a check needs an answer.",
-      "plotStructure": "Start, Understanding, Response, Review",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Struggling to focus sets up the problem.",
+        "Right! Studying during the quiet block happens AFTER his classmate suggests the timer.",
+        "Setting the twenty-five-minute timer kicks off the focused block.",
+        "Taking a stretch break when the alarm rings finishes the cycle."
+      ],
+      "healExplanation": "Daniel starts his focused study block right after getting and setting the timer idea.",
+      "hint": "Look for 'the quiet block' — which sentence introduces what that timer block is?"
     },
     {
       "id": "ELT_STORYBUILDER_L9_PRACTICE_Q1",
       "level": 9,
       "phase": "practice",
-      "storyContext": "Pavel wrote a shopping list on the back of an envelope.",
-      "prompt": "In the narrative sequence (Planning, Selection, Payment, Departure), what event must logically take place immediately after: \"Pavel wrote a shopping list on the back of an envelope.\"?",
-      "options": [
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "Pavel walked along the aisles and picked items off the shelves.",
-        "They abandoned the current procedure and started again from scratch.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Video Call",
+      "realWorldUse": "Explaining workplace readiness",
+      "brokenStory": [
+        "Ten minutes before her client call, Priya opened her laptop to test the camera.",
+        "Closing the blinds, she moved a small desk lamp behind the monitor.",
+        "She noticed a bright window glare washing out her face on screen.",
+        "When the client joined at two o’clock, the picture looked crisp and clear."
       ],
-      "correctAnswerIndex": 1,
-      "correctAnswer": "Pavel walked along the aisles and picked items off the shelves.",
-      "explanation": "The list guides what Pavel selects. Items must be in his hands before they can be scanned, and packing happens once they are paid for. The order follows the customer's path through the store.",
-      "hint": "Payment can only be calculated after items have been chosen.",
-      "plotStructure": "Planning, Selection, Payment, Departure",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Testing the camera ten minutes early starts the prep.",
+        "Spotting the bright window glare comes right after opening the camera.",
+        "Good eye! Closing the blinds happens AFTER she notices the glare on screen.",
+        "The client joining at two o’clock is the smooth payoff."
+      ],
+      "healExplanation": "Priya closes the blinds and adjusts her lamp only after seeing the window glare on her test screen.",
+      "hint": "Did she close the blinds before or after noticing the glare on screen?"
     },
     {
       "id": "ELT_STORYBUILDER_L9_PRACTICE_Q2",
       "level": 9,
       "phase": "practice",
-      "storyContext": "Isabel warmed up her voice by humming scales.",
-      "prompt": "In the narrative sequence (Preparation, Model, Attempt, Improvement), what event must logically take place immediately after: \"Isabel warmed up her voice by humming scales.\"?",
-      "options": [
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "He realized he had misplaced the necessary tool and searched the room for it.",
-        "Her teacher played a short melody on the piano."
+      "cefr": "A2",
+      "storyTitle": "Taking the Wrong Exit",
+      "realWorldUse": "Explaining a navigation mistake smoothly",
+      "brokenStory": [
+        "Listening to music, Marcus missed his highway exit by half a mile.",
+        "Instead of panicking, he stayed calm and followed the GPS reroute.",
+        "Even with the short detour, he still parked outside the theater on time.",
+        "The map guided him off at the next ramp and looped back onto the main road."
       ],
-      "correctAnswerIndex": 3,
-      "correctAnswer": "Her teacher played a short melody on the piano.",
-      "explanation": "The warm-up prepares her voice. The melody must be played before she can copy it, and the mistake gives the teacher a reason to ask for another attempt. The correction only makes sense because of the earlier error.",
-      "hint": "A student cannot repeat a melody before hearing it.",
-      "plotStructure": "Preparation, Model, Attempt, Improvement",
-      "sequenceLogic": "Attempt → Correction → Success"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Missing the exit starts the detour.",
+        "Staying calm and following the GPS reroute comes next.",
+        "Looping back via the next ramp follows the GPS guidance.",
+        "Spot on! Parking outside the theater comes at the END after the detour!"
+      ],
+      "healExplanation": "He has to take the next ramp and loop back onto the main road before parking at the theater.",
+      "hint": "Could Marcus park at the theater before taking the GPS detour?"
     },
     {
       "id": "ELT_STORYBUILDER_L9_PRACTICE_Q3",
       "level": 9,
       "phase": "practice",
-      "storyContext": "Björn stretched a blank canvas over a wooden frame.",
-      "prompt": "In the narrative sequence (Foundation, Design, Creation, Display), what event must logically take place immediately after: \"Björn stretched a blank canvas over a wooden frame.\"?",
-      "options": [
-        "He sketched a mountain outline in pencil.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "Without reviewing the previous steps, he rushed prematurely to the conclusion.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration."
+      "cefr": "A2",
+      "storyTitle": "Splitting a Group Cab",
+      "realWorldUse": "Coordinating shared plans clearly",
+      "brokenStory": [
+        "Four friends left the concert together as light drizzle began to fall.",
+        "Each rider dropped their home pin in order along the east side of town.",
+        "Rather than ordering two taxis, they booked one large van to split the fare.",
+        "Everyone reached home dry for less than half the normal cost."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "He sketched a mountain outline in pencil.",
-      "explanation": "The frame and canvas provide the surface, the sketch guides the paint, and the drying finishes the work. Hanging the picture is the last step because it needs a complete painting.",
-      "hint": "A painting cannot be hung until the paint has dried.",
-      "plotStructure": "Foundation, Design, Creation, Display",
-      "sequenceLogic": "Preparation → Execution → Completion"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Leaving the concert in light drizzle starts the plan.",
+        "Good catch! Dropping home pins happens AFTER they decide to book one large van.",
+        "Booking one large van comes right after stepping out together.",
+        "Getting home dry and saving money ends the night."
+      ],
+      "healExplanation": "First they agree to share one large van instead of two taxis, and then each rider adds their home stop.",
+      "hint": "Do you add drop-off pins before or after deciding to book one large van?"
     },
     {
       "id": "ELT_STORYBUILDER_L10_PRACTICE_Q1",
       "level": 10,
       "phase": "practice",
-      "storyContext": "The clinic receptionist asked Beatriz to fill out a form.",
-      "prompt": "In the narrative sequence (Request, Input, Assessment, Treatment), what event must logically take place immediately after: \"The clinic receptionist asked Beatriz to fill out a form.\"?",
-      "options": [
-        "Beatriz described her cough on the form and handed it back.",
-        "An unrelated bystander asked for directions, momentarily pausing the narrative.",
-        "A sudden loud noise echoed in the adjacent corridor, breaking their concentration.",
-        "She paused and hesitated before deciding whether to proceed with the plan."
+      "cefr": "A2",
+      "storyTitle": "Handing Over a Shift",
+      "realWorldUse": "Communicating clearly between coworkers",
+      "brokenStory": [
+        "Before clocking out at five, Ava checked the cafe's fridge stock.",
+        "When the night manager arrived, she pointed out the low item right away.",
+        "Seeing only two cartons of oat milk left, she wrote a clear note on the board.",
+        "He thanked her and added oat milk to the morning delivery list immediately."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "Beatriz described her cough on the form and handed it back.",
-      "explanation": "The form gives the clinic information. The nurse uses it, and the doctor relies on both. Medicine is prescribed last because it depends on everything learned before.",
-      "hint": "A doctor prescribes based on information gathered earlier in the visit.",
-      "plotStructure": "Request, Input, Assessment, Treatment",
-      "sequenceLogic": "Information → Assessment → Decision"
+      "glitchedIndex": 2,
+      "targetGapIndex": 1,
+      "lineFeedback": [
+        "Checking the fridge before clocking out starts the handover.",
+        "Writing the note happens right after spotting only two cartons left.",
+        "Great spot! Pointing it out to the night manager happens AFTER Ava writes the note.",
+        "Adding oat milk to the morning delivery list secures the stock."
+      ],
+      "healExplanation": "Ava spots the low oat milk, writes it on the board, and then briefs the night manager when he arrives.",
+      "hint": "Can she tell the night manager before she even checks the fridge and writes the note?"
     },
     {
       "id": "ELT_STORYBUILDER_L10_PRACTICE_Q2",
       "level": 10,
       "phase": "practice",
-      "storyContext": "Damon found a lost glove on the train platform.",
-      "prompt": "In the narrative sequence (Discovery, Handover, Storage, Reunion), what event must logically take place immediately after: \"Damon found a lost glove on the train platform.\"?",
-      "options": [
-        "Unexpected complications arose that forced them to delay the scheduled timeline.",
-        "She paused and hesitated before deciding whether to proceed with the plan.",
-        "Damon handed it to the station attendant.",
-        "He realized he had misplaced the necessary tool and searched the room for it."
+      "cefr": "A2",
+      "storyTitle": "Trying a New Recipe Twice",
+      "realWorldUse": "Explaining how feedback improves results",
+      "brokenStory": [
+        "On Sunday, Noah baked lemon muffins that came out slightly too sour.",
+        "He jotted down a quick reminder in his notebook to use extra honey next time.",
+        "This batch turned out golden and sweet, and his roommates ate every crumb.",
+        "The following weekend, he adjusted the recipe exactly as his note suggested."
       ],
-      "correctAnswerIndex": 2,
-      "correctAnswer": "Damon handed it to the station attendant.",
-      "explanation": "Finding comes first, and handing over makes the glove the station's responsibility. Storing it makes it retrievable. The owner arrives after that.",
-      "hint": "The owner can only collect the glove after it has been stored somewhere they can ask about.",
-      "plotStructure": "Discovery, Handover, Storage, Reunion",
-      "sequenceLogic": "Discovery → Action → Consequence"
+      "glitchedIndex": 3,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Sunday's sour batch is the starting lesson.",
+        "Writing the notebook reminder happens right after tasting it.",
+        "Trying the adjusted recipe the following weekend comes next.",
+        "Nice catch! Enjoying the golden, sweet batch belongs at the END after adjusting the recipe!"
+      ],
+      "healExplanation": "The sweet batch only comes out after Sunday's trial, the notebook reminder, and next weekend's fix.",
+      "hint": "Watch the time jump: 'On Sunday' -> 'The following weekend' -> 'This batch'."
     },
     {
       "id": "ELT_STORYBUILDER_L10_PRACTICE_Q3",
       "level": 10,
       "phase": "practice",
-      "storyContext": "Hugo tucked a spare charger into his carry-on.",
-      "prompt": "In the narrative sequence (Packing, Screening, Clearance, Waiting), what event must logically take place immediately after: \"Hugo tucked a spare charger into his carry-on.\"?",
-      "options": [
-        "At the airport, he placed the bag on the scanner belt.",
-        "The initial attempt failed completely, causing everyone to reconsider the strategy.",
-        "They abandoned the current procedure and started again from scratch.",
-        "He realized he had misplaced the necessary tool and searched the room for it."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Short Trip",
+      "realWorldUse": "Organizing a checklist before leaving",
+      "brokenStory": [
+        "Two nights before her flight, Mei laid out clothes for three days of meetings.",
+        "The night before leaving, she checked in online and saved her boarding pass.",
+        "She packed chargers and documents into her carry-on so nothing went missing.",
+        "At dawn, she grabbed her single bag and walked straight through airport security."
       ],
-      "correctAnswerIndex": 0,
-      "correctAnswer": "At the airport, he placed the bag on the scanner belt.",
-      "explanation": "Packing happens at home before the airport. Security screening happens before he can reach the gate, so the gate comes last.",
-      "hint": "Passing security depends on the bag having already been packed.",
-      "plotStructure": "Packing, Screening, Clearance, Waiting",
-      "sequenceLogic": "Chronological Progression"
+      "glitchedIndex": 1,
+      "targetGapIndex": 2,
+      "lineFeedback": [
+        "Laying out clothes two nights early kicks off the trip prep.",
+        "Good eye! Checking in the night before happens AFTER packing her carry-on two nights ahead.",
+        "Packing chargers and documents completes the bag.",
+        "Walking straight through security at dawn is the smooth departure."
+      ],
+      "healExplanation": "Notice the countdown clock: two nights before (pack) -> the night before (check in) -> at dawn (depart).",
+      "hint": "Follow the countdown: 'Two nights before' -> 'The night before' -> 'At dawn'."
     }
   ]
 }

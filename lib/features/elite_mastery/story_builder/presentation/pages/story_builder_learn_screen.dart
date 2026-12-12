@@ -2,36 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import '../controllers/story_builder_controller.dart';
+import '../widgets/story_break_link_board.dart';
+import '../widgets/story_learn_header_card.dart';
 
-/// Interactive Learn Phase screen for Story Builder ("Narrative Arc Anatomy & Discourse Cohesion").
-///
-/// Instructs learners on Freytag's Pyramid, chronological sequencing, cause-and-effect transitions,
-/// and logical prerequisite dependencies in master-level narrative architecture.
+/// Fresh Learn Phase screen for Story Builder ("Break & Link Lab").
 class StoryBuilderLearnScreen extends StatefulWidget {
   final int level;
   final Future<String> Function(String path)? assetLoader;
+  final VoidCallback? onOverrideComplete;
 
   const StoryBuilderLearnScreen({
     super.key,
     required this.level,
     this.assetLoader,
+    this.onOverrideComplete,
   });
 
   @override
-  State<StoryBuilderLearnScreen> createState() => _StoryBuilderLearnScreenState();
+  State<StoryBuilderLearnScreen> createState() =>
+      _StoryBuilderLearnScreenState();
 }
 
 class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   final ScrollController _scrollController = ScrollController();
-  int _currentIndex = 0;
-  late List<Map<String, dynamic>> _quests;
+
+  final ValueNotifier<bool> _isLoading = ValueNotifier(true);
+  final ValueNotifier<String?> _errorMessage = ValueNotifier(null);
+  final ValueNotifier<int> _currentIndex = ValueNotifier(0);
+  final ValueNotifier<List<int>> _order = ValueNotifier(const [0, 1, 2, 3]);
+  final ValueNotifier<int?> _activeLinkIndex = ValueNotifier(0);
+  final ValueNotifier<Set<int>> _exploredLinks = ValueNotifier(const {0});
+  final ValueNotifier<int> _shakeCount = ValueNotifier(0);
+
+  List<LearnStoryItem> _items = const [];
 
   @override
   void initState() {
     super.initState();
-    _quests = _fallbackQuests;
     ElitePhaseHelper.preWarmTts();
     _loadCurriculum();
   }
@@ -40,472 +52,267 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   void dispose() {
     ElitePhaseHelper.stopAudio();
     _scrollController.dispose();
+    _isLoading.dispose();
+    _errorMessage.dispose();
+    _currentIndex.dispose();
+    _order.dispose();
+    _activeLinkIndex.dispose();
+    _exploredLinks.dispose();
+    _shakeCount.dispose();
     super.dispose();
   }
 
   Future<void> _loadCurriculum() async {
+    _isLoading.value = true;
+    _errorMessage.value = null;
     try {
-      final levelQuests = await ElitePhaseHelper.loadQuests(
+      final rawQuests = await ElitePhaseHelper.loadQuests(
         gameType: 'storyBuilder',
         phase: 'learn',
         level: widget.level,
         assetLoader: widget.assetLoader,
       );
-      if (levelQuests.isNotEmpty && mounted) {
-        setState(() {
-          _quests = levelQuests;
-        });
+      final parsed = rawQuests
+          .map((q) => LearnStoryItem.fromJson(q, widget.level))
+          .where((item) => item.lines.length >= 2)
+          .toList();
+      if (!mounted) return;
+      if (parsed.isEmpty) {
+        _errorMessage.value =
+            'No story lessons are available for this level yet.';
+        _isLoading.value = false;
+        return;
       }
+      _items = parsed;
+      _resetForStoryIndex(0);
+      _isLoading.value = false;
     } catch (_) {
-      // Fallback quests maintain continuity during testing or missing assets.
+      if (!mounted) return;
+      _errorMessage.value =
+          'Could not load this story lesson right now. Please try again.';
+      _isLoading.value = false;
     }
+  }
+
+  void _resetForStoryIndex(int index) {
+    final count = _items[index].lines.length;
+    _currentIndex.value = index;
+    _order.value = List<int>.generate(count, (i) => i);
+    _activeLinkIndex.value = _items[index].links.isNotEmpty ? 0 : null;
+    _exploredLinks.value = _items[index].links.isNotEmpty
+        ? const {0}
+        : const {};
+  }
+
+  void _onLinkTap(int index) {
+    ElitePhaseHelper.playSelectionHaptic();
+    _activeLinkIndex.value = index;
+    _exploredLinks.value = {..._exploredLinks.value, index};
+  }
+
+  void _onSwapTap(int boundaryIndex) {
+    ElitePhaseHelper.playSelectionHaptic();
+    final nextOrder = StoryBuilderController.swapAdjacent(
+      _order.value,
+      boundaryIndex,
+    );
+    _order.value = nextOrder;
+    if (!StoryBuilderController.isNaturalOrder(nextOrder)) {
+      _shakeCount.value++;
+    }
+  }
+
+  void _onRestoreOrder() {
+    ElitePhaseHelper.playStepFeedback();
+    final count = _items[_currentIndex.value].lines.length;
+    _order.value = List<int>.generate(count, (i) => i);
   }
 
   void _onNext() {
     ElitePhaseHelper.playStepFeedback();
-
-    if (_currentIndex < _quests.length - 1) {
-      setState(() {
-        _currentIndex++;
-      });
+    if (_currentIndex.value < _items.length - 1) {
+      _resetForStoryIndex(_currentIndex.value + 1);
       ElitePhaseHelper.resetScroll(context, _scrollController);
     } else {
-      _markCompleteAndNavigate();
+      ElitePhaseHelper.completePhase(
+        context,
+        gameType: 'storyBuilder',
+        level: widget.level,
+        phase: 'learn',
+        onOverrideComplete: widget.onOverrideComplete,
+      );
     }
   }
 
-  void _markCompleteAndNavigate() {
-    ElitePhaseHelper.completePhase(
-      context,
-      gameType: 'storyBuilder',
-      level: widget.level,
-      phase: 'learn',
-    );
+  void _onPrevious() {
+    if (_currentIndex.value <= 0) return;
+    ElitePhaseHelper.stopAudio();
+    _resetForStoryIndex(_currentIndex.value - 1);
+    ElitePhaseHelper.resetScroll(context, _scrollController);
   }
-
-  void _playAudio(String text) => ElitePhaseHelper.playAudio(text);
 
   @override
   Widget build(BuildContext context) {
-    final current = _quests.isNotEmpty ? _quests[_currentIndex] : _fallbackQuests.first;
-    final storyTitle = current['storyTitle'] as String? ?? 'Narrative Arc Analysis';
-    final narrativeStage = current['narrativeStage'] as String? ?? 'Exposition, Climax, Resolution';
-    final sequenceLogic = current['sequenceLogic'] as String? ?? 'Chronological Progression';
-    final storyParagraph = current['storyParagraph'] as String? ??
-        (current['optimalNarrativeSequence'] as String? ?? '');
-    final rawEvents = current['chronologicalEvents'] as List<dynamic>? ?? [];
-    final chronologicalEvents = rawEvents.cast<String>();
-    final authorInsight = current['authorInsight'] as String? ??
-        (current['explanation'] as String? ?? 'Events follow an organic cause-and-effect progression.');
+    return ListenableBuilder(
+      listenable: Listenable.merge([_isLoading, _errorMessage, _currentIndex]),
+      builder: (context, _) {
+        final isLoading = _isLoading.value;
+        final error = _errorMessage.value;
+        final index = _currentIndex.value;
+        final hasItems = _items.isNotEmpty && error == null;
+        final isLast = hasItems && index >= _items.length - 1;
 
-    final primaryInk = ElitePhaseHelper.primaryInk(context);
-    final secondaryInk = ElitePhaseHelper.secondaryInk(context);
-    final amberInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.amber400,
-      AppColors.amber600,
+        return LearnPhaseScaffold(
+          title: 'Story Builder',
+          gameType: 'storyBuilder',
+          level: widget.level,
+          isLoading: isLoading,
+          isActionEnabled: hasItems,
+          actionLabel: isLast ? 'START STORY DOCTOR' : 'NEXT STORY',
+          onComplete: _onNext,
+          onPrevious: hasItems && index > 0 ? _onPrevious : null,
+          child: _buildBody(
+            context: context,
+            isLoading: isLoading,
+            error: error,
+            index: index,
+          ),
+        );
+      },
     );
-    final indigoInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.indigo400,
-      AppColors.indigo600,
-    );
-    final cyanInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.cyan400,
-      const Color(0xFF0891B2),
-    );
-    final tealInk = ElitePhaseHelper.accentInk(
-      context,
-      AppColors.teal400,
-      AppColors.teal500,
-    );
+  }
 
-    return LearnPhaseScaffold(
-      title: 'Story Builder',
-      gameType: 'storyBuilder',
-      level: widget.level,
-      actionLabel: _currentIndex == _quests.length - 1
-          ? 'START PLOT GYM'
-          : 'NEXT NARRATIVE ARC',
-      onComplete: _onNext,
-      onPrevious: _currentIndex > 0
-          ? () {
-              ElitePhaseHelper.stopAudio();
-              setState(() => _currentIndex--);
-              ElitePhaseHelper.resetScroll(context, _scrollController);
-            }
-          : null,
-      child: PhaseScrollbar(
+  Widget _buildBody({
+    required BuildContext context,
+    required bool isLoading,
+    required String? error,
+    required int index,
+  }) {
+    if (isLoading) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          children: [
+            ShimmerLoading.rounded(
+              width: double.infinity,
+              height: 84.h,
+              borderRadius: 16,
+            ),
+            SizedBox(height: 14.h),
+            for (var i = 0; i < 4; i++) ...[
+              ShimmerLoading.rounded(
+                width: double.infinity,
+                height: 62.h,
+                borderRadius: 14,
+              ),
+              SizedBox(height: 10.h),
+            ],
+          ],
+        ),
+      );
+    }
+
+    if (error != null || _items.isEmpty) {
+      return GameErrorView(
+        message: error ?? 'Could not load story lessons.',
+        onRetry: _loadCurriculum,
+      );
+    }
+
+    final item = _items[index];
+
+    return PhaseScrollbar(
+      controller: _scrollController,
+      category: 'elite_mastery',
+      child: SingleChildScrollView(
         controller: _scrollController,
-        category: 'elite_mastery',
-        child: SingleChildScrollView(
-          controller: _scrollController,
-          physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Header Badge Card
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StoryLearnHeaderCard(
+              item: item,
+              storyIndex: index,
+              totalStories: _items.length,
+              onListen: () => ElitePhaseHelper.playAudio(item.fullStoryText),
+            ),
+            SizedBox(height: 12.h),
+            ListenableBuilder(
+              listenable: Listenable.merge([
+                _order,
+                _activeLinkIndex,
+                _exploredLinks,
+                _shakeCount,
+              ]),
+              builder: (context, _) {
+                final warning = StoryBuilderController.swapWarningFor(
+                  item,
+                  _order.value,
+                );
+                return StoryBreakLinkBoard(
+                  item: item,
+                  order: _order.value,
+                  activeLinkIndex: _activeLinkIndex.value,
+                  exploredLinks: _exploredLinks.value,
+                  swapWarning: warning,
+                  shakeCount: _shakeCount.value,
+                  onLinkTap: _onLinkTap,
+                  onSwapTap: _onSwapTap,
+                  onRestoreOrder: _onRestoreOrder,
+                );
+              },
+            ),
+            if (item.takeaway.isNotEmpty) ...[
+              SizedBox(height: 14.h),
               Container(
+                key: const Key('learn_takeaway_card'),
                 padding: EdgeInsets.all(14.r),
                 decoration: ElitePhaseHelper.cardDecoration(
                   context,
-                  borderAccent: AppColors.amber400,
-                  radius: 16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 6.h,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.amber400.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.auto_stories,
-                                size: 13.sp,
-                                color: amberInk,
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                'NARRATIVE ARCHITECTURE',
-                                style: TextStyle(
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: amberInk,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          constraints: BoxConstraints(maxWidth: 180.w),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.cyan400.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            sequenceLogic.toUpperCase(),
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w600,
-                              color: cyanInk,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                    Text(
-                      storyTitle,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: primaryInk,
-                        height: 1.3,
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      'Arc Pattern: $narrativeStage',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        color: secondaryInk,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 14.h),
-
-              // Cohesive Story Passage Card
-              Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: ElitePhaseHelper.cardDecoration(
-                  context,
-                  borderAccent: AppColors.indigo400,
-                  radius: 16,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.menu_book_rounded,
-                                size: 15.sp,
-                                color: indigoInk,
-                              ),
-                              SizedBox(width: 6.w),
-                              Expanded(
-                                child: Text(
-                                  'COHESIVE DISCOURSE PASSAGE',
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: indigoInk,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        IconButton(
-                          key: const Key('learn_audio_button'),
-                          icon: Icon(
-                            Icons.volume_up_rounded,
-                            size: 20.sp,
-                            color: indigoInk,
-                          ),
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
-                          onPressed: () => _playAudio(storyParagraph),
-                          tooltip: 'Listen to story',
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 12.h),
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(12.r),
-                      decoration: BoxDecoration(
-                        color: ElitePhaseHelper.subCardColor(context),
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(
-                          color: ElitePhaseHelper.subCardBorderColor(context),
-                          width: 1,
-                        ),
-                      ),
-                      child: Text(
-                        storyParagraph,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: primaryInk,
-                          height: 1.5,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ),
-                    ElitePhaseHelper.buildTranslateBar(
-                      context,
-                      text: storyParagraph,
-                      accentColor: indigoInk,
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 14.h),
-
-              // Chronological Progression Steps
-              if (chronologicalEvents.isNotEmpty) ...[
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: ElitePhaseHelper.cardDecoration(
-                    context,
-                    borderAccent: AppColors.teal400,
-                    radius: 16,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.format_list_numbered_rounded,
-                            size: 15.sp,
-                            color: tealInk,
-                          ),
-                          SizedBox(width: 6.w),
-                          Expanded(
-                            child: Text(
-                              'CHRONOLOGICAL EVENT BREAKDOWN',
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.bold,
-                                color: tealInk,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10.h),
-                      for (int i = 0; i < chronologicalEvents.length; i++)
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 8.h),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 22.w,
-                                height: 22.h,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: AppColors.teal400.withValues(alpha: 0.2),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  '${i + 1}',
-                                  style: TextStyle(
-                                    fontSize: 11.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: tealInk,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 8.w),
-                              Expanded(
-                                child: Text(
-                                  chronologicalEvents[i],
-                                  style: TextStyle(
-                                    fontSize: 13.sp,
-                                    color: primaryInk,
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 14.h),
-              ],
-
-              // Author's Cohesion Insight Card
-              Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: ElitePhaseHelper.cardDecoration(
-                  context,
-                  borderAccent: AppColors.cyan400,
+                  borderAccent: AppColors.teal400,
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Icon(
                       Icons.lightbulb_outline_rounded,
-                      size: 18.sp,
-                      color: cyanInk,
+                      size: 18.r,
+                      color: ElitePhaseHelper.accentInk(
+                        context,
+                        AppColors.teal400,
+                        AppColors.emerald600,
+                      ),
                     ),
-                    SizedBox(width: 10.w),
+                    SizedBox(width: 8.w),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'AUTHOR\'S COHESION PRINCIPLE',
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.bold,
-                              color: cyanInk,
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            authorInsight,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: secondaryInk,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        item.takeaway,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          height: 1.4,
+                          color: ElitePhaseHelper.primaryInk(context),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-
-              SizedBox(height: 24.h),
-
-              // Advance Action Button
-              ElevatedButton(
-                key: const Key('learn_continue_button'),
-                onPressed: _onNext,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.indigo500,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  _currentIndex < _quests.length - 1 ? 'NEXT NARRATIVE ARC' : 'START PLOT GYM',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ),
-              SizedBox(height: 16.h),
             ],
-          ),
+            ElitePhaseHelper.buildTranslateBar(
+              context,
+              text: item.fullStoryText,
+              accentColor: ElitePhaseHelper.accentInk(
+                context,
+                AppColors.indigo400,
+                AppColors.indigo600,
+              ),
+            ),
+            SizedBox(height: 14.h),
+          ],
         ),
       ),
     );
   }
-
-  static const List<Map<String, dynamic>> _fallbackQuests = [
-    {
-      "id": "ELT_STORYBUILDER_L1_LEARN_Q1",
-      "level": 1,
-      "phase": "learn",
-      "storyTitle": "Narrative Arc: Start, Process, Result, Enjoyment",
-      "narrativeStage": "Start, Process, Result, Enjoyment",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph":
-          "Priya filled the kettle at the sink. The water inside began to boil. Priya poured it over a tea bag in her favorite mug. The tea was warm enough to sip at the window.",
-      "chronologicalEvents": [
-        "Priya filled the kettle at the sink.",
-        "The water inside began to boil.",
-        "Priya poured it over a tea bag in her favorite mug.",
-        "The tea was warm enough to sip at the window."
-      ],
-      "optimalNarrativeSequence":
-          "Priya filled the kettle at the sink. The water inside began to boil. Priya poured it over a tea bag in her favorite mug. The tea was warm enough to sip at the window.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Process, Result, Enjoyment",
-      "explanation":
-          "Water cannot boil until the kettle has been filled and heated, and it cannot be poured until it is hot. Each step gives the next one something to work with.",
-      "hint": "Ask which action has to happen before the water can boil.",
-      "authorInsight":
-          "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
-    }
-  ];
 }

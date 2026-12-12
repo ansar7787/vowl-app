@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import '../controllers/story_builder_controller.dart';
+
+/// Header card for Learn Phase ("Break & Link Lab") with CEFR badge,
+/// story title, real-world use note, and 1-tap TTS audio button.
+class StoryLearnHeaderCard extends StatelessWidget {
+  final LearnStoryItem item;
+  final int storyIndex;
+  final int totalStories;
+  final VoidCallback onListen;
+
+  const StoryLearnHeaderCard({
+    super.key,
+    required this.item,
+    required this.storyIndex,
+    required this.totalStories,
+    required this.onListen,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: ElitePhaseHelper.heroCardDecoration(
+        context,
+        accentColor: AppColors.indigo500,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8.w,
+              runSpacing: 6.h,
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.indigo500.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    '${item.cefr} • STORY ${storyIndex + 1}/$totalStories',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 11.sp,
+                      fontWeight: FontWeight.w800,
+                      color: ElitePhaseHelper.accentInk(
+                        context,
+                        AppColors.indigo400,
+                        AppColors.indigo600,
+                      ),
+                    ),
+                  ),
+                ),
+                ScaleButton(
+                  key: const Key('learn_audio_button'),
+                  debounceDuration: const Duration(milliseconds: 120),
+                  onTap: onListen,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 8.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: dark ? AppColors.slate800 : Colors.white,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: AppColors.indigo500.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 16.r,
+                            color: ElitePhaseHelper.accentInk(
+                              context,
+                              AppColors.indigo400,
+                              AppColors.indigo600,
+                            ),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'Listen',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: ElitePhaseHelper.primaryInk(context),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            item.storyTitle,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 17.sp,
+              fontWeight: FontWeight.w800,
+              color: ElitePhaseHelper.primaryInk(context),
+            ),
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            '${item.realWorldUse} • Tap a Link or Test Swap below.',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 12.sp,
+              height: 1.35,
+              color: ElitePhaseHelper.secondaryInk(context),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

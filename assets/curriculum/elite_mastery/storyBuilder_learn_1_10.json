@@ -3,636 +3,1147 @@
   "phase": "learn",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
   "quests": [
     {
       "id": "ELT_STORYBUILDER_L1_LEARN_Q1",
       "level": 1,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Start, Process, Result, Enjoyment",
-      "narrativeStage": "Start, Process, Result, Enjoyment",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Priya filled the kettle at the sink. The water inside began to boil. Priya poured it over a tea bag in her favorite mug. The tea was warm enough to sip at the window.",
-      "chronologicalEvents": [
-        "Priya filled the kettle at the sink.",
-        "The water inside began to boil.",
-        "Priya poured it over a tea bag in her favorite mug.",
-        "The tea was warm enough to sip at the window."
+      "cefr": "A2",
+      "storyTitle": "Making Morning Tea",
+      "realWorldUse": "Explaining a daily routine step by step",
+      "lines": [
+        "Priya filled the cold kettle at the kitchen sink.",
+        "Minutes later, the water inside began to boil.",
+        "She poured it slowly over a tea bag in her mug.",
+        "Soon the tea was warm enough to sip by the window."
       ],
-      "optimalNarrativeSequence": "Priya filled the kettle at the sink. The water inside began to boil. Priya poured it over a tea bag in her favorite mug. The tea was warm enough to sip at the window.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Process, Result, Enjoyment",
-      "explanation": "Water cannot boil until the kettle has been filled and heated, and it cannot be poured until it is hot. The tea is only drinkable once it has been made. Each step gives the next one something to work with.",
-      "hint": "Ask which action has to happen before the water can boil.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "filled the cold kettle",
+          "toPhrase": "the water inside",
+          "ruleTag": "Setup & Action",
+          "whyItWorks": "'The water inside' only exists because Priya put water into the kettle first.",
+          "ifSwappedWarning": "If water boils before filling the kettle, the kettle is empty!"
+        },
+        {
+          "fromPhrase": "began to boil",
+          "toPhrase": "poured it",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'It' points back to the boiling water mentioned in line 2.",
+          "ifSwappedWarning": "Without boiling first, 'poured it' has no hot water to refer to."
+        },
+        {
+          "fromPhrase": "a tea bag in her mug",
+          "toPhrase": "the tea",
+          "ruleTag": "Result",
+          "whyItWorks": "Pouring hot water over the tea bag creates 'the tea' to sip at the end.",
+          "ifSwappedWarning": "You cannot sip 'the tea' before it has been poured into the mug."
+        }
+      ],
+      "takeaway": "Track nouns and pronouns ('kettle' -> 'water' -> 'it' -> 'tea') to keep steps in natural order."
     },
     {
       "id": "ELT_STORYBUILDER_L1_LEARN_Q2",
       "level": 1,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Arrival, Boarding, Journey, Destination",
-      "narrativeStage": "Arrival, Boarding, Journey, Destination",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Tomás reached the bus stop with his backpack. A blue bus pulled up and opened its doors. He tapped his card on the reader and took a seat by the window. The bus carried him across town to his cousin's street.",
-      "chronologicalEvents": [
-        "Tomás reached the bus stop with his backpack.",
-        "A blue bus pulled up and opened its doors.",
-        "He tapped his card on the reader and took a seat by the window.",
-        "The bus carried him across town to his cousin's street."
+      "cefr": "A2",
+      "storyTitle": "Catching the Morning Bus",
+      "realWorldUse": "Telling a quick everyday commute story",
+      "lines": [
+        "Tomas reached the bus stop with his heavy backpack.",
+        "A blue city bus pulled up and opened its doors.",
+        "He tapped his travel card and took a window seat.",
+        "Twenty minutes later, the bus dropped him near his office."
       ],
-      "optimalNarrativeSequence": "Tomás reached the bus stop with his backpack. A blue bus pulled up and opened its doors. He tapped his card on the reader and took a seat by the window. The bus carried him across town to his cousin's street.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Arrival, Boarding, Journey, Destination",
-      "explanation": "Tomás has to be at the stop before the bus can collect him. Boarding and paying come after the bus arrives, and the journey only starts once he is seated. The trip ends at his destination.",
-      "hint": "A bus can only pick up someone who is already waiting for it.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "reached the bus stop",
+          "toPhrase": "pulled up",
+          "ruleTag": "Arrival First",
+          "whyItWorks": "Tomas has to be waiting at the stop before the bus picks him up.",
+          "ifSwappedWarning": "The bus cannot pick Tomas up if he has not reached the stop yet."
+        },
+        {
+          "fromPhrase": "opened its doors",
+          "toPhrase": "tapped his travel card",
+          "ruleTag": "Boarding",
+          "whyItWorks": "Paying at the reader happens right after the doors open to let riders on.",
+          "ifSwappedWarning": "He cannot tap his card inside the bus before the doors open."
+        },
+        {
+          "fromPhrase": "took a window seat",
+          "toPhrase": "dropped him near his office",
+          "ruleTag": "Journey End",
+          "whyItWorks": "Once he sits down, the ride carries him to his stop.",
+          "ifSwappedWarning": "Getting off near his office cannot happen before he even boards."
+        }
+      ],
+      "takeaway": "Follow physical movement: arrive at the stop -> board -> ride -> get off."
     },
     {
       "id": "ELT_STORYBUILDER_L1_LEARN_Q3",
       "level": 1,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Planting, Care, Growth, Change",
-      "narrativeStage": "Planting, Care, Growth, Change",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Amara pressed a bean seed into a small pot of soil. Amara gave the soil a little water each morning. A thin green shoot pushed up through the surface. The plant grew tall enough that she moved it into a bigger pot.",
-      "chronologicalEvents": [
-        "Amara pressed a bean seed into a small pot of soil.",
-        "Amara gave the soil a little water each morning.",
-        "A thin green shoot pushed up through the surface.",
-        "The plant grew tall enough that she moved it into a bigger pot."
+      "cefr": "A2",
+      "storyTitle": "Growing a Bean Plant",
+      "realWorldUse": "Describing how something develops over time",
+      "lines": [
+        "Amara pressed one bean seed into a pot of soil.",
+        "She watered the dark soil gently every morning.",
+        "Soon a thin green shoot pushed through the surface.",
+        "When it grew tall, she moved the plant to a bigger pot."
       ],
-      "optimalNarrativeSequence": "Amara pressed a bean seed into a small pot of soil. Amara gave the soil a little water each morning. A thin green shoot pushed up through the surface. The plant grew tall enough that she moved it into a bigger pot.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Planting, Care, Growth, Change",
-      "explanation": "Nothing sprouts until a seed is in the soil, and the seed needs water to wake up. Once the shoot appears, it keeps growing until the pot is too small. The story follows the natural life of a plant.",
-      "hint": "Growth can only appear after something has been planted and looked after.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "one bean seed",
+          "toPhrase": "watered the dark soil",
+          "ruleTag": "Planting First",
+          "whyItWorks": "She cares for the soil right after putting the seed inside.",
+          "ifSwappedWarning": "Watering happens after planting the seed in the pot."
+        },
+        {
+          "fromPhrase": "every morning",
+          "toPhrase": "thin green shoot",
+          "ruleTag": "Cause & Growth",
+          "whyItWorks": "Daily water makes the buried seed sprout out of the soil.",
+          "ifSwappedWarning": "A shoot cannot sprout before the seed is planted and watered."
+        },
+        {
+          "fromPhrase": "thin green shoot",
+          "toPhrase": "When it grew tall",
+          "ruleTag": "Scale Change",
+          "whyItWorks": "'It' refers to the shoot growing big enough to need more space.",
+          "ifSwappedWarning": "You cannot move a tall plant before the tiny shoot appears."
+        }
+      ],
+      "takeaway": "Notice time cues ('every morning', 'soon', 'when it grew tall') that track growth."
     },
     {
       "id": "ELT_STORYBUILDER_L2_LEARN_Q1",
       "level": 2,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Creation, Preparation, Sending, Receiving",
-      "narrativeStage": "Creation, Preparation, Sending, Receiving",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Elena wrote a short letter to her grandmother. Elena folded the pages and slid them into an envelope. A stamp went in the corner before she dropped the envelope into the mailbox. Three days later, her grandmother read the letter at the kitchen table.",
-      "chronologicalEvents": [
-        "Elena wrote a short letter to her grandmother.",
-        "Elena folded the pages and slid them into an envelope.",
-        "A stamp went in the corner before she dropped the envelope into the mailbox.",
-        "Three days later, her grandmother read the letter at the kitchen table."
+      "cefr": "A2",
+      "storyTitle": "Mailing a Birthday Card",
+      "realWorldUse": "Explaining steps that depend on one another",
+      "lines": [
+        "Elena wrote a warm message inside a birthday card.",
+        "She slid the card into a clean white envelope.",
+        "After sticking a stamp in the corner, she dropped it in the postbox.",
+        "Three days later, her grandmother smiled while reading it at breakfast."
       ],
-      "optimalNarrativeSequence": "Elena wrote a short letter to her grandmother. Elena folded the pages and slid them into an envelope. A stamp went in the corner before she dropped the envelope into the mailbox. Three days later, her grandmother read the letter at the kitchen table.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Creation, Preparation, Sending, Receiving",
-      "explanation": "The writing creates the thing that can be folded and posted. Mailing comes before delivery, and the grandmother can only read the letter after it has traveled. The order follows how a letter moves from writer to reader.",
-      "hint": "A letter cannot be sealed until there is something to put inside it.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "a birthday card",
+          "toPhrase": "slid the card",
+          "ruleTag": "Object Ready",
+          "whyItWorks": "You write inside the card before sealing it inside an envelope.",
+          "ifSwappedWarning": "She cannot slide the card into an envelope before writing her message."
+        },
+        {
+          "fromPhrase": "clean white envelope",
+          "toPhrase": "dropped it",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'It' refers to the sealed envelope ready for stamping and posting.",
+          "ifSwappedWarning": "You cannot post the envelope before putting the card inside."
+        },
+        {
+          "fromPhrase": "dropped it in the postbox",
+          "toPhrase": "Three days later",
+          "ruleTag": "Delivery Time",
+          "whyItWorks": "'Three days later' marks the delivery wait before her grandmother reads it.",
+          "ifSwappedWarning": "Her grandmother cannot read the card before Elena mails it."
+        }
+      ],
+      "takeaway": "Look for object clues ('a card' -> 'the card' -> 'it') and time gaps ('Three days later')."
     },
     {
       "id": "ELT_STORYBUILDER_L2_LEARN_Q2",
       "level": 2,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Arrival, Preparation, Service, Departure",
-      "narrativeStage": "Arrival, Preparation, Service, Departure",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Mr. Okafor sat down in the barber's chair. The barber wrapped a cape around his shoulders. Hair fell to the floor as the scissors clipped along his neckline. Mr. Okafor paid at the counter and walked out with a fresh haircut.",
-      "chronologicalEvents": [
-        "Mr. Okafor sat down in the barber's chair.",
-        "The barber wrapped a cape around his shoulders.",
-        "Hair fell to the floor as the scissors clipped along his neckline.",
-        "Mr. Okafor paid at the counter and walked out with a fresh haircut."
+      "cefr": "A2",
+      "storyTitle": "Getting a Haircut",
+      "realWorldUse": "Sequencing a real-world service appointment",
+      "lines": [
+        "Mr. Okafor walked into the barbershop and sat in the chair.",
+        "The barber clipped a black cape loosely around his shoulders.",
+        "Snip by snip, neat curls fell onto the tiled floor.",
+        "After checking the mirror, Mr. Okafor paid and thanked the barber."
       ],
-      "optimalNarrativeSequence": "Mr. Okafor sat down in the barber's chair. The barber wrapped a cape around his shoulders. Hair fell to the floor as the scissors clipped along his neckline. Mr. Okafor paid at the counter and walked out with a fresh haircut.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Arrival, Preparation, Service, Departure",
-      "explanation": "The customer has to be seated before any preparation starts, and the cape goes on before the scissors do. Payment marks the end of the service. Each event is a step the next one relies on.",
-      "hint": "Think about what the barber must do before cutting begins and what happens once the cut is done.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "sat in the chair",
+          "toPhrase": "around his shoulders",
+          "ruleTag": "Preparation",
+          "whyItWorks": "The customer sits down first so the barber can put on the cape.",
+          "ifSwappedWarning": "The barber cannot wrap a cape before Mr. Okafor sits in the chair."
+        },
+        {
+          "fromPhrase": "black cape",
+          "toPhrase": "curls fell",
+          "ruleTag": "Service Action",
+          "whyItWorks": "The cape protects his clothes once the cutting begins.",
+          "ifSwappedWarning": "Hair should not be cut before the protective cape goes on."
+        },
+        {
+          "fromPhrase": "tiled floor",
+          "toPhrase": "checking the mirror",
+          "ruleTag": "Completion",
+          "whyItWorks": "Checking the result and paying happens once the haircut is finished.",
+          "ifSwappedWarning": "You don't check the finished haircut and pay before the cutting happens."
+        }
+      ],
+      "takeaway": "Service stories follow a steady rhythm: arrive -> prepare -> perform -> pay."
     },
     {
       "id": "ELT_STORYBUILDER_L2_LEARN_Q3",
       "level": 2,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Setup, Operation, Completion, Follow-up",
-      "narrativeStage": "Setup, Operation, Completion, Follow-up",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Hana dumped a basket of dirty clothes into the washing machine. Hana poured in the detergent and pressed the start button. The machine buzzed to signal that the cycle had ended. Hana hung the damp shirts on a rack near the window.",
-      "chronologicalEvents": [
-        "Hana dumped a basket of dirty clothes into the washing machine.",
-        "Hana poured in the detergent and pressed the start button.",
-        "The machine buzzed to signal that the cycle had ended.",
-        "Hana hung the damp shirts on a rack near the window."
+      "cefr": "A2",
+      "storyTitle": "Doing the Laundry",
+      "realWorldUse": "Explaining how machines or tools work",
+      "lines": [
+        "Hana dropped a basket of gym clothes into the washing machine.",
+        "She poured in liquid soap and pressed the start button.",
+        "Forty minutes later, a bright chime announced the wash had finished.",
+        "She hung the clean shirts on a wooden rack near the balcony."
       ],
-      "optimalNarrativeSequence": "Hana dumped a basket of dirty clothes into the washing machine. Hana poured in the detergent and pressed the start button. The machine buzzed to signal that the cycle had ended. Hana hung the damp shirts on a rack near the window.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Setup, Operation, Completion, Follow-up",
-      "explanation": "Loading the machine has to come before starting it, and the buzzer only sounds after the cycle finishes. Damp clothes exist only once washing is over, which is why hanging them is last.",
-      "hint": "Clothes can only be hung up to dry after something has washed them.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "into the washing machine",
+          "toPhrase": "pressed the start button",
+          "ruleTag": "Load First",
+          "whyItWorks": "You load the clothes and soap before turning the machine on.",
+          "ifSwappedWarning": "Starting the machine before putting clothes and soap inside washes nothing."
+        },
+        {
+          "fromPhrase": "pressed the start button",
+          "toPhrase": "wash had finished",
+          "ruleTag": "Cycle Time",
+          "whyItWorks": "'Forty minutes later' connects starting the wash to the end chime.",
+          "ifSwappedWarning": "The end chime cannot ring before you press start."
+        },
+        {
+          "fromPhrase": "wash had finished",
+          "toPhrase": "clean shirts",
+          "ruleTag": "Outcome",
+          "whyItWorks": "Only after the cycle finishes are the shirts clean and ready to dry.",
+          "ifSwappedWarning": "You cannot hang clean shirts to dry before washing them."
+        }
+      ],
+      "takeaway": "Watch how time expressions ('Forty minutes later') mark the duration of an action."
     },
     {
       "id": "ELT_STORYBUILDER_L3_LEARN_Q1",
       "level": 3,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Borrowing, Checkout, Departure, Return",
-      "narrativeStage": "Borrowing, Checkout, Departure, Return",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Jamal carried an armful of novels to the library desk. The librarian scanned each book and stamped a due date inside. Jamal packed the books into his tote bag. Two weeks later, he returned every one of them to the same desk.",
-      "chronologicalEvents": [
-        "Jamal carried an armful of novels to the library desk.",
-        "The librarian scanned each book and stamped a due date inside.",
-        "Jamal packed the books into his tote bag.",
-        "Two weeks later, he returned every one of them to the same desk."
+      "cefr": "A2",
+      "storyTitle": "Borrowing Library Books",
+      "realWorldUse": "Describing a full round-trip process",
+      "lines": [
+        "Jamal carried three novels up to the library checkout desk.",
+        "The librarian scanned every barcode and stamped a due date inside.",
+        "Jamal tucked the books carefully into his canvas tote bag.",
+        "Two weeks later, he returned all three before the deadline."
       ],
-      "optimalNarrativeSequence": "Jamal carried an armful of novels to the library desk. The librarian scanned each book and stamped a due date inside. Jamal packed the books into his tote bag. Two weeks later, he returned every one of them to the same desk.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Borrowing, Checkout, Departure, Return",
-      "explanation": "A book cannot be borrowed until it has been checked out, and it cannot be returned before it has left the building. The due-date stamp connects the borrowing to the return. The sequence shows the full loan cycle.",
-      "hint": "Look for what has to be done at the desk before the books can leave the library.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "checkout desk",
+          "toPhrase": "scanned every barcode",
+          "ruleTag": "Handover",
+          "whyItWorks": "He brings the books to the desk so the librarian can scan them.",
+          "ifSwappedWarning": "The librarian cannot scan books that Jamal has not brought to the desk."
+        },
+        {
+          "fromPhrase": "stamped a due date",
+          "toPhrase": "tucked the books",
+          "ruleTag": "Packing Up",
+          "whyItWorks": "Once checked out, Jamal packs the books to take home.",
+          "ifSwappedWarning": "He should not pack the books in his bag before the librarian scans them."
+        },
+        {
+          "fromPhrase": "canvas tote bag",
+          "toPhrase": "Two weeks later",
+          "ruleTag": "Return Loop",
+          "whyItWorks": "'Two weeks later' links the due date to bringing them back.",
+          "ifSwappedWarning": "He cannot return the books before checking them out and taking them home."
+        }
+      ],
+      "takeaway": "Watch how a due date creates a natural bridge to 'Two weeks later'."
     },
     {
       "id": "ELT_STORYBUILDER_L3_LEARN_Q2",
       "level": 3,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Problem, Action, Check, Outcome",
-      "narrativeStage": "Problem, Action, Check, Outcome",
-      "cohesionPrinciple": "Problem → Response → Result",
-      "storyParagraph": "Ingrid noticed her bicycle tire had gone flat. Ingrid pumped air into the tire until it felt firm. The tire held its shape when she pressed on it. Ingrid rode the bicycle to the market without any trouble.",
-      "chronologicalEvents": [
-        "Ingrid noticed her bicycle tire had gone flat.",
-        "Ingrid pumped air into the tire until it felt firm.",
-        "The tire held its shape when she pressed on it.",
-        "Ingrid rode the bicycle to the market without any trouble."
+      "cefr": "A2",
+      "storyTitle": "Fixing a Flat Tire",
+      "realWorldUse": "Explaining how you solved a sudden problem",
+      "lines": [
+        "Ingrid noticed her bike's front tire felt soft and flat.",
+        "She connected a hand pump and pushed air inside until it felt firm.",
+        "Next, she spun the wheel slowly to check for any slow leak.",
+        "Satisfied with the pressure, she hopped back on and rode home."
       ],
-      "optimalNarrativeSequence": "Ingrid noticed her bicycle tire had gone flat. Ingrid pumped air into the tire until it felt firm. The tire held its shape when she pressed on it. Ingrid rode the bicycle to the market without any trouble.",
-      "sequenceLogic": "Problem → Response → Result",
-      "plotStructure": "Problem, Action, Check, Outcome",
-      "explanation": "The flat tire is the problem that starts everything. The pumping addresses it, and pressing on the tire confirms the fix worked. Only after that is it sensible to ride.",
-      "hint": "Ask what must be true about the tire before Ingrid can safely ride.",
-      "authorInsight": "Masterful discourse relies on Problem → Response → Result — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "soft and flat",
+          "toPhrase": "pushed air inside",
+          "ruleTag": "Problem -> Fix",
+          "whyItWorks": "Spotting the flat tire directly triggers pumping air into it.",
+          "ifSwappedWarning": "You would not pump air before noticing the tire is flat."
+        },
+        {
+          "fromPhrase": "felt firm",
+          "toPhrase": "check for any slow leak",
+          "ruleTag": "Safety Check",
+          "whyItWorks": "'Next' shows she tests the freshly pumped tire before riding.",
+          "ifSwappedWarning": "Checking for leaks works only after pumping air into the tire."
+        },
+        {
+          "fromPhrase": "check for any slow leak",
+          "toPhrase": "rode home",
+          "ruleTag": "Resolution",
+          "whyItWorks": "Once she knows the tire holds air, it is safe to ride home.",
+          "ifSwappedWarning": "She would not ride home before fixing and checking the flat tire."
+        }
+      ],
+      "takeaway": "Problem-solving stories follow: spot issue -> fix -> test -> move on."
     },
     {
       "id": "ELT_STORYBUILDER_L3_LEARN_Q3",
       "level": 3,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Base, Filling, Assembly, Serving",
-      "narrativeStage": "Base, Filling, Assembly, Serving",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Rahul spread butter across two slices of bread. Rahul layered cheese and tomato on one of them. Rahul pressed the other slice on top and cut the sandwich in half. He carried a half to his sister at the table.",
-      "chronologicalEvents": [
-        "Rahul spread butter across two slices of bread.",
-        "Rahul layered cheese and tomato on one of them.",
-        "Rahul pressed the other slice on top and cut the sandwich in half.",
-        "He carried a half to his sister at the table."
+      "cefr": "A2",
+      "storyTitle": "Ordering Coffee to Go",
+      "realWorldUse": "Handling a quick everyday purchase",
+      "lines": [
+        "David stepped up to the cafe counter and ordered an iced latte.",
+        "He tapped his phone on the terminal to pay for the drink.",
+        "A barista wrote his name on a cup and blended the espresso with cold milk.",
+        "Minutes later, David picked up his cup from the pickup tray."
       ],
-      "optimalNarrativeSequence": "Rahul spread butter across two slices of bread. Rahul layered cheese and tomato on one of them. Rahul pressed the other slice on top and cut the sandwich in half. He carried a half to his sister at the table.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Base, Filling, Assembly, Serving",
-      "explanation": "Butter goes on the bread first because it is the base, and the fillings need a slice to sit on. Closing the sandwich makes it ready to cut. Serving comes last because there is nothing to serve until it is complete.",
-      "hint": "A sandwich must have all its parts before it can be cut and shared.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "ordered an iced latte",
+          "toPhrase": "pay for the drink",
+          "ruleTag": "Order -> Pay",
+          "whyItWorks": "You place your order first so the cashier knows what to charge.",
+          "ifSwappedWarning": "You can't pay for 'the drink' before choosing what to order."
+        },
+        {
+          "fromPhrase": "pay for the drink",
+          "toPhrase": "blended the espresso",
+          "ruleTag": "Prep",
+          "whyItWorks": "Once paid, the barista writes his name and starts making the latte.",
+          "ifSwappedWarning": "The barista starts making the drink after the order and payment go through."
+        },
+        {
+          "fromPhrase": "wrote his name on a cup",
+          "toPhrase": "picked up his cup",
+          "ruleTag": "Handover",
+          "whyItWorks": "David collects his named cup only after the barista prepares it.",
+          "ifSwappedWarning": "David can't pick up his cup before the barista makes it."
+        }
+      ],
+      "takeaway": "Notice how 'an iced latte' becomes 'the drink' and 'a cup' becomes 'his cup'."
     },
     {
       "id": "ELT_STORYBUILDER_L4_LEARN_Q1",
       "level": 4,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Start, Signal, Completion, Wrap-up",
-      "narrativeStage": "Start, Signal, Completion, Wrap-up",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Nadia plugged her phone into the charger. The screen showed a small lightning bolt. An hour later, the battery reached full power. Nadia unplugged the phone and put it in her jacket pocket.",
-      "chronologicalEvents": [
-        "Nadia plugged her phone into the charger.",
-        "The screen showed a small lightning bolt.",
-        "An hour later, the battery reached full power.",
-        "Nadia unplugged the phone and put it in her jacket pocket."
+      "cefr": "A2",
+      "storyTitle": "Cooking Pasta Dinner",
+      "realWorldUse": "Following multi-step recipe actions",
+      "lines": [
+        "Mei brought a large pot of salted water to a rolling boil.",
+        "She dropped a handful of spaghetti into the bubbling pot.",
+        "Ten minutes later, she drained the tender noodles in a colander.",
+        "Finally, she tossed them with warm tomato sauce and fresh basil."
       ],
-      "optimalNarrativeSequence": "Nadia plugged her phone into the charger. The screen showed a small lightning bolt. An hour later, the battery reached full power. Nadia unplugged the phone and put it in her jacket pocket.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Signal, Completion, Wrap-up",
-      "explanation": "Plugging in starts the process, the lightning bolt confirms it is working, and time passes until the battery is full. Unplugging comes after the goal is reached.",
-      "hint": "Charging must begin before the battery can fill up.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "rolling boil",
+          "toPhrase": "bubbling pot",
+          "ruleTag": "Heat First",
+          "whyItWorks": "'Bubbling pot' matches the boiling water from line 1.",
+          "ifSwappedWarning": "Adding pasta before the water boils makes it sticky and uneven."
+        },
+        {
+          "fromPhrase": "spaghetti",
+          "toPhrase": "tender noodles",
+          "ruleTag": "Cook Time",
+          "whyItWorks": "'Ten minutes later' turns dry spaghetti into tender noodles.",
+          "ifSwappedWarning": "You cannot drain tender noodles before putting the pasta in the pot."
+        },
+        {
+          "fromPhrase": "drained the tender noodles",
+          "toPhrase": "tossed them",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'Them' refers to the drained noodles ready for sauce.",
+          "ifSwappedWarning": "Don't add tomato sauce before draining the cooking water!"
+        }
+      ],
+      "takeaway": "Watch for cooking transitions ('Ten minutes later', 'Finally') and noun shifts ('spaghetti' -> 'noodles' -> 'them')."
     },
     {
       "id": "ELT_STORYBUILDER_L4_LEARN_Q2",
       "level": 4,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Preparation, Work, Completion, Cleanup",
-      "narrativeStage": "Preparation, Work, Completion, Cleanup",
-      "cohesionPrinciple": "Preparation → Execution → Completion",
-      "storyParagraph": "Mateo opened a can of white paint and stirred it. Mateo dipped his brush and ran it along the first fence board. Every board on the fence had turned white by the afternoon. Mateo rinsed the brush under the garden hose.",
-      "chronologicalEvents": [
-        "Mateo opened a can of white paint and stirred it.",
-        "Mateo dipped his brush and ran it along the first fence board.",
-        "Every board on the fence had turned white by the afternoon.",
-        "Mateo rinsed the brush under the garden hose."
+      "cefr": "A2",
+      "storyTitle": "Locked Out at Dusk",
+      "realWorldUse": "Explaining a minor mistake and how you solved it",
+      "lines": [
+        "Leo shut his front door and heard the lock click behind him.",
+        "Reaching into his coat pocket, he realized his keys were still inside.",
+        "Thankfully, he remembered his neighbor Mrs. Chen kept a spare key.",
+        "Five minutes later, he unlocked the door and thanked her warmly."
       ],
-      "optimalNarrativeSequence": "Mateo opened a can of white paint and stirred it. Mateo dipped his brush and ran it along the first fence board. Every board on the fence had turned white by the afternoon. Mateo rinsed the brush under the garden hose.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Preparation, Work, Completion, Cleanup",
-      "explanation": "Paint has to be opened and mixed before it can be used, and painting the boards happens one at a time until the fence is done. Cleaning the brush is the last task because it would be pointless to clean it before finishing.",
-      "hint": "The brush is only cleaned once the painting job is done.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution → Completion — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "lock click",
+          "toPhrase": "keys were still inside",
+          "ruleTag": "Discovery",
+          "whyItWorks": "The door locking behind him triggers checking his pocket.",
+          "ifSwappedWarning": "He realizes he is locked out right after hearing the door click shut."
+        },
+        {
+          "fromPhrase": "still inside",
+          "toPhrase": "kept a spare key",
+          "ruleTag": "Turning Point",
+          "whyItWorks": "'Thankfully' introduces the solution to having no keys.",
+          "ifSwappedWarning": "He thinks of the spare key only because he discovered his keys are inside."
+        },
+        {
+          "fromPhrase": "spare key",
+          "toPhrase": "unlocked the door",
+          "ruleTag": "Resolution",
+          "whyItWorks": "Borrowing the spare key lets him open the locked door.",
+          "ifSwappedWarning": "He cannot unlock the door before remembering and getting the spare key."
+        }
+      ],
+      "takeaway": "Words like 'Thankfully' signal a positive turning point right after a problem."
     },
     {
       "id": "ELT_STORYBUILDER_L4_LEARN_Q3",
       "level": 4,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Arrival, Preparation, Waiting, Result",
-      "narrativeStage": "Arrival, Preparation, Waiting, Result",
-      "cohesionPrinciple": "Preparation → Execution → Completion",
-      "storyParagraph": "Chloe arrived at the bakery before sunrise. She mixed flour, water, and yeast into a soft dough. The dough rose in a warm bowl until it doubled in size. Golden loaves came out of the oven as the first customers walked in.",
-      "chronologicalEvents": [
-        "Chloe arrived at the bakery before sunrise.",
-        "She mixed flour, water, and yeast into a soft dough.",
-        "The dough rose in a warm bowl until it doubled in size.",
-        "Golden loaves came out of the oven as the first customers walked in."
+      "cefr": "A2",
+      "storyTitle": "Changing a Dead Battery",
+      "realWorldUse": "Debugging a household device step by step",
+      "lines": [
+        "The TV remote stopped responding when Sam pressed the power button.",
+        "He slid off the back cover and spotted two old batteries.",
+        "After snapping in a fresh pair, he clicked the cover shut again.",
+        "Right away, the red indicator light blinked and the screen turned on."
       ],
-      "optimalNarrativeSequence": "Chloe arrived at the bakery before sunrise. She mixed flour, water, and yeast into a soft dough. The dough rose in a warm bowl until it doubled in size. Golden loaves came out of the oven as the first customers walked in.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Arrival, Preparation, Waiting, Result",
-      "explanation": "Chloe has to get to work before she can begin. Dough is made, left to rise, and only then baked, so the loaves cannot appear before the earlier stages. The customers arriving at the end shows the whole process took hours.",
-      "hint": "Dough needs to exist before it can rise, and it must rise before it can bake.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution → Completion — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "stopped responding",
+          "toPhrase": "slid off the back cover",
+          "ruleTag": "Symptom -> Check",
+          "whyItWorks": "The dead remote causes Sam to open the battery cover.",
+          "ifSwappedWarning": "He opens the cover because the power button failed to work."
+        },
+        {
+          "fromPhrase": "two old batteries",
+          "toPhrase": "a fresh pair",
+          "ruleTag": "Swap Out",
+          "whyItWorks": "'A fresh pair' replaces the 'two old batteries' he found inside.",
+          "ifSwappedWarning": "He puts fresh batteries in after opening the back cover."
+        },
+        {
+          "fromPhrase": "clicked the cover shut",
+          "toPhrase": "screen turned on",
+          "ruleTag": "Verify Fix",
+          "whyItWorks": "Only after replacing the batteries does the remote light up and work.",
+          "ifSwappedWarning": "The TV won't turn on with the remote before fresh batteries are installed."
+        }
+      ],
+      "takeaway": "Look for contrast pairs like 'two old batteries' -> 'a fresh pair'."
     },
     {
       "id": "ELT_STORYBUILDER_L5_LEARN_Q1",
       "level": 5,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Warning, Preparation, Event, Payoff",
-      "narrativeStage": "Warning, Preparation, Event, Payoff",
-      "cohesionPrinciple": "Cause → Reaction → Consequence",
-      "storyParagraph": "Dark clouds gathered over the market. Farid pulled his umbrella out of his bag. Rain began to tap against the canvas as he opened it. Everyone else rushed for shelter while he walked on dry.",
-      "chronologicalEvents": [
-        "Dark clouds gathered over the market.",
-        "Farid pulled his umbrella out of his bag.",
-        "Rain began to tap against the canvas as he opened it.",
-        "Everyone else rushed for shelter while he walked on dry."
+      "cefr": "A2",
+      "storyTitle": "Rescheduling a Dentist Visit",
+      "realWorldUse": "Describing workplace or personal phone calls",
+      "lines": [
+        "Nadia realized her Thursday shift overlapped with her dentist visit.",
+        "She called the clinic receptionist and asked to move the appointment.",
+        "Together they picked an open slot on Friday morning instead.",
+        "Nadia added the new time to her phone calendar so she wouldn't forget."
       ],
-      "optimalNarrativeSequence": "Dark clouds gathered over the market. Farid pulled his umbrella out of his bag. Rain began to tap against the canvas as he opened it. Everyone else rushed for shelter while he walked on dry.",
-      "sequenceLogic": "Cause → Reaction → Consequence",
-      "plotStructure": "Warning, Preparation, Event, Payoff",
-      "explanation": "The clouds are the warning that prompts Farid to take out his umbrella. He opens it as the rain starts, and the last sentence shows the payoff for being prepared.",
-      "hint": "Farid would not reach for an umbrella unless he had a reason to.",
-      "authorInsight": "Masterful discourse relies on Cause → Reaction → Consequence — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "overlapped with her dentist visit",
+          "toPhrase": "called the clinic receptionist",
+          "ruleTag": "Conflict -> Call",
+          "whyItWorks": "Noticing the schedule clash prompts her to call the clinic.",
+          "ifSwappedWarning": "She wouldn't ask to move the visit before spotting the conflict."
+        },
+        {
+          "fromPhrase": "asked to move the appointment",
+          "toPhrase": "picked an open slot",
+          "ruleTag": "Negotiation",
+          "whyItWorks": "Calling the receptionist leads to choosing a new Friday slot.",
+          "ifSwappedWarning": "They can't pick Friday morning before Nadia calls the clinic."
+        },
+        {
+          "fromPhrase": "Friday morning",
+          "toPhrase": "added the new time",
+          "ruleTag": "Follow-Up",
+          "whyItWorks": "'The new time' refers to the Friday morning slot they just agreed on.",
+          "ifSwappedWarning": "She can't save 'the new time' before picking it with the receptionist."
+        }
+      ],
+      "takeaway": "Follow cause and follow-up: conflict -> call -> agree -> record."
     },
     {
       "id": "ELT_STORYBUILDER_L5_LEARN_Q2",
       "level": 5,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Call, Entry, Examination, Planning",
-      "narrativeStage": "Call, Entry, Examination, Planning",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Dr. Silva called Yusuf's name in the waiting room. Yusuf followed her into a small office with a chair. She looked at his teeth with a tiny mirror. He booked a follow-up visit for the next month.",
-      "chronologicalEvents": [
-        "Dr. Silva called Yusuf's name in the waiting room.",
-        "Yusuf followed her into a small office with a chair.",
-        "She looked at his teeth with a tiny mirror.",
-        "He booked a follow-up visit for the next month."
+      "cefr": "A2",
+      "storyTitle": "Returning Wrong Shoes",
+      "realWorldUse": "Handling a customer service return",
+      "lines": [
+        "When Omar opened the delivery box, the sneakers were one size too small.",
+        "He printed the return label from the store's website.",
+        "On his lunch break, he dropped the taped box at the post counter.",
+        "Two days later, an email confirmed his refund had been sent."
       ],
-      "optimalNarrativeSequence": "Dr. Silva called Yusuf's name in the waiting room. Yusuf followed her into a small office with a chair. She looked at his teeth with a tiny mirror. He booked a follow-up visit for the next month.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Call, Entry, Examination, Planning",
-      "explanation": "A patient has to be called in before being examined. The dentist checks his teeth once he is seated, and the appointment for the next visit is arranged at the end, when she knows what he needs.",
-      "hint": "Ask what happens before an examination can begin and what happens after it ends.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "one size too small",
+          "toPhrase": "printed the return label",
+          "ruleTag": "Issue -> Prep",
+          "whyItWorks": "Finding the wrong size triggers starting the online return.",
+          "ifSwappedWarning": "Omar wouldn't print a return label before opening the box."
+        },
+        {
+          "fromPhrase": "return label",
+          "toPhrase": "dropped the taped box",
+          "ruleTag": "Drop-Off",
+          "whyItWorks": "He needs the printed label before handing the box to the post office.",
+          "ifSwappedWarning": "You can't mail a return box without printing its return label first."
+        },
+        {
+          "fromPhrase": "dropped the taped box",
+          "toPhrase": "refund had been sent",
+          "ruleTag": "Confirmation",
+          "whyItWorks": "'Two days later' marks the refund arriving after he mailed the parcel.",
+          "ifSwappedWarning": "The store won't confirm a refund before he even drops off the box."
+        }
+      ],
+      "takeaway": "Online returns always move: discover issue -> print label -> ship -> receive refund."
     },
     {
       "id": "ELT_STORYBUILDER_L5_LEARN_Q3",
       "level": 5,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Problem, Request, Answer, Success",
-      "narrativeStage": "Problem, Request, Answer, Success",
-      "cohesionPrinciple": "Problem → Response → Resolution",
-      "storyParagraph": "Lucía was lost in a quiet neighborhood. She stopped a passing cyclist and asked for directions to the train station. The cyclist pointed toward a tall clock tower and explained the turns. Lucía followed the route and arrived at the station with time to spare.",
-      "chronologicalEvents": [
-        "Lucía was lost in a quiet neighborhood.",
-        "She stopped a passing cyclist and asked for directions to the train station.",
-        "The cyclist pointed toward a tall clock tower and explained the turns.",
-        "Lucía followed the route and arrived at the station with time to spare."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Rainstorm",
+      "realWorldUse": "Acting early on a weather warning",
+      "lines": [
+        "Dark clouds rolled in and a weather alert warned of heavy rain.",
+        "Chloe quickly rolled up her car windows and brought the cushions indoors.",
+        "Moments later, loud thunder shook the street as rain poured down.",
+        "Safe inside, she watched puddles form without worrying about damage."
       ],
-      "optimalNarrativeSequence": "Lucía was lost in a quiet neighborhood. She stopped a passing cyclist and asked for directions to the train station. The cyclist pointed toward a tall clock tower and explained the turns. Lucía followed the route and arrived at the station with time to spare.",
-      "sequenceLogic": "Problem → Response → Resolution",
-      "plotStructure": "Problem, Request, Answer, Success",
-      "explanation": "Lucía's problem comes first, and it is what motivates her to ask. The answer supplies the information she lacks. Only with that information can she walk the route and reach the station.",
-      "hint": "Directions can only be followed after they have been given.",
-      "authorInsight": "Masterful discourse relies on Problem → Response → Resolution — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "weather alert",
+          "toPhrase": "rolled up her car windows",
+          "ruleTag": "Warning -> Action",
+          "whyItWorks": "The alert gives her time to protect her car and patio cushions.",
+          "ifSwappedWarning": "She acts right after seeing the clouds and alert."
+        },
+        {
+          "fromPhrase": "brought the cushions indoors",
+          "toPhrase": "rain poured down",
+          "ruleTag": "Timing Contrast",
+          "whyItWorks": "'Moments later' shows she finished just before the storm hit.",
+          "ifSwappedWarning": "Bringing dry cushions in works best before heavy rain pours down."
+        },
+        {
+          "fromPhrase": "rain poured down",
+          "toPhrase": "watched puddles form",
+          "ruleTag": "Calm Outcome",
+          "whyItWorks": "Because she prepared early, she watches the puddles stress-free.",
+          "ifSwappedWarning": "Puddles form after the rain begins pouring down."
+        }
+      ],
+      "takeaway": "Look for 'Moments later' and 'Safe inside' to separate preparation from the storm."
     },
     {
       "id": "ELT_STORYBUILDER_L6_LEARN_Q1",
       "level": 6,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Gathering, Setup, Warm-up, Main Activity",
-      "narrativeStage": "Gathering, Setup, Warm-up, Main Activity",
-      "cohesionPrinciple": "Preparation → Execution",
-      "storyParagraph": "The community soccer team gathered on the field at six. The coach handed out orange vests. Players passed the ball in pairs across the grass. The coach blew a whistle and split everyone into two teams for a match.",
-      "chronologicalEvents": [
-        "The community soccer team gathered on the field at six.",
-        "The coach handed out orange vests.",
-        "Players passed the ball in pairs across the grass.",
-        "The coach blew a whistle and split everyone into two teams for a match."
+      "cefr": "A2",
+      "storyTitle": "Joining a Neighborhood Gym",
+      "realWorldUse": "Narrating how you started a new habit",
+      "lines": [
+        "Ben wanted to stay active after sitting at a desk all week.",
+        "He toured a local gym near his train station on Saturday morning.",
+        "After signing up for a monthly pass, a trainer showed him the machines.",
+        "By Monday evening, he felt proud finishing his very first workout."
       ],
-      "optimalNarrativeSequence": "The community soccer team gathered on the field at six. The coach handed out orange vests. Players passed the ball in pairs across the grass. The coach blew a whistle and split everyone into two teams for a match.",
-      "sequenceLogic": "Preparation → Execution",
-      "plotStructure": "Gathering, Setup, Warm-up, Main Activity",
-      "explanation": "The players must be on the field before the coach can give instructions. Vests come first, passing warms them up, and the match is the main activity that the earlier steps prepare for.",
-      "hint": "A team match needs teams, and teams need people who are already on the field.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "wanted to stay active",
+          "toPhrase": "toured a local gym",
+          "ruleTag": "Goal -> Explore",
+          "whyItWorks": "Wanting exercise motivates him to visit a gym nearby.",
+          "ifSwappedWarning": "He visits the gym because he decided he wanted to stay active."
+        },
+        {
+          "fromPhrase": "toured a local gym",
+          "toPhrase": "signing up",
+          "ruleTag": "Visit -> Join",
+          "whyItWorks": "Checking out the place comes before buying a membership.",
+          "ifSwappedWarning": "A trainer usually gives an orientation after you tour and sign up."
+        },
+        {
+          "fromPhrase": "showed him the machines",
+          "toPhrase": "first workout",
+          "ruleTag": "Learn -> Apply",
+          "whyItWorks": "Knowing how the equipment works lets him complete Monday's workout.",
+          "ifSwappedWarning": "Finishing his first workout comes after learning the machines."
+        }
+      ],
+      "takeaway": "Notice day markers ('Saturday morning' -> 'Monday evening') anchoring the timeline."
     },
     {
       "id": "ELT_STORYBUILDER_L6_LEARN_Q2",
       "level": 6,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Setup, Trigger, Action, Catch",
-      "narrativeStage": "Setup, Trigger, Action, Catch",
-      "cohesionPrinciple": "Cause → Reaction → Consequence",
-      "storyParagraph": "Kwame pushed a wooden rod into the lake bottom and tied a line to it. A fish tugged at the bait on the hook. Kwame pulled the rod up and wound the line quickly. A silver fish flopped on the wooden dock.",
-      "chronologicalEvents": [
-        "Kwame pushed a wooden rod into the lake bottom and tied a line to it.",
-        "A fish tugged at the bait on the hook.",
-        "Kwame pulled the rod up and wound the line quickly.",
-        "A silver fish flopped on the wooden dock."
+      "cefr": "A2",
+      "storyTitle": "Backing Up Laptop Files",
+      "realWorldUse": "Explaining smart prevention habits",
+      "lines": [
+        "Maya noticed her old laptop fan making a loud grinding noise.",
+        "Worried it might crash, she plugged in an external drive right away.",
+        "She copied her family photos and work folders safely onto the drive.",
+        "Sure enough, when the laptop froze the next day, nothing important was lost."
       ],
-      "optimalNarrativeSequence": "Kwame pushed a wooden rod into the lake bottom and tied a line to it. A fish tugged at the bait on the hook. Kwame pulled the rod up and wound the line quickly. A silver fish flopped on the wooden dock.",
-      "sequenceLogic": "Cause → Reaction → Consequence",
-      "plotStructure": "Setup, Trigger, Action, Catch",
-      "explanation": "The line has to be set up before a fish can bite. The tug is what prompts Kwame to pull and reel. The fish appears on the dock as the result of his action.",
-      "hint": "Something has to grab the bait before Kwame can reel anything in.",
-      "authorInsight": "Masterful discourse relies on Cause → Reaction → Consequence — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "grinding noise",
+          "toPhrase": "Worried it might crash",
+          "ruleTag": "Warning Sign",
+          "whyItWorks": "The loud fan noise makes her worry about a crash and grab a drive.",
+          "ifSwappedWarning": "She worries about a crash only after hearing the noisy fan."
+        },
+        {
+          "fromPhrase": "external drive",
+          "toPhrase": "onto the drive",
+          "ruleTag": "Setup -> Copy",
+          "whyItWorks": "Plugging in the drive lets her copy her files onto it.",
+          "ifSwappedWarning": "You can't copy files onto a drive before plugging it in."
+        },
+        {
+          "fromPhrase": "copied her family photos",
+          "toPhrase": "nothing important was lost",
+          "ruleTag": "Payoff",
+          "whyItWorks": "'Sure enough' shows her backup saved her files when the crash happened.",
+          "ifSwappedWarning": "Nothing was lost ONLY because she backed up her files before the crash."
+        }
+      ],
+      "takeaway": "Phrases like 'Sure enough' confirm that an earlier warning came true."
     },
     {
       "id": "ELT_STORYBUILDER_L6_LEARN_Q3",
       "level": 6,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Selection, Submission, Confirmation, Delivery",
-      "narrativeStage": "Selection, Submission, Confirmation, Delivery",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Sofia chose her best photo from the trip. Sofia uploaded it to the shop's printing website. The website showed a preview and asked her to confirm the size. A week later, a glossy print arrived in her mailbox.",
-      "chronologicalEvents": [
-        "Sofia chose her best photo from the trip.",
-        "Sofia uploaded it to the shop's printing website.",
-        "The website showed a preview and asked her to confirm the size.",
-        "A week later, a glossy print arrived in her mailbox."
+      "cefr": "A2",
+      "storyTitle": "Finding a Lost Wallet",
+      "realWorldUse": "Retelling a tense everyday moment",
+      "lines": [
+        "At the train ticket gate, Tariq reached for his wallet and found an empty pocket.",
+        "Retracing his steps, he hurried back to the coffee shop table.",
+        "A waiter smiled and handed him the leather wallet from behind the counter.",
+        "Relieved, Tariq dashed back to the platform and caught the next train."
       ],
-      "optimalNarrativeSequence": "Sofia chose her best photo from the trip. Sofia uploaded it to the shop's printing website. The website showed a preview and asked her to confirm the size. A week later, a glossy print arrived in her mailbox.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Selection, Submission, Confirmation, Delivery",
-      "explanation": "Sofia has to select a photo before she can upload it. The preview and confirmation come once the file is in the system, and the print can only arrive after everything has been confirmed.",
-      "hint": "The shop cannot print a photo it has not received.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "empty pocket",
+          "toPhrase": "Retracing his steps",
+          "ruleTag": "Loss -> Search",
+          "whyItWorks": "Finding an empty pocket sends him back to where he sat earlier.",
+          "ifSwappedWarning": "He wouldn't retrace his steps before discovering the wallet was missing."
+        },
+        {
+          "fromPhrase": "coffee shop table",
+          "toPhrase": "handed him the leather wallet",
+          "ruleTag": "Recovery",
+          "whyItWorks": "Going back to the cafe leads directly to getting the wallet back.",
+          "ifSwappedWarning": "The waiter hands it over once Tariq returns to the coffee shop."
+        },
+        {
+          "fromPhrase": "handed him the leather wallet",
+          "toPhrase": "caught the next train",
+          "ruleTag": "Relief",
+          "whyItWorks": "'Relieved' shows he returns to the station only after recovering it.",
+          "ifSwappedWarning": "He wouldn't catch the train before getting his missing wallet back."
+        }
+      ],
+      "takeaway": "Emotion words like 'Relieved' appear right after a problem gets solved."
     },
     {
       "id": "ELT_STORYBUILDER_L7_LEARN_Q1",
       "level": 7,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Arrival, Verification, Completion, Access",
-      "narrativeStage": "Arrival, Verification, Completion, Access",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Ayesha stood at the hotel reception with her suitcase. The clerk typed in her name and found the booking. Ayesha signed the form and took a key card. The elevator opened onto her floor, and she found her room.",
-      "chronologicalEvents": [
-        "Ayesha stood at the hotel reception with her suitcase.",
-        "The clerk typed in her name and found the booking.",
-        "Ayesha signed the form and took a key card.",
-        "The elevator opened onto her floor, and she found her room."
+      "cefr": "A2",
+      "storyTitle": "Hosting a Team Lunch",
+      "realWorldUse": "Organizing a simple workplace task",
+      "lines": [
+        "Elena volunteered to order lunch for six coworkers before Friday's meeting.",
+        "She sent a quick message asking everyone for dietary allergies first.",
+        "Once all replies arrived, she placed a mixed sandwich order online.",
+        "At noon on Friday, everyone enjoyed warm food without any mix-ups."
       ],
-      "optimalNarrativeSequence": "Ayesha stood at the hotel reception with her suitcase. The clerk typed in her name and found the booking. Ayesha signed the form and took a key card. The elevator opened onto her floor, and she found her room.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Arrival, Verification, Completion, Access",
-      "explanation": "A guest checks in by arriving, giving a name, and completing paperwork. The key card is the reward for finishing check-in, and only with it can she go up to the room.",
-      "hint": "A key card is issued after the clerk confirms who the guest is.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "order lunch",
+          "toPhrase": "asking everyone for dietary allergies",
+          "ruleTag": "Check First",
+          "whyItWorks": "Checking allergies first prevents ordering food someone cannot eat.",
+          "ifSwappedWarning": "You check allergies before placing the actual food order."
+        },
+        {
+          "fromPhrase": "asking everyone for dietary allergies",
+          "toPhrase": "all replies arrived",
+          "ruleTag": "Gather -> Act",
+          "whyItWorks": "Waiting for replies gives her the exact details needed to order.",
+          "ifSwappedWarning": "Placing the order before replies arrive ignores everyone's allergies."
+        },
+        {
+          "fromPhrase": "sandwich order online",
+          "toPhrase": "At noon on Friday",
+          "ruleTag": "Execution",
+          "whyItWorks": "Ordering ahead ensures lunch arrives smoothly for Friday's meeting.",
+          "ifSwappedWarning": "They cannot eat Friday's lunch before the order is placed."
+        }
+      ],
+      "takeaway": "Look for sequence anchors like 'first' and 'Once all replies arrived'."
     },
     {
       "id": "ELT_STORYBUILDER_L7_LEARN_Q2",
       "level": 7,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Opening, Display, Customer Request, Sale",
-      "narrativeStage": "Opening, Display, Customer Request, Sale",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Oliver unlocked the shutters of his flower stall at dawn. Oliver arranged the buckets of tulips in neat rows. A woman stopped and asked for a bunch of yellow ones. Oliver wrapped the flowers in brown paper and handed them over.",
-      "chronologicalEvents": [
-        "Oliver unlocked the shutters of his flower stall at dawn.",
-        "Oliver arranged the buckets of tulips in neat rows.",
-        "A woman stopped and asked for a bunch of yellow ones.",
-        "Oliver wrapped the flowers in brown paper and handed them over."
+      "cefr": "A2",
+      "storyTitle": "Fixing a Spelling Error",
+      "realWorldUse": "Explaining careful work habits",
+      "lines": [
+        "Mateo finished typing a cover letter for a summer internship.",
+        "Before hitting send, he read every paragraph slowly out loud.",
+        "Halfway down the page, he spotted the company name spelled wrong.",
+        "He fixed the typo immediately and attached the clean file with confidence."
       ],
-      "optimalNarrativeSequence": "Oliver unlocked the shutters of his flower stall at dawn. Oliver arranged the buckets of tulips in neat rows. A woman stopped and asked for a bunch of yellow ones. Oliver wrapped the flowers in brown paper and handed them over.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Opening, Display, Customer Request, Sale",
-      "explanation": "The stall has to open and the goods must be displayed before a customer can choose anything. Wrapping happens after a sale has been requested, so it comes last.",
-      "hint": "Think about what a shopkeeper must set up before customers can buy.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "finished typing",
+          "toPhrase": "read every paragraph",
+          "ruleTag": "Draft -> Review",
+          "whyItWorks": "Proofreading happens right after finishing the draft.",
+          "ifSwappedWarning": "You cannot proofread a cover letter before typing it."
+        },
+        {
+          "fromPhrase": "read every paragraph",
+          "toPhrase": "spotted the company name",
+          "ruleTag": "Catch Error",
+          "whyItWorks": "Reading aloud is what helped him notice the mistake.",
+          "ifSwappedWarning": "He wouldn't spot the error on the page without reading it first."
+        },
+        {
+          "fromPhrase": "spelled wrong",
+          "toPhrase": "fixed the typo",
+          "ruleTag": "Fix -> Send",
+          "whyItWorks": "Fixing the typo comes before attaching the final file.",
+          "ifSwappedWarning": "Don't attach the final file before fixing the mistake!"
+        }
+      ],
+      "takeaway": "Words like 'Before hitting send' mark a review step between drafting and submitting."
     },
     {
       "id": "ELT_STORYBUILDER_L7_LEARN_Q3",
       "level": 7,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Setup, Filling, Sealing, Labeling",
-      "narrativeStage": "Setup, Filling, Sealing, Labeling",
-      "cohesionPrinciple": "Preparation → Execution → Completion",
-      "storyParagraph": "Lena taped the bottom of a cardboard box. She wrapped each glass in newspaper and placed it inside. The box was full, so she sealed the top with more tape. Lena wrote \"Kitchen\" on the side in black marker.",
-      "chronologicalEvents": [
-        "Lena taped the bottom of a cardboard box.",
-        "She wrapped each glass in newspaper and placed it inside.",
-        "The box was full, so she sealed the top with more tape.",
-        "Lena wrote \"Kitchen\" on the side in black marker."
+      "cefr": "A2",
+      "storyTitle": "Swapping a Train Seat",
+      "realWorldUse": "Describing polite problem solving in public",
+      "lines": [
+        "A mother boarded the crowded train holding a toddler and two bags.",
+        "Sensing she needed space, Kenji stood up from his aisle seat.",
+        "He offered her the spot so she could sit comfortably with her child.",
+        "Grateful for his kindness, she smiled and thanked him warmly."
       ],
-      "optimalNarrativeSequence": "Lena taped the bottom of a cardboard box. She wrapped each glass in newspaper and placed it inside. The box was full, so she sealed the top with more tape. Lena wrote \"Kitchen\" on the side in black marker.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Setup, Filling, Sealing, Labeling",
-      "explanation": "The bottom is taped first so items do not fall out. The glasses are wrapped before they are packed, and the box is sealed only when it is full. Labeling comes last because the box is now closed and ready to be moved.",
-      "hint": "The box has to be filled before it makes sense to seal it.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution → Completion — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "holding a toddler",
+          "toPhrase": "Sensing she needed space",
+          "ruleTag": "Notice Need",
+          "whyItWorks": "Seeing her carry a child and bags prompts Kenji to act.",
+          "ifSwappedWarning": "Kenji reacts after seeing the mother board with full hands."
+        },
+        {
+          "fromPhrase": "stood up",
+          "toPhrase": "offered her the spot",
+          "ruleTag": "Action -> Offer",
+          "whyItWorks": "Standing up frees the seat so he can offer it to her.",
+          "ifSwappedWarning": "He stands up before offering the seat."
+        },
+        {
+          "fromPhrase": "offered her the spot",
+          "toPhrase": "Grateful for his kindness",
+          "ruleTag": "Response",
+          "whyItWorks": "Her thank-you responds directly to his polite offer.",
+          "ifSwappedWarning": "She wouldn't thank him for the seat before he stood up and offered it."
+        }
+      ],
+      "takeaway": "Social stories connect action and reaction ('Sensing...' -> 'Offered...' -> 'Grateful...')."
     },
     {
       "id": "ELT_STORYBUILDER_L8_LEARN_Q1",
       "level": 8,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Selection, Purchase, Confirmation, Delivery",
-      "narrativeStage": "Selection, Purchase, Confirmation, Delivery",
-      "cohesionPrinciple": "Prerequisite Dependency",
-      "storyParagraph": "Idris chose a new laptop on an electronics website. Idris typed his address and payment details at the checkout page. An email confirmed that the order was on its way. A courier rang his doorbell with a large box.",
-      "chronologicalEvents": [
-        "Idris chose a new laptop on an electronics website.",
-        "Idris typed his address and payment details at the checkout page.",
-        "An email confirmed that the order was on its way.",
-        "A courier rang his doorbell with a large box."
+      "cefr": "A2",
+      "storyTitle": "Moving a Heavy Sofa",
+      "realWorldUse": "Coordinating teamwork step by step",
+      "lines": [
+        "The narrow hallway made carrying the new sofa tricky for one person.",
+        "Sara asked her brother to lift the front end while she held the back.",
+        "Counting to three together, they angled it carefully through the doorway.",
+        "Once inside the living room, they set it down and high-fived."
       ],
-      "optimalNarrativeSequence": "Idris chose a new laptop on an electronics website. Idris typed his address and payment details at the checkout page. An email confirmed that the order was on its way. A courier rang his doorbell with a large box.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Selection, Purchase, Confirmation, Delivery",
-      "explanation": "A buyer picks an item first, provides details to purchase it, and receives confirmation. The courier is the physical result. The story follows one transaction from decision to doorstep.",
-      "hint": "A delivery can only happen once an order has been placed and confirmed.",
-      "authorInsight": "Masterful discourse relies on Prerequisite Dependency — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "tricky for one person",
+          "toPhrase": "asked her brother",
+          "ruleTag": "Need -> Help",
+          "whyItWorks": "Realizing one person can't carry it explains why she calls her brother.",
+          "ifSwappedWarning": "She asks her brother for help because the hallway is too tricky alone."
+        },
+        {
+          "fromPhrase": "lift the front end",
+          "toPhrase": "Counting to three together",
+          "ruleTag": "Sync -> Move",
+          "whyItWorks": "After both hold an end, they count and move through the door.",
+          "ifSwappedWarning": "They must grab both ends before counting to three and carrying it."
+        },
+        {
+          "fromPhrase": "through the doorway",
+          "toPhrase": "Once inside the living room",
+          "ruleTag": "Location Shift",
+          "whyItWorks": "Passing through the doorway brings them into the living room.",
+          "ifSwappedWarning": "They can't set the sofa down inside the room before getting it through the door."
+        }
+      ],
+      "takeaway": "Track spatial movement ('hallway' -> 'through the doorway' -> 'inside the living room')."
     },
     {
       "id": "ELT_STORYBUILDER_L8_LEARN_Q2",
       "level": 8,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Arrival, Assembly, Stabilizing, Settling In",
-      "narrativeStage": "Arrival, Assembly, Stabilizing, Settling In",
-      "cohesionPrinciple": "Preparation → Execution → Completion",
-      "storyParagraph": "Marta and her brother carried a tent to a grassy clearing. Marta and her brother pushed the poles through the fabric sleeves. The tent stood upright once they hammered stakes into the ground. They unrolled two sleeping bags on the floor inside.",
-      "chronologicalEvents": [
-        "Marta and her brother carried a tent to a grassy clearing.",
-        "Marta and her brother pushed the poles through the fabric sleeves.",
-        "The tent stood upright once they hammered stakes into the ground.",
-        "They unrolled two sleeping bags on the floor inside."
+      "cefr": "A2",
+      "storyTitle": "Checking an Incorrect Bill",
+      "realWorldUse": "Handling a billing mistake calmly",
+      "lines": [
+        "At the restaurant table, Rosa noticed two extra desserts on the paper bill.",
+        "She politely waved the server over and pointed to the wrong lines.",
+        "Checking the kitchen ticket, the server apologized for the typing mistake.",
+        "Moments later, he brought back an updated receipt and Rosa paid happily."
       ],
-      "optimalNarrativeSequence": "Marta and her brother carried a tent to a grassy clearing. Marta and her brother pushed the poles through the fabric sleeves. The tent stood upright once they hammered stakes into the ground. They unrolled two sleeping bags on the floor inside.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Arrival, Assembly, Stabilizing, Settling In",
-      "explanation": "Building the tent starts at the site, then the poles give it shape, and stakes hold it up. Sleeping bags need a finished tent to go in. The order follows the construction.",
-      "hint": "Furniture goes inside a tent only after the tent stands.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution → Completion — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "extra desserts",
+          "toPhrase": "pointed to the wrong lines",
+          "ruleTag": "Spot -> Show",
+          "whyItWorks": "Finding extra items prompts Rosa to show the server.",
+          "ifSwappedWarning": "She points to the wrong lines right after noticing the error."
+        },
+        {
+          "fromPhrase": "wrong lines",
+          "toPhrase": "apologized for the typing mistake",
+          "ruleTag": "Verify",
+          "whyItWorks": "After Rosa points it out, the server checks the kitchen ticket.",
+          "ifSwappedWarning": "The server wouldn't check the kitchen ticket before Rosa spoke up."
+        },
+        {
+          "fromPhrase": "apologized",
+          "toPhrase": "updated receipt",
+          "ruleTag": "Fix -> Pay",
+          "whyItWorks": "Admitting the mistake leads to bringing the corrected bill to pay.",
+          "ifSwappedWarning": "Rosa wouldn't pay an updated receipt before the server corrected it."
+        }
+      ],
+      "takeaway": "Notice how polite conflict stories progress: spot -> show -> verify -> fix."
     },
     {
       "id": "ELT_STORYBUILDER_L8_LEARN_Q3",
       "level": 8,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Start, Understanding, Response, Review",
-      "narrativeStage": "Start, Understanding, Response, Review",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Zainab sat down at her desk with a pencil. Zainab read the first exam question twice. Zainab wrote a short answer in the space below it. Zainab checked the answer again before turning the page.",
-      "chronologicalEvents": [
-        "Zainab sat down at her desk with a pencil.",
-        "Zainab read the first exam question twice.",
-        "Zainab wrote a short answer in the space below it.",
-        "Zainab checked the answer again before turning the page."
+      "cefr": "A2",
+      "storyTitle": "Studying With Timer Blocks",
+      "realWorldUse": "Explaining a practical study technique",
+      "lines": [
+        "Daniel struggled to focus on his history notes for more than ten minutes.",
+        "A classmate suggested setting a twenty-five-minute timer without checking his phone.",
+        "During the quiet block, Daniel finished two full chapters cleanly.",
+        "When the alarm rang, he took a five-minute stretch break feeling refreshed."
       ],
-      "optimalNarrativeSequence": "Zainab sat down at her desk with a pencil. Zainab read the first exam question twice. Zainab wrote a short answer in the space below it. Zainab checked the answer again before turning the page.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Understanding, Response, Review",
-      "explanation": "The exam begins when Zainab is ready to work. Reading the question comes before answering, and reviewing the answer makes sense only after it has been written.",
-      "hint": "An answer needs a question, and a check needs an answer.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "struggled to focus",
+          "toPhrase": "suggested setting",
+          "ruleTag": "Problem -> Tip",
+          "whyItWorks": "His trouble focusing prompts his classmate's timer advice.",
+          "ifSwappedWarning": "The classmate suggests the timer because Daniel struggled to focus."
+        },
+        {
+          "fromPhrase": "twenty-five-minute timer",
+          "toPhrase": "During the quiet block",
+          "ruleTag": "Start -> Focus",
+          "whyItWorks": "'The quiet block' refers to the 25 minutes on the timer.",
+          "ifSwappedWarning": "He can't study 'during the quiet block' before setting the timer."
+        },
+        {
+          "fromPhrase": "quiet block",
+          "toPhrase": "When the alarm rang",
+          "ruleTag": "Timer End",
+          "whyItWorks": "The alarm rings at the end of the 25-minute block to start his break.",
+          "ifSwappedWarning": "The break alarm rings only after the 25-minute block finishes."
+        }
+      ],
+      "takeaway": "Notice how 'a twenty-five-minute timer' becomes 'the quiet block' and 'the alarm'."
     },
     {
       "id": "ELT_STORYBUILDER_L9_LEARN_Q1",
       "level": 9,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Planning, Selection, Payment, Departure",
-      "narrativeStage": "Planning, Selection, Payment, Departure",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Pavel wrote a shopping list on the back of an envelope. Pavel walked along the aisles and picked items off the shelves. A cashier scanned everything and announced the total. Pavel packed the groceries into cloth bags and left the store.",
-      "chronologicalEvents": [
-        "Pavel wrote a shopping list on the back of an envelope.",
-        "Pavel walked along the aisles and picked items off the shelves.",
-        "A cashier scanned everything and announced the total.",
-        "Pavel packed the groceries into cloth bags and left the store."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Video Call",
+      "realWorldUse": "Explaining workplace readiness",
+      "lines": [
+        "Ten minutes before her client call, Priya opened her laptop to test the camera.",
+        "She noticed a bright window glare washing out her face on screen.",
+        "Closing the blinds, she moved a small desk lamp behind the monitor.",
+        "When the client joined at two o’clock, the picture looked crisp and clear."
       ],
-      "optimalNarrativeSequence": "Pavel wrote a shopping list on the back of an envelope. Pavel walked along the aisles and picked items off the shelves. A cashier scanned everything and announced the total. Pavel packed the groceries into cloth bags and left the store.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Planning, Selection, Payment, Departure",
-      "explanation": "The list guides what Pavel selects. Items must be in his hands before they can be scanned, and packing happens once they are paid for. The order follows the customer's path through the store.",
-      "hint": "Payment can only be calculated after items have been chosen.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "test the camera",
+          "toPhrase": "washing out her face on screen",
+          "ruleTag": "Test -> Spot",
+          "whyItWorks": "Opening the camera early reveals the glare problem on screen.",
+          "ifSwappedWarning": "She wouldn't see glare on screen before opening her laptop camera."
+        },
+        {
+          "fromPhrase": "window glare",
+          "toPhrase": "Closing the blinds",
+          "ruleTag": "Fix Light",
+          "whyItWorks": "Closing the blinds and adding a lamp directly fixes window glare.",
+          "ifSwappedWarning": "Adjusting blinds and lighting happens after spotting the glare."
+        },
+        {
+          "fromPhrase": "small desk lamp",
+          "toPhrase": "looked crisp and clear",
+          "ruleTag": "Ready on Time",
+          "whyItWorks": "Her lighting fix pays off when the client joins at two.",
+          "ifSwappedWarning": "The picture won't look crisp when the client joins unless she fixes the light first."
+        }
+      ],
+      "takeaway": "Track clock cues ('Ten minutes before...' -> 'at two o’clock') to frame prep vs. event."
     },
     {
       "id": "ELT_STORYBUILDER_L9_LEARN_Q2",
       "level": 9,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Preparation, Model, Attempt, Improvement",
-      "narrativeStage": "Preparation, Model, Attempt, Improvement",
-      "cohesionPrinciple": "Attempt → Correction → Success",
-      "storyParagraph": "Isabel warmed up her voice by humming scales. Her teacher played a short melody on the piano. Isabel sang the melody back, missing the last note. The teacher asked her to repeat it, and she sang the ending correctly.",
-      "chronologicalEvents": [
-        "Isabel warmed up her voice by humming scales.",
-        "Her teacher played a short melody on the piano.",
-        "Isabel sang the melody back, missing the last note.",
-        "The teacher asked her to repeat it, and she sang the ending correctly."
+      "cefr": "A2",
+      "storyTitle": "Taking the Wrong Exit",
+      "realWorldUse": "Explaining a navigation mistake smoothly",
+      "lines": [
+        "Listening to music, Marcus missed his highway exit by half a mile.",
+        "Instead of panicking, he stayed calm and followed the GPS reroute.",
+        "The map guided him off at the next ramp and looped back onto the main road.",
+        "Even with the short detour, he still parked outside the theater on time."
       ],
-      "optimalNarrativeSequence": "Isabel warmed up her voice by humming scales. Her teacher played a short melody on the piano. Isabel sang the melody back, missing the last note. The teacher asked her to repeat it, and she sang the ending correctly.",
-      "sequenceLogic": "Attempt → Correction → Success",
-      "plotStructure": "Preparation, Model, Attempt, Improvement",
-      "explanation": "The warm-up prepares her voice. The melody must be played before she can copy it, and the mistake gives the teacher a reason to ask for another attempt. The correction only makes sense because of the earlier error.",
-      "hint": "A student cannot repeat a melody before hearing it.",
-      "authorInsight": "Masterful discourse relies on Attempt → Correction → Success — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "missed his highway exit",
+          "toPhrase": "followed the GPS reroute",
+          "ruleTag": "Mistake -> Pivot",
+          "whyItWorks": "Missing the exit triggers letting the GPS calculate a new route.",
+          "ifSwappedWarning": "The GPS reroutes only after he misses the planned exit."
+        },
+        {
+          "fromPhrase": "GPS reroute",
+          "toPhrase": "The map guided him",
+          "ruleTag": "Synonym Link",
+          "whyItWorks": "'The map' continues explaining what the 'GPS reroute' told him to do.",
+          "ifSwappedWarning": "The map guides him around the detour once the GPS reroutes."
+        },
+        {
+          "fromPhrase": "looped back",
+          "toPhrase": "parked outside the theater",
+          "ruleTag": "Arrival",
+          "whyItWorks": "'Even with the short detour' wraps up the trip safely at the theater.",
+          "ifSwappedWarning": "He can't park outside the theater before looping back onto the main road."
+        }
+      ],
+      "takeaway": "Look for calm contrast transitions ('Instead of panicking...', 'Even with...')."
     },
     {
       "id": "ELT_STORYBUILDER_L9_LEARN_Q3",
       "level": 9,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Foundation, Design, Creation, Display",
-      "narrativeStage": "Foundation, Design, Creation, Display",
-      "cohesionPrinciple": "Preparation → Execution → Completion",
-      "storyParagraph": "Björn stretched a blank canvas over a wooden frame. He sketched a mountain outline in pencil. He filled the outline with blue and gray paint. Once the paint had dried, he hung the painting above the sofa.",
-      "chronologicalEvents": [
-        "Björn stretched a blank canvas over a wooden frame.",
-        "He sketched a mountain outline in pencil.",
-        "He filled the outline with blue and gray paint.",
-        "Once the paint had dried, he hung the painting above the sofa."
+      "cefr": "A2",
+      "storyTitle": "Splitting a Group Cab",
+      "realWorldUse": "Coordinating shared plans clearly",
+      "lines": [
+        "Four friends left the concert together as light drizzle began to fall.",
+        "Rather than ordering two taxis, they booked one large van to split the fare.",
+        "Each rider dropped their home pin in order along the east side of town.",
+        "Everyone reached home dry for less than half the normal cost."
       ],
-      "optimalNarrativeSequence": "Björn stretched a blank canvas over a wooden frame. He sketched a mountain outline in pencil. He filled the outline with blue and gray paint. Once the paint had dried, he hung the painting above the sofa.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Foundation, Design, Creation, Display",
-      "explanation": "The frame and canvas provide the surface, the sketch guides the paint, and the drying finishes the work. Hanging the picture is the last step because it needs a complete painting.",
-      "hint": "A painting cannot be hung until the paint has dried.",
-      "authorInsight": "Masterful discourse relies on Preparation → Execution → Completion — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "light drizzle",
+          "toPhrase": "booked one large van",
+          "ruleTag": "Need -> Plan",
+          "whyItWorks": "Leaving together in the rain makes sharing one van smart.",
+          "ifSwappedWarning": "They decide to share a van right after stepping out into the drizzle."
+        },
+        {
+          "fromPhrase": "one large van",
+          "toPhrase": "dropped their home pin",
+          "ruleTag": "Set Stops",
+          "whyItWorks": "Once they book the shared ride, each person enters their stop.",
+          "ifSwappedWarning": "Entering drop-off pins happens after deciding on the shared van."
+        },
+        {
+          "fromPhrase": "along the east side",
+          "toPhrase": "reached home dry",
+          "ruleTag": "Result",
+          "whyItWorks": "Planning the stops neatly drops everyone off dry and saves money.",
+          "ifSwappedWarning": "They can't arrive home dry before booking the van and setting the stops."
+        }
+      ],
+      "takeaway": "Notice how 'Four friends' -> 'they' -> 'Each rider' -> 'Everyone' narrows and widens the group."
     },
     {
       "id": "ELT_STORYBUILDER_L10_LEARN_Q1",
       "level": 10,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Request, Input, Assessment, Treatment",
-      "narrativeStage": "Request, Input, Assessment, Treatment",
-      "cohesionPrinciple": "Information → Assessment → Decision",
-      "storyParagraph": "The clinic receptionist asked Beatriz to fill out a form. Beatriz described her cough on the form and handed it back. A nurse read the form and took her temperature. The doctor prescribed medicine that matched her symptoms.",
-      "chronologicalEvents": [
-        "The clinic receptionist asked Beatriz to fill out a form.",
-        "Beatriz described her cough on the form and handed it back.",
-        "A nurse read the form and took her temperature.",
-        "The doctor prescribed medicine that matched her symptoms."
+      "cefr": "A2",
+      "storyTitle": "Handing Over a Shift",
+      "realWorldUse": "Communicating clearly between coworkers",
+      "lines": [
+        "Before clocking out at five, Ava checked the cafe's fridge stock.",
+        "Seeing only two cartons of oat milk left, she wrote a clear note on the board.",
+        "When the night manager arrived, she pointed out the low item right away.",
+        "He thanked her and added oat milk to the morning delivery list immediately."
       ],
-      "optimalNarrativeSequence": "The clinic receptionist asked Beatriz to fill out a form. Beatriz described her cough on the form and handed it back. A nurse read the form and took her temperature. The doctor prescribed medicine that matched her symptoms.",
-      "sequenceLogic": "Information → Assessment → Decision",
-      "plotStructure": "Request, Input, Assessment, Treatment",
-      "explanation": "The form gives the clinic information. The nurse uses it, and the doctor relies on both. Medicine is prescribed last because it depends on everything learned before.",
-      "hint": "A doctor prescribes based on information gathered earlier in the visit.",
-      "authorInsight": "Masterful discourse relies on Information → Assessment → Decision — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "fridge stock",
+          "toPhrase": "two cartons of oat milk left",
+          "ruleTag": "Check -> Find",
+          "whyItWorks": "Checking the fridge reveals that oat milk is running low.",
+          "ifSwappedWarning": "She spots the low oat milk because she checked the fridge first."
+        },
+        {
+          "fromPhrase": "clear note on the board",
+          "toPhrase": "pointed out the low item",
+          "ruleTag": "Record -> Brief",
+          "whyItWorks": "Writing it down prepares her quick verbal handover to the manager.",
+          "ifSwappedWarning": "She writes the note before the night manager arrives."
+        },
+        {
+          "fromPhrase": "night manager arrived",
+          "toPhrase": "added oat milk",
+          "ruleTag": "Action Taken",
+          "whyItWorks": "Hearing the warning lets the manager update the delivery order right away.",
+          "ifSwappedWarning": "He wouldn't add oat milk to the order before Ava told him it was low."
+        }
+      ],
+      "takeaway": "Workplace handovers follow: inspect -> note -> brief colleague -> action."
     },
     {
       "id": "ELT_STORYBUILDER_L10_LEARN_Q2",
       "level": 10,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Discovery, Handover, Storage, Reunion",
-      "narrativeStage": "Discovery, Handover, Storage, Reunion",
-      "cohesionPrinciple": "Discovery → Action → Consequence",
-      "storyParagraph": "Damon found a lost glove on the train platform. Damon handed it to the station attendant. The attendant put it in a box labeled with the day's date. The next morning, a commuter came to the desk and claimed the glove.",
-      "chronologicalEvents": [
-        "Damon found a lost glove on the train platform.",
-        "Damon handed it to the station attendant.",
-        "The attendant put it in a box labeled with the day's date.",
-        "The next morning, a commuter came to the desk and claimed the glove."
+      "cefr": "A2",
+      "storyTitle": "Trying a New Recipe Twice",
+      "realWorldUse": "Explaining how feedback improves results",
+      "lines": [
+        "On Sunday, Noah baked lemon muffins that came out slightly too sour.",
+        "He jotted down a quick reminder in his notebook to use extra honey next time.",
+        "The following weekend, he adjusted the recipe exactly as his note suggested.",
+        "This batch turned out golden and sweet, and his roommates ate every crumb."
       ],
-      "optimalNarrativeSequence": "Damon found a lost glove on the train platform. Damon handed it to the station attendant. The attendant put it in a box labeled with the day's date. The next morning, a commuter came to the desk and claimed the glove.",
-      "sequenceLogic": "Discovery → Action → Consequence",
-      "plotStructure": "Discovery, Handover, Storage, Reunion",
-      "explanation": "Finding comes first, and handing over makes the glove the station's responsibility. Storing it makes it retrievable. The owner arrives after that.",
-      "hint": "The owner can only collect the glove after it has been stored somewhere they can ask about.",
-      "authorInsight": "Masterful discourse relies on Discovery → Action → Consequence — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "too sour",
+          "toPhrase": "extra honey next time",
+          "ruleTag": "Flaw -> Note",
+          "whyItWorks": "Tasting the sour batch prompts writing down the honey fix.",
+          "ifSwappedWarning": "He wouldn't know to add extra honey before tasting Sunday's batch."
+        },
+        {
+          "fromPhrase": "quick reminder",
+          "toPhrase": "as his note suggested",
+          "ruleTag": "Note -> Retry",
+          "whyItWorks": "'The following weekend' shows him applying his own notebook tip.",
+          "ifSwappedWarning": "He follows his note on the second try, after Sunday's mistake."
+        },
+        {
+          "fromPhrase": "adjusted the recipe",
+          "toPhrase": "golden and sweet",
+          "ruleTag": "Improvement",
+          "whyItWorks": "The extra honey directly transforms the flavor of 'this batch'.",
+          "ifSwappedWarning": "The sweet batch happens only after he adjusts the recipe."
+        }
+      ],
+      "takeaway": "Compare 'On Sunday' vs 'The following weekend' and 'too sour' vs 'golden and sweet'."
     },
     {
       "id": "ELT_STORYBUILDER_L10_LEARN_Q3",
       "level": 10,
       "phase": "learn",
-      "storyTitle": "Narrative Arc: Packing, Screening, Clearance, Waiting",
-      "narrativeStage": "Packing, Screening, Clearance, Waiting",
-      "cohesionPrinciple": "Chronological Progression",
-      "storyParagraph": "Hugo tucked a spare charger into his carry-on. At the airport, he placed the bag on the scanner belt. An officer glanced at the screen and waved him through. Hugo found his gate and sat by the window to wait.",
-      "chronologicalEvents": [
-        "Hugo tucked a spare charger into his carry-on.",
-        "At the airport, he placed the bag on the scanner belt.",
-        "An officer glanced at the screen and waved him through.",
-        "Hugo found his gate and sat by the window to wait."
+      "cefr": "A2",
+      "storyTitle": "Preparing for a Short Trip",
+      "realWorldUse": "Organizing a checklist before leaving",
+      "lines": [
+        "Two nights before her flight, Mei laid out clothes for three days of meetings.",
+        "She packed chargers and documents into her carry-on so nothing went missing.",
+        "The night before leaving, she checked in online and saved her boarding pass.",
+        "At dawn, she grabbed her single bag and walked straight through airport security."
       ],
-      "optimalNarrativeSequence": "Hugo tucked a spare charger into his carry-on. At the airport, he placed the bag on the scanner belt. An officer glanced at the screen and waved him through. Hugo found his gate and sat by the window to wait.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Packing, Screening, Clearance, Waiting",
-      "explanation": "Packing happens at home before the airport. Security screening happens before he can reach the gate, so the gate comes last.",
-      "hint": "Passing security depends on the bag having already been packed.",
-      "authorInsight": "Masterful discourse relies on Chronological Progression — each sentence establishes the indispensable foundation for the next."
+      "links": [
+        {
+          "fromPhrase": "Two nights before",
+          "toPhrase": "carry-on",
+          "ruleTag": "Pack Ahead",
+          "whyItWorks": "Laying out clothes first helps her pack everything neatly.",
+          "ifSwappedWarning": "She packs her bag after laying out what she needs for the trip."
+        },
+        {
+          "fromPhrase": "into her carry-on",
+          "toPhrase": "The night before leaving",
+          "ruleTag": "Countdown",
+          "whyItWorks": "'Two nights before' moves forward to 'The night before leaving'.",
+          "ifSwappedWarning": "Check-in happens the night before, after packing the bag."
+        },
+        {
+          "fromPhrase": "boarding pass",
+          "toPhrase": "airport security",
+          "ruleTag": "Departure",
+          "whyItWorks": "Having one packed bag and a saved pass makes morning security effortless.",
+          "ifSwappedWarning": "She can't walk through airport security at dawn before packing and checking in."
+        }
+      ],
+      "takeaway": "Countdowns ('Two nights before' -> 'The night before' -> 'At dawn') create crystal-clear pacing."
     }
   ]
 }

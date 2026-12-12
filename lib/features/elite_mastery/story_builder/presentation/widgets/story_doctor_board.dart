@@ -1,0 +1,320 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import '../controllers/story_builder_controller.dart';
+import 'story_doctor_healed_view.dart';
+
+/// Guided repair board for the Practice Phase ("Story Doctor").
+class StoryDoctorBoard extends StatelessWidget {
+  final PracticeStoryItem item;
+  final bool isGlitchPicked;
+  final bool isHealed;
+  final List<String> healedLines;
+  final String? coachingMessage;
+  final int shakeCount;
+  final ValueChanged<int> onLineTap;
+  final ValueChanged<int> onGapTap;
+  final VoidCallback onListenHealed;
+
+  const StoryDoctorBoard({
+    super.key,
+    required this.item,
+    required this.isGlitchPicked,
+    required this.isHealed,
+    required this.healedLines,
+    required this.coachingMessage,
+    required this.shakeCount,
+    required this.onLineTap,
+    required this.onGapTap,
+    required this.onListenHealed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (isHealed) {
+      return StoryDoctorHealedView(
+        item: item,
+        healedLines: healedLines,
+        onListen: onListenHealed,
+      );
+    }
+
+    if (isGlitchPicked) {
+      final remaining = StoryBuilderController.remainingLinesForDoctor(item);
+      final liftedSentence = item.brokenStory[item.glitchedIndex];
+      return ShakeableWrapper(
+        shakeCount: shakeCount,
+        offset: 5.0,
+        duration: const Duration(milliseconds: 240),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _PickedSentenceBanner(sentence: liftedSentence),
+            SizedBox(height: 12.h),
+            if (coachingMessage != null) ...[
+              StoryDoctorCoachingCard(message: coachingMessage!),
+              SizedBox(height: 12.h),
+            ],
+            for (var gap = 0; gap <= remaining.length; gap++) ...[
+              _InsertionGapTarget(gapIndex: gap, onTap: () => onGapTap(gap)),
+              if (gap < remaining.length) ...[
+                SizedBox(height: 8.h),
+                _StaticContextLine(sentence: remaining[gap]),
+                SizedBox(height: 8.h),
+              ],
+            ],
+          ],
+        ),
+      );
+    }
+
+    return ShakeableWrapper(
+      shakeCount: shakeCount,
+      offset: 5.0,
+      duration: const Duration(milliseconds: 240),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (coachingMessage != null) ...[
+            StoryDoctorCoachingCard(message: coachingMessage!),
+            SizedBox(height: 12.h),
+          ],
+          for (var i = 0; i < item.brokenStory.length; i++) ...[
+            _BrokenLineButton(
+              index: i,
+              sentence: item.brokenStory[i],
+              onTap: () => onLineTap(i),
+            ),
+            if (i < item.brokenStory.length - 1) SizedBox(height: 10.h),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BrokenLineButton extends StatelessWidget {
+  final int index;
+  final String sentence;
+  final VoidCallback onTap;
+
+  const _BrokenLineButton({
+    required this.index,
+    required this.sentence,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    return ScaleButton(
+      key: Key('practice_line_$index'),
+      debounceDuration: const Duration(milliseconds: 120),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          decoration: ElitePhaseHelper.cardDecoration(
+            context,
+            borderAccent: dark ? AppColors.slate600 : AppColors.slate300,
+            radius: 14,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 26.r,
+                height: 26.r,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.amber400.withValues(
+                    alpha: dark ? 0.2 : 0.16,
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  '${index + 1}',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w800,
+                    color: ElitePhaseHelper.accentInk(
+                      context,
+                      AppColors.amber400,
+                      AppColors.amber600,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: Text(
+                  sentence,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 14.sp,
+                    height: 1.45,
+                    fontWeight: FontWeight.w500,
+                    color: ElitePhaseHelper.primaryInk(context),
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Icon(
+                Icons.touch_app_rounded,
+                size: 18.r,
+                color: ElitePhaseHelper.mutedInk(context),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PickedSentenceBanner extends StatelessWidget {
+  final String sentence;
+
+  const _PickedSentenceBanner({required this.sentence});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    return Container(
+      key: const Key('practice_picked_line_banner'),
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: AppColors.indigo500.withValues(alpha: dark ? 0.2 : 0.1),
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: AppColors.indigo500, width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'STEP 2 • TAP WHERE THIS SENTENCE BELONGS:',
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.6,
+              color: ElitePhaseHelper.accentInk(
+                context,
+                AppColors.indigo400,
+                AppColors.indigo600,
+              ),
+            ),
+          ),
+          SizedBox(height: 6.h),
+          Text(
+            sentence,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 14.sp,
+              height: 1.4,
+              fontWeight: FontWeight.w700,
+              color: ElitePhaseHelper.primaryInk(context),
+            ),
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: 180.ms).scale(begin: const Offset(0.97, 0.97));
+  }
+}
+
+class _InsertionGapTarget extends StatelessWidget {
+  final int gapIndex;
+  final VoidCallback onTap;
+
+  const _InsertionGapTarget({required this.gapIndex, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    final amberInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.amber400,
+      AppColors.amber600,
+    );
+    return ScaleButton(
+      key: Key('practice_gap_$gapIndex'),
+      debounceDuration: const Duration(milliseconds: 120),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+          decoration: BoxDecoration(
+            color: AppColors.amber400.withValues(alpha: dark ? 0.14 : 0.12),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(
+              color: AppColors.amber500.withValues(alpha: 0.6),
+              width: 1.5,
+            ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.add_circle_outline_rounded,
+                size: 18.r,
+                color: amberInk,
+              ),
+              SizedBox(width: 6.w),
+              Flexible(
+                child: Text(
+                  'Place line here (Position ${gapIndex + 1})',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: amberInk,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StaticContextLine extends StatelessWidget {
+  final String sentence;
+
+  const _StaticContextLine({required this.sentence});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: dark ? AppColors.slate900 : Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: dark ? AppColors.slate700 : AppColors.slate200,
+        ),
+      ),
+      child: Text(
+        sentence,
+        style: TextStyle(
+          fontFamily: 'Outfit',
+          fontSize: 13.5.sp,
+          height: 1.4,
+          color: ElitePhaseHelper.secondaryInk(context),
+        ),
+      ),
+    );
+  }
+}

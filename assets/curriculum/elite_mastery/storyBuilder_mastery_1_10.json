@@ -3,132 +3,172 @@
   "phase": "mastery",
   "batchIndex": 1,
   "levels": "1-10",
+  "cefr": "A2",
   "quests": [
     {
       "id": "ELT_STORYBUILDER_L1_MASTERY_Q1",
+      "level": 1,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Ask which action has to happen before the water can boil.",
-      "explanation": "Water cannot boil until the kettle has been filled and heated, and it cannot be poured until it is hot. The tea is only drinkable once it has been made. Each step gives the next one something to work with.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Making Morning Tea",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The tea was warm enough to sip at the window.",
-        "Priya poured it over a tea bag in her favorite mug.",
-        "Priya filled the kettle at the sink.",
-        "The water inside began to boil."
+        "She poured it slowly over a tea bag in her mug.",
+        "Soon the tea was warm enough to sip by the window.",
+        "Minutes later, the water inside began to boil.",
+        "Priya filled the cold kettle at the kitchen sink."
       ],
       "correctOrder": [
-        2,
         3,
-        1,
-        0
+        2,
+        0,
+        1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Process, Result, Enjoyment",
-      "level": 1,
-      "phase": "mastery"
+      "plotStructure": "Setup, Heat, Pour, Enjoy",
+      "sequenceLogic": "Time Order",
+      "shadowingFocus": "filled the cold kettle • the water inside • poured it • the tea",
+      "usageContext": "Giving clear kitchen or daily routine instructions step by step.",
+      "textToSpeak": "Priya filled the cold kettle at the kitchen sink. Minutes later, the water inside began to boil. She poured it slowly over a tea bag in her mug. Soon the tea was warm enough to sip by the window.",
+      "speedMultiplier": 1.0,
+      "hint": "Find the step that puts cold water into the kettle before anything can heat up.",
+      "explanation": "Filling the kettle enables boiling, boiling enables pouring, and pouring makes the tea ready to sip."
     },
     {
       "id": "ELT_STORYBUILDER_L1_MASTERY_Q2",
+      "level": 1,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A bus can only pick up someone who is already waiting for it.",
-      "explanation": "Tomás has to be at the stop before the bus can collect him. Boarding and paying come after the bus arrives, and the journey only starts once he is seated. The trip ends at his destination.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Catching the Morning Bus",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "He tapped his card on the reader and took a seat by the window.",
-        "Tomás reached the bus stop with his backpack.",
-        "The bus carried him across town to his cousin's street.",
-        "A blue bus pulled up and opened its doors."
+        "A blue city bus pulled up and opened its doors.",
+        "Twenty minutes later, the bus dropped him near his office.",
+        "Tomas reached the bus stop with his heavy backpack.",
+        "He tapped his travel card and took a window seat."
       ],
       "correctOrder": [
-        1,
-        3,
+        2,
         0,
-        2
+        3,
+        1
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Arrival, Boarding, Journey, Destination",
-      "level": 1,
-      "phase": "mastery"
+      "plotStructure": "Wait, Arrive, Board, Exit",
+      "sequenceLogic": "Time Order",
+      "shadowingFocus": "reached the bus stop • opened its doors • tapped his travel card • dropped him",
+      "usageContext": "Describing a commute or travel trip clearly in casual conversation.",
+      "textToSpeak": "Tomas reached the bus stop with his heavy backpack. A blue city bus pulled up and opened its doors. He tapped his travel card and took a window seat. Twenty minutes later, the bus dropped him near his office.",
+      "speedMultiplier": 1.0,
+      "hint": "Start with Tomas waiting at the stop before any bus arrives.",
+      "explanation": "Waiting precedes arrival, arrival enables boarding, and riding leads to getting off."
     },
     {
       "id": "ELT_STORYBUILDER_L1_MASTERY_Q3",
+      "level": 1,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Growth can only appear after something has been planted and looked after.",
-      "explanation": "Nothing sprouts until a seed is in the soil, and the seed needs water to wake up. Once the shoot appears, it keeps growing until the pot is too small. The story follows the natural life of a plant.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Growing a Bean Plant",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "A thin green shoot pushed up through the surface.",
-        "The plant grew tall enough that she moved it into a bigger pot.",
-        "Amara gave the soil a little water each morning.",
-        "Amara pressed a bean seed into a small pot of soil."
+        "Soon a thin green shoot pushed through the surface.",
+        "Amara pressed one bean seed into a pot of soil.",
+        "When it grew tall, she moved the plant to a bigger pot.",
+        "She watered the dark soil gently every morning."
       ],
       "correctOrder": [
+        1,
         3,
-        2,
         0,
-        1
+        2
       ],
-      "instruction": "Put the sentences in order from start to finish.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Planting, Care, Growth, Change",
-      "level": 1,
-      "phase": "mastery"
+      "plotStructure": "Plant, Care, Sprout, Repot",
+      "sequenceLogic": "Cause & Growth",
+      "shadowingFocus": "one bean seed • watered • green shoot • grew tall",
+      "usageContext": "Explaining a slow process or project progress over days or weeks.",
+      "textToSpeak": "Amara pressed one bean seed into a pot of soil. She watered the dark soil gently every morning. Soon a thin green shoot pushed through the surface. When it grew tall, she moved the plant to a bigger pot.",
+      "speedMultiplier": 1.0,
+      "hint": "First put the seed into the soil, then trace how daily watering helps it sprout.",
+      "explanation": "Planting comes first, daily watering triggers sprouting, and growth leads to repotting."
     },
     {
       "id": "ELT_STORYBUILDER_L2_MASTERY_Q1",
+      "level": 2,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A letter cannot be sealed until there is something to put inside it.",
-      "explanation": "The writing creates the thing that can be folded and posted. Mailing comes before delivery, and the grandmother can only read the letter after it has traveled. The order follows how a letter moves from writer to reader.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Mailing a Birthday Card",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "A stamp went in the corner before she dropped the envelope into the mailbox.",
-        "Elena wrote a short letter to her grandmother.",
-        "Elena folded the pages and slid them into an envelope.",
-        "Three days later, her grandmother read the letter at the kitchen table."
+        "After sticking a stamp in the corner, she dropped it in the postbox.",
+        "She slid the card into a clean white envelope.",
+        "Three days later, her grandmother smiled while reading it at breakfast.",
+        "Elena wrote a warm message inside a birthday card."
       ],
       "correctOrder": [
+        3,
         1,
-        2,
         0,
-        3
+        2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Creation, Preparation, Sending, Receiving",
-      "level": 2,
-      "phase": "mastery"
+      "plotStructure": "Write, Seal, Post, Receive",
+      "sequenceLogic": "Prerequisite Order",
+      "shadowingFocus": "birthday card • slid the card • dropped it • reading it",
+      "usageContext": "Describing preparations and delivery timelines clearly.",
+      "textToSpeak": "Elena wrote a warm message inside a birthday card. She slid the card into a clean white envelope. After sticking a stamp in the corner, she dropped it in the postbox. Three days later, her grandmother smiled while reading it at breakfast.",
+      "speedMultiplier": 1.0,
+      "hint": "Start by writing the card before sealing or stamping anything.",
+      "explanation": "Writing comes before sealing, sealing before mailing, and mailing before delivery."
     },
     {
       "id": "ELT_STORYBUILDER_L2_MASTERY_Q2",
+      "level": 2,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Think about what the barber must do before cutting begins and what happens once the cut is done.",
-      "explanation": "The customer has to be seated before any preparation starts, and the cape goes on before the scissors do. Payment marks the end of the service. Each event is a step the next one relies on.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Getting a Haircut",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Mr. Okafor sat down in the barber's chair.",
-        "Hair fell to the floor as the scissors clipped along his neckline.",
-        "Mr. Okafor paid at the counter and walked out with a fresh haircut.",
-        "The barber wrapped a cape around his shoulders."
+        "The barber clipped a black cape loosely around his shoulders.",
+        "After checking the mirror, Mr. Okafor paid and thanked the barber.",
+        "Mr. Okafor walked into the barbershop and sat in the chair.",
+        "Snip by snip, neat curls fell onto the tiled floor."
       ],
       "correctOrder": [
+        2,
         0,
         3,
-        1,
-        2
+        1
       ],
-      "instruction": "Arrange the events in the right order.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Arrival, Preparation, Service, Departure",
-      "level": 2,
-      "phase": "mastery"
+      "plotStructure": "Arrive, Prep, Cut, Pay",
+      "sequenceLogic": "Service Flow",
+      "shadowingFocus": "sat in the chair • black cape • curls fell • paid",
+      "usageContext": "Recounting everyday errands and appointments naturally.",
+      "textToSpeak": "Mr. Okafor walked into the barbershop and sat in the chair. The barber clipped a black cape loosely around his shoulders. Snip by snip, neat curls fell onto the tiled floor. After checking the mirror, Mr. Okafor paid and thanked the barber.",
+      "speedMultiplier": 1.0,
+      "hint": "Get Mr. Okafor seated in the chair first, then prepare before cutting.",
+      "explanation": "Seating enables preparation, preparation protects during cutting, and checking ends with payment."
     },
     {
       "id": "ELT_STORYBUILDER_L2_MASTERY_Q3",
+      "level": 2,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Clothes can only be hung up to dry after something has washed them.",
-      "explanation": "Loading the machine has to come before starting it, and the buzzer only sounds after the cycle finishes. Damp clothes exist only once washing is over, which is why hanging them is last.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Doing the Laundry",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Hana poured in the detergent and pressed the start button.",
-        "Hana hung the damp shirts on a rack near the window.",
-        "Hana dumped a basket of dirty clothes into the washing machine.",
-        "The machine buzzed to signal that the cycle had ended."
+        "She poured in liquid soap and pressed the start button.",
+        "She hung the clean shirts on a wooden rack near the balcony.",
+        "Hana dropped a basket of gym clothes into the washing machine.",
+        "Forty minutes later, a bright chime announced the wash had finished."
       ],
       "correctOrder": [
         2,
@@ -136,563 +176,734 @@
         3,
         1
       ],
-      "instruction": "Put the sentences in order from start to finish.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Setup, Operation, Completion, Follow-up",
-      "level": 2,
-      "phase": "mastery"
+      "plotStructure": "Load, Start, Finish, Dry",
+      "sequenceLogic": "Tool & Cycle",
+      "shadowingFocus": "gym clothes • start button • wash had finished • clean shirts",
+      "usageContext": "Giving clear instructions for appliances or shared chores.",
+      "textToSpeak": "Hana dropped a basket of gym clothes into the washing machine. She poured in liquid soap and pressed the start button. Forty minutes later, a bright chime announced the wash had finished. She hung the clean shirts on a wooden rack near the balcony.",
+      "speedMultiplier": 1.05,
+      "hint": "Load the dirty clothes first, then track the wash cycle from start to chime.",
+      "explanation": "Loading precedes starting, the cycle takes forty minutes to finish, and hanging comes last."
     },
     {
       "id": "ELT_STORYBUILDER_L3_MASTERY_Q1",
+      "level": 3,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Look for what has to be done at the desk before the books can leave the library.",
-      "explanation": "A book cannot be borrowed until it has been checked out, and it cannot be returned before it has left the building. The due-date stamp connects the borrowing to the return. The sequence shows the full loan cycle.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Borrowing Library Books",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Two weeks later, he returned every one of them to the same desk.",
-        "Jamal packed the books into his tote bag.",
-        "The librarian scanned each book and stamped a due date inside.",
-        "Jamal carried an armful of novels to the library desk."
+        "Jamal tucked the books carefully into his canvas tote bag.",
+        "Jamal carried three novels up to the library checkout desk.",
+        "Two weeks later, he returned all three before the deadline.",
+        "The librarian scanned every barcode and stamped a due date inside."
       ],
       "correctOrder": [
-        3,
-        2,
         1,
-        0
+        3,
+        0,
+        2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Borrowing, Checkout, Departure, Return",
-      "level": 3,
-      "phase": "mastery"
+      "plotStructure": "Bring, Scan, Pack, Return",
+      "sequenceLogic": "Full Cycle",
+      "shadowingFocus": "checkout desk • stamped a due date • tucked the books • Two weeks later",
+      "usageContext": "Explaining rules, loans, or return policies clearly.",
+      "textToSpeak": "Jamal carried three novels up to the library checkout desk. The librarian scanned every barcode and stamped a due date inside. Jamal tucked the books carefully into his canvas tote bag. Two weeks later, he returned all three before the deadline.",
+      "speedMultiplier": 1.05,
+      "hint": "Bring the novels to the desk first, and follow the due-date return at the end.",
+      "explanation": "Bringing precedes scanning, scanning enables packing, and two weeks later completes the return."
     },
     {
       "id": "ELT_STORYBUILDER_L3_MASTERY_Q2",
+      "level": 3,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Ask what must be true about the tire before Ingrid can safely ride.",
-      "explanation": "The flat tire is the problem that starts everything. The pumping addresses it, and pressing on the tire confirms the fix worked. Only after that is it sensible to ride.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Fixing a Flat Tire",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Ingrid pumped air into the tire until it felt firm.",
-        "The tire held its shape when she pressed on it.",
-        "Ingrid noticed her bicycle tire had gone flat.",
-        "Ingrid rode the bicycle to the market without any trouble."
+        "She connected a hand pump and pushed air inside until it felt firm.",
+        "Satisfied with the pressure, she hopped back on and rode home.",
+        "Ingrid noticed her bike's front tire felt soft and flat.",
+        "Next, she spun the wheel slowly to check for any slow leak."
       ],
       "correctOrder": [
         2,
         0,
-        1,
-        3
+        3,
+        1
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Problem → Response → Result",
-      "plotStructure": "Problem, Action, Check, Outcome",
-      "level": 3,
-      "phase": "mastery"
+      "plotStructure": "Problem, Fix, Test, Ride",
+      "sequenceLogic": "Problem & Solution",
+      "shadowingFocus": "soft and flat • pushed air inside • Next • rode home",
+      "usageContext": "Telling someone how you diagnosed and fixed a small emergency.",
+      "textToSpeak": "Ingrid noticed her bike's front tire felt soft and flat. She connected a hand pump and pushed air inside until it felt firm. Next, she spun the wheel slowly to check for any slow leak. Satisfied with the pressure, she hopped back on and rode home.",
+      "speedMultiplier": 1.05,
+      "hint": "Start with noticing the flat tire, then pump, test, and ride.",
+      "explanation": "Problem triggers the repair, pumping enables testing, and a clean test lets her ride home."
     },
     {
       "id": "ELT_STORYBUILDER_L3_MASTERY_Q3",
+      "level": 3,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A sandwich must have all its parts before it can be cut and shared.",
-      "explanation": "Butter goes on the bread first because it is the base, and the fillings need a slice to sit on. Closing the sandwich makes it ready to cut. Serving comes last because there is nothing to serve until it is complete.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Ordering Coffee to Go",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Rahul spread butter across two slices of bread.",
-        "He carried a half to his sister at the table.",
-        "Rahul layered cheese and tomato on one of them.",
-        "Rahul pressed the other slice on top and cut the sandwich in half."
+        "A barista wrote his name on a cup and blended the espresso with cold milk.",
+        "He tapped his phone on the terminal to pay for the drink.",
+        "Minutes later, David picked up his cup from the pickup tray.",
+        "David stepped up to the cafe counter and ordered an iced latte."
       ],
       "correctOrder": [
-        0,
-        2,
         3,
-        1
+        1,
+        0,
+        2
       ],
-      "instruction": "Put the sentences in the correct order.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Base, Filling, Assembly, Serving",
-      "level": 3,
-      "phase": "mastery"
+      "plotStructure": "Order, Pay, Make, Collect",
+      "sequenceLogic": "Service Flow",
+      "shadowingFocus": "ordered an iced latte • pay for the drink • a cup • his cup",
+      "usageContext": "Describing common shopping or cafe interactions smoothly.",
+      "textToSpeak": "David stepped up to the cafe counter and ordered an iced latte. He tapped his phone on the terminal to pay for the drink. A barista wrote his name on a cup and blended the espresso with cold milk. Minutes later, David picked up his cup from the pickup tray.",
+      "speedMultiplier": 1.05,
+      "hint": "Start with placing the order, then pay, prepare, and pick up.",
+      "explanation": "Ordering precedes paying, payment triggers preparation, and preparation ends with pickup."
     },
     {
       "id": "ELT_STORYBUILDER_L4_MASTERY_Q1",
+      "level": 4,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Charging must begin before the battery can fill up.",
-      "explanation": "Plugging in starts the process, the lightning bolt confirms it is working, and time passes until the battery is full. Unplugging comes after the goal is reached.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Cooking Pasta Dinner",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Nadia unplugged the phone and put it in her jacket pocket.",
-        "Nadia plugged her phone into the charger.",
-        "The screen showed a small lightning bolt.",
-        "An hour later, the battery reached full power."
+        "She dropped a handful of spaghetti into the bubbling pot.",
+        "Finally, she tossed them with warm tomato sauce and fresh basil.",
+        "Mei brought a large pot of salted water to a rolling boil.",
+        "Ten minutes later, she drained the tender noodles in a colander."
       ],
       "correctOrder": [
-        1,
         2,
+        0,
         3,
-        0
+        1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Signal, Completion, Wrap-up",
-      "level": 4,
-      "phase": "mastery"
+      "plotStructure": "Boil, Cook, Drain, Sauce",
+      "sequenceLogic": "Recipe Sequence",
+      "shadowingFocus": "rolling boil • bubbling pot • drained • Finally",
+      "usageContext": "Sharing recipes or explaining kitchen steps clearly.",
+      "textToSpeak": "Mei brought a large pot of salted water to a rolling boil. She dropped a handful of spaghetti into the bubbling pot. Ten minutes later, she drained the tender noodles in a colander. Finally, she tossed them with warm tomato sauce and fresh basil.",
+      "speedMultiplier": 1.05,
+      "hint": "Boil the water first, and save 'Finally' for the very last step.",
+      "explanation": "Boiling enables cooking, cooking for ten minutes precedes draining, and saucing finishes the dish."
     },
     {
       "id": "ELT_STORYBUILDER_L4_MASTERY_Q2",
+      "level": 4,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "The brush is only cleaned once the painting job is done.",
-      "explanation": "Paint has to be opened and mixed before it can be used, and painting the boards happens one at a time until the fence is done. Cleaning the brush is the last task because it would be pointless to clean it before finishing.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Locked Out at Dusk",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Mateo dipped his brush and ran it along the first fence board.",
-        "Every board on the fence had turned white by the afternoon.",
-        "Mateo rinsed the brush under the garden hose.",
-        "Mateo opened a can of white paint and stirred it."
+        "Five minutes later, he unlocked the door and thanked her warmly.",
+        "Reaching into his coat pocket, he realized his keys were still inside.",
+        "Leo shut his front door and heard the lock click behind him.",
+        "Thankfully, he remembered his neighbor Mrs. Chen kept a spare key."
       ],
       "correctOrder": [
-        3,
-        0,
+        2,
         1,
-        2
+        3,
+        0
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Preparation, Work, Completion, Cleanup",
-      "level": 4,
-      "phase": "mastery"
+      "plotStructure": "Lockout, Realize, Rescue, Unlock",
+      "sequenceLogic": "Problem & Rescue",
+      "shadowingFocus": "lock click • still inside • Thankfully • unlocked",
+      "usageContext": "Narrating a relatable mishap in everyday conversation.",
+      "textToSpeak": "Leo shut his front door and heard the lock click behind him. Reaching into his coat pocket, he realized his keys were still inside. Thankfully, he remembered his neighbor Mrs. Chen kept a spare key. Five minutes later, he unlocked the door and thanked her warmly.",
+      "speedMultiplier": 1.1,
+      "hint": "Start with the door locking behind him, then trace problem -> 'Thankfully' -> solution.",
+      "explanation": "Locking causes the realization, the realization prompts remembering the spare key, and the spare unlocks the door."
     },
     {
       "id": "ELT_STORYBUILDER_L4_MASTERY_Q3",
+      "level": 4,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Dough needs to exist before it can rise, and it must rise before it can bake.",
-      "explanation": "Chloe has to get to work before she can begin. Dough is made, left to rise, and only then baked, so the loaves cannot appear before the earlier stages. The customers arriving at the end shows the whole process took hours.",
+      "difficultyTier": "Everyday Flow",
+      "question": "Changing a Dead Battery",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The dough rose in a warm bowl until it doubled in size.",
-        "Golden loaves came out of the oven as the first customers walked in.",
-        "Chloe arrived at the bakery before sunrise.",
-        "She mixed flour, water, and yeast into a soft dough."
+        "He slid off the back cover and spotted two old batteries.",
+        "Right away, the red indicator light blinked and the screen turned on.",
+        "After snapping in a fresh pair, he clicked the cover shut again.",
+        "The TV remote stopped responding when Sam pressed the power button."
       ],
       "correctOrder": [
-        2,
         3,
         0,
+        2,
         1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Arrival, Preparation, Waiting, Result",
-      "level": 4,
-      "phase": "mastery"
+      "plotStructure": "Fail, Open, Replace, Work",
+      "sequenceLogic": "Troubleshoot & Fix",
+      "shadowingFocus": "stopped responding • back cover • a fresh pair • turned on",
+      "usageContext": "Explaining how you troubleshot a tech or device issue.",
+      "textToSpeak": "The TV remote stopped responding when Sam pressed the power button. He slid off the back cover and spotted two old batteries. After snapping in a fresh pair, he clicked the cover shut again. Right away, the red indicator light blinked and the screen turned on.",
+      "speedMultiplier": 1.1,
+      "hint": "Begin with the remote failing, then open -> replace -> test.",
+      "explanation": "Failure leads to opening the cover, opening reveals old batteries to swap, and swapping restores power."
     },
     {
       "id": "ELT_STORYBUILDER_L5_MASTERY_Q1",
+      "level": 5,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Farid would not reach for an umbrella unless he had a reason to.",
-      "explanation": "The clouds are the warning that prompts Farid to take out his umbrella. He opens it as the rain starts, and the last sentence shows the payoff for being prepared.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Rescheduling a Dentist Visit",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Dark clouds gathered over the market.",
-        "Rain began to tap against the canvas as he opened it.",
-        "Everyone else rushed for shelter while he walked on dry.",
-        "Farid pulled his umbrella out of his bag."
+        "Together they picked an open slot on Friday morning instead.",
+        "Nadia realized her Thursday shift overlapped with her dentist visit.",
+        "Nadia added the new time to her phone calendar so she wouldn't forget.",
+        "She called the clinic receptionist and asked to move the appointment."
       ],
       "correctOrder": [
-        0,
-        3,
         1,
+        3,
+        0,
         2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Cause → Reaction → Consequence",
-      "plotStructure": "Warning, Preparation, Event, Payoff",
-      "level": 5,
-      "phase": "mastery"
+      "plotStructure": "Clash, Call, Pick, Save",
+      "sequenceLogic": "Conflict -> Resolution",
+      "shadowingFocus": "overlapped • called • open slot • new time",
+      "usageContext": "Explaining schedule changes politely at work or appointments.",
+      "textToSpeak": "Nadia realized her Thursday shift overlapped with her dentist visit. She called the clinic receptionist and asked to move the appointment. Together they picked an open slot on Friday morning instead. Nadia added the new time to her phone calendar so she wouldn't forget.",
+      "speedMultiplier": 1.1,
+      "hint": "Spot the schedule clash first, then follow the phone call to the calendar reminder.",
+      "explanation": "Conflict prompts the call, the call produces a Friday slot, and saving it prevents forgetting."
     },
     {
       "id": "ELT_STORYBUILDER_L5_MASTERY_Q2",
+      "level": 5,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Ask what happens before an examination can begin and what happens after it ends.",
-      "explanation": "A patient has to be called in before being examined. The dentist checks his teeth once he is seated, and the appointment for the next visit is arranged at the end, when she knows what he needs.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Returning Wrong Shoes",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "She looked at his teeth with a tiny mirror.",
-        "Dr. Silva called Yusuf's name in the waiting room.",
-        "Yusuf followed her into a small office with a chair.",
-        "He booked a follow-up visit for the next month."
+        "He printed the return label from the store's website.",
+        "Two days later, an email confirmed his refund had been sent.",
+        "When Omar opened the delivery box, the sneakers were one size too small.",
+        "On his lunch break, he dropped the taped box at the post counter."
       ],
       "correctOrder": [
-        1,
         2,
         0,
-        3
+        3,
+        1
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Call, Entry, Examination, Planning",
-      "level": 5,
-      "phase": "mastery"
+      "plotStructure": "Issue, Label, Ship, Refund",
+      "sequenceLogic": "Prerequisite Order",
+      "shadowingFocus": "one size too small • return label • taped box • refund",
+      "usageContext": "Explaining customer service requests or order problems.",
+      "textToSpeak": "When Omar opened the delivery box, the sneakers were one size too small. He printed the return label from the store's website. On his lunch break, he dropped the taped box at the post counter. Two days later, an email confirmed his refund had been sent.",
+      "speedMultiplier": 1.1,
+      "hint": "Open the box first, then prepare the label before dropping the parcel off.",
+      "explanation": "Discovering the wrong size leads to printing a label, dropping off the parcel, and getting refunded."
     },
     {
       "id": "ELT_STORYBUILDER_L5_MASTERY_Q3",
+      "level": 5,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Directions can only be followed after they have been given.",
-      "explanation": "Lucía's problem comes first, and it is what motivates her to ask. The answer supplies the information she lacks. Only with that information can she walk the route and reach the station.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Preparing for a Rainstorm",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Lucía followed the route and arrived at the station with time to spare.",
-        "The cyclist pointed toward a tall clock tower and explained the turns.",
-        "She stopped a passing cyclist and asked for directions to the train station.",
-        "Lucía was lost in a quiet neighborhood."
+        "Moments later, loud thunder shook the street as rain poured down.",
+        "Chloe quickly rolled up her car windows and brought the cushions indoors.",
+        "Safe inside, she watched puddles form without worrying about damage.",
+        "Dark clouds rolled in and a weather alert warned of heavy rain."
       ],
       "correctOrder": [
         3,
-        2,
         1,
-        0
+        0,
+        2
       ],
-      "instruction": "Put the sentences in the correct order.",
-      "sequenceLogic": "Problem → Response → Resolution",
-      "plotStructure": "Problem, Request, Answer, Success",
-      "level": 5,
-      "phase": "mastery"
+      "plotStructure": "Alert, Secure, Storm, Safe",
+      "sequenceLogic": "Prep Before Event",
+      "shadowingFocus": "weather alert • cushions indoors • Moments later • Safe inside",
+      "usageContext": "Describing how quick preparation prevented a problem.",
+      "textToSpeak": "Dark clouds rolled in and a weather alert warned of heavy rain. Chloe quickly rolled up her car windows and brought the cushions indoors. Moments later, loud thunder shook the street as rain poured down. Safe inside, she watched puddles form without worrying about damage.",
+      "speedMultiplier": 1.1,
+      "hint": "Start with the weather warning, then secure things before the downpour arrives.",
+      "explanation": "Warning prompts fast prep, prep finishes moments before the rain, and safety lets her relax."
     },
     {
       "id": "ELT_STORYBUILDER_L6_MASTERY_Q1",
+      "level": 6,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A team match needs teams, and teams need people who are already on the field.",
-      "explanation": "The players must be on the field before the coach can give instructions. Vests come first, passing warms them up, and the match is the main activity that the earlier steps prepare for.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Joining a Neighborhood Gym",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The community soccer team gathered on the field at six.",
-        "The coach blew a whistle and split everyone into two teams for a match.",
-        "The coach handed out orange vests.",
-        "Players passed the ball in pairs across the grass."
+        "He toured a local gym near his train station on Saturday morning.",
+        "By Monday evening, he felt proud finishing his very first workout.",
+        "Ben wanted to stay active after sitting at a desk all week.",
+        "After signing up for a monthly pass, a trainer showed him the machines."
       ],
       "correctOrder": [
-        0,
         2,
+        0,
         3,
         1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Preparation → Execution",
-      "plotStructure": "Gathering, Setup, Warm-up, Main Activity",
-      "level": 6,
-      "phase": "mastery"
+      "plotStructure": "Goal, Tour, Join, Workout",
+      "sequenceLogic": "Chronological Plan",
+      "shadowingFocus": "wanted to stay active • Saturday morning • signing up • Monday evening",
+      "usageContext": "Sharing personal goals and milestones in interviews or chats.",
+      "textToSpeak": "Ben wanted to stay active after sitting at a desk all week. He toured a local gym near his train station on Saturday morning. After signing up for a monthly pass, a trainer showed him the machines. By Monday evening, he felt proud finishing his very first workout.",
+      "speedMultiplier": 1.15,
+      "hint": "Follow the goal and weekend days ('Saturday' -> 'Monday') in order.",
+      "explanation": "Motivation leads to touring, touring leads to joining, and guidance enables Monday's workout."
     },
     {
       "id": "ELT_STORYBUILDER_L6_MASTERY_Q2",
+      "level": 6,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Something has to grab the bait before Kwame can reel anything in.",
-      "explanation": "The line has to be set up before a fish can bite. The tug is what prompts Kwame to pull and reel. The fish appears on the dock as the result of his action.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Backing Up Laptop Files",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "A fish tugged at the bait on the hook.",
-        "Kwame pushed a wooden rod into the lake bottom and tied a line to it.",
-        "A silver fish flopped on the wooden dock.",
-        "Kwame pulled the rod up and wound the line quickly."
+        "Worried it might crash, she plugged in an external drive right away.",
+        "Sure enough, when the laptop froze the next day, nothing important was lost.",
+        "Maya noticed her old laptop fan making a loud grinding noise.",
+        "She copied her family photos and work folders safely onto the drive."
       ],
       "correctOrder": [
-        1,
+        2,
         0,
         3,
-        2
+        1
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Cause → Reaction → Consequence",
-      "plotStructure": "Setup, Trigger, Action, Catch",
-      "level": 6,
-      "phase": "mastery"
+      "plotStructure": "Warning, Plug In, Copy, Saved",
+      "sequenceLogic": "Cause & Prevention",
+      "shadowingFocus": "grinding noise • Worried • onto the drive • Sure enough",
+      "usageContext": "Explaining workplace risks and how you prevented data loss.",
+      "textToSpeak": "Maya noticed her old laptop fan making a loud grinding noise. Worried it might crash, she plugged in an external drive right away. She copied her family photos and work folders safely onto the drive. Sure enough, when the laptop froze the next day, nothing important was lost.",
+      "speedMultiplier": 1.15,
+      "hint": "Start with the warning noise, plug in the drive, copy files, and end with 'the next day'.",
+      "explanation": "Warning triggers plugging in the drive, which enables copying, saving her files when it crashes."
     },
     {
       "id": "ELT_STORYBUILDER_L6_MASTERY_Q3",
+      "level": 6,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "The shop cannot print a photo it has not received.",
-      "explanation": "Sofia has to select a photo before she can upload it. The preview and confirmation come once the file is in the system, and the print can only arrive after everything has been confirmed.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Finding a Lost Wallet",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Sofia uploaded it to the shop's printing website.",
-        "The website showed a preview and asked her to confirm the size.",
-        "Sofia chose her best photo from the trip.",
-        "A week later, a glossy print arrived in her mailbox."
+        "A waiter smiled and handed him the leather wallet from behind the counter.",
+        "At the train ticket gate, Tariq reached for his wallet and found an empty pocket.",
+        "Relieved, Tariq dashed back to the platform and caught the next train.",
+        "Retracing his steps, he hurried back to the coffee shop table."
       ],
       "correctOrder": [
-        2,
-        0,
         1,
-        3
+        3,
+        0,
+        2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Selection, Submission, Confirmation, Delivery",
-      "level": 6,
-      "phase": "mastery"
+      "plotStructure": "Missing, Retrace, Recover, Board",
+      "sequenceLogic": "Search & Recovery",
+      "shadowingFocus": "empty pocket • Retracing his steps • handed him • Relieved",
+      "usageContext": "Sharing dramatic everyday stories with clear emotional pacing.",
+      "textToSpeak": "At the train ticket gate, Tariq reached for his wallet and found an empty pocket. Retracing his steps, he hurried back to the coffee shop table. A waiter smiled and handed him the leather wallet from behind the counter. Relieved, Tariq dashed back to the platform and caught the next train.",
+      "speedMultiplier": 1.15,
+      "hint": "Discover the missing wallet at the gate first, then follow the search back to the cafe.",
+      "explanation": "Discovery triggers retracing, returning enables recovery, and recovery lets him catch the train."
     },
     {
       "id": "ELT_STORYBUILDER_L7_MASTERY_Q1",
+      "level": 7,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A key card is issued after the clerk confirms who the guest is.",
-      "explanation": "A guest checks in by arriving, giving a name, and completing paperwork. The key card is the reward for finishing check-in, and only with it can she go up to the room.",
+      "difficultyTier": "Workplace Update",
+      "question": "Hosting a Team Lunch",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The elevator opened onto her floor, and she found her room.",
-        "Ayesha stood at the hotel reception with her suitcase.",
-        "Ayesha signed the form and took a key card.",
-        "The clerk typed in her name and found the booking."
+        "Once all replies arrived, she placed a mixed sandwich order online.",
+        "She sent a quick message asking everyone for dietary allergies first.",
+        "At noon on Friday, everyone enjoyed warm food without any mix-ups.",
+        "Elena volunteered to order lunch for six coworkers before Friday's meeting."
       ],
       "correctOrder": [
-        1,
         3,
-        2,
-        0
+        1,
+        0,
+        2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Arrival, Verification, Completion, Access",
-      "level": 7,
-      "phase": "mastery"
+      "plotStructure": "Volunteer, Ask, Order, Deliver",
+      "sequenceLogic": "Plan -> Execute",
+      "shadowingFocus": "volunteered • first • Once all replies arrived • At noon",
+      "usageContext": "Summarizing how you organized a team task in a job interview.",
+      "textToSpeak": "Elena volunteered to order lunch for six coworkers before Friday's meeting. She sent a quick message asking everyone for dietary allergies first. Once all replies arrived, she placed a mixed sandwich order online. At noon on Friday, everyone enjoyed warm food without any mix-ups.",
+      "speedMultiplier": 1.15,
+      "hint": "Volunteer first, collect allergies, then place the order once replies arrive.",
+      "explanation": "Volunteering sets the plan, checking allergies informs the order, and ordering delivers a smooth lunch."
     },
     {
       "id": "ELT_STORYBUILDER_L7_MASTERY_Q2",
+      "level": 7,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Think about what a shopkeeper must set up before customers can buy.",
-      "explanation": "The stall has to open and the goods must be displayed before a customer can choose anything. Wrapping happens after a sale has been requested, so it comes last.",
+      "difficultyTier": "Workplace Update",
+      "question": "Fixing a Spelling Error",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "A woman stopped and asked for a bunch of yellow ones.",
-        "Oliver arranged the buckets of tulips in neat rows.",
-        "Oliver wrapped the flowers in brown paper and handed them over.",
-        "Oliver unlocked the shutters of his flower stall at dawn."
+        "Before hitting send, he read every paragraph slowly out loud.",
+        "He fixed the typo immediately and attached the clean file with confidence.",
+        "Mateo finished typing a cover letter for a summer internship.",
+        "Halfway down the page, he spotted the company name spelled wrong."
       ],
       "correctOrder": [
-        3,
-        1,
+        2,
         0,
-        2
+        3,
+        1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Opening, Display, Customer Request, Sale",
-      "level": 7,
-      "phase": "mastery"
+      "plotStructure": "Draft, Read, Spot, Fix",
+      "sequenceLogic": "Draft -> Proofread",
+      "shadowingFocus": "finished typing • Before hitting send • spotted • fixed the typo",
+      "usageContext": "Explaining attention to detail in applications or office work.",
+      "textToSpeak": "Mateo finished typing a cover letter for a summer internship. Before hitting send, he read every paragraph slowly out loud. Halfway down the page, he spotted the company name spelled wrong. He fixed the typo immediately and attached the clean file with confidence.",
+      "speedMultiplier": 1.2,
+      "hint": "Finish typing first, review aloud, spot the typo, and fix before sending.",
+      "explanation": "Drafting produces the text, proofreading uncovers the typo, and fixing lets him send confidently."
     },
     {
       "id": "ELT_STORYBUILDER_L7_MASTERY_Q3",
+      "level": 7,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "The box has to be filled before it makes sense to seal it.",
-      "explanation": "The bottom is taped first so items do not fall out. The glasses are wrapped before they are packed, and the box is sealed only when it is full. Labeling comes last because the box is now closed and ready to be moved.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Swapping a Train Seat",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "She wrapped each glass in newspaper and placed it inside.",
-        "Lena wrote \"Kitchen\" on the side in black marker.",
-        "The box was full, so she sealed the top with more tape.",
-        "Lena taped the bottom of a cardboard box."
+        "Grateful for his kindness, she smiled and thanked him warmly.",
+        "Sensing she needed space, Kenji stood up from his aisle seat.",
+        "A mother boarded the crowded train holding a toddler and two bags.",
+        "He offered her the spot so she could sit comfortably with her child."
       ],
       "correctOrder": [
-        3,
-        0,
         2,
-        1
+        1,
+        3,
+        0
       ],
-      "instruction": "Put the sentences in order from start to finish.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Setup, Filling, Sealing, Labeling",
-      "level": 7,
-      "phase": "mastery"
+      "plotStructure": "Board, Stand, Offer, Thank",
+      "sequenceLogic": "Action & Reaction",
+      "shadowingFocus": "holding a toddler • Sensing • offered her • Grateful",
+      "usageContext": "Describing polite gestures and everyday social moments.",
+      "textToSpeak": "A mother boarded the crowded train holding a toddler and two bags. Sensing she needed space, Kenji stood up from his aisle seat. He offered her the spot so she could sit comfortably with her child. Grateful for his kindness, she smiled and thanked him warmly.",
+      "speedMultiplier": 1.2,
+      "hint": "Begin with the mother boarding, then notice -> stand -> offer -> thank.",
+      "explanation": "Seeing her need makes Kenji stand, standing lets him offer the seat, and she thanks him."
     },
     {
       "id": "ELT_STORYBUILDER_L8_MASTERY_Q1",
+      "level": 8,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A delivery can only happen once an order has been placed and confirmed.",
-      "explanation": "A buyer picks an item first, provides details to purchase it, and receives confirmation. The courier is the physical result. The story follows one transaction from decision to doorstep.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Moving a Heavy Sofa",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "A courier rang his doorbell with a large box.",
-        "Idris typed his address and payment details at the checkout page.",
-        "Idris chose a new laptop on an electronics website.",
-        "An email confirmed that the order was on its way."
+        "Counting to three together, they angled it carefully through the doorway.",
+        "Sara asked her brother to lift the front end while she held the back.",
+        "Once inside the living room, they set it down and high-fived.",
+        "The narrow hallway made carrying the new sofa tricky for one person."
       ],
       "correctOrder": [
-        2,
-        1,
         3,
-        0
+        1,
+        0,
+        2
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Prerequisite Dependency",
-      "plotStructure": "Selection, Purchase, Confirmation, Delivery",
-      "level": 8,
-      "phase": "mastery"
+      "plotStructure": "Challenge, Team Up, Carry, Finish",
+      "sequenceLogic": "Spatial Teamwork",
+      "shadowingFocus": "tricky for one person • lift the front • Counting to three • Once inside",
+      "usageContext": "Describing teamwork and physical coordination clearly.",
+      "textToSpeak": "The narrow hallway made carrying the new sofa tricky for one person. Sara asked her brother to lift the front end while she held the back. Counting to three together, they angled it carefully through the doorway. Once inside the living room, they set it down and high-fived.",
+      "speedMultiplier": 1.2,
+      "hint": "Start with the tight hallway problem, get her brother's help, then move through the door.",
+      "explanation": "Difficulty prompts asking for help, gripping both ends enables moving, and entering completes the task."
     },
     {
       "id": "ELT_STORYBUILDER_L8_MASTERY_Q2",
+      "level": 8,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Furniture goes inside a tent only after the tent stands.",
-      "explanation": "Building the tent starts at the site, then the poles give it shape, and stakes hold it up. Sleeping bags need a finished tent to go in. The order follows the construction.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Checking an Incorrect Bill",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Marta and her brother carried a tent to a grassy clearing.",
-        "The tent stood upright once they hammered stakes into the ground.",
-        "They unrolled two sleeping bags on the floor inside.",
-        "Marta and her brother pushed the poles through the fabric sleeves."
+        "Checking the kitchen ticket, the server apologized for the typing mistake.",
+        "At the restaurant table, Rosa noticed two extra desserts on the paper bill.",
+        "Moments later, he brought back an updated receipt and Rosa paid happily.",
+        "She politely waved the server over and pointed to the wrong lines."
       ],
       "correctOrder": [
-        0,
-        3,
         1,
+        3,
+        0,
         2
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Arrival, Assembly, Stabilizing, Settling In",
-      "level": 8,
-      "phase": "mastery"
+      "plotStructure": "Spot, Point, Verify, Settle",
+      "sequenceLogic": "Polite Resolution",
+      "shadowingFocus": "extra desserts • pointed • Checking the kitchen ticket • updated receipt",
+      "usageContext": "Explaining how to resolve a mistake politely in customer settings.",
+      "textToSpeak": "At the restaurant table, Rosa noticed two extra desserts on the paper bill. She politely waved the server over and pointed to the wrong lines. Checking the kitchen ticket, the server apologized for the typing mistake. Moments later, he brought back an updated receipt and Rosa paid happily.",
+      "speedMultiplier": 1.2,
+      "hint": "Spot the error first, show the server, verify, and pay the updated receipt.",
+      "explanation": "Finding the mistake leads to showing it, verifying prompts an apology, and a corrected bill ends smoothly."
     },
     {
       "id": "ELT_STORYBUILDER_L8_MASTERY_Q3",
+      "level": 8,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "An answer needs a question, and a check needs an answer.",
-      "explanation": "The exam begins when Zainab is ready to work. Reading the question comes before answering, and reviewing the answer makes sense only after it has been written.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Studying With Timer Blocks",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Zainab wrote a short answer in the space below it.",
-        "Zainab sat down at her desk with a pencil.",
-        "Zainab read the first exam question twice.",
-        "Zainab checked the answer again before turning the page."
+        "A classmate suggested setting a twenty-five-minute timer without checking his phone.",
+        "When the alarm rang, he took a five-minute stretch break feeling refreshed.",
+        "Daniel struggled to focus on his history notes for more than ten minutes.",
+        "During the quiet block, Daniel finished two full chapters cleanly."
       ],
       "correctOrder": [
-        1,
         2,
         0,
-        3
+        3,
+        1
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Start, Understanding, Response, Review",
-      "level": 8,
-      "phase": "mastery"
+      "plotStructure": "Struggle, Tip, Focus, Break",
+      "sequenceLogic": "Method -> Result",
+      "shadowingFocus": "struggled to focus • timer • quiet block • alarm rang",
+      "usageContext": "Sharing productivity tips or study habits in English.",
+      "textToSpeak": "Daniel struggled to focus on his history notes for more than ten minutes. A classmate suggested setting a twenty-five-minute timer without checking his phone. During the quiet block, Daniel finished two full chapters cleanly. When the alarm rang, he took a five-minute stretch break feeling refreshed.",
+      "speedMultiplier": 1.2,
+      "hint": "Begin with the focus struggle, introduce the timer tip, then study until the alarm.",
+      "explanation": "Struggle invites advice, the timer creates a focused block, and the alarm signals a well-earned break."
     },
     {
       "id": "ELT_STORYBUILDER_L9_MASTERY_Q1",
+      "level": 9,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Payment can only be calculated after items have been chosen.",
-      "explanation": "The list guides what Pavel selects. Items must be in his hands before they can be scanned, and packing happens once they are paid for. The order follows the customer's path through the store.",
+      "difficultyTier": "Workplace Update",
+      "question": "Preparing for a Video Call",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Pavel walked along the aisles and picked items off the shelves.",
-        "Pavel packed the groceries into cloth bags and left the store.",
-        "Pavel wrote a shopping list on the back of an envelope.",
-        "A cashier scanned everything and announced the total."
+        "Closing the blinds, she moved a small desk lamp behind the monitor.",
+        "She noticed a bright window glare washing out her face on screen.",
+        "When the client joined at two o’clock, the picture looked crisp and clear.",
+        "Ten minutes before her client call, Priya opened her laptop to test the camera."
       ],
       "correctOrder": [
-        2,
-        0,
         3,
-        1
+        1,
+        0,
+        2
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Planning, Selection, Payment, Departure",
-      "level": 9,
-      "phase": "mastery"
+      "plotStructure": "Test, Spot, Adjust, Join",
+      "sequenceLogic": "Prep & Payoff",
+      "shadowingFocus": "test the camera • glare • Closing the blinds • at two o’clock",
+      "usageContext": "Describing remote-work habits and troubleshooting cleanly.",
+      "textToSpeak": "Ten minutes before her client call, Priya opened her laptop to test the camera. She noticed a bright window glare washing out her face on screen. Closing the blinds, she moved a small desk lamp behind the monitor. When the client joined at two o’clock, the picture looked crisp and clear.",
+      "speedMultiplier": 1.25,
+      "hint": "Start ten minutes early to test the camera, fix the glare, and finish at two o’clock.",
+      "explanation": "Early testing reveals glare, adjusting blinds fixes lighting, and the call starts cleanly on time."
     },
     {
       "id": "ELT_STORYBUILDER_L9_MASTERY_Q2",
+      "level": 9,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A student cannot repeat a melody before hearing it.",
-      "explanation": "The warm-up prepares her voice. The melody must be played before she can copy it, and the mistake gives the teacher a reason to ask for another attempt. The correction only makes sense because of the earlier error.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Taking the Wrong Exit",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The teacher asked her to repeat it, and she sang the ending correctly.",
-        "Isabel sang the melody back, missing the last note.",
-        "Her teacher played a short melody on the piano.",
-        "Isabel warmed up her voice by humming scales."
+        "The map guided him off at the next ramp and looped back onto the main road.",
+        "Listening to music, Marcus missed his highway exit by half a mile.",
+        "Even with the short detour, he still parked outside the theater on time.",
+        "Instead of panicking, he stayed calm and followed the GPS reroute."
       ],
       "correctOrder": [
-        3,
-        2,
         1,
-        0
+        3,
+        0,
+        2
       ],
-      "instruction": "Put the sentences in order to tell the story.",
-      "sequenceLogic": "Attempt → Correction → Success",
-      "plotStructure": "Preparation, Model, Attempt, Improvement",
-      "level": 9,
-      "phase": "mastery"
+      "plotStructure": "Miss, Reroute, Loop, Arrive",
+      "sequenceLogic": "Detour & Recovery",
+      "shadowingFocus": "missed his highway exit • GPS reroute • The map • short detour",
+      "usageContext": "Telling travel stories calmly with contrast words like 'Instead of' and 'Even with'.",
+      "textToSpeak": "Listening to music, Marcus missed his highway exit by half a mile. Instead of panicking, he stayed calm and followed the GPS reroute. The map guided him off at the next ramp and looped back onto the main road. Even with the short detour, he still parked outside the theater on time.",
+      "speedMultiplier": 1.25,
+      "hint": "Start with missing the exit, then trace the GPS detour to arriving at the theater.",
+      "explanation": "Missing the exit causes the reroute, the map guides the loop back, and he arrives on time."
     },
     {
       "id": "ELT_STORYBUILDER_L9_MASTERY_Q3",
-      "interactionType": "writing",
-      "hint": "A painting cannot be hung until the paint has dried.",
-      "explanation": "The frame and canvas provide the surface, the sketch guides the paint, and the drying finishes the work. Hanging the picture is the last step because it needs a complete painting.",
-      "sentences": [
-        "He sketched a mountain outline in pencil.",
-        "He filled the outline with blue and gray paint.",
-        "Björn stretched a blank canvas over a wooden frame.",
-        "Once the paint had dried, he hung the painting above the sofa."
-      ],
-      "correctOrder": [
-        2,
-        0,
-        1,
-        3
-      ],
-      "instruction": "Arrange the events in the right order.",
-      "sequenceLogic": "Preparation → Execution → Completion",
-      "plotStructure": "Foundation, Design, Creation, Display",
       "level": 9,
-      "phase": "mastery"
-    },
-    {
-      "id": "ELT_STORYBUILDER_L10_MASTERY_Q1",
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "A doctor prescribes based on information gathered earlier in the visit.",
-      "explanation": "The form gives the clinic information. The nurse uses it, and the doctor relies on both. Medicine is prescribed last because it depends on everything learned before.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Splitting a Group Cab",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "The clinic receptionist asked Beatriz to fill out a form.",
-        "The doctor prescribed medicine that matched her symptoms.",
-        "Beatriz described her cough on the form and handed it back.",
-        "A nurse read the form and took her temperature."
+        "Rather than ordering two taxis, they booked one large van to split the fare.",
+        "Everyone reached home dry for less than half the normal cost.",
+        "Four friends left the concert together as light drizzle began to fall.",
+        "Each rider dropped their home pin in order along the east side of town."
       ],
       "correctOrder": [
-        0,
         2,
+        0,
         3,
         1
       ],
-      "instruction": "Put the sentences in order from start to finish.",
-      "sequenceLogic": "Information → Assessment → Decision",
-      "plotStructure": "Request, Input, Assessment, Treatment",
+      "plotStructure": "Leave, Book, Route, Arrive",
+      "sequenceLogic": "Group Plan",
+      "shadowingFocus": "Four friends • Rather than • Each rider • Everyone",
+      "usageContext": "Explaining practical group decisions in everyday English.",
+      "textToSpeak": "Four friends left the concert together as light drizzle began to fall. Rather than ordering two taxis, they booked one large van to split the fare. Each rider dropped their home pin in order along the east side of town. Everyone reached home dry for less than half the normal cost.",
+      "speedMultiplier": 1.25,
+      "hint": "Step outside in the drizzle first, agree on the van, add pins, and arrive home.",
+      "explanation": "Leaving in rain prompts sharing a van, booking enables setting stops, and everyone gets home dry."
+    },
+    {
+      "id": "ELT_STORYBUILDER_L10_MASTERY_Q1",
       "level": 10,
-      "phase": "mastery"
+      "phase": "mastery",
+      "cefr": "A2",
+      "interactionType": "writing",
+      "difficultyTier": "Workplace Update",
+      "question": "Handing Over a Shift",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
+      "sentences": [
+        "When the night manager arrived, she pointed out the low item right away.",
+        "Seeing only two cartons of oat milk left, she wrote a clear note on the board.",
+        "He thanked her and added oat milk to the morning delivery list immediately.",
+        "Before clocking out at five, Ava checked the cafe's fridge stock."
+      ],
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "plotStructure": "Inspect, Note, Brief, Order",
+      "sequenceLogic": "Shift Handover",
+      "shadowingFocus": "fridge stock • two cartons • night manager • delivery list",
+      "usageContext": "Giving crisp shift handovers or status updates at work.",
+      "textToSpeak": "Before clocking out at five, Ava checked the cafe's fridge stock. Seeing only two cartons of oat milk left, she wrote a clear note on the board. When the night manager arrived, she pointed out the low item right away. He thanked her and added oat milk to the morning delivery list immediately.",
+      "speedMultiplier": 1.3,
+      "hint": "Check the stock first, leave a note, brief the manager, and finish with the order.",
+      "explanation": "Checking spots the shortage, writing preserves it, briefing informs the manager, and ordering fixes it."
     },
     {
       "id": "ELT_STORYBUILDER_L10_MASTERY_Q2",
+      "level": 10,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "The owner can only collect the glove after it has been stored somewhere they can ask about.",
-      "explanation": "Finding comes first, and handing over makes the glove the station's responsibility. Storing it makes it retrievable. The owner arrives after that.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Trying a New Recipe Twice",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Damon handed it to the station attendant.",
-        "The attendant put it in a box labeled with the day's date.",
-        "The next morning, a commuter came to the desk and claimed the glove.",
-        "Damon found a lost glove on the train platform."
+        "He jotted down a quick reminder in his notebook to use extra honey next time.",
+        "This batch turned out golden and sweet, and his roommates ate every crumb.",
+        "On Sunday, Noah baked lemon muffins that came out slightly too sour.",
+        "The following weekend, he adjusted the recipe exactly as his note suggested."
       ],
       "correctOrder": [
-        3,
+        2,
         0,
-        1,
-        2
+        3,
+        1
       ],
-      "instruction": "Put the events in the right order.",
-      "sequenceLogic": "Discovery → Action → Consequence",
-      "plotStructure": "Discovery, Handover, Storage, Reunion",
-      "level": 10,
-      "phase": "mastery"
+      "plotStructure": "Try, Note, Adjust, Succeed",
+      "sequenceLogic": "Iterate & Improve",
+      "shadowingFocus": "On Sunday • in his notebook • The following weekend • This batch",
+      "usageContext": "Talking about how you learned from a mistake and improved.",
+      "textToSpeak": "On Sunday, Noah baked lemon muffins that came out slightly too sour. He jotted down a quick reminder in his notebook to use extra honey next time. The following weekend, he adjusted the recipe exactly as his note suggested. This batch turned out golden and sweet, and his roommates ate every crumb.",
+      "speedMultiplier": 1.3,
+      "hint": "Start on Sunday, note the fix, retry the following weekend, and celebrate the sweet batch.",
+      "explanation": "Mistake sparks the note, the note guides the second bake, and adjustment creates success."
     },
     {
       "id": "ELT_STORYBUILDER_L10_MASTERY_Q3",
+      "level": 10,
+      "phase": "mastery",
+      "cefr": "A2",
       "interactionType": "writing",
-      "hint": "Passing security depends on the bag having already been packed.",
-      "explanation": "Packing happens at home before the airport. Security screening happens before he can reach the gate, so the gate comes last.",
+      "difficultyTier": "Workplace & Life",
+      "question": "Preparing for a Short Trip",
+      "instruction": "Tap the 4 cards in order to stitch the story, then read it aloud.",
       "sentences": [
-        "Hugo found his gate and sat by the window to wait.",
-        "Hugo tucked a spare charger into his carry-on.",
-        "At the airport, he placed the bag on the scanner belt.",
-        "An officer glanced at the screen and waved him through."
+        "The night before leaving, she checked in online and saved her boarding pass.",
+        "At dawn, she grabbed her single bag and walked straight through airport security.",
+        "Two nights before her flight, Mei laid out clothes for three days of meetings.",
+        "She packed chargers and documents into her carry-on so nothing went missing."
       ],
       "correctOrder": [
-        1,
         2,
         3,
-        0
+        0,
+        1
       ],
-      "instruction": "Put the sentences in the correct order.",
-      "sequenceLogic": "Chronological Progression",
-      "plotStructure": "Packing, Screening, Clearance, Waiting",
-      "level": 10,
-      "phase": "mastery"
+      "plotStructure": "Plan, Pack, Check In, Fly",
+      "sequenceLogic": "Countdown Order",
+      "shadowingFocus": "Two nights before • carry-on • The night before • At dawn",
+      "usageContext": "Explaining travel prep or multi-day event timelines cleanly.",
+      "textToSpeak": "Two nights before her flight, Mei laid out clothes for three days of meetings. She packed chargers and documents into her carry-on so nothing went missing. The night before leaving, she checked in online and saved her boarding pass. At dawn, she grabbed her single bag and walked straight through airport security.",
+      "speedMultiplier": 1.3,
+      "hint": "Follow the clock countdown from 'Two nights before' to 'The night before' to 'At dawn'.",
+      "explanation": "Early planning enables smart packing, night-before check-in saves time, and dawn departure is smooth."
     }
   ]
 }
