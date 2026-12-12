@@ -314,21 +314,39 @@ void main() {
 
       verify(() => mockBloc.add(const SubmitEliteAnswer(false))).called(1);
 
-      // Emit retry state -> clears slots
+      // Emit incorrect state -> user taps Try Again -> BLoC resets answerStatus while keeping index 0
       streamController.add(
         initialLoaded.copyWith(
           livesRemaining: 2,
+          wrongCount: 1,
+          answerStatus: AnswerStatus.incorrect,
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      final retryBtn = find.text('TRY AGAIN');
+      expect(retryBtn, findsOneWidget);
+      await tester.ensureVisible(retryBtn);
+      await tester.tap(retryBtn);
+      verify(() => mockBloc.add(const NextEliteQuestion())).called(1);
+
+      streamController.add(
+        initialLoaded.copyWith(
+          livesRemaining: 2,
+          wrongCount: 1,
           answerStatus: AnswerStatus.unanswered,
         ),
       );
       await tester.pump();
 
-      // Re-pump fresh loaded instance to test clean match -> Stage 2 Speak
-      await tester.pumpWidget(wrap(const SizedBox.shrink()));
-      when(() => mockBloc.state).thenReturn(initialLoaded);
-      await tester.pumpWidget(wrap(const IdiomMatchMasteryScreen(level: 1)));
-      await tester.pump();
+      final timerState = tester.state<SpeedChallengeTimerState>(
+        find.byType(SpeedChallengeTimer),
+      );
+      expect(timerState.isTimerActive, isTrue);
+      expect(find.text('Opening half'), findsOneWidget);
 
+      // Now complete match -> Stage 2 Speak
       await tester.ensureVisible(find.text('under the'));
       await tester.tap(find.text('under the'));
       await tester.pump();

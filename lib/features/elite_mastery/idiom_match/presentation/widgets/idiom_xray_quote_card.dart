@@ -331,7 +331,29 @@ class _HighlightedQuoteText extends StatelessWidget {
   Widget build(BuildContext context) {
     final lowerQuote = quote.toLowerCase();
     final lowerIdiom = idiom.toLowerCase();
-    final idx = lowerIdiom.isEmpty ? -1 : lowerQuote.indexOf(lowerIdiom);
+    var start = lowerIdiom.isEmpty ? -1 : lowerQuote.indexOf(lowerIdiom);
+    var length = idiom.length;
+
+    // Handle inflected head verbs in natural quotes (e.g., "bit the bullet" for "bite the bullet").
+    if (start < 0 && lowerIdiom.contains(' ')) {
+      final parts = idiom
+          .trim()
+          .split(RegExp(r'\s+'))
+          .where((w) => w.isNotEmpty)
+          .toList();
+      if (parts.length >= 2) {
+        final tail = parts.sublist(1).map(RegExp.escape).join(r'\s+');
+        final pattern = RegExp(
+          r"\b[a-z']+\s+" + tail + r"\b",
+          caseSensitive: false,
+        );
+        final m = pattern.firstMatch(quote);
+        if (m != null) {
+          start = m.start;
+          length = m.end - m.start;
+        }
+      }
+    }
 
     final baseStyle = TextStyle(
       fontFamily: 'Outfit',
@@ -341,13 +363,13 @@ class _HighlightedQuoteText extends StatelessWidget {
       height: 1.45,
     );
 
-    if (idx < 0) {
+    if (start < 0) {
       return Text(quote, softWrap: true, style: baseStyle);
     }
 
-    final before = quote.substring(0, idx);
-    final match = quote.substring(idx, idx + idiom.length);
-    final after = quote.substring(idx + idiom.length);
+    final before = quote.substring(0, start);
+    final match = quote.substring(start, start + length);
+    final after = quote.substring(start + length);
 
     return Text.rich(
       TextSpan(

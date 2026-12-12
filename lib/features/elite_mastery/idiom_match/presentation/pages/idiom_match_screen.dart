@@ -96,11 +96,21 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     BuildContext context,
     EliteMasteryState state,
   ) {
+    if (state is EliteMasteryLoading) {
+      isAnsweredNotifier.value = false;
+      isCorrectNotifier.value = null;
+      isFirstStagePassedNotifier.value = false;
+      _controller.resetForNewQuestion();
+      return;
+    }
     if (state is EliteMasteryLoaded && state.quests.isNotEmpty) {
       _activeQuest = state.currentQuest;
       _controller.loadQuest(state.currentQuest);
     }
     super.onEliteMasteryStateChanged(context, state);
+    if (state is EliteMasteryGameOver) {
+      isAnsweredNotifier.value = false;
+    }
   }
 
   void _scrollToSpeakPrompt() {
@@ -170,7 +180,8 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
     );
 
     return BlocConsumer<EliteMasteryBloc, EliteMasteryState>(
-      listenWhen: eliteMasteryListenWhen,
+      listenWhen: (prev, curr) =>
+          curr is EliteMasteryLoading || eliteMasteryListenWhen(prev, curr),
       listener: onEliteMasteryStateChanged,
       builder: (context, state) {
         final quest = (state is EliteMasteryLoaded && state.quests.isNotEmpty)
@@ -208,13 +219,7 @@ class _IdiomMatchScreenState extends State<IdiomMatchScreen>
               visualConfig: quest?.visualConfig,
               onPause: onGamePaused,
               onResume: onGameResumed,
-              onContinue: () {
-                isAnsweredNotifier.value = false;
-                isCorrectNotifier.value = null;
-                isFirstStagePassedNotifier.value = false;
-                _controller.clearSlotsForRetry();
-                dispatchNextQuestion();
-              },
+              onContinue: dispatchNextQuestion,
               onHint: () {},
               child: _buildBody(context, state, theme),
             );

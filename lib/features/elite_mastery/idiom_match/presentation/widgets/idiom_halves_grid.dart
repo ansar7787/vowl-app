@@ -34,6 +34,7 @@ class IdiomHalvesGrid extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+    final removedSet = removedOriginalIndices.toSet();
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -48,7 +49,7 @@ class IdiomHalvesGrid extends StatelessWidget {
           runSpacing: 10.h,
           children: List.generate(halves.length, (i) {
             final origIdx = i < originalIndices.length ? originalIndices[i] : i;
-            final isRemoved = removedOriginalIndices.contains(origIdx);
+            final isRemoved = removedSet.contains(origIdx);
             final isFirst = firstSelectedIdx == i;
             final isSecond = secondSelectedIdx == i;
             final isSelected = isFirst || isSecond;

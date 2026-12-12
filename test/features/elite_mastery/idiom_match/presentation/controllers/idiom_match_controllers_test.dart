@@ -321,6 +321,28 @@ void main() {
         } else {
           expect(quests.length, 30);
         }
+
+        if (batch == 1 && decoded['phase'] == 'mastery') {
+          for (final rawQ in quests) {
+            final q = rawQ as Map<String, dynamic>;
+            final halves = (q['sentences'] as List<dynamic>)
+                .map((e) => e.toString())
+                .toList();
+            final order = (q['correctOrder'] as List<dynamic>)
+                .map((e) => (e as num).toInt())
+                .toList();
+            expect(
+              halves.map((s) => s.toLowerCase()).toSet().length,
+              6,
+              reason: 'Duplicate half in ${q['id']}',
+            );
+            expect(
+              '${halves[order[0]]} ${halves[order[1]]}'.toLowerCase(),
+              (q['idiom'] as String).toLowerCase(),
+              reason: 'Combined halves mismatch idiom in ${q['id']}',
+            );
+          }
+        }
       }
     });
   });

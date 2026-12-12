@@ -128,9 +128,30 @@ class IdiomMasteryController {
     secondSlotShuffledIdx.value = shuffledIndex;
     final orig1 = originalIndices.value[firstSlotShuffledIdx.value!];
     final orig2 = originalIndices.value[shuffledIndex];
+    final expLeftPos = originalIndices.value.indexOf(_expectedLeftOriginalIdx);
+    final expRightPos = originalIndices.value.indexOf(
+      _expectedRightOriginalIdx,
+    );
+    final expectedLeftText =
+        expLeftPos >= 0 && expLeftPos < shuffledHalves.value.length
+        ? shuffledHalves.value[expLeftPos]
+        : '';
+    final expectedRightText =
+        expRightPos >= 0 && expRightPos < shuffledHalves.value.length
+        ? shuffledHalves.value[expRightPos]
+        : '';
+    final tappedCombined =
+        '${shuffledHalves.value[firstSlotShuffledIdx.value!]} ${shuffledHalves.value[shuffledIndex]}'
+            .trim()
+            .toLowerCase();
+    final expectedCombined = '$expectedLeftText $expectedRightText'
+        .trim()
+        .toLowerCase();
 
     final isMatch =
-        orig1 == _expectedLeftOriginalIdx && orig2 == _expectedRightOriginalIdx;
+        (orig1 == _expectedLeftOriginalIdx &&
+            orig2 == _expectedRightOriginalIdx) ||
+        (expectedCombined.isNotEmpty && tappedCombined == expectedCombined);
 
     if (isMatch) {
       isStage1Locked.value = true;
