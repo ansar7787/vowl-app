@@ -338,6 +338,16 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
+        // Verify Practice Step 2 (gaps) & Healed View also render cleanly at 1.4x scale
+        await tester.ensureVisible(find.byKey(const Key('practice_line_1')));
+        await tester.tap(find.byKey(const Key('practice_line_1')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(find.byKey(const Key('practice_gap_3')));
+        await tester.tap(find.byKey(const Key('practice_gap_3')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
         // 3. Mastery (inner width < 420 uses column, >= 420 uses 2-col wrap)
         await tester.pumpWidget(
           MultiBlocProvider(

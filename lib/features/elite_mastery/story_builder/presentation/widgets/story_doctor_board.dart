@@ -215,7 +215,7 @@ class _PickedSentenceBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'STEP 2 • TAP WHERE THIS SENTENCE BELONGS:',
+            '✓ FOUND IT! TAP THE GAP WHERE IT BELONGS:',
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 11.sp,

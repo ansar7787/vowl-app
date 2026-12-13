@@ -16,41 +16,44 @@ class StoryDoctorCoachingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
-    return Container(
-      key: const Key('practice_coaching_card'),
-      padding: EdgeInsets.all(12.r),
-      decoration: BoxDecoration(
-        color: AppColors.amber500.withValues(alpha: dark ? 0.16 : 0.12),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.amber500.withValues(alpha: 0.6)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline_rounded,
-            size: 18.r,
-            color: ElitePhaseHelper.accentInk(
-              context,
-              AppColors.amber400,
-              AppColors.amber600,
-            ),
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                height: 1.4,
-                color: ElitePhaseHelper.primaryInk(context),
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        key: const Key('practice_coaching_card'),
+        padding: EdgeInsets.all(12.r),
+        decoration: BoxDecoration(
+          color: AppColors.amber500.withValues(alpha: dark ? 0.16 : 0.12),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: AppColors.amber500.withValues(alpha: 0.6)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              Icons.info_outline_rounded,
+              size: 18.r,
+              color: ElitePhaseHelper.accentInk(
+                context,
+                AppColors.amber400,
+                AppColors.amber600,
               ),
             ),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 180.ms);
+            SizedBox(width: 8.w),
+            Expanded(
+              child: Text(
+                message,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 13.sp,
+                  height: 1.4,
+                  color: ElitePhaseHelper.primaryInk(context),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ).animate().fadeIn(duration: 180.ms),
+    );
   }
 }
 
@@ -77,109 +80,126 @@ class StoryDoctorHealedView extends StatelessWidget {
       AppColors.emerald600,
     );
 
-    return Container(
-      key: const Key('practice_healed_story_card'),
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: AppColors.emerald500.withValues(alpha: dark ? 0.14 : 0.08),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.emerald500, width: 1.5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.check_circle_rounded, size: 18.r, color: emeraldInk),
-              SizedBox(width: 6.w),
-              Expanded(
-                child: Text(
-                  'STORY HEALED!',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                    color: emeraldInk,
+    return Semantics(
+      liveRegion: true,
+      child:
+          Container(
+                key: const Key('practice_healed_story_card'),
+                padding: EdgeInsets.all(16.r),
+                decoration: BoxDecoration(
+                  color: AppColors.emerald500.withValues(
+                    alpha: dark ? 0.14 : 0.08,
                   ),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(color: AppColors.emerald500, width: 1.5),
                 ),
-              ),
-              ScaleButton(
-                key: const Key('practice_audio_button'),
-                debounceDuration: const Duration(milliseconds: 120),
-                onTap: onListen,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 8.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: dark ? AppColors.slate800 : Colors.white,
-                      borderRadius: BorderRadius.circular(10.r),
-                      border: Border.all(
-                        color: AppColors.emerald500.withValues(alpha: 0.4),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
                         Icon(
-                          Icons.volume_up_rounded,
-                          size: 16.r,
+                          Icons.check_circle_rounded,
+                          size: 18.r,
                           color: emeraldInk,
                         ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          'Listen',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: ElitePhaseHelper.primaryInk(context),
+                        SizedBox(width: 6.w),
+                        Expanded(
+                          child: Text(
+                            'STORY HEALED!',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.6,
+                              color: emeraldInk,
+                            ),
+                          ),
+                        ),
+                        ScaleButton(
+                          key: const Key('practice_audio_button'),
+                          debounceDuration: const Duration(milliseconds: 120),
+                          onTap: onListen,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: 48,
+                              minHeight: 48,
+                            ),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 8.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: dark ? AppColors.slate800 : Colors.white,
+                                borderRadius: BorderRadius.circular(10.r),
+                                border: Border.all(
+                                  color: AppColors.emerald500.withValues(
+                                    alpha: 0.4,
+                                  ),
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.volume_up_rounded,
+                                    size: 16.r,
+                                    color: emeraldInk,
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    'Listen',
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w700,
+                                      color: ElitePhaseHelper.primaryInk(
+                                        context,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ),
+                    SizedBox(height: 10.h),
+                    Text(
+                      fullText,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 15.sp,
+                        height: 1.5,
+                        fontWeight: FontWeight.w600,
+                        color: ElitePhaseHelper.primaryInk(context),
+                      ),
+                    ),
+                    if (item.healExplanation.isNotEmpty) ...[
+                      SizedBox(height: 10.h),
+                      Text(
+                        item.healExplanation,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 13.sp,
+                          height: 1.4,
+                          color: ElitePhaseHelper.secondaryInk(context),
+                        ),
+                      ),
+                    ],
+                    ElitePhaseHelper.buildTranslateBar(
+                      context,
+                      text: fullText,
+                      accentColor: emeraldInk,
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            fullText,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 15.sp,
-              height: 1.5,
-              fontWeight: FontWeight.w600,
-              color: ElitePhaseHelper.primaryInk(context),
-            ),
-          ),
-          if (item.healExplanation.isNotEmpty) ...[
-            SizedBox(height: 10.h),
-            Text(
-              item.healExplanation,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                height: 1.4,
-                color: ElitePhaseHelper.secondaryInk(context),
-              ),
-            ),
-          ],
-          ElitePhaseHelper.buildTranslateBar(
-            context,
-            text: fullText,
-            accentColor: emeraldInk,
-          ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 220.ms).scale(begin: const Offset(0.97, 0.97));
+              )
+              .animate()
+              .fadeIn(duration: 220.ms)
+              .scale(begin: const Offset(0.97, 0.97)),
+    );
   }
 }

@@ -283,7 +283,11 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
               useScrolling: false,
               disablePadding: true,
               fullScreenContent: true,
-              onPause: onGamePaused,
+              onPause: () {
+                soundService.stopTts();
+                soundService.stopAudio();
+                onGamePaused();
+              },
               onResume: onGameResumed,
               onContinue: () => context.read<EliteMasteryBloc>().add(
                 const NextEliteQuestion(),

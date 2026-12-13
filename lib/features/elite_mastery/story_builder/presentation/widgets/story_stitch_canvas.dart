@@ -207,38 +207,41 @@ class _SeamBreakCallout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
-    return Container(
-      key: const Key('mastery_seam_break_callout'),
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-      decoration: BoxDecoration(
-        color: AppColors.rose500.withValues(alpha: dark ? 0.16 : 0.1),
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.rose500.withValues(alpha: 0.55)),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Icons.bolt_rounded,
-            size: 16.r,
-            color: ElitePhaseHelper.accentInk(
-              context,
-              AppColors.rose500,
-              AppColors.rose700,
-            ),
-          ),
-          SizedBox(width: 6.w),
-          Expanded(
-            child: Text(
-              'Flow broke at step ${seamIndex + 1}. Tap a sentence above to rewind and swap!',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w700,
-                color: ElitePhaseHelper.primaryInk(context),
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        key: const Key('mastery_seam_break_callout'),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: AppColors.rose500.withValues(alpha: dark ? 0.16 : 0.1),
+          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(color: AppColors.rose500.withValues(alpha: 0.55)),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.bolt_rounded,
+              size: 16.r,
+              color: ElitePhaseHelper.accentInk(
+                context,
+                AppColors.rose500,
+                AppColors.rose700,
               ),
             ),
-          ),
-        ],
+            SizedBox(width: 6.w),
+            Expanded(
+              child: Text(
+                'Flow broke at step ${seamIndex + 1}. Tap a sentence above to rewind and swap!',
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: ElitePhaseHelper.primaryInk(context),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

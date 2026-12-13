@@ -239,7 +239,15 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
                 storyIndex: index,
                 totalStories: _items.length,
                 exploredLinkCount: explored.length,
-                onListen: () => ElitePhaseHelper.playAudio(item.fullStoryText),
+                onListen: () {
+                  final liveText = [
+                    for (final i in _order.value)
+                      if (i >= 0 && i < item.lines.length) item.lines[i],
+                  ].join(' ');
+                  ElitePhaseHelper.playAudio(
+                    liveText.isNotEmpty ? liveText : item.fullStoryText,
+                  );
+                },
               ),
             ),
             SizedBox(height: 12.h),

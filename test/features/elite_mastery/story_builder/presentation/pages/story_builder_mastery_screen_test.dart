@@ -383,4 +383,17 @@ void main() {
 
     expect(find.byKey(const Key('mastery_combo_badge')), findsOneWidget);
   });
+
+  testWidgets('hint auto-locks Slot 0 when isHintVisible is emitted', (
+    tester,
+  ) async {
+    await pumpMastery(tester);
+    final hinted = loadedUnanswered.copyWith(isHintVisible: true);
+    when(() => mockBloc.state).thenReturn(hinted);
+    streamController.add(hinted);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const Key('mastery_stitched_row_0')), findsOneWidget);
+    expect(find.byIcon(Icons.lock_rounded), findsOneWidget);
+  });
 }

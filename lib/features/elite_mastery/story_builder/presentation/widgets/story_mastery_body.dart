@@ -203,6 +203,7 @@ class StoryMasteryBody extends StatelessWidget {
               key: const Key('story_builder_speak_overlay'),
               expectedText: fullStory,
               hideExpectedText: true,
+              threshold: 0.55,
               title: 'READ YOUR STORY ALOUD',
               subtitle: 'Speak clearly to finish this Mastery round',
               primaryColor: theme.primaryColor,

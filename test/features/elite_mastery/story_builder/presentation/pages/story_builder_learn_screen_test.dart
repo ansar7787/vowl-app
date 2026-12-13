@@ -199,7 +199,7 @@ void main() {
         findsOneWidget,
       );
 
-      // Tap Test Swap 0 -> shows warning banner & restores cleanly
+      // Tap Test Swap 0 -> shows warning banner, plays swapped audio, then restores
       await tester.ensureVisible(find.byKey(const Key('learn_swap_button_0')));
       await tester.tap(find.byKey(const Key('learn_swap_button_0')));
       await tester.pumpAndSettle();
@@ -209,14 +209,31 @@ void main() {
       );
       expect(find.text('Kettle cannot boil empty!'), findsOneWidget);
 
+      await tester.ensureVisible(find.byKey(const Key('learn_audio_button')));
+      await tester.tap(find.byKey(const Key('learn_audio_button')));
+      verify(
+        () => sound.playTts(
+          any(that: startsWith('Minutes later, the water boiled.')),
+          speed: any(named: 'speed'),
+        ),
+      ).called(1);
+
+      await tester.ensureVisible(
+        find.byKey(const Key('learn_restore_order_button')),
+      );
       await tester.tap(find.byKey(const Key('learn_restore_order_button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('learn_swap_warning_banner')), findsNothing);
 
-      // Tap TTS audio button
+      // Tap TTS audio button again in natural order
       await tester.ensureVisible(find.byKey(const Key('learn_audio_button')));
       await tester.tap(find.byKey(const Key('learn_audio_button')));
-      verify(() => sound.playTts(any(), speed: any(named: 'speed'))).called(1);
+      verify(
+        () => sound.playTts(
+          any(that: startsWith('Priya filled the cold kettle.')),
+          speed: any(named: 'speed'),
+        ),
+      ).called(1);
 
       // Advance through both stories via LearnPhaseScaffold CTA
       await tester.tap(find.text('NEXT STORY'));

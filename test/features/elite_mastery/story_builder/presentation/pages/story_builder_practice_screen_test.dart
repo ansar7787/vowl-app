@@ -143,12 +143,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(completed, isFalse);
 
-      // Tap healthy line 0 -> shows coaching card without penalty
+      // Tap healthy line 0 -> coaching + emerald checkmark; repeat tap avoids repeat wrong SFX
       await tester.ensureVisible(find.byKey(const Key('practice_line_0')));
       await tester.tap(find.byKey(const Key('practice_line_0')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('practice_coaching_card')), findsOneWidget);
       expect(find.text('Line 1 starts the routine.'), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_outline_rounded), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('practice_line_0')));
+      await tester.pumpAndSettle();
+      verify(() => sound.playWrong()).called(1);
 
       // Tap glitched line 2 -> reveals picked banner + gaps
       await tester.ensureVisible(find.byKey(const Key('practice_line_2')));
