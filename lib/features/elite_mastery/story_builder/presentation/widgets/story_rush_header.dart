@@ -48,9 +48,10 @@ class StoryRushHeader extends StatelessWidget {
       key: const Key('mastery_rush_header'),
       width: double.infinity,
       padding: EdgeInsets.all(14.r),
-      decoration: ElitePhaseHelper.heroCardDecoration(
+      decoration: ElitePhaseHelper.cardDecoration(
         context,
-        accentColor: theme.primaryColor,
+        borderAccent: theme.primaryColor,
+        radius: 16,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +62,7 @@ class StoryRushHeader extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _PillBadge(
-                label: '$cefr • $tier',
+                label: '$cefr · $tier',
                 color: theme.primaryColor,
                 textColor: ElitePhaseHelper.accentInk(
                   context,
@@ -72,12 +73,12 @@ class StoryRushHeader extends StatelessWidget {
               if (comboStreak > 0)
                 _PillBadge(
                       key: const Key('mastery_combo_badge'),
-                      label: '🔥 ${comboStreak + 1}x STREAK',
-                      color: AppColors.amber500,
+                      label: '${comboStreak + 1}x streak',
+                      color: AppColors.emerald500,
                       textColor: ElitePhaseHelper.accentInk(
                         context,
-                        AppColors.amber400,
-                        AppColors.amber600,
+                        AppColors.emerald400,
+                        AppColors.emerald600,
                       ),
                     )
                     .animate(key: ValueKey('combo_$comboStreak'))
@@ -89,19 +90,19 @@ class StoryRushHeader extends StatelessWidget {
             title,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 16.5.sp,
+              fontWeight: FontWeight.w700,
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),
           if (quest.instruction.trim().isNotEmpty) ...[
-            SizedBox(height: 3.h),
+            SizedBox(height: 4.h),
             Text(
               quest.instruction.trim(),
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
-                height: 1.35,
+                fontSize: 13.sp,
+                height: 1.4,
                 color: ElitePhaseHelper.secondaryInk(context),
               ),
             ),
@@ -138,15 +139,15 @@ class _PillBadge extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.16),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Text(
         label,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w800,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w600,
           color: textColor,
         ),
       ),

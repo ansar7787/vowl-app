@@ -190,13 +190,13 @@ void main() {
       expect(find.text('Making Morning Tea'), findsOneWidget);
       expect(find.byKey(const Key('learn_link_why_card')), findsOneWidget);
       expect(find.byKey(const Key('learn_cohesion_chain')), findsOneWidget);
-      expect(find.text('TAP A LINK OR SWAP TO CONTINUE'), findsOneWidget);
+      expect(find.text('Tap a link or swap to continue'), findsOneWidget);
 
-      // Tap Link 1 (Pronoun Link) -> unlocks NEXT STORY CTA
+      // Tap Link 1 (Pronoun Link) -> unlocks Next Story CTA
       await tester.ensureVisible(find.byKey(const Key('learn_link_button_1')));
       await tester.tap(find.byKey(const Key('learn_link_button_1')));
       await tester.pumpAndSettle();
-      expect(find.text('NEXT STORY'), findsOneWidget);
+      expect(find.text('Next Story'), findsOneWidget);
       expect(
         find.textContaining('It refers to the boiling water.'),
         findsOneWidget,
@@ -239,17 +239,17 @@ void main() {
       ).called(1);
 
       // Advance through both stories via LearnPhaseScaffold CTA
-      await tester.tap(find.text('NEXT STORY'));
+      await tester.tap(find.text('Next Story'));
       await tester.pumpAndSettle();
       expect(find.text('Catching the Bus'), findsOneWidget);
-      expect(find.text('TAP A LINK OR SWAP TO CONTINUE'), findsOneWidget);
+      expect(find.text('Tap a link or swap to continue'), findsOneWidget);
 
       // Tap link on Story 2 to unlock completion
       await tester.ensureVisible(find.byKey(const Key('learn_link_button_0')));
       await tester.tap(find.byKey(const Key('learn_link_button_0')));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('START STORY DOCTOR'));
+      await tester.tap(find.text('Continue to Practice'));
       await tester.pumpAndSettle();
       expect(completed, isTrue);
     },

@@ -118,7 +118,7 @@ class _BrokenLineButton extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     final badgeAccent = isCheckedSafe
         ? AppColors.emerald500
-        : AppColors.amber400;
+        : AppColors.indigo500;
     return ScaleButton(
       key: Key('practice_line_$index'),
       debounceDuration: const Duration(milliseconds: 120),
@@ -150,12 +150,16 @@ class _BrokenLineButton extends StatelessWidget {
                   '${index + 1}',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
+                    fontSize: 12.5.sp,
+                    fontWeight: FontWeight.w700,
                     color: ElitePhaseHelper.accentInk(
                       context,
-                      isCheckedSafe ? AppColors.emerald400 : AppColors.amber400,
-                      isCheckedSafe ? AppColors.emerald600 : AppColors.amber600,
+                      isCheckedSafe
+                          ? AppColors.emerald400
+                          : AppColors.indigo400,
+                      isCheckedSafe
+                          ? AppColors.emerald600
+                          : AppColors.indigo600,
                     ),
                   ),
                 ),
@@ -168,7 +172,7 @@ class _BrokenLineButton extends StatelessWidget {
                     fontFamily: 'Outfit',
                     fontSize: 14.sp,
                     height: 1.45,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w400,
                     color: ElitePhaseHelper.primaryInk(context),
                   ),
                 ),
@@ -215,12 +219,11 @@ class _PickedSentenceBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '✓ FOUND IT! TAP THE GAP WHERE IT BELONGS:',
+            'Good catch — tap where this sentence fits:',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.6,
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w600,
               color: ElitePhaseHelper.accentInk(
                 context,
                 AppColors.indigo400,
@@ -234,8 +237,8 @@ class _PickedSentenceBanner extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Outfit',
               fontSize: 14.sp,
-              height: 1.4,
-              fontWeight: FontWeight.w700,
+              height: 1.45,
+              fontWeight: FontWeight.w600,
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),
@@ -254,10 +257,10 @@ class _InsertionGapTarget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
-    final amberInk = ElitePhaseHelper.accentInk(
+    final indigoInk = ElitePhaseHelper.accentInk(
       context,
-      AppColors.amber400,
-      AppColors.amber600,
+      AppColors.indigo400,
+      AppColors.indigo600,
     );
     return ScaleButton(
       key: Key('practice_gap_$gapIndex'),
@@ -269,11 +272,11 @@ class _InsertionGapTarget extends StatelessWidget {
           width: double.infinity,
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
           decoration: BoxDecoration(
-            color: AppColors.amber400.withValues(alpha: dark ? 0.14 : 0.12),
+            color: AppColors.indigo500.withValues(alpha: dark ? 0.14 : 0.08),
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(
-              color: AppColors.amber500.withValues(alpha: 0.6),
-              width: 1.5,
+              color: AppColors.indigo500.withValues(alpha: 0.45),
+              width: 1.2,
             ),
           ),
           child: Row(
@@ -282,18 +285,18 @@ class _InsertionGapTarget extends StatelessWidget {
               Icon(
                 Icons.add_circle_outline_rounded,
                 size: 18.r,
-                color: amberInk,
+                color: indigoInk,
               ),
               SizedBox(width: 6.w),
               Flexible(
                 child: Text(
-                  'Place line here (Position ${gapIndex + 1})',
+                  'Put it here',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w700,
-                    color: amberInk,
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w600,
+                    color: indigoInk,
                   ),
                 ),
               ),

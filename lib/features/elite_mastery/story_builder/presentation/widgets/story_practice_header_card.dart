@@ -23,16 +23,17 @@ class StoryPracticeHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final promptText = isHealed
-        ? 'Great diagnosis! Listen or review why this order flows naturally.'
+        ? 'Nice work! Listen or read through why this order works.'
         : (isGlitchPicked
-              ? 'Step 2: Tap the gap where the lifted sentence belongs.'
-              : 'Step 1: One sentence is in the wrong place. Tap it to lift it out.');
+              ? 'Now tap the space where that sentence belongs.'
+              : 'One sentence is in the wrong place. Tap it to move it.');
 
     return Container(
       padding: EdgeInsets.all(14.r),
-      decoration: ElitePhaseHelper.heroCardDecoration(
+      decoration: ElitePhaseHelper.cardDecoration(
         context,
-        accentColor: AppColors.amber500,
+        borderAccent: AppColors.indigo500,
+        radius: 16,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,21 +47,21 @@ class StoryPracticeHeaderCard extends StatelessWidget {
               runSpacing: 6.h,
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: AppColors.amber400.withValues(alpha: 0.18),
+                    color: AppColors.indigo500.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    '${item.cefr} • STORY DOCTOR',
+                    '${item.cefr} · Practice',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: ElitePhaseHelper.accentInk(
                         context,
-                        AppColors.amber400,
-                        AppColors.amber600,
+                        AppColors.indigo400,
+                        AppColors.indigo600,
                       ),
                     ),
                   ),
@@ -70,18 +71,18 @@ class StoryPracticeHeaderCard extends StatelessWidget {
                     key: const Key('practice_streak_badge'),
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
-                      vertical: 3.h,
+                      vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.emerald500.withValues(alpha: 0.16),
+                      color: AppColors.emerald500.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
-                      '🔥 $streak streak',
+                      '$streak in a row',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: ElitePhaseHelper.accentInk(
                           context,
                           AppColors.emerald400,
@@ -98,8 +99,8 @@ class StoryPracticeHeaderCard extends StatelessWidget {
             item.storyTitle,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 16.5.sp,
+              fontWeight: FontWeight.w700,
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),
@@ -108,8 +109,8 @@ class StoryPracticeHeaderCard extends StatelessWidget {
             promptText,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.5.sp,
-              height: 1.35,
+              fontSize: 13.sp,
+              height: 1.4,
               color: ElitePhaseHelper.secondaryInk(context),
             ),
           ),

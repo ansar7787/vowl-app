@@ -162,8 +162,8 @@ class _DeckCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 14.sp,
-                      height: 1.4,
-                      fontWeight: FontWeight.w500,
+                      height: 1.45,
+                      fontWeight: FontWeight.w400,
                       color: ElitePhaseHelper.primaryInk(context),
                     ),
                     children: [
@@ -172,14 +172,14 @@ class _DeckCard extends StatelessWidget {
                         TextSpan(
                           text: span.match,
                           style: TextStyle(
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             color: ElitePhaseHelper.accentInk(
                               context,
-                              AppColors.amber400,
-                              AppColors.amber600,
+                              AppColors.indigo400,
+                              AppColors.indigo600,
                             ),
-                            backgroundColor: AppColors.amber400.withValues(
-                              alpha: dark ? 0.24 : 0.2,
+                            backgroundColor: AppColors.indigo500.withValues(
+                              alpha: dark ? 0.2 : 0.1,
                             ),
                           ),
                         ),

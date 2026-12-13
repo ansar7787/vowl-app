@@ -6,7 +6,6 @@ import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -141,14 +140,13 @@ class StoryMasteryBody extends StatelessWidget {
             if (remaining.isNotEmpty) ...[
               Text(
                 showRoles
-                    ? 'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}: ${stitchedIndices.length < roles.length ? roles[stitchedIndices.length] : 'Next step'}'
-                    : 'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}',
+                    ? 'Next (${stitchedIndices.length + 1} of ${sentences.length}): ${stitchedIndices.length < roles.length ? roles[stitchedIndices.length] : 'Next step'}'
+                    : 'Next (${stitchedIndices.length + 1} of ${sentences.length})',
                 key: const Key('mastery_next_role_label'),
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 11.5.sp,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.4,
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w600,
                   color: ElitePhaseHelper.secondaryInk(context),
                 ),
               ),
@@ -173,29 +171,26 @@ class StoryMasteryBody extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 50),
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [theme.primaryColor, AppColors.indigo600],
-                    ),
+                    color: theme.primaryColor,
                     borderRadius: BorderRadius.circular(14.r),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Icon(
-                        Icons.lock_rounded,
+                        Icons.check_circle_outline_rounded,
                         size: 18,
                         color: Colors.white,
                       ),
                       SizedBox(width: 8.w),
                       Flexible(
                         child: Text(
-                          'LOCK STORY & SPEAK',
+                          'Check & Read Aloud',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
                             fontSize: 15.sp,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.8,
+                            fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),
                         ),
@@ -212,8 +207,9 @@ class StoryMasteryBody extends StatelessWidget {
               expectedText: fullStory,
               hideExpectedText: true,
               threshold: 0.55,
-              title: 'READ YOUR STORY ALOUD',
-              subtitle: 'Speak clearly to finish this Mastery round',
+              title: 'Read Your Story Aloud',
+              subtitle:
+                  'Read your finished story aloud to complete this round.',
               primaryColor: theme.primaryColor,
               isPositioned: false,
               onConfirmed: () => onVoiceFinale(true),

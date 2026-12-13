@@ -380,7 +380,7 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('mastery_stitched_row_1')));
       await tester.pump(const Duration(milliseconds: 220));
-      expect(find.text('YOUR STORY (1/4)'), findsOneWidget);
+      expect(find.text('Your Story (1 of 4)'), findsOneWidget);
 
       for (final idx in [3, 1, 0]) {
         await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));

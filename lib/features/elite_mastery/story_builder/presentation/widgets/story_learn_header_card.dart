@@ -28,9 +28,10 @@ class StoryLearnHeaderCard extends StatelessWidget {
     final dark = ElitePhaseHelper.isDark(context);
     return Container(
       padding: EdgeInsets.all(14.r),
-      decoration: ElitePhaseHelper.heroCardDecoration(
+      decoration: ElitePhaseHelper.cardDecoration(
         context,
-        accentColor: AppColors.indigo500,
+        borderAccent: AppColors.indigo500,
+        radius: 16,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,17 +45,17 @@ class StoryLearnHeaderCard extends StatelessWidget {
               runSpacing: 6.h,
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(alpha: 0.16),
+                    color: AppColors.indigo500.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    '${item.cefr} • STORY ${storyIndex + 1}/$totalStories',
+                    '${item.cefr} · Story ${storyIndex + 1} of $totalStories',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: ElitePhaseHelper.accentInk(
                         context,
                         AppColors.indigo400,
@@ -68,22 +69,22 @@ class StoryLearnHeaderCard extends StatelessWidget {
                     key: const Key('learn_links_progress_pill'),
                     padding: EdgeInsets.symmetric(
                       horizontal: 8.w,
-                      vertical: 3.h,
+                      vertical: 4.h,
                     ),
                     decoration: BoxDecoration(
                       color: exploredLinkCount >= item.links.length
-                          ? AppColors.emerald500.withValues(alpha: 0.16)
+                          ? AppColors.emerald500.withValues(alpha: 0.12)
                           : (dark ? AppColors.slate800 : AppColors.slate100),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Text(
                       exploredLinkCount >= item.links.length
-                          ? '✓ All ${item.links.length} links seen'
+                          ? 'All ${item.links.length} links checked'
                           : '$exploredLinkCount/${item.links.length} links',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
                         color: exploredLinkCount >= item.links.length
                             ? ElitePhaseHelper.accentInk(
                                 context,
@@ -132,8 +133,8 @@ class StoryLearnHeaderCard extends StatelessWidget {
                             'Listen',
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: ElitePhaseHelper.primaryInk(context),
                             ),
                           ),
@@ -150,18 +151,18 @@ class StoryLearnHeaderCard extends StatelessWidget {
             item.storyTitle,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 17.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 16.5.sp,
+              fontWeight: FontWeight.w700,
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),
           SizedBox(height: 4.h),
           Text(
-            '${item.realWorldUse} • Tap a Link or Test Swap below.',
+            '${item.realWorldUse}. Tap any link or try Swap below.',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              height: 1.35,
+              fontSize: 13.sp,
+              height: 1.4,
               color: ElitePhaseHelper.secondaryInk(context),
             ),
           ),
@@ -212,19 +213,19 @@ class _CohesionChainStrip extends StatelessWidget {
               chain[i],
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
                 color: ink,
               ),
             ),
           ),
           if (i < chain.length - 1)
             Text(
-              '➔',
+              '→',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w500,
                 color: ElitePhaseHelper.mutedInk(context),
               ),
             ),

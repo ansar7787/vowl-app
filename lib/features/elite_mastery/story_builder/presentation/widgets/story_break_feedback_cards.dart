@@ -44,11 +44,11 @@ class StoryBreakWarningBanner extends StatelessWidget {
                 SizedBox(width: 6.w),
                 Expanded(
                   child: Text(
-                    'Notice how the story broke:',
+                    'Why this order breaks:',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w700,
                       color: roseInk,
                     ),
                   ),
@@ -60,8 +60,8 @@ class StoryBreakWarningBanner extends StatelessWidget {
               warning,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.sp,
-                height: 1.4,
+                fontSize: 13.5.sp,
+                height: 1.45,
                 color: ElitePhaseHelper.primaryInk(context),
               ),
             ),
@@ -80,15 +80,15 @@ class StoryBreakWarningBanner extends StatelessWidget {
                       vertical: 10.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.indigo500,
+                      color: AppColors.indigo600,
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Text(
-                      'Snap Back to Order',
+                      'Restore Order',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 12.5.sp,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
                     ),
@@ -124,11 +124,11 @@ class StoryLinkWhyCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${link.ruleTag}: "${link.fromPhrase}" ➔ "${link.toPhrase}"',
+            '${link.ruleTag}: "${link.fromPhrase}" → "${link.toPhrase}"',
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w800,
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w700,
               color: ElitePhaseHelper.accentInk(
                 context,
                 AppColors.indigo400,
@@ -141,8 +141,8 @@ class StoryLinkWhyCard extends StatelessWidget {
             link.whyItWorks,
             style: TextStyle(
               fontFamily: 'Outfit',
-              fontSize: 13.sp,
-              height: 1.4,
+              fontSize: 13.5.sp,
+              height: 1.45,
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),

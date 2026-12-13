@@ -195,7 +195,7 @@ class _StoryBuilderPracticeScreenState
         final isLast = hasItems && index >= _items.length - 1;
 
         return PracticePhaseScaffold(
-          title: 'Story Doctor',
+          title: 'Story Builder',
           gameType: 'storyBuilder',
           level: widget.level,
           currentExerciseIndex: index,
@@ -209,10 +209,10 @@ class _StoryBuilderPracticeScreenState
           },
           isActionEnabled: hasItems && isHealed,
           actionLabel: !hasItems
-              ? 'FIX THE STORY'
+              ? 'Fix the story'
               : (!isHealed
-                    ? 'FIX THE STORY FIRST'
-                    : (isLast ? 'START MASTERY' : 'NEXT STORY')),
+                    ? 'Fix the story first'
+                    : (isLast ? 'Start Challenge' : 'Next Story')),
           onComplete: _onContinue,
           child: _buildBody(
             context: context,

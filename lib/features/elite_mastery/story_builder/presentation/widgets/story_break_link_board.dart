@@ -161,8 +161,8 @@ class _StoryLineCard extends StatelessWidget {
               '${position + 1}',
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 12.5.sp,
+                fontWeight: FontWeight.w700,
                 color: ElitePhaseHelper.accentInk(
                   context,
                   isOutOfPlace ? AppColors.rose500 : AppColors.indigo400,
@@ -180,7 +180,7 @@ class _StoryLineCard extends StatelessWidget {
                   fontSize: 14.sp,
                   height: 1.45,
                   color: primaryInk,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w400,
                 ),
                 children: [
                   TextSpan(text: span.before),
@@ -188,14 +188,14 @@ class _StoryLineCard extends StatelessWidget {
                     TextSpan(
                       text: span.match,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: ElitePhaseHelper.accentInk(
                           context,
                           AppColors.indigo400,
                           AppColors.indigo600,
                         ),
                         backgroundColor: AppColors.indigo500.withValues(
-                          alpha: dark ? 0.28 : 0.14,
+                          alpha: dark ? 0.2 : 0.1,
                         ),
                       ),
                     ),
@@ -295,11 +295,11 @@ class _BridgeRow extends StatelessWidget {
                         SizedBox(width: 6.w),
                         Expanded(
                           child: Text(
-                            'Link: $label',
+                            label,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: ElitePhaseHelper.primaryInk(context),
                             ),
                           ),
@@ -315,7 +315,7 @@ class _BridgeRow extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.w),
                 child: Text(
-                  'Tap ⇅ or Snap Back to restore flow',
+                  'Swap again or tap Restore Order',
                   style: TextStyle(
                     fontFamily: 'Outfit',
                     fontSize: 12.sp,
@@ -334,12 +334,10 @@ class _BridgeRow extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: AppColors.amber400.withValues(
-                    alpha: dark ? 0.16 : 0.14,
-                  ),
+                  color: dark ? AppColors.slate800 : AppColors.slate100,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
-                    color: AppColors.amber500.withValues(alpha: 0.45),
+                    color: dark ? AppColors.slate700 : AppColors.slate300,
                   ),
                 ),
                 child: Row(
@@ -348,24 +346,16 @@ class _BridgeRow extends StatelessWidget {
                     Icon(
                       Icons.swap_vert_rounded,
                       size: 16.r,
-                      color: ElitePhaseHelper.accentInk(
-                        context,
-                        AppColors.amber400,
-                        AppColors.amber600,
-                      ),
+                      color: ElitePhaseHelper.secondaryInk(context),
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      'Test Swap',
+                      'Swap',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
-                        color: ElitePhaseHelper.accentInk(
-                          context,
-                          AppColors.amber400,
-                          AppColors.amber600,
-                        ),
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: ElitePhaseHelper.primaryInk(context),
                       ),
                     ),
                   ],

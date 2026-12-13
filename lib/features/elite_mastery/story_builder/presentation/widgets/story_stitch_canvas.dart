@@ -81,13 +81,12 @@ class StoryStitchCanvas extends StatelessWidget {
               Expanded(
                 child: Text(
                   isLocked
-                      ? 'STORY LOCKED • READY TO SPEAK'
-                      : 'YOUR STORY (${stitchedIndices.length}/$total)',
+                      ? 'Ready to Read Aloud'
+                      : 'Your Story (${stitchedIndices.length} of $total)',
                   style: TextStyle(
                     fontFamily: 'Outfit',
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
                     color: isLocked ? emeraldInk : theme.primaryColor,
                   ),
                 ),
@@ -127,8 +126,8 @@ class StoryStitchCanvas extends StatelessWidget {
                             'Hear Story',
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 12.5.sp,
+                              fontWeight: FontWeight.w600,
                               color: ElitePhaseHelper.primaryInk(context),
                             ),
                           ),
@@ -176,11 +175,11 @@ class StoryStitchCanvas extends StatelessWidget {
               children: [
                 if (linkCues.isNotEmpty) ...[
                   Text(
-                    'Stress the highlighted phrases as you read aloud:',
+                    'Focus on these key phrases as you read aloud:',
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
                       color: emeraldInk,
                     ),
                   ),
@@ -191,9 +190,9 @@ class StoryStitchCanvas extends StatelessWidget {
                   TextSpan(
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      height: 1.55,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 14.5.sp,
+                      height: 1.5,
+                      fontWeight: FontWeight.w400,
                       color: ElitePhaseHelper.primaryInk(context),
                     ),
                     children: [
@@ -209,10 +208,10 @@ class StoryStitchCanvas extends StatelessWidget {
                           text: span.text,
                           style: span.isHighlight
                               ? TextStyle(
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   color: emeraldInk,
                                   backgroundColor: AppColors.emerald500
-                                      .withValues(alpha: dark ? 0.25 : 0.16),
+                                      .withValues(alpha: dark ? 0.2 : 0.12),
                                 )
                               : null,
                         ),

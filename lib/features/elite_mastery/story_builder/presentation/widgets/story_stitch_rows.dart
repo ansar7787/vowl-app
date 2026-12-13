@@ -39,11 +39,11 @@ class StorySeamBreakCallout extends StatelessWidget {
             SizedBox(width: 6.w),
             Expanded(
               child: Text(
-                'Flow broke at step ${seamIndex + 1}. Tap that row to remove it!',
+                'Step ${seamIndex + 1} does not fit here. Tap it to remove and try again.',
                 style: TextStyle(
                   fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w600,
                   color: ElitePhaseHelper.primaryInk(context),
                 ),
               ),
@@ -118,8 +118,8 @@ class StoryStitchedSentenceRow extends StatelessWidget {
               roleLabel,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 10.sp,
-                fontWeight: FontWeight.w800,
+                fontSize: 11.5.sp,
+                fontWeight: FontWeight.w600,
                 color: isBrokenSeam
                     ? roseInk
                     : ElitePhaseHelper.accentInk(
@@ -136,9 +136,9 @@ class StoryStitchedSentenceRow extends StatelessWidget {
               sentence,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 13.5.sp,
-                height: 1.4,
-                fontWeight: FontWeight.w500,
+                fontSize: 14.sp,
+                height: 1.45,
+                fontWeight: FontWeight.w400,
                 color: ElitePhaseHelper.primaryInk(context),
               ),
             ),

@@ -138,8 +138,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // Scaffold bottom CTA must NOT skip phase before healing
-      expect(find.text('FIX THE STORY FIRST'), findsOneWidget);
-      await tester.tap(find.text('FIX THE STORY FIRST'));
+      expect(find.text('Fix the story first'), findsOneWidget);
+      await tester.tap(find.text('Fix the story first'));
       await tester.pumpAndSettle();
       expect(completed, isFalse);
 
@@ -180,7 +180,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const Key('practice_streak_badge')), findsOneWidget);
-      expect(find.text('START MASTERY'), findsOneWidget);
+      expect(find.text('Start Challenge'), findsOneWidget);
 
       await tester.ensureVisible(
         find.byKey(const Key('practice_audio_button')),
@@ -189,7 +189,7 @@ void main() {
       await tester.tap(find.byKey(const Key('practice_audio_button')));
       verify(() => sound.playTts(any(), speed: any(named: 'speed'))).called(1);
 
-      await tester.tap(find.text('START MASTERY'));
+      await tester.tap(find.text('Start Challenge'));
       await tester.pumpAndSettle();
       expect(completed, isTrue);
     },

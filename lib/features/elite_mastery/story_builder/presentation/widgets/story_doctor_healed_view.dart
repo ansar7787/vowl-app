@@ -106,12 +106,11 @@ class StoryDoctorHealedView extends StatelessWidget {
                         SizedBox(width: 6.w),
                         Expanded(
                           child: Text(
-                            'STORY HEALED!',
+                            'Story Fixed',
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.6,
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w700,
                               color: emeraldInk,
                             ),
                           ),
@@ -152,8 +151,8 @@ class StoryDoctorHealedView extends StatelessWidget {
                                     'Listen',
                                     style: TextStyle(
                                       fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.5.sp,
+                                      fontWeight: FontWeight.w600,
                                       color: ElitePhaseHelper.primaryInk(
                                         context,
                                       ),
@@ -171,9 +170,9 @@ class StoryDoctorHealedView extends StatelessWidget {
                       fullText,
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 15.sp,
+                        fontSize: 14.5.sp,
                         height: 1.5,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: ElitePhaseHelper.primaryInk(context),
                       ),
                     ),
@@ -183,8 +182,8 @@ class StoryDoctorHealedView extends StatelessWidget {
                         item.healExplanation,
                         style: TextStyle(
                           fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          height: 1.4,
+                          fontSize: 13.5.sp,
+                          height: 1.45,
                           color: ElitePhaseHelper.secondaryInk(context),
                         ),
                       ),
