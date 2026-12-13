@@ -4,6 +4,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_translate_bar.dart';
 
 /// Header card for Learn Phase ("Break & Link Lab") with CEFR badge,
 /// story title, real-world use note, and 1-tap TTS audio button.
@@ -172,6 +173,10 @@ class StoryLearnHeaderCard extends StatelessWidget {
               chain: StoryBuilderController.extractLinkChain(item),
             ),
           ],
+          StoryTranslateBar(
+            text: '${item.storyTitle}. ${item.realWorldUse}',
+            label: 'Translate topic',
+          ),
         ],
       ),
     );

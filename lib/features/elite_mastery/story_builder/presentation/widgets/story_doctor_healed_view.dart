@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_translate_bar.dart';
 
 /// Friendly coaching card shown in Story Doctor when the user taps a healthy
 /// line or an incorrect insertion gap (zero penalty).
@@ -26,28 +27,42 @@ class StoryDoctorCoachingCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(color: AppColors.amber500.withValues(alpha: 0.6)),
         ),
-        child: Row(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.info_outline_rounded,
-              size: 18.r,
-              color: ElitePhaseHelper.accentInk(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 18.r,
+                  color: ElitePhaseHelper.accentInk(
+                    context,
+                    AppColors.amber400,
+                    AppColors.amber600,
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 13.5.sp,
+                      height: 1.45,
+                      color: ElitePhaseHelper.primaryInk(context),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            StoryTranslateBar(
+              text: message,
+              label: 'Translate feedback',
+              accentColor: ElitePhaseHelper.accentInk(
                 context,
                 AppColors.amber400,
                 AppColors.amber600,
-              ),
-            ),
-            SizedBox(width: 8.w),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 13.sp,
-                  height: 1.4,
-                  color: ElitePhaseHelper.primaryInk(context),
-                ),
               ),
             ),
           ],
@@ -176,6 +191,11 @@ class StoryDoctorHealedView extends StatelessWidget {
                         color: ElitePhaseHelper.primaryInk(context),
                       ),
                     ),
+                    StoryTranslateBar(
+                      text: fullText,
+                      label: 'Translate story',
+                      accentColor: emeraldInk,
+                    ),
                     if (item.healExplanation.isNotEmpty) ...[
                       SizedBox(height: 10.h),
                       Text(
@@ -187,12 +207,12 @@ class StoryDoctorHealedView extends StatelessWidget {
                           color: ElitePhaseHelper.secondaryInk(context),
                         ),
                       ),
+                      StoryTranslateBar(
+                        text: item.healExplanation,
+                        label: 'Translate explanation',
+                        accentColor: emeraldInk,
+                      ),
                     ],
-                    ElitePhaseHelper.buildTranslateBar(
-                      context,
-                      text: fullText,
-                      accentColor: emeraldInk,
-                    ),
                   ],
                 ),
               )

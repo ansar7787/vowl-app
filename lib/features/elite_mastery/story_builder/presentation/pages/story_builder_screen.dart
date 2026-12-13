@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/presentation/mixins/game_screen_mixin.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
@@ -56,6 +59,7 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
     timerKey = GlobalKey();
     initGameLifecycle();
     initEliteMasteryGame();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     final state = context.read<EliteMasteryBloc>().state;
     if (state is EliteMasteryLoaded) {
       _activeQuestIndex = state.currentIndex;

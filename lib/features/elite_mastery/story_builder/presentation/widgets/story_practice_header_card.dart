@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_translate_bar.dart';
 
 /// Header card for Practice Phase ("Story Doctor") with CEFR tag,
 /// streak pill, story title, and current diagnostic step prompt.
@@ -113,6 +114,10 @@ class StoryPracticeHeaderCard extends StatelessWidget {
               height: 1.4,
               color: ElitePhaseHelper.secondaryInk(context),
             ),
+          ),
+          StoryTranslateBar(
+            text: '${item.storyTitle}. $promptText',
+            label: 'Translate instructions',
           ),
         ],
       ),

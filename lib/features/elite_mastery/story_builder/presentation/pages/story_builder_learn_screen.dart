@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
+import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
@@ -9,6 +12,7 @@ import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helpe
 import '../controllers/story_builder_controller.dart';
 import '../widgets/story_break_link_board.dart';
 import '../widgets/story_learn_header_card.dart';
+import '../widgets/story_translate_bar.dart';
 
 /// Fresh Learn Phase screen for Story Builder ("Break & Link Lab").
 class StoryBuilderLearnScreen extends StatefulWidget {
@@ -45,7 +49,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   @override
   void initState() {
     super.initState();
-    ElitePhaseHelper.preWarmTts();
+    unawaited(PhaseTtsHelper.preWarmConfiguredLanguages());
     _loadCurriculum();
   }
 
@@ -300,42 +304,52 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
                   context,
                   borderAccent: AppColors.teal400,
                 ),
-                child: Row(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.lightbulb_outline_rounded,
-                      size: 18.r,
-                      color: ElitePhaseHelper.accentInk(
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.lightbulb_outline_rounded,
+                          size: 18.r,
+                          color: ElitePhaseHelper.accentInk(
+                            context,
+                            AppColors.teal400,
+                            AppColors.emerald600,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: Text(
+                            item.takeaway,
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 13.5.sp,
+                              height: 1.45,
+                              color: ElitePhaseHelper.primaryInk(context),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    StoryTranslateBar(
+                      text: item.takeaway,
+                      label: 'Translate takeaway',
+                      accentColor: ElitePhaseHelper.accentInk(
                         context,
                         AppColors.teal400,
                         AppColors.emerald600,
-                      ),
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        item.takeaway,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          height: 1.4,
-                          color: ElitePhaseHelper.primaryInk(context),
-                        ),
                       ),
                     ),
                   ],
                 ),
               ),
             ],
-            ElitePhaseHelper.buildTranslateBar(
-              context,
+            StoryTranslateBar(
               text: item.fullStoryText,
-              accentColor: ElitePhaseHelper.accentInk(
-                context,
-                AppColors.indigo400,
-                AppColors.indigo600,
-              ),
+              label: 'Translate full story',
+              margin: EdgeInsets.only(top: 10.h),
             ),
             SizedBox(height: 14.h),
           ],

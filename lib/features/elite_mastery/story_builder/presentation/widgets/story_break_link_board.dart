@@ -6,6 +6,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
 import 'story_break_feedback_cards.dart';
+import 'story_translate_bar.dart';
 
 /// Interactive story strip for the Learn Phase ("Break & Link Lab").
 class StoryBreakLinkBoard extends StatelessWidget {
@@ -146,63 +147,72 @@ class _StoryLineCard extends StatelessWidget {
           width: (highlightPhrase != null || isOutOfPlace) ? 1.5 : 1,
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 26.r,
-            height: 26.r,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: accent.withValues(alpha: dark ? 0.22 : 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              '${position + 1}',
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w700,
-                color: ElitePhaseHelper.accentInk(
-                  context,
-                  isOutOfPlace ? AppColors.rose500 : AppColors.indigo400,
-                  isOutOfPlace ? AppColors.rose700 : AppColors.indigo600,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 26.r,
+                height: 26.r,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: dark ? 0.22 : 0.12),
+                  shape: BoxShape.circle,
                 ),
-              ),
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 14.sp,
-                  height: 1.45,
-                  color: primaryInk,
-                  fontWeight: FontWeight.w400,
-                ),
-                children: [
-                  TextSpan(text: span.before),
-                  if (span.match.isNotEmpty)
-                    TextSpan(
-                      text: span.match,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: ElitePhaseHelper.accentInk(
-                          context,
-                          AppColors.indigo400,
-                          AppColors.indigo600,
-                        ),
-                        backgroundColor: AppColors.indigo500.withValues(
-                          alpha: dark ? 0.2 : 0.1,
-                        ),
-                      ),
+                child: Text(
+                  '${position + 1}',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: ElitePhaseHelper.accentInk(
+                      context,
+                      isOutOfPlace ? AppColors.rose500 : AppColors.indigo400,
+                      isOutOfPlace ? AppColors.rose700 : AppColors.indigo600,
                     ),
-                  TextSpan(text: span.after),
-                ],
+                  ),
+                ),
               ),
-            ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 14.sp,
+                      height: 1.45,
+                      color: primaryInk,
+                      fontWeight: FontWeight.w400,
+                    ),
+                    children: [
+                      TextSpan(text: span.before),
+                      if (span.match.isNotEmpty)
+                        TextSpan(
+                          text: span.match,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: ElitePhaseHelper.accentInk(
+                              context,
+                              AppColors.indigo400,
+                              AppColors.indigo600,
+                            ),
+                            backgroundColor: AppColors.indigo500.withValues(
+                              alpha: dark ? 0.2 : 0.1,
+                            ),
+                          ),
+                        ),
+                      TextSpan(text: span.after),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          StoryTranslateBar(
+            text: sentence,
+            margin: EdgeInsets.only(top: 4.h, left: 36.w),
           ),
         ],
       ),

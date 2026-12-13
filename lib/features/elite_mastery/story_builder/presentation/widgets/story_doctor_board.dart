@@ -7,6 +7,7 @@ import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
 import 'story_doctor_healed_view.dart';
+import 'story_translate_bar.dart';
 
 /// Guided repair board for the Practice Phase ("Story Doctor").
 class StoryDoctorBoard extends StatelessWidget {
@@ -119,81 +120,91 @@ class _BrokenLineButton extends StatelessWidget {
     final badgeAccent = isCheckedSafe
         ? AppColors.emerald500
         : AppColors.indigo500;
-    return ScaleButton(
-      key: Key('practice_line_$index'),
-      debounceDuration: const Duration(milliseconds: 120),
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-          decoration: ElitePhaseHelper.cardDecoration(
-            context,
-            borderAccent: isCheckedSafe
-                ? AppColors.emerald500.withValues(alpha: 0.65)
-                : (dark ? AppColors.slate600 : AppColors.slate300),
-            radius: 14,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 26.r,
-                height: 26.r,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: badgeAccent.withValues(alpha: dark ? 0.2 : 0.16),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  '${index + 1}',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w700,
-                    color: ElitePhaseHelper.accentInk(
-                      context,
-                      isCheckedSafe
-                          ? AppColors.emerald400
-                          : AppColors.indigo400,
-                      isCheckedSafe
-                          ? AppColors.emerald600
-                          : AppColors.indigo600,
+    return Container(
+      decoration: ElitePhaseHelper.cardDecoration(
+        context,
+        borderAccent: isCheckedSafe
+            ? AppColors.emerald500.withValues(alpha: 0.65)
+            : (dark ? AppColors.slate600 : AppColors.slate300),
+        radius: 14,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ScaleButton(
+            key: Key('practice_line_$index'),
+            debounceDuration: const Duration(milliseconds: 120),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 6.h),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 26.r,
+                      height: 26.r,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: badgeAccent.withValues(alpha: dark ? 0.2 : 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '${index + 1}',
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 12.5.sp,
+                          fontWeight: FontWeight.w700,
+                          color: ElitePhaseHelper.accentInk(
+                            context,
+                            isCheckedSafe
+                                ? AppColors.emerald400
+                                : AppColors.indigo400,
+                            isCheckedSafe
+                                ? AppColors.emerald600
+                                : AppColors.indigo600,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text(
+                        sentence,
+                        style: TextStyle(
+                          fontFamily: 'Outfit',
+                          fontSize: 14.sp,
+                          height: 1.45,
+                          fontWeight: FontWeight.w400,
+                          color: ElitePhaseHelper.primaryInk(context),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    Icon(
+                      isCheckedSafe
+                          ? Icons.check_circle_outline_rounded
+                          : Icons.touch_app_rounded,
+                      size: 18.r,
+                      color: isCheckedSafe
+                          ? ElitePhaseHelper.accentInk(
+                              context,
+                              AppColors.emerald400,
+                              AppColors.emerald600,
+                            )
+                          : ElitePhaseHelper.mutedInk(context),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Text(
-                  sentence,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    height: 1.45,
-                    fontWeight: FontWeight.w400,
-                    color: ElitePhaseHelper.primaryInk(context),
-                  ),
-                ),
-              ),
-              SizedBox(width: 8.w),
-              Icon(
-                isCheckedSafe
-                    ? Icons.check_circle_outline_rounded
-                    : Icons.touch_app_rounded,
-                size: 18.r,
-                color: isCheckedSafe
-                    ? ElitePhaseHelper.accentInk(
-                        context,
-                        AppColors.emerald400,
-                        AppColors.emerald600,
-                      )
-                    : ElitePhaseHelper.mutedInk(context),
-              ),
-            ],
+            ),
           ),
-        ),
+          StoryTranslateBar(
+            text: sentence,
+            margin: EdgeInsets.fromLTRB(44.w, 0, 12.w, 8.h),
+          ),
+        ],
       ),
     );
   }
@@ -242,6 +253,7 @@ class _PickedSentenceBanner extends StatelessWidget {
               color: ElitePhaseHelper.primaryInk(context),
             ),
           ),
+          StoryTranslateBar(text: sentence),
         ],
       ),
     ).animate().fadeIn(duration: 180.ms).scale(begin: const Offset(0.97, 0.97));
@@ -325,14 +337,20 @@ class _StaticContextLine extends StatelessWidget {
           color: dark ? AppColors.slate700 : AppColors.slate200,
         ),
       ),
-      child: Text(
-        sentence,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 13.5.sp,
-          height: 1.4,
-          color: ElitePhaseHelper.secondaryInk(context),
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            sentence,
+            style: TextStyle(
+              fontFamily: 'Outfit',
+              fontSize: 13.5.sp,
+              height: 1.4,
+              color: ElitePhaseHelper.secondaryInk(context),
+            ),
+          ),
+          StoryTranslateBar(text: sentence),
+        ],
       ),
     );
   }

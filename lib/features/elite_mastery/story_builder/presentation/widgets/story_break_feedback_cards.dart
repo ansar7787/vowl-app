@@ -5,6 +5,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_translate_bar.dart';
 
 /// Warning card shown in Break & Link Lab when swapping two lines breaks logic.
 class StoryBreakWarningBanner extends StatelessWidget {
@@ -64,6 +65,11 @@ class StoryBreakWarningBanner extends StatelessWidget {
                 height: 1.45,
                 color: ElitePhaseHelper.primaryInk(context),
               ),
+            ),
+            StoryTranslateBar(
+              text: warning,
+              label: 'Translate explanation',
+              accentColor: roseInk,
             ),
             SizedBox(height: 8.h),
             Align(
@@ -145,6 +151,10 @@ class StoryLinkWhyCard extends StatelessWidget {
               height: 1.45,
               color: ElitePhaseHelper.primaryInk(context),
             ),
+          ),
+          StoryTranslateBar(
+            text: '${link.ruleTag}: ${link.whyItWorks}',
+            label: 'Translate rule',
           ),
         ],
       ),
