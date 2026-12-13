@@ -142,13 +142,16 @@ class IdiomXrayTokenPanel extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                tokens[i].word,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.w600,
-                                  color: isActive ? onSolid : primaryInk,
+                              Flexible(
+                                child: Text(
+                                  tokens[i].word,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    fontFamily: 'Outfit',
+                                    fontSize: 15.sp,
+                                    fontWeight: FontWeight.w600,
+                                    color: isActive ? onSolid : primaryInk,
+                                  ),
                                 ),
                               ),
                               SizedBox(width: 6.w),

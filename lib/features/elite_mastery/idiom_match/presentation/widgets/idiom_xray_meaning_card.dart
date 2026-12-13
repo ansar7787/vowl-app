@@ -200,16 +200,19 @@ class IdiomXrayMeaningCard extends StatelessWidget {
                               color: emeraldInk,
                             ),
                             SizedBox(width: 6.w),
-                            Text(
-                              context.tr(
-                                'games.idiom_match_hear_reply',
-                                fallback: 'Hear reply',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.5.sp,
-                                fontWeight: FontWeight.w600,
-                                color: emeraldInk,
+                            Flexible(
+                              child: Text(
+                                context.tr(
+                                  'games.idiom_match_hear_reply',
+                                  fallback: 'Hear reply',
+                                ),
+                                softWrap: true,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 12.5.sp,
+                                  fontWeight: FontWeight.w600,
+                                  color: emeraldInk,
+                                ),
                               ),
                             ),
                           ],

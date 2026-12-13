@@ -99,92 +99,112 @@ class IdiomWeakReviewCard extends StatelessWidget {
             spacing: 8.w,
             runSpacing: 8.h,
             children: [
-              ScaleButton(
-                key: const Key('practice_weak_audio_btn'),
-                onTap: onSpeak,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 8.h,
+              Semantics(
+                button: true,
+                label: context.tr(
+                  'games.idiom_match_listen_again',
+                  fallback: 'Hear it',
+                ),
+                child: ScaleButton(
+                  key: const Key('practice_weak_audio_btn'),
+                  onTap: onSpeak,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
                     ),
-                    decoration: BoxDecoration(
-                      color: catAccent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: catAccent.withValues(alpha: 0.4),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 8.h,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.volume_up_rounded,
-                          size: 16.sp,
-                          color: catTextInk,
+                      decoration: BoxDecoration(
+                        color: catAccent.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: catAccent.withValues(alpha: 0.4),
                         ),
-                        SizedBox(width: 6.w),
-                        Text(
-                          context.tr(
-                            'games.idiom_match_listen_again',
-                            fallback: 'Hear it',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w600,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.volume_up_rounded,
+                            size: 16.sp,
                             color: catTextInk,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 6.w),
+                          Flexible(
+                            child: Text(
+                              context.tr(
+                                'games.idiom_match_listen_again',
+                                fallback: 'Hear it',
+                              ),
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.5.sp,
+                                fontWeight: FontWeight.w600,
+                                color: catTextInk,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
-              ScaleButton(
-                key: const Key('practice_weak_dismiss_btn'),
-                onTap: onDismiss,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
-                  ),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 8.h,
+              Semantics(
+                button: true,
+                label: context.tr(
+                  'games.idiom_match_got_it',
+                  fallback: 'Got it',
+                ),
+                child: ScaleButton(
+                  key: const Key('practice_weak_dismiss_btn'),
+                  onTap: onDismiss,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
                     ),
-                    decoration: BoxDecoration(
-                      color: AppColors.emerald500.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.emerald500),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.check_rounded,
-                          size: 16.sp,
-                          color: emeraldInk,
-                        ),
-                        SizedBox(width: 6.w),
-                        Text(
-                          context.tr(
-                            'games.idiom_match_got_it',
-                            fallback: 'Got it',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w600,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 8.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.emerald500.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(color: AppColors.emerald500),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.check_rounded,
+                            size: 16.sp,
                             color: emeraldInk,
                           ),
-                        ),
-                      ],
+                          SizedBox(width: 6.w),
+                          Flexible(
+                            child: Text(
+                              context.tr(
+                                'games.idiom_match_got_it',
+                                fallback: 'Got it',
+                              ),
+                              softWrap: true,
+                              style: TextStyle(
+                                fontFamily: 'Outfit',
+                                fontSize: 12.5.sp,
+                                fontWeight: FontWeight.w600,
+                                color: emeraldInk,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

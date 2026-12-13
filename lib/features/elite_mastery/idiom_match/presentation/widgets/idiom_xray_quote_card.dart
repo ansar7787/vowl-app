@@ -174,13 +174,16 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                                         : primaryInk,
                                   ),
                                   SizedBox(width: 6.w),
-                                  Text(
-                                    isSlowSpeed ? 'Slow' : 'Normal',
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.5.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: primaryInk,
+                                  Flexible(
+                                    child: Text(
+                                      isSlowSpeed ? 'Slow' : 'Normal',
+                                      softWrap: true,
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 12.5.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: primaryInk,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -293,13 +296,16 @@ class _AudioActionChip extends StatelessWidget {
                           )
                     : iconWidget,
                 SizedBox(width: 6.w),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.5.sp,
-                    fontWeight: FontWeight.w600,
-                    color: fg,
+                Flexible(
+                  child: Text(
+                    label,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.5.sp,
+                      fontWeight: FontWeight.w600,
+                      color: fg,
+                    ),
                   ),
                 ),
               ],
