@@ -381,6 +381,25 @@ void main() {
         } else {
           expect(find.byKey(const Key('mastery_deck_wrap')), findsOneWidget);
         }
+
+        // Verify Mastery Stage 2 (focus chips + SpeakToConfirmOverlay) also renders zero overflow at 1.4x
+        for (final idx in [2, 1, 3, 0]) {
+          await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));
+          await tester.tap(find.byKey(Key('mastery_deck_card_$idx')));
+          await tester.pump();
+        }
+        await tester.ensureVisible(
+          find.byKey(const Key('story_builder_finalize_button')),
+        );
+        await tester.tap(
+          find.byKey(const Key('story_builder_finalize_button')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(
+          find.byKey(const Key('mastery_locked_paragraph')),
+          findsOneWidget,
+        );
       },
     );
   }
