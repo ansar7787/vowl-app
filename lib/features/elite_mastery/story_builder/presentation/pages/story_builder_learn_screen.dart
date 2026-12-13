@@ -265,6 +265,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
                   ].join(' ');
                   ElitePhaseHelper.playAudio(
                     liveText.isNotEmpty ? liveText : item.fullStoryText,
+                    speed: 0.44,
                   );
                 },
               ),

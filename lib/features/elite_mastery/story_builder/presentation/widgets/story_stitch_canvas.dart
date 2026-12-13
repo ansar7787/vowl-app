@@ -18,6 +18,7 @@ class StoryStitchCanvas extends StatelessWidget {
   final List<int> stitchedIndices;
   final List<String> roles;
   final List<String> linkCues;
+  final String? sequenceLogic;
   final bool showRoleHints;
   final int? brokenSeamIndex;
   final bool isLocked;
@@ -32,6 +33,7 @@ class StoryStitchCanvas extends StatelessWidget {
     required this.stitchedIndices,
     required this.roles,
     this.linkCues = const [],
+    this.sequenceLogic,
     this.showRoleHints = true,
     required this.brokenSeamIndex,
     required this.isLocked,
@@ -218,6 +220,76 @@ class StoryStitchCanvas extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (linkCues.isNotEmpty) ...[
+                  SizedBox(height: 10.h),
+                  Wrap(
+                    spacing: 6.w,
+                    runSpacing: 6.h,
+                    children: [
+                      for (var i = 0; i < linkCues.length; i++)
+                        ScaleButton(
+                          key: Key('mastery_focus_chip_$i'),
+                          debounceDuration: const Duration(milliseconds: 120),
+                          onTap: () => ElitePhaseHelper.playAudio(
+                            linkCues[i],
+                            speed: 0.38,
+                          ),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 9.w,
+                              vertical: 5.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: dark ? AppColors.slate800 : Colors.white,
+                              borderRadius: BorderRadius.circular(8.r),
+                              border: Border.all(
+                                color: AppColors.emerald500.withValues(
+                                  alpha: 0.45,
+                                ),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.volume_up_rounded,
+                                  size: 14.r,
+                                  color: emeraldInk,
+                                ),
+                                SizedBox(width: 4.w),
+                                Flexible(
+                                  child: Text(
+                                    linkCues[i],
+                                    style: TextStyle(
+                                      fontFamily: 'Outfit',
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: ElitePhaseHelper.primaryInk(
+                                        context,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                if (sequenceLogic != null &&
+                    sequenceLogic!.trim().isNotEmpty) ...[
+                  SizedBox(height: 8.h),
+                  Text(
+                    'Flow pattern: ${sequenceLogic!.trim()}',
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: ElitePhaseHelper.secondaryInk(context),
+                    ),
+                  ),
+                ],
               ],
             ).animate().fadeIn(duration: 200.ms)
           else ...[

@@ -346,8 +346,10 @@ class _StoryBuilderPracticeScreenState
                 shakeCount: _shakeCount.value,
                 onLineTap: _onLineTap,
                 onGapTap: _onGapTap,
-                onListenHealed: () =>
-                    ElitePhaseHelper.playAudio(_healedLines.value.join(' ')),
+                onListenHealed: () => ElitePhaseHelper.playAudio(
+                  _healedLines.value.join(' '),
+                  speed: 0.44,
+                ),
               ),
             ),
             SizedBox(height: 16.h),

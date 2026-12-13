@@ -395,6 +395,10 @@ void main() {
 
       expect(find.byKey(const Key('mastery_combo_badge')), findsOneWidget);
       expect(find.byKey(const Key('mastery_locked_paragraph')), findsOneWidget);
+      expect(find.text('Flow pattern: Time Order'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('mastery_focus_chip_0')));
+      await tester.tap(find.byKey(const Key('mastery_focus_chip_0')));
+      verify(() => mockSound.playTts('cold kettle', speed: 0.38)).called(1);
     },
   );
 

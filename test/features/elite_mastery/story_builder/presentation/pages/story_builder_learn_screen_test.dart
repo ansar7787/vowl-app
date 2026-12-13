@@ -238,6 +238,12 @@ void main() {
         ),
       ).called(1);
 
+      await tester.ensureVisible(find.byKey(const Key('learn_line_audio_0')));
+      await tester.tap(find.byKey(const Key('learn_line_audio_0')));
+      verify(
+        () => sound.playTts('Priya filled the cold kettle.', speed: 0.44),
+      ).called(1);
+
       // Advance through both stories via LearnPhaseScaffold CTA
       await tester.tap(find.text('Next Story'));
       await tester.pumpAndSettle();

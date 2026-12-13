@@ -229,20 +229,53 @@ class _PickedSentenceBanner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Good catch — tap where this sentence fits:',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.5.sp,
-              fontWeight: FontWeight.w600,
-              color: ElitePhaseHelper.accentInk(
-                context,
-                AppColors.indigo400,
-                AppColors.indigo600,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Good catch — tap where this sentence fits:',
+                  style: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 12.5.sp,
+                    fontWeight: FontWeight.w600,
+                    color: ElitePhaseHelper.accentInk(
+                      context,
+                      AppColors.indigo400,
+                      AppColors.indigo600,
+                    ),
+                  ),
+                ),
               ),
-            ),
+              Semantics(
+                button: true,
+                label: 'Listen to selected sentence',
+                child: ScaleButton(
+                  key: const Key('practice_picked_audio_button'),
+                  debounceDuration: const Duration(milliseconds: 120),
+                  onTap: () =>
+                      ElitePhaseHelper.playAudio(sentence, speed: 0.44),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 40,
+                      minHeight: 40,
+                    ),
+                    child: Center(
+                      child: Icon(
+                        Icons.volume_up_rounded,
+                        size: 18.r,
+                        color: ElitePhaseHelper.accentInk(
+                          context,
+                          AppColors.indigo400,
+                          AppColors.indigo600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 4.h),
           Text(
             sentence,
             style: TextStyle(

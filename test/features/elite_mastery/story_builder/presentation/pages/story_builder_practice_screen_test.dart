@@ -163,6 +163,11 @@ void main() {
         find.byKey(const Key('practice_picked_line_banner')),
         findsOneWidget,
       );
+      await tester.ensureVisible(
+        find.byKey(const Key('practice_picked_audio_button')),
+      );
+      await tester.tap(find.byKey(const Key('practice_picked_audio_button')));
+      verify(() => sound.playTts(any(), speed: 0.44)).called(1);
 
       // Tap wrong gap 0 -> coaching tip
       await tester.ensureVisible(find.byKey(const Key('practice_gap_0')));
