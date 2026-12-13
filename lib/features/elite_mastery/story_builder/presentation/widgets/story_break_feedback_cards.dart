@@ -82,19 +82,19 @@ class StoryBreakWarningBanner extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 48),
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 10.h,
+                      horizontal: 16.w,
+                      vertical: 12.h,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.indigo600,
-                      borderRadius: BorderRadius.circular(10.r),
+                      borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Text(
                       'Restore Order',
                       style: TextStyle(
                         fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5.sp,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),

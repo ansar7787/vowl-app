@@ -256,8 +256,8 @@ class _PickedSentenceBanner extends StatelessWidget {
                       ElitePhaseHelper.playAudio(sentence, speed: 0.44),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
-                      minWidth: 40,
-                      minHeight: 40,
+                      minWidth: 48,
+                      minHeight: 48,
                     ),
                     child: Center(
                       child: Icon(

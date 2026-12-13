@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_audio_pill_button.dart';
 import 'story_stitch_rows.dart';
 
 /// Live growing story paragraph canvas for Mastery Story Builder.
@@ -94,49 +95,11 @@ class StoryStitchCanvas extends StatelessWidget {
                 ),
               ),
               if (isLocked)
-                ScaleButton(
+                StoryAudioPillButton(
                   key: const Key('mastery_listen_story_button'),
-                  debounceDuration: const Duration(milliseconds: 120),
+                  label: 'Hear Story',
+                  accentColor: emeraldInk,
                   onTap: onListenStory,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: 48,
-                      minHeight: 48,
-                    ),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 8.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: dark ? AppColors.slate800 : Colors.white,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: AppColors.emerald500.withValues(alpha: 0.4),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.volume_up_rounded,
-                            size: 16.r,
-                            color: emeraldInk,
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            'Hear Story',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.5.sp,
-                              fontWeight: FontWeight.w600,
-                              color: ElitePhaseHelper.primaryInk(context),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 ),
             ],
           ),
@@ -234,43 +197,49 @@ class StoryStitchCanvas extends StatelessWidget {
                             linkCues[i],
                             speed: 0.38,
                           ),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 9.w,
-                              vertical: 5.h,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: 48,
+                              minHeight: 44,
                             ),
-                            decoration: BoxDecoration(
-                              color: dark ? AppColors.slate800 : Colors.white,
-                              borderRadius: BorderRadius.circular(8.r),
-                              border: Border.all(
-                                color: AppColors.emerald500.withValues(
-                                  alpha: 0.45,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 9.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: dark ? AppColors.slate800 : Colors.white,
+                                borderRadius: BorderRadius.circular(12.r),
+                                border: Border.all(
+                                  color: AppColors.emerald500.withValues(
+                                    alpha: 0.45,
+                                  ),
                                 ),
                               ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.volume_up_rounded,
-                                  size: 14.r,
-                                  color: emeraldInk,
-                                ),
-                                SizedBox(width: 4.w),
-                                Flexible(
-                                  child: Text(
-                                    linkCues[i],
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: ElitePhaseHelper.primaryInk(
-                                        context,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.volume_up_rounded,
+                                    size: 15.r,
+                                    color: emeraldInk,
+                                  ),
+                                  SizedBox(width: 5.w),
+                                  Flexible(
+                                    child: Text(
+                                      linkCues[i],
+                                      style: TextStyle(
+                                        fontFamily: 'Outfit',
+                                        fontSize: 12.5.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: ElitePhaseHelper.primaryInk(
+                                          context,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),

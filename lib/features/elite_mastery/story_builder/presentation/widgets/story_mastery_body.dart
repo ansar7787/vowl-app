@@ -170,8 +170,11 @@ class StoryMasteryBody extends StatelessWidget {
                 onTap: onSubmitStitch,
                 child: Container(
                   width: double.infinity,
-                  constraints: const BoxConstraints(minHeight: 50),
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  constraints: const BoxConstraints(minHeight: 52),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 14.h,
+                  ),
                   decoration: BoxDecoration(
                     color: theme.primaryColor,
                     borderRadius: BorderRadius.circular(14.r),
@@ -191,7 +194,7 @@ class StoryMasteryBody extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
-                            fontSize: 15.sp,
+                            fontSize: 15.5.sp,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                           ),

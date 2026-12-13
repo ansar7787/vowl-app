@@ -187,7 +187,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
           actionLabel: !hasItems
               ? 'Loading stories'
               : (!exploredStory
-                    ? 'Tap a link or swap to continue'
+                    ? 'Tap a link or swap'
                     : (isLast ? 'Continue to Practice' : 'Next Story')),
           onComplete: _onNext,
           onPrevious: hasItems && index > 0 ? _onPrevious : null,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import '../controllers/story_builder_controller.dart';
+import 'story_audio_pill_button.dart';
 import 'story_translate_bar.dart';
 
 /// Friendly coaching card shown in Story Doctor when the user taps a healthy
@@ -130,53 +130,11 @@ class StoryDoctorHealedView extends StatelessWidget {
                             ),
                           ),
                         ),
-                        ScaleButton(
+                        StoryAudioPillButton(
                           key: const Key('practice_audio_button'),
-                          debounceDuration: const Duration(milliseconds: 120),
+                          label: 'Listen',
+                          accentColor: emeraldInk,
                           onTap: onListen,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minWidth: 48,
-                              minHeight: 48,
-                            ),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 10.w,
-                                vertical: 8.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: dark ? AppColors.slate800 : Colors.white,
-                                borderRadius: BorderRadius.circular(10.r),
-                                border: Border.all(
-                                  color: AppColors.emerald500.withValues(
-                                    alpha: 0.4,
-                                  ),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.volume_up_rounded,
-                                    size: 16.r,
-                                    color: emeraldInk,
-                                  ),
-                                  SizedBox(width: 4.w),
-                                  Text(
-                                    'Listen',
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.5.sp,
-                                      fontWeight: FontWeight.w600,
-                                      color: ElitePhaseHelper.primaryInk(
-                                        context,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
                         ),
                       ],
                     ),

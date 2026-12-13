@@ -190,7 +190,7 @@ void main() {
       expect(find.text('Making Morning Tea'), findsOneWidget);
       expect(find.byKey(const Key('learn_link_why_card')), findsOneWidget);
       expect(find.byKey(const Key('learn_cohesion_chain')), findsOneWidget);
-      expect(find.text('Tap a link or swap to continue'), findsOneWidget);
+      expect(find.text('Tap a link or swap'), findsOneWidget);
 
       // Tap Link 1 (Pronoun Link) -> unlocks Next Story CTA
       await tester.ensureVisible(find.byKey(const Key('learn_link_button_1')));
@@ -248,7 +248,7 @@ void main() {
       await tester.tap(find.text('Next Story'));
       await tester.pumpAndSettle();
       expect(find.text('Catching the Bus'), findsOneWidget);
-      expect(find.text('Tap a link or swap to continue'), findsOneWidget);
+      expect(find.text('Tap a link or swap'), findsOneWidget);
 
       // Tap link on Story 2 to unlock completion
       await tester.ensureVisible(find.byKey(const Key('learn_link_button_0')));
