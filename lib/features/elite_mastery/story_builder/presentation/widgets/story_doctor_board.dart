@@ -14,6 +14,7 @@ class StoryDoctorBoard extends StatelessWidget {
   final bool isGlitchPicked;
   final bool isHealed;
   final List<String> healedLines;
+  final Set<int> checkedSafeLines;
   final String? coachingMessage;
   final int shakeCount;
   final ValueChanged<int> onLineTap;
@@ -26,6 +27,7 @@ class StoryDoctorBoard extends StatelessWidget {
     required this.isGlitchPicked,
     required this.isHealed,
     required this.healedLines,
+    this.checkedSafeLines = const {},
     required this.coachingMessage,
     required this.shakeCount,
     required this.onLineTap,
@@ -87,6 +89,7 @@ class StoryDoctorBoard extends StatelessWidget {
             _BrokenLineButton(
               index: i,
               sentence: item.brokenStory[i],
+              isCheckedSafe: checkedSafeLines.contains(i),
               onTap: () => onLineTap(i),
             ),
             if (i < item.brokenStory.length - 1) SizedBox(height: 10.h),
@@ -100,17 +103,22 @@ class StoryDoctorBoard extends StatelessWidget {
 class _BrokenLineButton extends StatelessWidget {
   final int index;
   final String sentence;
+  final bool isCheckedSafe;
   final VoidCallback onTap;
 
   const _BrokenLineButton({
     required this.index,
     required this.sentence,
+    required this.isCheckedSafe,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
+    final badgeAccent = isCheckedSafe
+        ? AppColors.emerald500
+        : AppColors.amber400;
     return ScaleButton(
       key: Key('practice_line_$index'),
       debounceDuration: const Duration(milliseconds: 120),
@@ -122,7 +130,9 @@ class _BrokenLineButton extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
           decoration: ElitePhaseHelper.cardDecoration(
             context,
-            borderAccent: dark ? AppColors.slate600 : AppColors.slate300,
+            borderAccent: isCheckedSafe
+                ? AppColors.emerald500.withValues(alpha: 0.65)
+                : (dark ? AppColors.slate600 : AppColors.slate300),
             radius: 14,
           ),
           child: Row(
@@ -133,9 +143,7 @@ class _BrokenLineButton extends StatelessWidget {
                 height: 26.r,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.amber400.withValues(
-                    alpha: dark ? 0.2 : 0.16,
-                  ),
+                  color: badgeAccent.withValues(alpha: dark ? 0.2 : 0.16),
                   shape: BoxShape.circle,
                 ),
                 child: Text(
@@ -146,8 +154,8 @@ class _BrokenLineButton extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     color: ElitePhaseHelper.accentInk(
                       context,
-                      AppColors.amber400,
-                      AppColors.amber600,
+                      isCheckedSafe ? AppColors.emerald400 : AppColors.amber400,
+                      isCheckedSafe ? AppColors.emerald600 : AppColors.amber600,
                     ),
                   ),
                 ),
@@ -167,9 +175,17 @@ class _BrokenLineButton extends StatelessWidget {
               ),
               SizedBox(width: 8.w),
               Icon(
-                Icons.touch_app_rounded,
+                isCheckedSafe
+                    ? Icons.check_circle_outline_rounded
+                    : Icons.touch_app_rounded,
                 size: 18.r,
-                color: ElitePhaseHelper.mutedInk(context),
+                color: isCheckedSafe
+                    ? ElitePhaseHelper.accentInk(
+                        context,
+                        AppColors.emerald400,
+                        AppColors.emerald600,
+                      )
+                    : ElitePhaseHelper.mutedInk(context),
               ),
             ],
           ),

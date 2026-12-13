@@ -41,6 +41,7 @@ class _StoryBuilderPracticeScreenState
   final ValueNotifier<bool> _showHint = ValueNotifier(false);
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
   final ValueNotifier<int> _streak = ValueNotifier(0);
+  final ValueNotifier<Set<int>> _checkedSafeLines = ValueNotifier(const {});
   bool _hadMistakeThisStory = false;
 
   List<PracticeStoryItem> _items = const [];
@@ -66,6 +67,7 @@ class _StoryBuilderPracticeScreenState
     _showHint.dispose();
     _shakeCount.dispose();
     _streak.dispose();
+    _checkedSafeLines.dispose();
     super.dispose();
   }
 
@@ -108,6 +110,7 @@ class _StoryBuilderPracticeScreenState
     _healedLines.value = const [];
     _coachingMessage.value = null;
     _showHint.value = false;
+    _checkedSafeLines.value = const {};
     _hadMistakeThisStory = false;
   }
 
@@ -121,8 +124,14 @@ class _StoryBuilderPracticeScreenState
     } else {
       _hadMistakeThisStory = true;
       _streak.value = 0;
-      ElitePhaseHelper.playAnswerFeedback(false);
-      _shakeCount.value++;
+      final alreadyChecked = _checkedSafeLines.value.contains(index);
+      _checkedSafeLines.value = {..._checkedSafeLines.value, index};
+      if (alreadyChecked) {
+        ElitePhaseHelper.playSelectionHaptic();
+      } else {
+        ElitePhaseHelper.playAnswerFeedback(false);
+        _shakeCount.value++;
+      }
       _coachingMessage.value = (index >= 0 && index < item.lineFeedback.length)
           ? item.lineFeedback[index]
           : 'That line fits right where it is — check the remaining lines.';
@@ -293,12 +302,14 @@ class _StoryBuilderPracticeScreenState
                 _healedLines,
                 _coachingMessage,
                 _shakeCount,
+                _checkedSafeLines,
               ]),
               builder: (context, _) => StoryDoctorBoard(
                 item: item,
                 isGlitchPicked: _isGlitchPicked.value,
                 isHealed: _isHealed.value,
                 healedLines: _healedLines.value,
+                checkedSafeLines: _checkedSafeLines.value,
                 coachingMessage: _coachingMessage.value,
                 shakeCount: _shakeCount.value,
                 onLineTap: _onLineTap,

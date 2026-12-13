@@ -68,7 +68,7 @@ class StoryBreakLinkBoard extends StatelessWidget {
                 activeLink: activeLink,
               ),
             ),
-            if (pos < order.length - 1)
+            if (pos < order.length - 1) ...[
               _BridgeRow(
                 boundaryIndex: pos,
                 link: pos < item.links.length ? item.links[pos] : null,
@@ -78,10 +78,13 @@ class StoryBreakLinkBoard extends StatelessWidget {
                 onLinkTap: () => onLinkTap(pos),
                 onSwapTap: () => onSwapTap(pos),
               ),
-          ],
-          if (activeLink != null) ...[
-            SizedBox(height: 12.h),
-            StoryLinkWhyCard(link: activeLink),
+              if (isNatural &&
+                  activeLinkIndex == pos &&
+                  activeLink != null) ...[
+                StoryLinkWhyCard(link: activeLink),
+                SizedBox(height: 8.h),
+              ],
+            ],
           ],
         ],
       ),

@@ -11,6 +11,7 @@ class StoryLearnHeaderCard extends StatelessWidget {
   final LearnStoryItem item;
   final int storyIndex;
   final int totalStories;
+  final int exploredLinkCount;
   final VoidCallback onListen;
 
   const StoryLearnHeaderCard({
@@ -18,6 +19,7 @@ class StoryLearnHeaderCard extends StatelessWidget {
     required this.item,
     required this.storyIndex,
     required this.totalStories,
+    required this.exploredLinkCount,
     required this.onListen,
   });
 
@@ -61,6 +63,37 @@ class StoryLearnHeaderCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (item.links.isNotEmpty)
+                  Container(
+                    key: const Key('learn_links_progress_pill'),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 3.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: exploredLinkCount >= item.links.length
+                          ? AppColors.emerald500.withValues(alpha: 0.16)
+                          : (dark ? AppColors.slate800 : AppColors.slate100),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      exploredLinkCount >= item.links.length
+                          ? '✓ All ${item.links.length} links seen'
+                          : '$exploredLinkCount/${item.links.length} links',
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w700,
+                        color: exploredLinkCount >= item.links.length
+                            ? ElitePhaseHelper.accentInk(
+                                context,
+                                AppColors.emerald400,
+                                AppColors.emerald600,
+                              )
+                            : ElitePhaseHelper.secondaryInk(context),
+                      ),
+                    ),
+                  ),
                 ScaleButton(
                   key: const Key('learn_audio_button'),
                   debounceDuration: const Duration(milliseconds: 120),

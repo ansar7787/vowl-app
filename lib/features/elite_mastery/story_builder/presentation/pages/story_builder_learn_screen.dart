@@ -232,11 +232,15 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            StoryLearnHeaderCard(
-              item: item,
-              storyIndex: index,
-              totalStories: _items.length,
-              onListen: () => ElitePhaseHelper.playAudio(item.fullStoryText),
+            ValueListenableBuilder<Set<int>>(
+              valueListenable: _exploredLinks,
+              builder: (context, explored, _) => StoryLearnHeaderCard(
+                item: item,
+                storyIndex: index,
+                totalStories: _items.length,
+                exploredLinkCount: explored.length,
+                onListen: () => ElitePhaseHelper.playAudio(item.fullStoryText),
+              ),
             ),
             SizedBox(height: 12.h),
             ListenableBuilder(

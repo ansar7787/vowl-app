@@ -132,6 +132,20 @@ class StoryMasteryBody extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
           if (!isFirstStagePassed && !isAnswered) ...[
+            if (remaining.isNotEmpty) ...[
+              Text(
+                'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}: ${stitchedIndices.length < roles.length ? roles[stitchedIndices.length] : 'Next step'}',
+                key: const Key('mastery_next_role_label'),
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 11.5.sp,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.4,
+                  color: ElitePhaseHelper.secondaryInk(context),
+                ),
+              ),
+              SizedBox(height: 8.h),
+            ],
             StoryDeckGrid(
               sentences: sentences,
               remainingIndices: remaining,
@@ -156,17 +170,29 @@ class StoryMasteryBody extends StatelessWidget {
                     ),
                     borderRadius: BorderRadius.circular(14.r),
                   ),
-                  child: Center(
-                    child: Text(
-                      'LOCK STORY',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.lock_rounded,
+                        size: 18,
                         color: Colors.white,
                       ),
-                    ),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: Text(
+                          'LOCK STORY & SPEAK',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Outfit',
+                            fontSize: 15.sp,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.8,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ).animate().fadeIn(duration: 180.ms).slideY(begin: 0.12),

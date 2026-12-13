@@ -184,6 +184,7 @@ class StoryStitchCanvas extends StatelessWidget {
                 roleLabel: pos < roles.length ? roles[pos] : 'Step ${pos + 1}',
                 sentence: sentences[stitchedIndices[pos]],
                 isHintLocked: isHintLockedSlot0 && pos == 0,
+                isBrokenSeam: brokenSeamIndex == pos,
                 theme: theme,
                 onTapUndo: (isHintLockedSlot0 && pos == 0)
                     ? null
@@ -248,6 +249,7 @@ class _StitchedSentenceRow extends StatelessWidget {
   final String roleLabel;
   final String sentence;
   final bool isHintLocked;
+  final bool isBrokenSeam;
   final ThemeResult theme;
   final VoidCallback? onTapUndo;
 
@@ -256,6 +258,7 @@ class _StitchedSentenceRow extends StatelessWidget {
     required this.roleLabel,
     required this.sentence,
     required this.isHintLocked,
+    required this.isBrokenSeam,
     required this.theme,
     required this.onTapUndo,
   });
@@ -263,19 +266,29 @@ class _StitchedSentenceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ElitePhaseHelper.isDark(context);
+    final roseInk = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.rose500,
+      AppColors.rose700,
+    );
     final rowContent = Container(
       key: Key('mastery_stitched_row_$position'),
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: isHintLocked
-            ? AppColors.emerald500.withValues(alpha: dark ? 0.14 : 0.08)
-            : ElitePhaseHelper.subCardColor(context),
+        color: isBrokenSeam
+            ? AppColors.rose500.withValues(alpha: dark ? 0.16 : 0.08)
+            : (isHintLocked
+                  ? AppColors.emerald500.withValues(alpha: dark ? 0.14 : 0.08)
+                  : ElitePhaseHelper.subCardColor(context)),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: isHintLocked
-              ? AppColors.emerald500.withValues(alpha: 0.55)
-              : ElitePhaseHelper.subCardBorderColor(context),
+          color: isBrokenSeam
+              ? AppColors.rose500
+              : (isHintLocked
+                    ? AppColors.emerald500.withValues(alpha: 0.55)
+                    : ElitePhaseHelper.subCardBorderColor(context)),
+          width: isBrokenSeam ? 1.5 : 1.0,
         ),
       ),
       child: Row(
@@ -284,7 +297,8 @@ class _StitchedSentenceRow extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.h),
             decoration: BoxDecoration(
-              color: theme.primaryColor.withValues(alpha: 0.16),
+              color: (isBrokenSeam ? AppColors.rose500 : theme.primaryColor)
+                  .withValues(alpha: 0.16),
               borderRadius: BorderRadius.circular(6.r),
             ),
             child: Text(
@@ -293,11 +307,13 @@ class _StitchedSentenceRow extends StatelessWidget {
                 fontFamily: 'Outfit',
                 fontSize: 10.sp,
                 fontWeight: FontWeight.w800,
-                color: ElitePhaseHelper.accentInk(
-                  context,
-                  AppColors.indigo400,
-                  AppColors.indigo600,
-                ),
+                color: isBrokenSeam
+                    ? roseInk
+                    : ElitePhaseHelper.accentInk(
+                        context,
+                        AppColors.indigo400,
+                        AppColors.indigo600,
+                      ),
               ),
             ),
           ),
@@ -316,7 +332,9 @@ class _StitchedSentenceRow extends StatelessWidget {
           ),
           SizedBox(width: 6.w),
           Icon(
-            isHintLocked ? Icons.lock_rounded : Icons.close_rounded,
+            isHintLocked
+                ? Icons.lock_rounded
+                : (isBrokenSeam ? Icons.bolt_rounded : Icons.close_rounded),
             size: 16.r,
             color: isHintLocked
                 ? ElitePhaseHelper.accentInk(
@@ -324,7 +342,7 @@ class _StitchedSentenceRow extends StatelessWidget {
                     AppColors.emerald400,
                     AppColors.emerald600,
                   )
-                : ElitePhaseHelper.mutedInk(context),
+                : (isBrokenSeam ? roseInk : ElitePhaseHelper.mutedInk(context)),
           ),
         ],
       ),
