@@ -129,6 +129,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   }
 
   void _onNext() {
+    ElitePhaseHelper.stopAudio();
     ElitePhaseHelper.playStepFeedback();
     if (_currentIndex.value < _items.length - 1) {
       _resetForStoryIndex(_currentIndex.value + 1);

@@ -100,6 +100,10 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
       return;
     }
 
+    if (_activeQuestIndex >= 0) {
+      soundService.stopTts();
+      soundService.stopAudio();
+    }
     _activeQuestIndex = currentIdx;
     _hintAppliedForQuest = false;
     _hadMistakeOnQuest = false;

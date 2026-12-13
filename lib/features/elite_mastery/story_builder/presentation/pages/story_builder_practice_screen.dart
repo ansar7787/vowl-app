@@ -151,6 +151,7 @@ class _StoryBuilderPracticeScreenState
 
   void _onContinue() {
     if (!_isHealed.value) return;
+    ElitePhaseHelper.stopAudio();
     ElitePhaseHelper.playStepFeedback();
     if (_exerciseIndex.value < _items.length - 1) {
       _resetForExercise(_exerciseIndex.value + 1);
