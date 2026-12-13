@@ -37,6 +37,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   final ValueNotifier<List<int>> _order = ValueNotifier(const [0, 1, 2, 3]);
   final ValueNotifier<int?> _activeLinkIndex = ValueNotifier(0);
   final ValueNotifier<Set<int>> _exploredLinks = ValueNotifier(const {0});
+  final ValueNotifier<bool> _hasExploredStory = ValueNotifier(false);
   final ValueNotifier<int> _shakeCount = ValueNotifier(0);
 
   List<LearnStoryItem> _items = const [];
@@ -58,6 +59,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
     _order.dispose();
     _activeLinkIndex.dispose();
     _exploredLinks.dispose();
+    _hasExploredStory.dispose();
     _shakeCount.dispose();
     super.dispose();
   }
@@ -102,16 +104,19 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
     _exploredLinks.value = _items[index].links.isNotEmpty
         ? const {0}
         : const {};
+    _hasExploredStory.value = _items[index].links.isEmpty;
   }
 
   void _onLinkTap(int index) {
     ElitePhaseHelper.playSelectionHaptic();
     _activeLinkIndex.value = index;
     _exploredLinks.value = {..._exploredLinks.value, index};
+    _hasExploredStory.value = true;
   }
 
   void _onSwapTap(int boundaryIndex) {
     ElitePhaseHelper.playSelectionHaptic();
+    _hasExploredStory.value = true;
     final nextOrder = StoryBuilderController.swapAdjacent(
       _order.value,
       boundaryIndex,
@@ -155,12 +160,18 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([_isLoading, _errorMessage, _currentIndex]),
+      listenable: Listenable.merge([
+        _isLoading,
+        _errorMessage,
+        _currentIndex,
+        _hasExploredStory,
+      ]),
       builder: (context, _) {
         final isLoading = _isLoading.value;
         final error = _errorMessage.value;
         final index = _currentIndex.value;
         final hasItems = _items.isNotEmpty && error == null;
+        final exploredStory = _hasExploredStory.value;
         final isLast = hasItems && index >= _items.length - 1;
 
         return LearnPhaseScaffold(
@@ -168,8 +179,12 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
           gameType: 'storyBuilder',
           level: widget.level,
           isLoading: isLoading,
-          isActionEnabled: hasItems,
-          actionLabel: isLast ? 'START STORY DOCTOR' : 'NEXT STORY',
+          isActionEnabled: hasItems && exploredStory,
+          actionLabel: !hasItems
+              ? 'LOADING STORIES'
+              : (!exploredStory
+                    ? 'TAP A LINK OR SWAP TO CONTINUE'
+                    : (isLast ? 'START STORY DOCTOR' : 'NEXT STORY')),
           onComplete: _onNext,
           onPrevious: hasItems && index > 0 ? _onPrevious : null,
           child: _buildBody(

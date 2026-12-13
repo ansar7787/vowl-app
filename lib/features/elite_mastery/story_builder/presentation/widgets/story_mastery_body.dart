@@ -65,6 +65,10 @@ class StoryMasteryBody extends StatelessWidget {
       quest.plotStructure,
       sentences.length,
     );
+    final showRoles = StoryBuilderController.shouldShowRoleHints(
+      level,
+      state.isHintVisible,
+    );
     final linkCues = StoryBuilderController.parseLinkCues(quest.shadowingFocus);
     final timerSec = StoryBuilderController.timerDurationSeconds(
       quest.speedMultiplier,
@@ -122,6 +126,8 @@ class StoryMasteryBody extends StatelessWidget {
               sentences: sentences,
               stitchedIndices: stitchedIndices,
               roles: roles,
+              linkCues: linkCues,
+              showRoleHints: showRoles,
               brokenSeamIndex: brokenSeamIndex,
               isLocked: isFirstStagePassed,
               isHintLockedSlot0: hintLockedSlot0,
@@ -134,7 +140,9 @@ class StoryMasteryBody extends StatelessWidget {
           if (!isFirstStagePassed && !isAnswered) ...[
             if (remaining.isNotEmpty) ...[
               Text(
-                'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}: ${stitchedIndices.length < roles.length ? roles[stitchedIndices.length] : 'Next step'}',
+                showRoles
+                    ? 'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}: ${stitchedIndices.length < roles.length ? roles[stitchedIndices.length] : 'Next step'}'
+                    : 'NEXT CARD • ${stitchedIndices.length + 1}/${sentences.length}',
                 key: const Key('mastery_next_role_label'),
                 style: TextStyle(
                   fontFamily: 'Outfit',

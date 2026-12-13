@@ -165,8 +165,71 @@ class StoryLearnHeaderCard extends StatelessWidget {
               color: ElitePhaseHelper.secondaryInk(context),
             ),
           ),
+          if (StoryBuilderController.extractLinkChain(item).isNotEmpty) ...[
+            SizedBox(height: 10.h),
+            _CohesionChainStrip(
+              chain: StoryBuilderController.extractLinkChain(item),
+            ),
+          ],
         ],
       ),
+    );
+  }
+}
+
+class _CohesionChainStrip extends StatelessWidget {
+  final List<String> chain;
+
+  const _CohesionChainStrip({required this.chain});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = ElitePhaseHelper.isDark(context);
+    final ink = ElitePhaseHelper.accentInk(
+      context,
+      AppColors.indigo400,
+      AppColors.indigo600,
+    );
+    return Wrap(
+      key: const Key('learn_cohesion_chain'),
+      spacing: 4.w,
+      runSpacing: 5.h,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (var i = 0; i < chain.length; i++) ...[
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+            decoration: BoxDecoration(
+              color: dark
+                  ? AppColors.slate800
+                  : AppColors.indigo500.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(6.r),
+              border: Border.all(
+                color: AppColors.indigo500.withValues(alpha: 0.25),
+              ),
+            ),
+            child: Text(
+              chain[i],
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
+          ),
+          if (i < chain.length - 1)
+            Text(
+              '➔',
+              style: TextStyle(
+                fontFamily: 'Outfit',
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w700,
+                color: ElitePhaseHelper.mutedInk(context),
+              ),
+            ),
+        ],
+      ],
     );
   }
 }

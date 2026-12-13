@@ -200,6 +200,23 @@ void main() {
         ], quest.sentences!),
         'A B C D',
       );
+      expect(StoryBuilderController.removeAtPosition([2, 1, 3, 0], 1), [
+        2,
+        3,
+        0,
+      ]);
+      expect(StoryBuilderController.shouldShowRoleHints(40, false), isTrue);
+      expect(StoryBuilderController.shouldShowRoleHints(41, false), isFalse);
+      expect(StoryBuilderController.shouldShowRoleHints(41, true), isTrue);
+
+      final spans = StoryBuilderController.splitMultiHighlightSpans(
+        'Priya filled the cold kettle and poured it cleanly.',
+        ['cold kettle', 'poured it'],
+      );
+      expect(spans.where((s) => s.isHighlight).map((s) => s.text).toList(), [
+        'cold kettle',
+        'poured it',
+      ]);
     });
   });
 

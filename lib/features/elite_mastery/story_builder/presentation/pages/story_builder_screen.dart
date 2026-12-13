@@ -128,7 +128,10 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
 
     hapticService.selection();
     _brokenSeamIndex.value = null;
-    _stitchedIndices.value = _stitchedIndices.value.sublist(0, pos);
+    _stitchedIndices.value = StoryBuilderController.removeAtPosition(
+      _stitchedIndices.value,
+      pos,
+    );
   }
 
   void _applyHintAutoLock(EliteMasteryQuest quest) {

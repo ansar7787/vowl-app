@@ -175,4 +175,90 @@ class StoryBuilderController {
         .where((s) => s.isNotEmpty)
         .join(' ');
   }
+
+  /// Extracts an ordered chain of linking anchor phrases across [item.links].
+  static List<String> extractLinkChain(LearnStoryItem item) {
+    if (item.links.isEmpty) return const <String>[];
+    final chain = <String>[];
+    void addUnique(String raw) {
+      final clean = raw.trim();
+      if (clean.isEmpty) return;
+      if (chain.isNotEmpty && chain.last.toLowerCase() == clean.toLowerCase()) {
+        return;
+      }
+      chain.add(clean);
+    }
+
+    for (final link in item.links) {
+      addUnique(link.fromPhrase);
+      addUnique(link.toPhrase);
+    }
+    return chain;
+  }
+
+  /// Removes only the card at [pos] from [stitched], keeping other cards intact.
+  static List<int> removeAtPosition(List<int> stitched, int pos) {
+    if (pos < 0 || pos >= stitched.length) return stitched;
+    return List<int>.from(stitched)..removeAt(pos);
+  }
+
+  /// Shows explicit plot-role scaffolding (`Setup`, `Shift`, etc.) for A2
+  /// (`level <= 40`) or whenever the user activates a hint on B1–C2 levels.
+  static bool shouldShowRoleHints(int level, bool isHintVisible) =>
+      level <= 40 || isHintVisible;
+
+  /// Splits [paragraph] into ordered spans highlighting all non-overlapping
+  /// matches from [phrases] (longest match wins on ties).
+  static List<({String text, bool isHighlight})> splitMultiHighlightSpans(
+    String paragraph,
+    List<String> phrases,
+  ) {
+    if (paragraph.isEmpty) return const [];
+    final targets = phrases
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList();
+    if (targets.isEmpty) {
+      return [(text: paragraph, isHighlight: false)];
+    }
+
+    final lower = paragraph.toLowerCase();
+    final spans = <({String text, bool isHighlight})>[];
+    var cursor = 0;
+
+    while (cursor < paragraph.length) {
+      var bestIdx = -1;
+      var bestLen = 0;
+
+      for (final target in targets) {
+        final idx = lower.indexOf(target.toLowerCase(), cursor);
+        if (idx >= 0 &&
+            (bestIdx < 0 ||
+                idx < bestIdx ||
+                (idx == bestIdx && target.length > bestLen))) {
+          bestIdx = idx;
+          bestLen = target.length;
+        }
+      }
+
+      if (bestIdx < 0 || bestLen <= 0) {
+        spans.add((text: paragraph.substring(cursor), isHighlight: false));
+        break;
+      }
+
+      if (bestIdx > cursor) {
+        spans.add((
+          text: paragraph.substring(cursor, bestIdx),
+          isHighlight: false,
+        ));
+      }
+      spans.add((
+        text: paragraph.substring(bestIdx, bestIdx + bestLen),
+        isHighlight: true,
+      ));
+      cursor = bestIdx + bestLen;
+    }
+
+    return spans;
+  }
 }

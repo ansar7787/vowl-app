@@ -366,23 +366,37 @@ void main() {
     },
   );
 
-  testWidgets('clean first-try stitch increments combo streak badge', (
-    tester,
-  ) async {
-    await pumpMastery(tester);
-    for (final idx in [2, 3, 1, 0]) {
-      await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));
-      await tester.tap(find.byKey(Key('mastery_deck_card_$idx')));
-      await tester.pump();
-    }
-    await tester.ensureVisible(
-      find.byKey(const Key('story_builder_finalize_button')),
-    );
-    await tester.tap(find.byKey(const Key('story_builder_finalize_button')));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'clean first-try stitch supports single-card remove & increments combo badge',
+    (tester) async {
+      await pumpMastery(tester);
+      for (final idx in [2, 0]) {
+        await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));
+        await tester.tap(find.byKey(Key('mastery_deck_card_$idx')));
+        await tester.pump(const Duration(milliseconds: 220));
+      }
+      await tester.ensureVisible(
+        find.byKey(const Key('mastery_stitched_row_1')),
+      );
+      await tester.tap(find.byKey(const Key('mastery_stitched_row_1')));
+      await tester.pump(const Duration(milliseconds: 220));
+      expect(find.text('YOUR STORY (1/4)'), findsOneWidget);
 
-    expect(find.byKey(const Key('mastery_combo_badge')), findsOneWidget);
-  });
+      for (final idx in [3, 1, 0]) {
+        await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));
+        await tester.tap(find.byKey(Key('mastery_deck_card_$idx')));
+        await tester.pump();
+      }
+      await tester.ensureVisible(
+        find.byKey(const Key('story_builder_finalize_button')),
+      );
+      await tester.tap(find.byKey(const Key('story_builder_finalize_button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('mastery_combo_badge')), findsOneWidget);
+      expect(find.byKey(const Key('mastery_locked_paragraph')), findsOneWidget);
+    },
+  );
 
   testWidgets('hint auto-locks Slot 0 when isHintVisible is emitted', (
     tester,
