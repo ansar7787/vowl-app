@@ -10,6 +10,7 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -41,6 +42,8 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
   final ValueNotifier<String?> _translatedEx = ValueNotifier(null);
   String? _targetLocale;
   bool _isBusy = false;
+  bool _playedCompleteCelebration = false;
+  bool _sawActiveDeck = false;
 
   @override
   void initState() {
@@ -122,13 +125,17 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
       bloc.add(learned ? DailyWordMarkedLearned(word, mastered: true) : DailyWordMarkedReviewLater(word));
     }
     if (_cardScrollController.hasClients) _cardScrollController.jumpTo(0);
+    _resetCardState();
+    _translationUnlocked.value = _translationUnlocked.value || isPremium;
+    bloc.add(const DailyWordNextRequested());
+    _isBusy = false;
+  }
+
+  void _resetCardState() {
     _isFlipped.value = false;
     _translatedWord.value = null;
     _translatedDef.value = null;
     _translatedEx.value = null;
-    _translationUnlocked.value = _translationUnlocked.value || isPremium;
-    bloc.add(const DailyWordNextRequested());
-    _isBusy = false;
   }
 
   void _handleBack(DailyWordsState state) {
@@ -147,18 +154,40 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: AppTheme.systemUiOverlayStyle(isDark: context.isDark),
-      child: BlocBuilder<DailyWordsBloc, DailyWordsState>(
+      child: BlocConsumer<DailyWordsBloc, DailyWordsState>(
+        listenWhen: (prev, curr) => prev.status != curr.status,
+        listener: (context, state) {
+          final isNowComplete = state.isSessionDone || state.status == DailyWordsStatus.sessionComplete;
+          if (state.status == DailyWordsStatus.loaded && !isNowComplete) {
+            _sawActiveDeck = true;
+            _playedCompleteCelebration = false;
+          } else if (isNowComplete && _sawActiveDeck && !_playedCompleteCelebration) {
+            _playedCompleteCelebration = true;
+            if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().success();
+            if (di.sl.isRegistered<SoundService>()) {
+              unawaited(
+                state.isReplay
+                    ? di.sl<SoundService>().playLevelComplete()
+                    : di.sl<SoundService>().playRewardClaimed(),
+              );
+            }
+          }
+        },
         builder: (context, state) {
           final isComplete =
               state.isSessionDone || state.status == DailyWordsStatus.sessionComplete;
           final word = state.currentWord;
+          final dayNum = state.wordSet?.day ??
+              (state.cycle > 1 ? state.effectiveDay : state.currentDay);
+          final subtitle = state.wordSet?.theme ?? '';
+          final dayLabel = context.tr(
+            'daily_words.day_label',
+            args: ['$dayNum'],
+            fallback: 'Day $dayNum',
+          );
           final title = state.cycle > 1
-              ? 'Cycle ${state.cycle} · Lesson ${state.effectiveDay}'
-              : context.tr(
-                  'home.level_label_short',
-                  args: ['${state.currentDay}'],
-                  fallback: 'Lesson ${state.currentDay}',
-                );
+              ? 'Cycle ${state.cycle} · $dayLabel'
+              : dayLabel;
 
           return Scaffold(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -167,18 +196,15 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
                 children: [
                   DailyWordsHeaderBar(
                     title: title,
+                    subtitle: subtitle.isNotEmpty ? subtitle : null,
                     currentIndex: state.currentIndex,
-                    totalWords: isComplete ? 0 : state.totalWords,
+                    totalWords: state.totalWords,
+                    isComplete: isComplete,
                     canGoPrevious: state.canGoPrevious && !isComplete,
                     onBack: () => _handleBack(state),
                     onPrevious: () {
-                      _isFlipped.value = false;
-                      _translatedWord.value = null;
-                      _translatedDef.value = null;
-                      _translatedEx.value = null;
-                      context.read<DailyWordsBloc>().add(
-                        const DailyWordPreviousRequested(),
-                      );
+                      _resetCardState();
+                      context.read<DailyWordsBloc>().add(const DailyWordPreviousRequested());
                     },
                   ),
                   Expanded(
@@ -186,18 +212,25 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
                         ? const DailyWordsShimmerLoading()
                         : (isComplete
                               ? DailyWordsCompleteView(
+                                  day: dayNum,
+                                  theme: subtitle,
                                   learnedCount: state.learnedThisSession.length,
                                   reviewCount: state.reviewedThisSession.length,
                                   totalWords: state.totalWords,
-                                  onOpenWordBank: () =>
-                                      context.push(AppRouter.wordBankRoute),
+                                  streak: state.streak,
+                                  longestStreak: state.longestStreak,
+                                  totalWordsLearned: state.totalWordsLearned,
+                                  isReplay: state.isReplay,
+                                  onOpenWordBank: () => context.push(AppRouter.wordBankRoute),
                                   onRestart: () {
-                                    _isFlipped.value = false;
-                                    context.read<DailyWordsBloc>().add(
-                                      const DailySessionRestartRequested(),
-                                    );
+                                    _playedCompleteCelebration = false;
+                                    _resetCardState();
+                                    context.read<DailyWordsBloc>().add(const DailySessionRestartRequested());
                                   },
-                                  onDone: () => _handleBack(state),
+                                  onDone: () {
+                                    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().light();
+                                    context.go(AppRouter.homeRoute);
+                                  },
                                 )
                               : (word == null
                                     ? Center(
@@ -224,12 +257,9 @@ class _DailyWordsScreenState extends State<DailyWordsScreen> {
                                           translatedExample: _translatedEx.value,
                                           scrollController: _cardScrollController,
                                           onToggleFlip: _toggleFlip,
-                                          onSpeakWord: () =>
-                                              DailyWordsHelper.speakWord(word.word),
-                                          onSpeakSlow: () =>
-                                              DailyWordsHelper.speakWord(word.word, rate: 0.3),
-                                          onSpeakExample: () =>
-                                              DailyWordsHelper.speakWord(word.example),
+                                          onSpeakWord: () => DailyWordsHelper.speakWord(word.word),
+                                          onSpeakSlow: () => DailyWordsHelper.speakWord(word.word, rate: 0.3),
+                                          onSpeakExample: () => DailyWordsHelper.speakWord(word.example),
                                           onSpeakTranslatedWord: _translatedWord.value != null
                                               ? () => DailyWordsHelper.speakWord(_translatedWord.value!, locale: _targetLocale)
                                               : null,

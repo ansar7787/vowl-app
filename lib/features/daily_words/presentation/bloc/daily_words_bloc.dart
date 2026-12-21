@@ -160,6 +160,7 @@ class DailyWordsState extends Equatable {
   final String? errorMessage;
   final Set<String> learnedThisSession;
   final Set<String> reviewedThisSession;
+  final bool isReplay;
 
   const DailyWordsState({
     this.status = DailyWordsStatus.initial,
@@ -175,6 +176,7 @@ class DailyWordsState extends Equatable {
     this.errorMessage,
     this.learnedThisSession = const {},
     this.reviewedThisSession = const {},
+    this.isReplay = false,
   });
 
   /// The currently displayed word, or null if out of bounds.
@@ -215,6 +217,7 @@ class DailyWordsState extends Equatable {
     String? errorMessage,
     Set<String>? learnedThisSession,
     Set<String>? reviewedThisSession,
+    bool? isReplay,
   }) {
     return DailyWordsState(
       status: status ?? this.status,
@@ -230,6 +233,7 @@ class DailyWordsState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       learnedThisSession: learnedThisSession ?? this.learnedThisSession,
       reviewedThisSession: reviewedThisSession ?? this.reviewedThisSession,
+      isReplay: isReplay ?? this.isReplay,
     );
   }
 
@@ -248,6 +252,7 @@ class DailyWordsState extends Equatable {
     errorMessage,
     learnedThisSession,
     reviewedThisSession,
+    isReplay,
   ];
 }
 
@@ -302,6 +307,10 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
       }
 
       if (_service.isTodayCompleted) {
+        final breakdown = _todayBreakdown(wordSet);
+        final resolvedDay = _service.completedDay > 0
+            ? _service.completedDay
+            : (_service.currentDay > 0 ? _service.currentDay : wordSet.day);
         emit(
           state.copyWith(
             status: DailyWordsStatus.sessionComplete,
@@ -310,12 +319,12 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
             streak: _service.streak,
             longestStreak: _service.longestStreak,
             totalWordsLearned: _service.totalWordsLearned,
-            currentDay: _service.completedDay > 0
-                ? _service.completedDay
-                : _service.currentDay,
+            currentDay: resolvedDay,
             reviewQueue: _service.wordsForReview,
             masteryStats: _service.masteryStats,
-            learnedThisSession: wordSet.words.map((w) => w.id).toSet(),
+            learnedThisSession: breakdown.learned,
+            reviewedThisSession: breakdown.review,
+            isReplay: true,
             errorMessage: null,
           ),
         );
@@ -333,7 +342,11 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
         }
       }
 
+      final breakdown = _todayBreakdown(wordSet);
       if (startingIndex >= wordSet.words.length) {
+        final resolvedDay = _service.completedDay > 0
+            ? _service.completedDay
+            : (_service.currentDay > 0 ? _service.currentDay : wordSet.day);
         emit(
           state.copyWith(
             status: DailyWordsStatus.sessionComplete,
@@ -342,12 +355,12 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
             streak: _service.streak,
             longestStreak: _service.longestStreak,
             totalWordsLearned: _service.totalWordsLearned,
-            currentDay: _service.completedDay > 0
-                ? _service.completedDay
-                : _service.currentDay,
+            currentDay: resolvedDay,
             reviewQueue: _service.wordsForReview,
             masteryStats: _service.masteryStats,
-            learnedThisSession: const {},
+            learnedThisSession: breakdown.learned,
+            reviewedThisSession: breakdown.review,
+            isReplay: true,
             errorMessage: null,
           ),
         );
@@ -377,7 +390,9 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
           currentDay: _service.currentDay,
           reviewQueue: _service.wordsForReview,
           masteryStats: _service.masteryStats,
-          learnedThisSession: const {},
+          learnedThisSession: breakdown.learned,
+          reviewedThisSession: breakdown.review,
+          isReplay: false,
           errorMessage: null,
         ),
       );
@@ -392,6 +407,22 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     }
   }
 
+  /// Splits today's word deck into real mastered vs queued-review counts.
+  ({Set<String> learned, Set<String> review}) _todayBreakdown(
+    DailyWordSet wordSet,
+  ) {
+    final learned = <String>{};
+    final review = <String>{};
+    for (final word in wordSet.words) {
+      if (_service.isWordLearned(word.id)) {
+        learned.add(word.id);
+      } else if (_service.hasWordEntry(word.id)) {
+        review.add(word.id);
+      }
+    }
+    return (learned: learned, review: review);
+  }
+
   Future<void> _onWordMarkedLearned(
     DailyWordMarkedLearned event,
     Emitter<DailyWordsState> emit,
@@ -399,6 +430,8 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     await _service.markWordLearned(event.word, mastered: event.mastered);
     final updatedLearned = Set<String>.from(state.learnedThisSession)
       ..add(event.word.id);
+    final updatedReviewed = Set<String>.from(state.reviewedThisSession)
+      ..remove(event.word.id);
 
     emit(
       state.copyWith(
@@ -406,6 +439,7 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
         masteryStats: _service.masteryStats,
         wordBankEntries: _service.wordBankEntries,
         learnedThisSession: updatedLearned,
+        reviewedThisSession: updatedReviewed,
       ),
     );
   }
@@ -417,12 +451,15 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     await _service.markWordNeedsReview(event.word);
     final updatedReviewed = Set<String>.from(state.reviewedThisSession)
       ..add(event.word.id);
+    final updatedLearned = Set<String>.from(state.learnedThisSession)
+      ..remove(event.word.id);
 
     emit(
       state.copyWith(
         masteryStats: _service.masteryStats,
         wordBankEntries: _service.wordBankEntries,
         reviewQueue: _service.wordsForReview,
+        learnedThisSession: updatedLearned,
         reviewedThisSession: updatedReviewed,
       ),
     );
@@ -434,25 +471,42 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
   ) async {
     final nextIndex = state.currentIndex + 1;
     if (nextIndex >= state.totalWords) {
-      // Session complete: persist progress immediately
+      final wasAlreadyCompletedToday = _service.isTodayCompleted;
       await _service.completeDailySession();
       DailyCompletionBus.notifyCompleted();
 
       final completedDay = _service.completedDay > 0
           ? _service.completedDay
-          : _service.currentDay;
+          : (_service.currentDay > 0 ? _service.currentDay : (state.wordSet?.day ?? 1));
 
-      // Emit sessionComplete IMMEDIATELY with 0ms UI delay
+      final breakdown =
+          (state.learnedThisSession.isEmpty &&
+              state.reviewedThisSession.isEmpty &&
+              state.wordSet != null)
+          ? _todayBreakdown(state.wordSet!)
+          : (learned: state.learnedThisSession, review: state.reviewedThisSession);
+
+      // Emit sessionComplete IMMEDIATELY with fresh streak/stats and 0ms UI delay
       emit(
         state.copyWith(
           status: DailyWordsStatus.sessionComplete,
           currentIndex: nextIndex,
           currentDay: completedDay,
+          streak: _service.streak,
+          longestStreak: _service.longestStreak,
+          totalWordsLearned: _service.totalWordsLearned,
+          reviewQueue: _service.wordsForReview,
+          masteryStats: _service.masteryStats,
+          learnedThisSession: breakdown.learned,
+          reviewedThisSession: breakdown.review,
+          isReplay: state.isReplay || wasAlreadyCompletedToday,
         ),
       );
 
-      // Perform rewards update and notification scheduling asynchronously in background
-      unawaited(_handleBackgroundCompletionTasks(completedDay));
+      // Only award daily XP/Coin rewards once per calendar day
+      if (!wasAlreadyCompletedToday) {
+        unawaited(_handleBackgroundCompletionTasks(completedDay));
+      }
     } else {
       emit(state.copyWith(currentIndex: nextIndex));
     }
@@ -566,6 +620,7 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
         currentIndex: 0,
         learnedThisSession: const {},
         reviewedThisSession: const {},
+        isReplay: true,
       ),
     );
   }
@@ -579,11 +634,24 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
       correct: event.correct,
       promoteToMastered: event.promoteToMastered,
     );
+    final isKnownNow = event.correct || event.promoteToMastered;
+    final updatedLearned = Set<String>.from(state.learnedThisSession);
+    final updatedReviewed = Set<String>.from(state.reviewedThisSession);
+    if (isKnownNow) {
+      updatedLearned.add(event.wordId);
+      updatedReviewed.remove(event.wordId);
+    } else {
+      updatedReviewed.add(event.wordId);
+      updatedLearned.remove(event.wordId);
+    }
     emit(
       state.copyWith(
         wordBankEntries: _service.wordBankEntries,
         reviewQueue: _service.wordsForReview,
         masteryStats: _service.masteryStats,
+        totalWordsLearned: _service.totalWordsLearned,
+        learnedThisSession: updatedLearned,
+        reviewedThisSession: updatedReviewed,
       ),
     );
     DailyCompletionBus.notifyCompleted();

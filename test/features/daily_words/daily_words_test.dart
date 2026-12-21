@@ -1,9 +1,11 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/presentation/widgets/game_confetti.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -12,6 +14,7 @@ import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
+import 'package:vowl/features/auth/domain/usecases/update_user_rewards.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/daily_words/data/services/daily_words_service.dart';
 import 'package:vowl/features/daily_words/domain/entities/daily_word.dart';
@@ -34,6 +37,8 @@ class _MockTtsService extends Mock implements TtsService {}
 class _MockTranslationService extends Mock implements TranslationService {}
 
 class _MockHapticService extends Mock implements HapticService {}
+
+class _MockUpdateUserRewards extends Mock implements UpdateUserRewards {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +68,14 @@ void main() {
     registerFallbackValue(const DailySessionRestartRequested());
     registerFallbackValue(sampleWord);
     registerFallbackValue(const DailyWordMarkedLearned(sampleWord));
+    registerFallbackValue(
+      const UpdateUserRewardsParams(
+        gameType: 'daily_words',
+        level: 1,
+        xpIncrease: 5,
+        coinIncrease: 10,
+      ),
+    );
   });
 
   setUp(() async {
@@ -158,7 +171,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DailyWordCardFront), findsOneWidget);
-      expect(find.text('Lesson 2'), findsOneWidget);
+      expect(find.text('Day 2'), findsOneWidget);
+      expect(find.text('Communication'), findsOneWidget);
       expect(find.text('1/1'), findsOneWidget);
       expect(find.text('Eloquence'), findsOneWidget);
       expect(find.text('Show Meaning'), findsOneWidget);
@@ -176,7 +190,60 @@ void main() {
       verify(() => mockBloc.add(const DailyWordMarkedLearned(sampleWord, mastered: true))).called(1);
     });
 
-    testWidgets('renders completion view cleanly and survives 320x568 2.0x RTL Dark/Midnight', (tester) async {
+    testWidgets('renders 2027 Swiss Bento completion view with real header, confetti, equal pair cards, and Home route', (tester) async {
+      VowlMotion.lowAnimationModeOverride.value = false;
+      when(() => mockBloc.state).thenReturn(
+        const DailyWordsState(
+          status: DailyWordsStatus.sessionComplete,
+          currentDay: 2,
+          currentIndex: 1,
+          streak: 5,
+          wordSet: DailyWordSet(day: 2, theme: 'Communication', words: [sampleWord]),
+          learnedThisSession: {'w_1'},
+          reviewedThisSession: {},
+        ),
+      );
+
+      await tester.pumpWidget(buildApp());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.byType(DailyWordsCompleteView), findsOneWidget);
+      expect(find.byType(GameConfetti), findsOneWidget);
+      expect(find.byType(IntrinsicHeight), findsNothing);
+      expect(find.text('Day 2'), findsOneWidget);
+      expect(find.text('Communication'), findsOneWidget);
+      expect(find.text('1/1'), findsOneWidget);
+      expect(find.text('0/0'), findsNothing);
+      expect(find.text('WORDS COMPLETE'), findsOneWidget);
+      expect(find.text('5 Day Streak'), findsOneWidget);
+      expect(find.text('Daily Set Complete'), findsOneWidget);
+      expect(find.text('+5 XP'), findsOneWidget);
+      expect(find.text('+10'), findsOneWidget);
+
+      final gotItBox = tester.getSize(
+        find.ancestor(
+          of: find.text('Got It'),
+          matching: find.byType(Container),
+        ).first,
+      );
+      final reviewBox = tester.getSize(
+        find.ancestor(
+          of: find.text('Review Later'),
+          matching: find.byType(Container),
+        ).first,
+      );
+      expect(gotItBox.height, closeTo(reviewBox.height, 0.5));
+
+      await tester.ensureVisible(find.text('Back to Home'));
+      await tester.tap(find.text('Back to Home'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('HOME_ROUTE'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('survives 320x568 2.0x RTL Dark and Midnight on completion view', (tester) async {
       when(() => mockBloc.state).thenReturn(
         const DailyWordsState(
           status: DailyWordsStatus.sessionComplete,
@@ -230,6 +297,87 @@ void main() {
 
       await tester.tap(find.text('Slow'));
       verify(() => mockTts.speak('Eloquence', locale: null, rate: 0.3)).called(1);
+    });
+
+    testWidgets('shows Words Banked and Best Streak on replay completion instead of duplicate reward pills', (tester) async {
+      when(() => mockBloc.state).thenReturn(
+        const DailyWordsState(
+          status: DailyWordsStatus.sessionComplete,
+          currentDay: 2,
+          currentIndex: 1,
+          streak: 4,
+          longestStreak: 9,
+          totalWordsLearned: 42,
+          isReplay: true,
+          wordSet: DailyWordSet(day: 2, theme: 'Communication', words: [sampleWord]),
+          learnedThisSession: {'w_1'},
+        ),
+      );
+
+      await tester.pumpWidget(buildApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Words Banked'), findsOneWidget);
+      expect(find.text('42'), findsOneWidget);
+      expect(find.text('Best Streak'), findsOneWidget);
+      expect(find.text('9d'), findsOneWidget);
+      expect(find.text('+5 XP'), findsNothing);
+      expect(find.text('+10'), findsNothing);
+    });
+  });
+
+  group('DailyWordsBloc telemetry and reward guard', () {
+    test('updates replay counts on DailyWordReviewed and skips duplicate UpdateUserRewards when already completed today', () async {
+      final mockRewards = _MockUpdateUserRewards();
+      when(() => mockRewards.call(any())).thenAnswer((_) async => const Right(null));
+      di.sl.registerSingleton<UpdateUserRewards>(mockRewards);
+
+      when(() => mockService.init(
+        userId: any(named: 'userId'),
+        skillTier: any(named: 'skillTier'),
+        totalLevelsCompleted: any(named: 'totalLevelsCompleted'),
+      )).thenAnswer((_) async {});
+      when(() => mockService.loadTodaysWords(isPremium: any(named: 'isPremium')))
+          .thenAnswer((_) async => const DailyWordSet(day: 2, theme: 'Communication', words: [sampleWord]));
+      when(() => mockService.isTodayCompleted).thenReturn(true);
+      when(() => mockService.hasWordEntry('w_1')).thenReturn(true);
+      when(() => mockService.isWordLearned('w_1')).thenReturn(true);
+      when(() => mockService.streak).thenReturn(5);
+      when(() => mockService.longestStreak).thenReturn(7);
+      when(() => mockService.totalWordsLearned).thenReturn(15);
+      when(() => mockService.completedDay).thenReturn(2);
+      when(() => mockService.currentDay).thenReturn(3);
+      when(() => mockService.wordsForReview).thenReturn(const []);
+      when(() => mockService.masteryStats).thenReturn(const {'mastered': 15});
+      when(() => mockService.wordBankEntries).thenReturn(const []);
+      when(() => mockService.recordReview(any(), correct: any(named: 'correct'), promoteToMastered: any(named: 'promoteToMastered')))
+          .thenAnswer((_) async {});
+      when(() => mockService.completeDailySession()).thenAnswer((_) async {});
+
+      final bloc = DailyWordsBloc(service: mockService);
+      bloc.add(const DailyWordsLoadRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(bloc.state.status, DailyWordsStatus.sessionComplete);
+      expect(bloc.state.isReplay, isTrue);
+      expect(bloc.state.learnedThisSession, {'w_1'});
+
+      bloc.add(const DailySessionRestartRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(bloc.state.status, DailyWordsStatus.loaded);
+      expect(bloc.state.learnedThisSession, isEmpty);
+
+      bloc.add(const DailyWordReviewed(wordId: 'w_1', correct: true, promoteToMastered: true));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(bloc.state.learnedThisSession, {'w_1'});
+
+      bloc.add(const DailyWordNextRequested());
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      expect(bloc.state.status, DailyWordsStatus.sessionComplete);
+      expect(bloc.state.learnedThisSession, {'w_1'});
+      expect(bloc.state.streak, 5);
+      expect(bloc.state.isReplay, isTrue);
+      verifyNever(() => mockRewards.call(any()));
+      await bloc.close();
     });
   });
 }
