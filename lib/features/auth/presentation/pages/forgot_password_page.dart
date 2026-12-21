@@ -1,30 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:haptic_feedback/haptic_feedback.dart';
-import 'package:vowl/core/presentation/widgets/holographic_card.dart';
-import 'package:vowl/core/presentation/widgets/loading_overlay.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/forgot_password_cubit.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_bento_primitives.dart';
 import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:vowl/features/auth/presentation/widgets/forgot_password_widgets.dart';
-import 'package:go_router/go_router.dart';
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/utils/app_router.dart';
 
-// ---------------------------------------------------------------------------
-// Page — provides the dedicated [ForgotPasswordCubit]
-// ---------------------------------------------------------------------------
-
-/// Screen allowing users to request a password recovery email.
+/// Clean-White Swiss Bento password-recovery screen (`/forgot-password`).
 class ForgotPasswordPage extends StatelessWidget {
-  /// Creates a [ForgotPasswordPage] widget.
   const ForgotPasswordPage({super.key});
 
   @override
@@ -36,13 +26,8 @@ class ForgotPasswordPage extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// View
-// ---------------------------------------------------------------------------
-
-/// Main form view for the [ForgotPasswordPage].
+/// Main recovery view for [ForgotPasswordPage].
 class ForgotPasswordView extends StatefulWidget {
-  /// Creates a [ForgotPasswordView] widget.
   const ForgotPasswordView({super.key});
 
   @override
@@ -54,334 +39,119 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
   final _emailKey = GlobalKey<FormFieldState>();
   final _emailFocus = FocusNode();
 
-  final ValueNotifier<int> _emailShake = ValueNotifier(0);
-
   void _submitForm(BuildContext context) {
     FocusManager.instance.primaryFocus?.unfocus();
     if (_formKey.currentState?.validate() ?? false) {
       TextInput.finishAutofillContext();
       context.read<ForgotPasswordCubit>().sendPasswordResetEmail();
     } else {
-      if (!(_emailKey.currentState?.validate() ?? true)) {
-        _emailShake.value++;
-      }
-      try {
-        Haptics.vibrate(HapticsType.error);
-      } catch (_) {}
+      triggerAuthErrorHaptic();
     }
+  }
+
+  void _navigateToLogin(BuildContext context) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.canPop() ? context.pop() : context.go(AppRouter.loginRoute);
+      return;
+    }
+    Navigator.of(context).maybePop();
   }
 
   @override
   void dispose() {
     _emailFocus.dispose();
-    _emailShake.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<ForgotPasswordCubit, ForgotPasswordState>(
-          listenWhen: (previous, current) =>
-              previous.errorMessage != current.errorMessage ||
-              previous.successMessage != current.successMessage,
-          listener: (context, state) {
-            if (state.successMessage != null) {
-              _showSnackBar(
-                context,
-                state.successMessage!,
-                CustomSnackBarType.success,
-              );
-            } else if (state.errorMessage != null) {
-              _showSnackBar(
-                context,
-                state.errorMessage!,
-                CustomSnackBarType.error,
-              );
-            }
-          },
-        ),
-      ],
-      child: Builder(
-        builder: (context) {
-          final bgColor = Theme.of(context).scaffoldBackgroundColor;
-
-          return BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
-            // Previously rebuilt this entire subtree (gradient background,
-            // holographic card, header, footer) on every keystroke in the
-            // email field, even though this builder only actually reads
-            // isSubmitting below — the email TextFormField manages its own
-            // visible text internally and doesn't need this rebuild to
-            // reflect what's typed.
-            buildWhen: (previous, current) =>
-                previous.isSubmitting != current.isSubmitting ||
-                previous.isSuccess != current.isSuccess,
-            builder: (context, state) {
-              final contrastColor = MeshGradientBackground.getContrastColor(
-                context,
-              );
-              final secondaryColor = contrastColor.withValues(alpha: 0.6);
-
-              return LoadingOverlay(
-                isLoading: state.isSubmitting,
-                message: context.tr(
-                  'auth.sending_recovery_link',
-                  fallback: 'Sending recovery link...',
-                ),
-                child: PopScope(
-                  canPop: !state.isSubmitting && !state.isSuccess,
-                  child: GestureDetector(
-                    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-                    child: Scaffold(
-                      backgroundColor: bgColor,
-                      resizeToAvoidBottomInset: false,
-                      body: Stack(
-                        children: [
-                          const MeshGradientBackground(),
-                          SafeArea(
-                            child: LayoutBuilder(
-                              builder: (context, constraints) {
-                                return SingleChildScrollView(
-                                  physics: const BouncingScrollPhysics(),
-                                  keyboardDismissBehavior:
-                                      ScrollViewKeyboardDismissBehavior.onDrag,
-                                  padding: EdgeInsets.only(
-                                    bottom:
-                                        MediaQuery.of(
-                                          context,
-                                        ).viewInsets.bottom +
-                                        20.h,
-                                  ),
-                                  child: ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      minHeight: constraints.maxHeight,
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: AppSpacing.spacious,
-                                        vertical: 10.h,
-                                      ),
-                                      child: AutofillGroup(
-                                        child: Form(
-                                          key: _formKey,
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              AuthBrandHeader(
-                                                title: context.tr(
-                                                  'auth.reset_password_title',
-                                                  fallback:
-                                                      'Reset your password',
-                                                ),
-                                              ),
-                                              SizedBox(height: 24.h),
-                                              HolographicCard(
-                                                borderRadius: 28,
-                                                child: state.isSuccess
-                                                    ? Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .stretch,
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .mark_email_read_outlined,
-                                                            size: 64.sp,
-                                                            color: AppColors
-                                                                .emerald500,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 16.h,
-                                                          ),
-                                                          Text(
-                                                            context.tr(
-                                                              'auth.reset_link_sent_title',
-                                                              fallback:
-                                                                  'Check your email',
-                                                            ),
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              fontSize: 24.sp,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                              color:
-                                                                  contrastColor,
-                                                            ),
-                                                            textAlign: TextAlign
-                                                                .center,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 16.h,
-                                                          ),
-                                                          Text(
-                                                            context.tr(
-                                                              'auth.reset_link_sent_desc',
-                                                              fallback:
-                                                                  'We have sent a password reset link to your email address.',
-                                                            ),
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              fontSize: 14.sp,
-                                                              color: contrastColor
-                                                                  .withValues(
-                                                                    alpha: 0.8,
-                                                                  ),
-                                                              height: 1.5,
-                                                            ),
-                                                            textAlign: TextAlign
-                                                                .center,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 32.h,
-                                                          ),
-                                                          ElevatedButton(
-                                                            onPressed: () {
-                                                              if (context
-                                                                  .canPop()) {
-                                                                context.pop();
-                                                              } else {
-                                                                context.go(
-                                                                  AppRouter
-                                                                      .loginRoute,
-                                                                );
-                                                              }
-                                                            },
-                                                            style: ElevatedButton.styleFrom(
-                                                              minimumSize:
-                                                                  const Size(
-                                                                    double
-                                                                        .infinity,
-                                                                    56,
-                                                                  ),
-                                                            ),
-                                                            child: FittedBox(
-                                                              fit: BoxFit
-                                                                  .scaleDown,
-                                                              child: Text(
-                                                                context.tr(
-                                                                  'auth.back_to_login',
-                                                                  fallback:
-                                                                      'Back to Login',
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      )
-                                                    : Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .stretch,
-                                                        children: [
-                                                          Text(
-                                                            context.tr(
-                                                              'auth.forgot_password_instructions',
-                                                              fallback:
-                                                                  'Enter your email address and we will send you a link to reset your password.',
-                                                            ),
-                                                            style: TextStyle(
-                                                              fontFamily:
-                                                                  'Outfit',
-                                                              fontSize: 14.sp,
-                                                              color: contrastColor
-                                                                  .withValues(
-                                                                    alpha: 0.8,
-                                                                  ),
-                                                              height: 1.5,
-                                                            ),
-                                                            textAlign: TextAlign
-                                                                .center,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 32.h,
-                                                          ),
-                                                          ValueListenableBuilder<
-                                                            int
-                                                          >(
-                                                            valueListenable:
-                                                                _emailShake,
-                                                            builder:
-                                                                (
-                                                                  context,
-                                                                  shakeCount,
-                                                                  child,
-                                                                ) {
-                                                                  return ShakeableWrapper(
-                                                                    shakeCount:
-                                                                        shakeCount,
-                                                                    child:
-                                                                        child!,
-                                                                  );
-                                                                },
-                                                            child: ForgotPasswordEmailInput(
-                                                              fieldKey:
-                                                                  _emailKey,
-                                                              focusNode:
-                                                                  _emailFocus,
-                                                              contrastColor:
-                                                                  contrastColor,
-                                                              onSubmitted: () =>
-                                                                  _submitForm(
-                                                                    context,
-                                                                  ),
-                                                            ),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 24.h,
-                                                          ),
-                                                          SendResetLinkButton(
-                                                            isSubmitting: state
-                                                                .isSubmitting,
-                                                            onPressed: () =>
-                                                                _submitForm(
-                                                                  context,
-                                                                ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                              ),
-                                              SizedBox(height: 16.h),
-                                              RememberPasswordFooter(
-                                                secondaryColor: secondaryColor,
-                                              ),
-                                              SizedBox(height: 24.h),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
+    return BlocListener<ForgotPasswordCubit, ForgotPasswordState>(
+      listenWhen: (p, c) =>
+          p.errorMessage != c.errorMessage || p.successMessage != c.successMessage,
+      listener: (context, state) {
+        if (state.successMessage != null) {
+          CustomSnackBar.show(
+            context: context,
+            message: context.tr(state.successMessage!),
+            type: CustomSnackBarType.success,
+          );
+        } else if (state.errorMessage != null) {
+          triggerAuthErrorHaptic();
+          CustomSnackBar.show(
+            context: context,
+            message: context.tr(state.errorMessage!),
+            type: CustomSnackBarType.error,
+          );
+        }
+      },
+      child: BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
+        buildWhen: (p, c) => p.isSubmitting != c.isSubmitting || p.isSuccess != c.isSuccess,
+        builder: (context, state) {
+          final tokens = context.tokens;
+          return AuthCanvasShell(
+            isBusy: state.isSubmitting,
+            onTopBarBack: () => _navigateToLogin(context),
+            child: AutofillGroup(
+              child: Form(
+                key: _formKey,
+                child: VowlBentoCard(
+                  padding: EdgeInsets.zero,
+                  borderRadius: 16,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AuthBrandCardHeader(
+                        heroEnabled: false,
+                        leadingBadge: const ForgotPasswordHeaderBadge(),
+                        title: context.tr('auth.forgot_swiss_title', fallback: 'Reset password'),
+                        subtitle: context.tr(
+                          'auth.forgot_swiss_subtitle',
+                          fallback: "We'll email you a reset link",
+                        ),
                       ),
-                    ),
+                      Divider(height: 1, thickness: 1, color: tokens.border),
+                      if (state.isSuccess)
+                        ForgotPasswordSuccessCard(
+                          email: state.email,
+                          onBackToLogin: () => _navigateToLogin(context),
+                        )
+                      else ...[
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ForgotPasswordEmailInput(
+                                fieldKey: _emailKey,
+                                focusNode: _emailFocus,
+                                contrastColor: tokens.textPrimary,
+                                onSubmitted: () => _submitForm(context),
+                              ),
+                              const SizedBox(height: 16),
+                              SendResetLinkButton(
+                                isSubmitting: state.isSubmitting,
+                                onPressed: () => _submitForm(context),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Divider(height: 1, thickness: 1, color: tokens.border),
+                        Container(
+                          color: tokens.bentoCompartment,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          child: const RememberPasswordFooter(),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-              );
-            },
+              ),
+            ),
           );
         },
       ),
-    );
-  }
-
-  void _showSnackBar(
-    BuildContext context,
-    String message,
-    CustomSnackBarType type,
-  ) {
-    CustomSnackBar.show(
-      context: context,
-      message: context.tr(message),
-      type: type,
     );
   }
 }

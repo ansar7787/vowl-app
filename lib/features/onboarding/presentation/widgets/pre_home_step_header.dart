@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
-/// Shared top 3-step progress bar (`1 of 3 · Setup` -> `2 of 3 · Egg Game` ->
-/// `3 of 3 · Hatch`) matching `OnboardingScreen`'s minimalist header style.
+/// Clean-White Swiss Bento 3-step progress rail shared across the pre-home
+/// setup flow: Setup (1) -> Level Check (2) -> Meet Buddy (3).
 class PreHomeStepHeader extends StatelessWidget {
-  /// One-based active step (`1`, `2`, or `3`).
   final int currentStep;
-
-  /// Optional trailing action widget (e.g., subtle Skip link on EggChallengePage).
   final Widget? trailing;
 
   const PreHomeStepHeader({
@@ -18,103 +16,100 @@ class PreHomeStepHeader extends StatelessWidget {
     this.trailing,
   });
 
+  String _stepLabel(BuildContext context, int step) {
+    return switch (step) {
+      1 => context.tr('pre_home_steps.step1', fallback: 'Setup'),
+      2 => context.tr('pre_home_steps.step2', fallback: 'Level Check'),
+      _ => context.tr('pre_home_steps.step3', fallback: 'Meet Buddy'),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final labelColor = isDark ? AppColors.slate400 : AppColors.slate600;
-    final activeColor = isDark ? AppColors.indigo400 : AppColors.indigo500;
-    final trackColor = isDark
-        ? Colors.white.withValues(alpha: 0.14)
-        : AppColors.slate200;
-
-    final clampedStep = currentStep.clamp(1, 3);
-    final activeLabel = switch (clampedStep) {
-      1 => context.tr('prologue.step_setup', fallback: 'Setup'),
-      2 => context.tr('prologue.step_game', fallback: 'Egg Game'),
-      _ => context.tr('prologue.step_hatch', fallback: 'Hatch'),
-    };
-    final counterLabel = context.tr(
-      'onboarding.step_counter',
-      args: ['$clampedStep', '3'],
-      fallback: '$clampedStep of 3',
-    );
+    final safeStep = currentStep.clamp(1, 3);
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final indigo = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final inactive = tokens.surfaceVariant;
+    final reduceMotion = VowlMotion.shouldReduceMotion(context);
+    final label = _stepLabel(context, safeStep);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Minimal 3-segment brand Indigo progress bar (matches OnboardingScreen)
         Row(
-          children: List.generate(3, (index) {
-            final stepNum = index + 1;
-            final isFilled = stepNum <= clampedStep;
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsetsDirectional.only(end: index < 2 ? 6 : 0),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 280),
-                    height: 4,
-                    color: isFilled ? activeColor : trackColor,
-                  ),
-                ),
-              ),
-            );
-          }),
-        ),
-        SizedBox(height: 8.h),
-        // 2. Quiet editorial step counter + active step name (plus optional trailing)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Flexible(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+            Expanded(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(
-                    counterLabel,
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.5.sp,
-                      fontWeight: FontWeight.w600,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: labelColor,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w),
-                    child: Container(
-                      width: 3,
-                      height: 3,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: labelColor.withValues(alpha: 0.5),
-                      ),
+                    decoration: BoxDecoration(
+                      color: indigo.withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                  ),
-                  Flexible(
                     child: Text(
-                      activeLabel,
-                      softWrap: true,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w700,
-                        color: activeColor,
+                      '$safeStep/3',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: indigo,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
+                    ),
+                  ),
+                  Text(
+                    label,
+                    softWrap: true,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: tokens.textPrimary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
               ),
             ),
             if (trailing != null) ...[
-              SizedBox(width: 8.w),
+              const SizedBox(width: 8),
               trailing!,
             ],
           ],
+        ),
+        const SizedBox(height: 8),
+        Semantics(
+          label: context.tr(
+            'pre_home_steps.semantics',
+            fallback: 'Step $safeStep of 3: $label',
+            args: ['$safeStep', '3', label],
+          ),
+          child: Row(
+            children: List.generate(3, (index) {
+              final stepNumber = index + 1;
+              final active = stepNumber <= safeStep;
+              return Expanded(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.only(end: index < 2 ? 6 : 0),
+                  child: AnimatedContainer(
+                    duration: reduceMotion
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: active ? indigo : inactive,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
         ),
       ],
     );

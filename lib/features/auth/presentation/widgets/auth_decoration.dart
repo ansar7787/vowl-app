@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 
-/// Shared decoration builder for auth input fields.
-///
-/// Implements Instagram/modern mobile input styling: clean high-contrast
-/// surface with a crisp 1px neutral border, legible hint text, and an active
-/// brand focus outline.
+/// Shared Clean-White Swiss Bento decoration builder for auth & setup inputs.
 InputDecoration buildAuthDecoration({
   required BuildContext context,
   required Color contrastColor,
@@ -17,64 +13,55 @@ InputDecoration buildAuthDecoration({
   FloatingLabelBehavior? floatingLabelBehavior,
   EdgeInsetsGeometry? contentPadding,
 }) {
-  final isDark = Theme.of(context).brightness == Brightness.dark;
+  final tokens = context.tokens;
+  final textTheme = Theme.of(context).textTheme;
+  final indigo = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
   final isMidnight =
-      isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-  final primaryColor = Theme.of(context).colorScheme.primary;
+      context.isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
 
-  final fieldFill = isMidnight
+  final fill = isMidnight
       ? const Color(0xFF070B14)
-      : (isDark ? AppColors.slate800 : AppColors.white);
-
-  final fieldBorder = isMidnight
-      ? Colors.white.withValues(alpha: 0.14)
-      : (isDark ? AppColors.slate700 : AppColors.slate200);
+      : (context.isDark ? AppColors.slate800 : tokens.surface);
 
   return InputDecoration(
     hintText: label != null ? null : hint,
     label: label,
     floatingLabelBehavior: floatingLabelBehavior,
-    hintStyle: TextStyle(
-      fontFamily: 'Outfit',
-      color: isDark ? Colors.white38 : AppColors.slate400,
-      fontSize: 15.sp,
-    ),
-    errorStyle: TextStyle(
-      fontFamily: 'Outfit',
-      color: AppColors.red500,
+    hintStyle: textTheme.bodyMedium?.copyWith(color: tokens.textTertiary),
+    errorStyle: textTheme.labelSmall?.copyWith(
+      color: tokens.error,
       fontWeight: FontWeight.w600,
-      fontSize: 12.sp,
     ),
-    prefixIcon: Icon(
-      prefixIcon,
-      color: isDark ? Colors.white54 : AppColors.slate400,
-      size: 22.r,
-    ),
+    errorMaxLines: 3,
+    isDense: true,
+    prefixIcon: Icon(prefixIcon, color: tokens.textTertiary, size: 19),
+    prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 46),
     suffixIcon: suffixIcon,
+    suffixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 46),
     filled: true,
-    fillColor: fieldFill,
+    fillColor: fill,
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
-      borderSide: BorderSide(color: fieldBorder, width: 1.0),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: tokens.border),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
-      borderSide: BorderSide(color: fieldBorder, width: 1.0),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: tokens.border),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
-      borderSide: BorderSide(color: primaryColor, width: 1.5),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: indigo, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
-      borderSide: const BorderSide(color: AppColors.red500, width: 1.5),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: tokens.error, width: 1.5),
     ),
     focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
-      borderSide: const BorderSide(color: AppColors.red500, width: 2.0),
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: tokens.error, width: 1.5),
     ),
     contentPadding:
         contentPadding ??
-        EdgeInsets.symmetric(vertical: 18.h, horizontal: 18.w),
+        const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
   );
 }

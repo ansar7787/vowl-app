@@ -1,39 +1,23 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/network/network_info.dart';
-import 'package:vowl/core/presentation/widgets/holographic_card.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/auth_error_handler.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/email_launcher.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_bento_primitives.dart';
+import 'package:vowl/features/auth/presentation/widgets/auth_brand_header.dart';
 import 'package:vowl/features/auth/presentation/widgets/verify_email_widgets.dart';
 
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color000000 = Color(0xFF000000);
-}
-
-/// Email-verification gate displayed after account creation.
-///
-/// ### Architecture
-/// All backend interactions are dispatched through [AuthBloc] events —
-/// no direct repository or service-locator calls occur at this layer.
-///
-/// - Periodic verification check → [AuthReloadUser] event (every 3 s)
-/// - Resend button → [AuthSendEmailVerificationRequested] event
-/// - Navigation → triggered when [AuthState.user.isEmailVerified] becomes true
-/// - Resend cooldown → triggered when [AuthState.message] ==
-///   `'auth.email_verification_sent'`
+/// Clean-White Swiss Bento email verification gate (`/verify-email`).
 class VerifyEmailPage extends StatefulWidget {
-  /// Creates a [VerifyEmailPage] widget.
   const VerifyEmailPage({super.key});
 
   @override
@@ -43,11 +27,9 @@ class VerifyEmailPage extends StatefulWidget {
 class _VerifyEmailPageState extends State<VerifyEmailPage> {
   Timer? _verificationTimer;
   Timer? _resendCooldownTimer;
-
   bool _hasAutoDispatched = false;
-  final ValueNotifier<EmailDeliveryStatus> _deliveryStatus = ValueNotifier(
-    EmailDeliveryStatus.sending,
-  );
+
+  final ValueNotifier<EmailDeliveryStatus> _deliveryStatus = ValueNotifier(EmailDeliveryStatus.sending);
   final ValueNotifier<bool> _canResendEmail = ValueNotifier(false);
   final ValueNotifier<int> _secondsRemaining = ValueNotifier(15);
   final ValueNotifier<bool> _isLoggingOut = ValueNotifier(false);
@@ -55,16 +37,12 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
   @override
   void initState() {
     super.initState();
-    _startVerificationPolling();
+    _verificationTimer = Timer.periodic(const Duration(seconds: 3), (_) => _triggerVerificationCheck());
     _startResendCooldown();
-    // Auto-dispatch verification email reliably on mount via AuthBloc
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _hasAutoDispatched) return;
       _hasAutoDispatched = true;
-      final authState = context.read<AuthBloc>().state;
-      if (authState.user?.isEmailVerified == true) {
-        return;
-      }
+      if (context.read<AuthBloc>().state.user?.isEmailVerified == true) return;
       _requestVerificationEmail();
     });
   }
@@ -80,27 +58,11 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     super.dispose();
   }
 
-  // ---------------------------------------------------------------------------
-  // Verification polling
-  // ---------------------------------------------------------------------------
-
-  void _startVerificationPolling() {
-    _verificationTimer = Timer.periodic(
-      const Duration(seconds: 3),
-      (_) => _triggerVerificationCheck(),
-    );
-  }
-
   void _triggerVerificationCheck() {
     if (_isLoggingOut.value || !mounted) return;
-    final status = context.read<AuthBloc>().state.status;
-    if (status != AuthStatus.authenticated) return;
+    if (context.read<AuthBloc>().state.status != AuthStatus.authenticated) return;
     context.read<AuthBloc>().add(const AuthReloadUser());
   }
-
-  // ---------------------------------------------------------------------------
-  // Email resend & app launch
-  // ---------------------------------------------------------------------------
 
   void _requestVerificationEmail() {
     _deliveryStatus.value = EmailDeliveryStatus.sending;
@@ -110,14 +72,12 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
   void _startResendCooldown() {
     _canResendEmail.value = false;
     _secondsRemaining.value = 15;
-
     _resendCooldownTimer?.cancel();
     _resendCooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) {
         timer.cancel();
         return;
       }
-
       if (_secondsRemaining.value > 0) {
         _secondsRemaining.value--;
       } else {
@@ -131,203 +91,168 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
     try {
       final success = await EmailLauncher.openInbox();
       if (!success && mounted) {
-        _showSnackBar(
-          context.tr(
+        CustomSnackBar.show(
+          context: context,
+          message: context.tr(
             'auth.cannot_open_email_app',
-            fallback:
-                'Could not open email app. Please check your inbox manually.',
+            fallback: 'Could not open email app. Please check your inbox manually.',
           ),
-          CustomSnackBarType.info,
+          type: CustomSnackBarType.info,
         );
       }
     } catch (_) {
       if (mounted) {
-        _showSnackBar(
-          context.tr(
+        CustomSnackBar.show(
+          context: context,
+          message: context.tr(
             'auth.cannot_open_email_app',
-            fallback:
-                'Could not open email app. Please check your inbox manually.',
+            fallback: 'Could not open email app. Please check your inbox manually.',
           ),
-          CustomSnackBarType.info,
+          type: CustomSnackBarType.info,
         );
       }
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // UI helpers
-  // ---------------------------------------------------------------------------
-
-  void _showSnackBar(String message, CustomSnackBarType type) {
+  Future<void> _signOut() async {
+    final authBloc = context.read<AuthBloc>();
+    final networkMsg = context.tr(
+      'auth.error.network_unreachable',
+      fallback: 'No internet connection. Please check your network and try again.',
+    );
+    final networkInfo = di.sl.isRegistered<NetworkInfo>() ? di.sl<NetworkInfo>() : null;
+    if (networkInfo != null && !await networkInfo.hasRealConnection) {
+      if (mounted) {
+        triggerAuthErrorHaptic();
+        CustomSnackBar.show(context: context, message: networkMsg, type: CustomSnackBarType.error);
+      }
+      return;
+    }
     if (!mounted) return;
-    CustomSnackBar.show(context: context, message: message, type: type);
+    _isLoggingOut.value = true;
+    _verificationTimer?.cancel();
+    _resendCooldownTimer?.cancel();
+    authBloc.add(const AuthLogoutRequested());
   }
 
-  Color _bgColor(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    return isMidnight
-        ? _LocalPalette.color000000
-        : (isDark ? AppColors.slate900 : AppColors.white);
+  void _onAuthChanged(BuildContext context, AuthState state) {
+    if (state.user?.isEmailVerified == true) {
+      _verificationTimer?.cancel();
+      return;
+    }
+    if (state.message == 'auth.email_verification_sent') {
+      _deliveryStatus.value = EmailDeliveryStatus.sent;
+      _startResendCooldown();
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr(
+          'auth.email_verification_sent',
+          fallback: 'Verification link sent! Take a quick peek in your inbox.',
+        ),
+        type: CustomSnackBarType.success,
+      );
+      context.read<AuthBloc>().add(const AuthClearMessage());
+      return;
+    }
+    if (state.message != null) {
+      _isLoggingOut.value = false;
+      _deliveryStatus.value = EmailDeliveryStatus.failed;
+      triggerAuthErrorHaptic();
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr(AuthErrorHandler.getKey(state.message!)),
+        type: CustomSnackBarType.error,
+      );
+      context.read<AuthBloc>().add(const AuthClearMessage());
+    }
   }
-
-  // ---------------------------------------------------------------------------
-  // Build
-  // ---------------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
-      listenWhen: (previous, current) =>
-          previous.user?.isEmailVerified != current.user?.isEmailVerified ||
-          previous.status != current.status ||
-          (previous.message != current.message && current.message != null),
-      listener: (context, state) {
-        // Navigation: email verified
-        if (state.user?.isEmailVerified == true) {
-          _verificationTimer?.cancel();
-          // Do nothing. We rely on GoRouter's automatic redirect (refreshListenable)
-          // which evaluates _redirect in app_router.dart when AuthBloc completes its
-          // backend synchronization. This automatically routes new users to hatching.
-          return;
-        }
-
-        // Verification email sent: restart resend cooldown and show snackbar.
-        // Previously showed a hardcoded English sentence here instead of
-        // translating the same 'auth.email_verification_sent' key every
-        // other success path in AuthBloc already resolves through
-        // context.tr() — this was the one message on this screen that
-        // could never have been localized.
-        if (state.message == 'auth.email_verification_sent') {
-          _deliveryStatus.value = EmailDeliveryStatus.sent;
-          _startResendCooldown();
-          _showSnackBar(
-            context.tr(
-              'auth.email_verification_sent',
-              fallback:
-                  'Verification link sent! Take a quick peek in your inbox.',
-            ),
-            CustomSnackBarType.success,
-          );
-          context.read<AuthBloc>().add(const AuthClearMessage());
-          return;
-        }
-
-        // Other messages (errors) from the verification flow
-        if (state.message != null &&
-            state.message != 'auth.email_verification_sent') {
-          _isLoggingOut.value = false;
-          _deliveryStatus.value = EmailDeliveryStatus.failed;
-          _showSnackBar(
-            context.tr(AuthErrorHandler.getKey(state.message!)),
-            CustomSnackBarType.error,
-          );
-          context.read<AuthBloc>().add(const AuthClearMessage());
-        }
-      },
+      listenWhen: (p, c) =>
+          p.user?.isEmailVerified != c.user?.isEmailVerified ||
+          p.status != c.status ||
+          (p.message != c.message && c.message != null),
+      listener: _onAuthChanged,
       child: BlocBuilder<AuthBloc, AuthState>(
-        buildWhen: (previous, current) =>
-            previous.status != current.status || previous.user != current.user,
+        buildWhen: (p, c) => p.status != c.status || p.user != c.user,
         builder: (context, state) {
-          final bgColor = _bgColor(context);
-
           return ValueListenableBuilder<bool>(
             valueListenable: _isLoggingOut,
             builder: (context, isLoggingOut, _) {
-              // Show loading while signing out
-              if (isLoggingOut ||
+              final signingOut =
+                  isLoggingOut ||
                   state.status == AuthStatus.loggingOut ||
-                  state.status == AuthStatus.unauthenticated) {
-                return Scaffold(
-                  backgroundColor: bgColor,
-                  body: const SafeArea(child: HomeShimmerLoading()),
-                );
-              }
-
-              return Scaffold(
-                backgroundColor: bgColor,
-                body: Stack(
-                  children: [
-                    const MeshGradientBackground(),
-                    SafeArea(
-                      child: Center(
-                        child: SingleChildScrollView(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: AppSpacing.spacious,
-                            vertical: 24.h,
-                          ),
-                          child: HolographicCard(
-                            borderRadius: 32,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const VerifyEmailIconHeader(),
-                                SizedBox(height: 28.h),
-                                ValueListenableBuilder<EmailDeliveryStatus>(
-                                  valueListenable: _deliveryStatus,
-                                  builder: (context, status, _) =>
-                                      VerifyEmailStatusText(
-                                        email: state.user?.email,
-                                        deliveryStatus: status,
-                                      ),
+                  state.status == AuthStatus.unauthenticated;
+              final reduceMotion = VowlMotion.shouldReduceMotion(context);
+              return AuthCanvasShell(
+                isBusy: signingOut,
+                child: AnimatedSwitcher(
+                  duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  child: signingOut
+                      ? AuthLoadingCoverCard(
+                          key: const ValueKey('verify_loading_cover'),
+                          title: context.tr('settings.signing_out_overlay', fallback: 'Signing out...'),
+                          statusSteps: [
+                            context.tr('auth.step_saving_progress', fallback: 'Saving your progress'),
+                            context.tr('auth.step_securing_account', fallback: 'Securing your account'),
+                            context.tr('auth.step_clearing_session', fallback: 'Clearing session'),
+                          ],
+                        )
+                      : VowlBentoCard(
+                          key: const ValueKey('verify_form_card'),
+                          padding: EdgeInsets.zero,
+                          borderRadius: 16,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              AuthBrandCardHeader(
+                                heroEnabled: false,
+                                leadingBadge: const VerifyEmailIconHeader(),
+                                title: context.tr('auth.verify_email_title', fallback: 'Verify your email'),
+                                subtitle: context.tr(
+                                  'auth.verify_email_description',
+                                  fallback: 'We sent a verification link to your email. Please click the link to verify your account.',
                                 ),
-                                SizedBox(height: 32.h),
-                                OpenEmailAppButton(onPressed: _openEmailApp),
-                                SizedBox(height: 14.h),
-                                VerifyConfirmationButton(
-                                  onPressed: _triggerVerificationCheck,
-                                ),
-                                SizedBox(height: 14.h),
-                                ListenableBuilder(
-                                  listenable: Listenable.merge([
-                                    _canResendEmail,
-                                    _secondsRemaining,
-                                  ]),
-                                  builder: (context, _) => ResendEmailButton(
-                                    canResendEmail: _canResendEmail.value,
-                                    secondsRemaining: _secondsRemaining.value,
-                                    onPressed: _requestVerificationEmail,
-                                  ),
-                                ),
-                                SizedBox(height: 12.h),
-                                VerifyLogoutButton(
-                                  onPressed: () async {
-                                    final authBloc = context.read<AuthBloc>();
-                                    final networkMsg = context.tr(
-                                      'auth.error.network_unreachable',
-                                      fallback:
-                                          'No internet connection. Please check your network and try again.',
-                                    );
-                                    final networkInfo =
-                                        di.sl.isRegistered<NetworkInfo>()
-                                        ? di.sl<NetworkInfo>()
-                                        : null;
-                                    if (networkInfo != null &&
-                                        !await networkInfo.hasRealConnection) {
-                                      if (mounted) {
-                                        _showSnackBar(
-                                          networkMsg,
-                                          CustomSnackBarType.error,
-                                        );
-                                      }
-                                      return;
-                                    }
-                                    if (!mounted) return;
-                                    _isLoggingOut.value = true;
-                                    _verificationTimer?.cancel();
-                                    _resendCooldownTimer?.cancel();
-                                    authBloc.add(const AuthLogoutRequested());
-                                  },
-                                ),
+                              ),
+                              if (state.user?.email.isNotEmpty ?? false) ...[
+                                Divider(height: 1, thickness: 1, color: context.tokens.border),
+                                VerifyEmailRecipientHeader(email: state.user?.email),
                               ],
-                            ),
+                              Divider(height: 1, thickness: 1, color: context.tokens.border),
+                              ValueListenableBuilder<EmailDeliveryStatus>(
+                                valueListenable: _deliveryStatus,
+                                builder: (_, status, _) => VerifyEmailStatusStrip(deliveryStatus: status),
+                              ),
+                              Divider(height: 1, thickness: 1, color: context.tokens.border),
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    OpenEmailAppButton(onPressed: _openEmailApp),
+                                    const SizedBox(height: 10),
+                                    VerifyConfirmationButton(onPressed: _triggerVerificationCheck),
+                                    const SizedBox(height: 10),
+                                    ListenableBuilder(
+                                      listenable: Listenable.merge([_canResendEmail, _secondsRemaining]),
+                                      builder: (_, _) => VerifyEmailUtilityRow(
+                                        canResendEmail: _canResendEmail.value,
+                                        secondsRemaining: _secondsRemaining.value,
+                                        onResend: _requestVerificationEmail,
+                                        onSignOut: _signOut,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ),
-                  ],
                 ),
               );
             },
