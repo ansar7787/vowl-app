@@ -66,11 +66,11 @@ android {
                 signingConfigs.getByName("debug")
             }
 
-            // Enable R8 minification and resource shrinking for production
+            // Enable R8 minification, optimization, and resource shrinking for production
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
-                getDefaultProguardFile("proguard-android.txt"),
+                getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
@@ -85,7 +85,7 @@ android {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     implementation("androidx.core:core-ktx:1.16.0")
-    implementation("androidx.activity:activity-ktx:1.9.3")
+    implementation("androidx.activity:activity-ktx:1.12.4")
 }
 
 flutter {
