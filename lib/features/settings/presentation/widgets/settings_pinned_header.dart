@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
 import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/presentation/widgets/vowl_transition_cover_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -75,7 +76,7 @@ class SettingsPinnedHeaderBar extends StatelessWidget {
   }
 }
 
-/// Native-dp translucent loading barrier shown while signing out.
+/// Native-dp Clean Swiss Bento loading barrier shown while signing out.
 class SettingsLoadingBarrier extends StatelessWidget {
   final bool isLoading;
   final Widget child;
@@ -85,13 +86,31 @@ class SettingsLoadingBarrier extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isLoading) return child;
+    final tokens = context.tokens;
     return Stack(
       children: [
         child,
         Positioned.fill(
-          child: ColoredBox(
-            color: Colors.black.withValues(alpha: 0.25),
-            child: const Center(child: CircularProgressIndicator()),
+          child: AbsorbPointer(
+            child: ColoredBox(
+              color: tokens.scrim,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 340),
+                    child: VowlTransitionCoverCard(
+                      title: context.tr('settings.signing_out_overlay', fallback: 'Signing out...'),
+                      statusSteps: [
+                        context.tr('auth.step_saving_progress', fallback: 'Saving your progress'),
+                        context.tr('auth.step_securing_account', fallback: 'Securing your account'),
+                        context.tr('auth.step_clearing_session', fallback: 'Clearing session'),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ],

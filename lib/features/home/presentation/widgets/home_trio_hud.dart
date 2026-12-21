@@ -24,16 +24,26 @@ class HomeTrioHudCapsule extends StatelessWidget {
     this.showTranslateLabel = false,
   });
 
+  /// Floors large balances cleanly so a `1,296` balance displays `1.29k`
+  /// (never rounded up to `1.3k` where users expect `1,300` available coins).
   static String formatCompactCount(int n) {
     if (n < 0) return '0';
-    if (n >= 10000) return '${(n / 1000).toStringAsFixed(0)}k';
-    if (n >= 1000) {
-      final formatted = (n / 1000).toStringAsFixed(1);
-      return formatted.endsWith('.0')
-          ? '${(n / 1000).toStringAsFixed(0)}k'
-          : '${formatted}k';
+    if (n < 1000) return n.toString();
+    if (n < 10000) {
+      final floored = n ~/ 10;
+      final whole = floored ~/ 100;
+      final dec = floored % 100;
+      if (dec == 0) return '${whole}k';
+      if (dec % 10 == 0) return '$whole.${dec ~/ 10}k';
+      return '$whole.${dec.toString().padLeft(2, '0')}k';
     }
-    return n.toString();
+    if (n < 100000) {
+      final floored = n ~/ 100;
+      final whole = floored ~/ 10;
+      final dec = floored % 10;
+      return dec == 0 ? '${whole}k' : '$whole.${dec}k';
+    }
+    return '${n ~/ 1000}k';
   }
 
   @override

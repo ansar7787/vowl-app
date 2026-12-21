@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "{0}-Stufe Starter {1}",
     "save_buddy_subtitle": "{0}-Stufe bereit zum Start",
     "sign_in_continue": "Anmelden, um weiterzulernen",
-    "create_account_title": "Kostenloses Vowl-Konto erstellen"
+    "create_account_title": "Kostenloses Vowl-Konto erstellen",
+    "login_swiss_title": "Bei Vowl anmelden",
+    "login_swiss_subtitle": "Serien und Lektionen sichern",
+    "signup_swiss_title": "Vowl beitreten",
+    "signup_swiss_subtitle": "Serien und Fortschritt sichern",
+    "forgot_swiss_title": "Passwort zurücksetzen",
+    "forgot_swiss_subtitle": "Wir senden dir einen Link",
+    "or_short": "Oder",
+    "create_account_cta": "Konto erstellen",
+    "forgot_password_short": "Passwort vergessen?",
+    "i_agree_prefix": "Ich akzeptiere die ",
+    "and_connector": " und ",
+    "resend_in_short": "Erneut ({0}s)",
+    "signing_in_overlay": "Anmeldung läuft...",
+    "creating_account_overlay": "Konto wird erstellt...",
+    "syncing_workspace": "Dein Vowl-Fortschritt wird synchronisiert",
+    "please_wait": "Bitte einen Moment Geduld",
+    "step_connecting_account": "Konto wird verbunden",
+    "step_opening_workspace": "Lernbereich wird geöffnet",
+    "step_creating_profile": "Profil wird eingerichtet",
+    "step_saving_buddy": "Gefährte & Münzen werden gesichert",
+    "step_preparing_lessons": "Tag-1-Lektionen werden geladen",
+    "step_saving_progress": "Fortschritt wird gesichert",
+    "step_securing_account": "Konto wird geschützt",
+    "step_clearing_session": "Sitzung wird beendet"
   },
   "auth_companion": {
     "default_forgot": "Lass uns dich wieder auf Kurs bringen.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "Speichern Sie {0} und starten Sie",
     "intro_beginner": "Huhu! Ich bin {0}, willkommen {1}. Jeder fließend Sprechende fängt irgendwo an – lass uns dein Englisch Schritt für Schritt aufbauen.",
     "intro_intermediate": "Toller Start, {1}! Ich bin {0}. Du kennst bereits die Grundlagen – lass uns zusammen natürliche Gespräche üben.",
-    "intro_advanced": "Scharfes Ohr, {1}! Ich bin {0}. Lass uns deine Sprachgewandtheit mit schnellen Runden und 1-gegen-1-Duellen weiter vorantreiben."
+    "intro_advanced": "Scharfes Ohr, {1}! Ich bin {0}. Lass uns deine Sprachgewandtheit mit schnellen Runden und 1-gegen-1-Duellen weiter vorantreiben.",
+    "hatch_ready_title": "Bereit zum Schlüpfen!",
+    "hatch_now_cta": "Ausbrüten",
+    "tap_egg_semantics": "Tippe auf das Ei für deinen Gefährten",
+    "checks_complete_note": "3 von 3 Checks fertig",
+    "unlocked_badge": "Für dich freigeschaltet",
+    "edit_short": "Ändern",
+    "rename": "Namen ändern",
+    "companion_subtitle": "Dein Vowl-Lernpartner",
+    "voice_intro_label": "SPRACH-INTRO",
+    "listen": "Anhören",
+    "companion_greeting": "Hallo {0}! Ich bin {1}, dein Vowl-Gefährte. Lass uns Schritt für Schritt Englisch lernen!",
+    "day_one_focus_label": "Tag-1-Fokus",
+    "adjust": "Ändern",
+    "adjust_focus_semantics": "Tag-1-Fokus {0}. Tippen zum Ändern.",
+    "adjust_focus_title": "Tag-1-Fokus wählen",
+    "adjust_level_subtitle_v2": "Startet deine erste Quest — behält {0} & Münzen.",
+    "starter_bonus_label": "Startbonus",
+    "switch_buddies_short": "Starter-Gefährten jederzeit wechseln"
   },
   "hint": {
     "already_used_semantic": "Hinweis bereits verwendet",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "10 XP für die Rangliste sammeln ›",
     "words_learned_stat": "{0} Wörter gelernt",
     "daily_words_catch_cta": "Drop öffnen",
-    "word_drop_caught": "ERFASST ✓"
+    "word_drop_caught": "ERFASST ✓",
+    "claimed_badge": "Eingelöst",
+    "league_prize_claimed_heading": "#{0} PREIS EINGELÖST",
+    "reward_claimed_badge": "BELOHNUNG EINGELÖST",
+    "notif_banner_eyebrow": "ERINNERUNGEN AUS",
+    "notif_banner_title": "Smarte Hinweise aktivieren",
+    "notif_banner_subtitle": "9:00 Wörter, 20:30 Serie & Sonntags-Liga",
+    "enable_btn": "Erlauben",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "Andere Lernende sammeln XP. Verteidige deinen Rang!",
     "leaderboard_title": "Klettere in der Rangliste hoch 🏆",
     "league_reset_body": "Podiumsplätze erhalten bis zu 3 Tage gratis VIP! Sichere deinen Rang.",
-    "league_reset_title": "Wochenliga-Neustart: Noch 4 Stunden! 🏆"
+    "league_reset_title": "Wochenliga-Neustart: Noch 4 Stunden! 🏆",
+    "enabled_snackbar": "Erinnerungen aktiv! Serien- & Wochen-Hinweise laufen.",
+    "primer_eyebrow": "SMARTE HINWEISE",
+    "primer_title": "Dranbleiben ohne Spam",
+    "primer_blocked_title": "Mitteilungen in Einstellungen aktivieren",
+    "primer_subtitle": "Nur Lern- & Sonntags-Liga-Hinweise —\njederzeit in den Einstellungen pausierbar.",
+    "primer_blocked_subtitle": "Mitteilungen sind auf dem Gerät aus.\nErlaube sie in den App-Einstellungen.",
+    "benefit_streak_title": "Täglich & Serie",
+    "benefit_streak_sub": "9:00 Wörter & 20:30 Serienschutz",
+    "benefit_prize_title": "Wochenliga",
+    "benefit_prize_sub": "Sonntag 20:00 Reset & Rang-Updates",
+    "enable_btn": "Benachrichtigungen aktivieren",
+    "open_settings_btn": "Einstellungen öffnen",
+    "not_now_btn": "Später"
   },
   "onboarding": {
     "continue": "Weiter",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "Tritt gegen echte Spieler auf Zeit an, steige im Rang auf und gewinne Münzen.",
     "slide4_f1": "Live-1v1-\nMatches",
     "slide4_f2": "Runden\nauf Zeit",
-    "slide4_f3": "Ränge &\nMünzen"
+    "slide4_f3": "Ränge &\nMünzen",
+    "already_have_account": "Bereits ein Konto?"
   },
   "practice": {
     "go_premium": "Entsperre unbegrenzte Meisterschaft",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "Manuelles Design gesperrt. Tippe System zum Synchronisieren.",
     "theme_status_system": "Synchronisiert automatisch mit Geräteeinstellungen ({0})",
     "theme_system": "System",
-    "theme_system_sub": "Wie Gerät"
+    "theme_system_sub": "Wie Gerät",
+    "logout": "Abmelden",
+    "notifications_blocked_subtitle": "In Geräteeinstellungen blockiert — tippen zum Öffnen"
   },
   "settings_dialogs": {
     "account_deleted_success": "Ihr Konto wurde erfolgreich gelöscht.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "Zum Wählen tippen",
     "egg_cue_subtitle": "Stimmen Sie Ihre Stimme so ab, dass Ihr Ei mit Ihrem Akzent aufwacht!",
     "nickname_hint": "Ihr Spitzname (optional)",
-    "wake_egg_cta": "Wecken Sie Ihr Ei auf"
+    "wake_egg_cta": "Wecken Sie Ihr Ei auf",
+    "translation_short": "Übersetzung",
+    "translation_not_selected": "Sprache wählen"
   },
   "prologue": {
     "step_setup": "Einrichtung",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "Höflich und flüssig absagen",
     "situation_rune_coffee_catchup": "Sich wieder mit einem Freund treffen",
     "situation_rune_calm_reassure": "Jemandem den Druck nehmen",
-    "situation_rune_honest_thought": "Eine unentschiedene Meinung teilen"
+    "situation_rune_honest_thought": "Eine unentschiedene Meinung teilen",
+    "tag_glitch_going_home": "Alltagsgespräch",
+    "tag_glitch_yesterday_movie": "Alltagsgespräch",
+    "tag_glitch_two_tickets": "Alltagsgespräch",
+    "tag_glitch_doesnt_drink": "Alltagsgespräch",
+    "tag_glitch_need_go": "Alltagsgespräch",
+    "tag_glitch_alarm_off": "Echter Sprachfluss",
+    "tag_glitch_look_forward": "Echter Sprachfluss",
+    "tag_glitch_depend_on": "Echter Sprachfluss",
+    "tag_glitch_make_sense": "Echter Sprachfluss",
+    "tag_glitch_run_out": "Echter Sprachfluss",
+    "echo_tag": "Hör-Match",
+    "round_counter": "Check {0} von {1}",
+    "step_listen": "Hören & Wählen",
+    "step_fix": "Finden & Korrigieren",
+    "step_build": "Satz bauen",
+    "track_beginner_desc": "Tag-1 mit Lernkarten • baut Grundwortschatz auf",
+    "track_intermediate_desc": "Tag-1 mit Zeitformen • schärft Grammatik",
+    "track_advanced_desc": "Tag-1 mit Alltagssituationen • echter Sprachfluss"
   },
   "voice_discovery": {
     "title": "Schon gewusst?",
@@ -5328,5 +5414,21 @@
     "learn": "Lernen",
     "practice": "Üben",
     "test": "Test"
+  },
+  "pre_home_steps": {
+    "step1": "Setup",
+    "step2": "Einstufung",
+    "step3": "Gefährte",
+    "semantics": "Schritt {0} von {1}: {2}"
+  },
+  "save_progress": {
+    "headline": "Verliere {0} & deinen Fortschritt nicht",
+    "subtitle_short": "Gastdaten gehen bei Deinstallation oder Gerätewechsel verloren.",
+    "at_risk_tag": "Gefährdet",
+    "unsaved_tag": "Ungesichert",
+    "ready_tag": "Bereit",
+    "coins_point": "{0} Münzen",
+    "vault_backup_title": "Gratis Cloud-Backup",
+    "create_profile_cta": "Gratis Profil erstellen"
   }
 }

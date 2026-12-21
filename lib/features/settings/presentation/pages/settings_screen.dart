@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/notification_permission_sheet.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -12,6 +13,7 @@ import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/core/utils/notification_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/translation_service.dart';
@@ -39,6 +41,8 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   String _appVersion = '1.0.0';
   bool _notificationsEnabled = true;
+  bool _notifOsBlocked = false;
+  AppLifecycleListener? _lifecycleListener;
   bool _soundEnabled = true;
   bool _gameSoundsEnabled = true;
   bool _hapticsEnabled = true;
@@ -53,24 +57,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    _lifecycleListener = AppLifecycleListener(onResume: _syncOsNotificationState);
+    _syncOsNotificationState();
     _hydrateState();
   }
 
   @override
   void dispose() {
-    try {
-      if (di.sl.isRegistered<TtsService>()) unawaited(di.sl<TtsService>().stop());
-    } catch (_) {}
+    _lifecycleListener?.dispose();
+    try { if (di.sl.isRegistered<TtsService>()) unawaited(di.sl<TtsService>().stop()); } catch (_) {}
     super.dispose();
+  }
+
+  Future<void> _syncOsNotificationState() async {
+    final osStatus = await NotificationPermissionHelper.checkOsStatus();
+    final prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getBool('notifications_enabled') ?? true;
+    if (!mounted) return;
+    setState(() {
+      _notifOsBlocked = osStatus == NotificationOsStatus.permanentlyDenied;
+      _notificationsEnabled = osStatus == NotificationOsStatus.granted ? stored : false;
+    });
   }
 
   Future<void> _hydrateState() async {
     final snapshot = await SettingsActionsHelper.loadInitialState();
+    final osStatus = await NotificationPermissionHelper.checkOsStatus();
     final transName = await _readTranslationLangName();
     if (!mounted) return;
     setState(() {
       _appVersion = snapshot.appVersion;
       _notificationsEnabled = snapshot.notificationsEnabled;
+      _notifOsBlocked = osStatus == NotificationOsStatus.permanentlyDenied;
       _soundEnabled = snapshot.soundEnabled;
       _gameSoundsEnabled = snapshot.gameSoundsEnabled;
       _hapticsEnabled = snapshot.hapticsEnabled;
@@ -87,9 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       final svc = di.sl.isRegistered<TranslationService>() ? di.sl<TranslationService>() : TranslationService();
       return await svc.getConfiguredLanguageName();
-    } catch (_) {
-      return null;
-    }
+    } catch (_) { return null; }
   }
 
   Future<void> _setPref(String key, bool value, void Function() updateState, [Future<void> Function()? sideEffect]) async {
@@ -100,8 +116,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _toggleNotifications(bool value) async {
-    if (value && di.sl.isRegistered<NotificationService>()) {
-      if (!await di.sl<NotificationService>().requestPermissions()) return;
+    if (value) {
+      final result = await NotificationPermissionHelper.requestPermission();
+      if (!mounted) return;
+      if (!result.granted) {
+        setState(() {
+          _notificationsEnabled = false;
+          _notifOsBlocked = result.permanentlyDenied;
+        });
+        if (result.permanentlyDenied) {
+          await NotificationPermissionSheet.show(context, isPermanentlyDenied: true);
+        }
+        return;
+      }
+      _notifOsBlocked = false;
     }
     if (!mounted) return;
     await _setPref('notifications_enabled', value, () => _notificationsEnabled = value, () async {
@@ -120,9 +148,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       return;
     }
     setState(() => _isPreviewPlaying = true);
-    void clear([_]) {
-      if (mounted) setState(() => _isPreviewPlaying = false);
-    }
+    void clear([_]) { if (mounted) setState(() => _isPreviewPlaying = false); }
 
     await tts.previewPreset(_ttsPreset, onDone: clear, onError: clear);
   }
@@ -141,9 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isSuccess = lower.contains('sent') || lower.contains('deleted_success');
     CustomSnackBar.show(
       context: context,
-      message: msg == 'settings_dialogs.account_deleted_success'
-          ? context.tr(msg, fallback: 'Account deleted successfully.')
-          : msg,
+      message: msg == 'settings_dialogs.account_deleted_success' ? context.tr(msg, fallback: 'Account deleted successfully.') : msg,
       type: isSuccess ? CustomSnackBarType.success : CustomSnackBarType.error,
     );
     context.read<AuthBloc>().add(const AuthClearMessage());
@@ -159,11 +183,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       'profile.photo_updated' => context.tr(msg, fallback: 'Profile photo updated.'),
       _ => msg,
     };
-    CustomSnackBar.show(
-      context: context,
-      message: display,
-      type: isSuccess ? CustomSnackBarType.success : CustomSnackBarType.error,
-    );
+    CustomSnackBar.show(context: context, message: display, type: isSuccess ? CustomSnackBarType.success : CustomSnackBarType.error);
     context.read<ProfileBloc>().add(const ProfileClearMessage());
   }
 
@@ -183,14 +203,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return MultiBlocListener(
       listeners: [
-        BlocListener<AuthBloc, AuthState>(
-          listenWhen: (p, c) => c.message != null && c.message != p.message,
-          listener: _onAuthMessage,
-        ),
-        BlocListener<ProfileBloc, ProfileState>(
-          listenWhen: (p, c) => c.message != null && c.message != p.message,
-          listener: _onProfileMessage,
-        ),
+        BlocListener<AuthBloc, AuthState>(listenWhen: (p, c) => c.message != null && c.message != p.message, listener: _onAuthMessage),
+        BlocListener<ProfileBloc, ProfileState>(listenWhen: (p, c) => c.message != null && c.message != p.message, listener: _onProfileMessage),
       ],
       child: SettingsLoadingBarrier(
         isLoading: authState.status == AuthStatus.loggingOut,
@@ -254,14 +268,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           isAuthenticated: user != null,
                           userEmail: user?.email ?? '',
                           notificationsEnabled: _notificationsEnabled,
+                          notificationsSubtitle: !_notificationsEnabled && _notifOsBlocked
+                              ? context.tr('settings.notifications_blocked_subtitle', fallback: 'Blocked in device settings — tap to open')
+                              : null,
                           analyticsEnabled: _analyticsEnabled,
                           cacheSizeMB: _cacheSizeMB,
                           appVersion: _appVersion,
                           onNotificationsChanged: _toggleNotifications,
                           onAnalyticsChanged: (v) => _setPref('analytics_enabled', v, () => _analyticsEnabled = v, () async {
-                            try {
-                              await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(v);
-                            } catch (_) {}
+                            try { await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(v); } catch (_) {}
                           }),
                           onClearCache: () async {
                             final left = await SettingsActionsHelper.clearAllCaches(context);

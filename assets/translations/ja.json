@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "{0}レベル スターター {1}",
     "save_buddy_subtitle": "{0}レベルの準備完了",
     "sign_in_continue": "学習を続けるにはサインイン",
-    "create_account_title": "無料のVowlアカウントを作成"
+    "create_account_title": "無料のVowlアカウントを作成",
+    "login_swiss_title": "Vowlにログイン",
+    "login_swiss_subtitle": "連続記録とレッスンを同期",
+    "signup_swiss_title": "Vowlを始める",
+    "signup_swiss_subtitle": "連続記録と進捗を保存",
+    "forgot_swiss_title": "パスワード再設定",
+    "forgot_swiss_subtitle": "再設定リンクをメールします",
+    "or_short": "または",
+    "create_account_cta": "アカウント作成",
+    "forgot_password_short": "パスワードをお忘れですか？",
+    "i_agree_prefix": "同意する：",
+    "and_connector": " ・ ",
+    "resend_in_short": "再送信 ({0}秒)",
+    "signing_in_overlay": "サインイン中...",
+    "creating_account_overlay": "アカウント作成中...",
+    "syncing_workspace": "Vowlの進捗を同期しています",
+    "please_wait": "少々お待ちください",
+    "step_connecting_account": "アカウントを接続中",
+    "step_opening_workspace": "ワークスペースを開いています",
+    "step_creating_profile": "プロフィールを設定中",
+    "step_saving_buddy": "相棒とコインを保存中",
+    "step_preparing_lessons": "1日目のレッスンを準備中",
+    "step_saving_progress": "進捗を保存中",
+    "step_securing_account": "アカウントを保護中",
+    "step_clearing_session": "セッションを終了中"
   },
   "auth_companion": {
     "default_forgot": "あなたを軌道に戻しましょう。",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "{0} を保存して開始",
     "intro_beginner": "フート！私は{0}です、ようこそ{1}。すべての流暢な話者はどこかから始めます—一歩ずつあなたの英語を築いていきましょう。",
     "intro_intermediate": "素晴らしいスタートだ、{1}！私は{0}です。基本はもう知っているね—一緒に自然な会話を練習しよう。",
-    "intro_advanced": "鋭い耳、{1}！私は{0}です。速いラウンドや1対1の決闘であなたの流暢さをさらに高めましょう。"
+    "intro_advanced": "鋭い耳、{1}！私は{0}です。速いラウンドや1対1の決闘であなたの流暢さをさらに高めましょう。",
+    "hatch_ready_title": "もうすぐ生まれます！",
+    "hatch_now_cta": "ふ化させる",
+    "tap_egg_semantics": "タマゴをタップして相棒に会おう",
+    "checks_complete_note": "3つの診断が完了しました",
+    "unlocked_badge": "アンロック済み",
+    "edit_short": "編集",
+    "rename": "相棒の名前を変更",
+    "companion_subtitle": "あなたのVowl学習パートナー",
+    "voice_intro_label": "ボイス紹介",
+    "listen": "聴く",
+    "companion_greeting": "こんにちは、{0}さん！ぼくはVowlの相棒{1}。一歩ずつ英語を身につけよう！",
+    "day_one_focus_label": "初日の目標",
+    "adjust": "調整",
+    "adjust_focus_semantics": "初日の目標：{0}。タップして調整。",
+    "adjust_focus_title": "初日のコースを選択",
+    "adjust_level_subtitle_v2": "最初のクエストを設定します（{0}とコインは保持）。",
+    "starter_bonus_label": "開始ボーナス",
+    "switch_buddies_short": "相棒はいつでも切り替え可能"
   },
   "hint": {
     "already_used_semantic": "ヒントはすでに使用済みです",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "10 XPでランキング参加 ›",
     "words_learned_stat": "{0}語を習得",
     "daily_words_catch_cta": "ドロップを開く",
-    "word_drop_caught": "獲得 ✓"
+    "word_drop_caught": "獲得 ✓",
+    "claimed_badge": "受取済み",
+    "league_prize_claimed_heading": "#{0} 賞・受取済",
+    "reward_claimed_badge": "報酬受取済み",
+    "notif_banner_eyebrow": "通知オフ",
+    "notif_banner_title": "リマインダーを有効にする",
+    "notif_banner_subtitle": "9時の単語、20:30の連続記録、日曜リーグ通知",
+    "enable_btn": "許可",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "他の学習者がXPを獲得中です。順位を守ろう！",
     "leaderboard_title": "ランキングを駆け上がろう 🏆",
     "league_reset_body": "上位3位は最大3日間の無料VIPを獲得！今すぐ順位を固めよう。",
-    "league_reset_title": "週間リーグ終了まであと4時間！🏆"
+    "league_reset_title": "週間リーグ終了まであと4時間！🏆",
+    "enabled_snackbar": "リマインダー有効！連続記録と週間リーグの通知が届きます。",
+    "primer_eyebrow": "スマート通知",
+    "primer_title": "スパムなしで習慣をキープ",
+    "primer_blocked_title": "端末の設定で通知をオンにする",
+    "primer_subtitle": "毎日の学習と日曜リーグ通知のみ。\n設定からいつでもオフにできます。",
+    "primer_blocked_subtitle": "端末側で通知がオフになっています。\n設定からいつでも許可できます。",
+    "benefit_streak_title": "毎日＆連続記録",
+    "benefit_streak_sub": "9時の単語＆20:30連続記録リマインド",
+    "benefit_prize_title": "週間リーグ",
+    "benefit_prize_sub": "日曜20時締切＆順位チャレンジ通知",
+    "enable_btn": "通知を有効にする",
+    "open_settings_btn": "端末設定を開く",
+    "not_now_btn": "あとで"
   },
   "onboarding": {
     "continue": "続ける",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "制限時間付きの単語ラウンドで実際のプレイヤーと対戦し、ランクとコインを獲得しよう。",
     "slide4_f1": "ライブ1v1\n対戦",
     "slide4_f2": "時間制\nラウンド",
-    "slide4_f3": "ランクと\nコイン"
+    "slide4_f3": "ランクと\nコイン",
+    "already_have_account": "すでにアカウントをお持ちですか？"
   },
   "practice": {
     "go_premium": "無制限の習熟を解き放つ",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "手動設定で固定中。システムで再同期できます。",
     "theme_status_system": "端末設定と自動同期中 ({0})",
     "theme_system": "システム",
-    "theme_system_sub": "端末に合わせる"
+    "theme_system_sub": "端末に合わせる",
+    "logout": "ログアウト",
+    "notifications_blocked_subtitle": "端末設定でブロック中 — タップして開く"
   },
   "settings_dialogs": {
     "account_deleted_success": "あなたのアカウントは正常に削除されました。",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "タップして選択",
     "egg_cue_subtitle": "あなたの声を調整して、あなたの卵があなたのアクセントで目を覚ますようにしてください！",
     "nickname_hint": "あなたのニックネーム (オプション)",
-    "wake_egg_cta": "卵を目覚めさせましょう"
+    "wake_egg_cta": "卵を目覚めさせましょう",
+    "translation_short": "翻訳言語",
+    "translation_not_selected": "言語を選択"
   },
   "prologue": {
     "step_setup": "セットアップ",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "丁寧で自然な断り方",
     "situation_rune_coffee_catchup": "久しぶりの友だちと話す",
     "situation_rune_calm_reassure": "相手を安心させる",
-    "situation_rune_honest_thought": "まだ迷っている気持ちを伝える"
+    "situation_rune_honest_thought": "まだ迷っている気持ちを伝える",
+    "tag_glitch_going_home": "日常会話",
+    "tag_glitch_yesterday_movie": "日常会話",
+    "tag_glitch_two_tickets": "日常会話",
+    "tag_glitch_doesnt_drink": "日常会話",
+    "tag_glitch_need_go": "日常会話",
+    "tag_glitch_alarm_off": "自然な表現",
+    "tag_glitch_look_forward": "自然な表現",
+    "tag_glitch_depend_on": "自然な表現",
+    "tag_glitch_make_sense": "自然な表現",
+    "tag_glitch_run_out": "自然な表現",
+    "echo_tag": "音声マッチ",
+    "round_counter": "診断 {0} / {1}",
+    "step_listen": "聴いて選ぶ",
+    "step_fix": "誤りを直す",
+    "step_build": "文を作る",
+    "track_beginner_desc": "初日は単語カード • 基礎語彙を固める",
+    "track_intermediate_desc": "初日は時制マスター • 文法を磨く",
+    "track_advanced_desc": "初日は実践フレーズ • 自然な会話力"
   },
   "voice_discovery": {
     "title": "ご存知ですか？",
@@ -5328,5 +5414,21 @@
     "learn": "学ぶ",
     "practice": "練習",
     "test": "テスト"
+  },
+  "pre_home_steps": {
+    "step1": "設定",
+    "step2": "レベル診断",
+    "step3": "相棒",
+    "semantics": "ステップ {0}/{1}: {2}"
+  },
+  "save_progress": {
+    "headline": "{0}と学習記録を守りましょう",
+    "subtitle_short": "アンインストールや機種変更でゲスト記録は消去されます。",
+    "at_risk_tag": "未保護",
+    "unsaved_tag": "未保存",
+    "ready_tag": "準備完了",
+    "coins_point": "{0} コイン",
+    "vault_backup_title": "無料クラウド保存",
+    "create_profile_cta": "無料プロフィールを作成"
   }
 }

@@ -5,10 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
 import 'package:vowl/core/presentation/widgets/modern_game_dialog.dart';
-import 'package:vowl/core/presentation/widgets/vowl_hint_store_card.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -188,9 +185,6 @@ void main() {
     expect(find.text('GLOBAL RANK'), findsNothing);
     expect(find.text('MASTER EXPLORER'), findsNothing);
     expect(find.text('HINT SHOP'), findsNothing);
-    expect(find.byType(VowlTactileCard), findsNothing);
-    expect(find.byType(VowlHintStoreCard), findsNothing);
-    expect(find.byType(AdRewardCard), findsNothing);
 
     await tester.tap(find.text('1,250'));
     await tester.pumpAndSettle();

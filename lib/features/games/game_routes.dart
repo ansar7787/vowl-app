@@ -433,7 +433,6 @@ class GameRoutes {
             child: Center(
               child: Text(
                 'Learn Phase: $category / $gameType (Level $level)',
-                style: const TextStyle(fontFamily: 'Outfit'),
               ),
             ),
           ),
@@ -561,7 +560,6 @@ class GameRoutes {
             child: Center(
               child: Text(
                 'Practice Phase: $category / $gameType (Level $level)',
-                style: const TextStyle(fontFamily: 'Outfit'),
               ),
             ),
           ),

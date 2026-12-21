@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "{0} 레벨 스타터 {1}",
     "save_buddy_subtitle": "{0} 레벨 시작 준비 완료",
     "sign_in_continue": "학습을 계속하려면 로그인하세요",
-    "create_account_title": "무료 Vowl 계정을 만드세요"
+    "create_account_title": "무료 Vowl 계정을 만드세요",
+    "login_swiss_title": "Vowl 로그인",
+    "login_swiss_subtitle": "연속 학습과 레슨 동기화",
+    "signup_swiss_title": "Vowl 시작하기",
+    "signup_swiss_subtitle": "연속 기록과 진행도 저장",
+    "forgot_swiss_title": "비밀번호 재설정",
+    "forgot_swiss_subtitle": "재설정 링크를 이메일로 보냅니다",
+    "or_short": "또는",
+    "create_account_cta": "계정 만들기",
+    "forgot_password_short": "비밀번호를 잊으셨나요?",
+    "i_agree_prefix": "동의합니다: ",
+    "and_connector": " 및 ",
+    "resend_in_short": "재전송 ({0}초)",
+    "signing_in_overlay": "로그인 중...",
+    "creating_account_overlay": "계정 만드는 중...",
+    "syncing_workspace": "Vowl 학습 기록을 동기화하고 있어요",
+    "please_wait": "잠시만 기다려 주세요",
+    "step_connecting_account": "계정 연결 중",
+    "step_opening_workspace": "학습 공간 여는 중",
+    "step_creating_profile": "프로필 설정 중",
+    "step_saving_buddy": "버디와 코인 저장 중",
+    "step_preparing_lessons": "1일 차 레슨 준비 중",
+    "step_saving_progress": "진행도 저장 중",
+    "step_securing_account": "계정 보안 처리 중",
+    "step_clearing_session": "세션 정리 중"
   },
   "auth_companion": {
     "default_forgot": "다시 제자리로 돌아가자.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "_{0} 저장 및 시작",
     "intro_beginner": "부엉! 저는 {0}입니다, {1}에 오신 것을 환영합니다. 모든 유창한 말하기 능력자는 어디선가부터 시작합니다—함께 영어를 단계별로 쌓아봅시다.",
     "intro_intermediate": "멋진 시작이에요, {1}! 저는 {0}입니다. 기초는 이미 알고 계시죠—자, 자연스러운 대화를 함께 연습해봐요.",
-    "intro_advanced": "예리한 귀, {1}! 나는 {0}. 빠른 라운드와 1대1 결투로 너의 유창함을 더 끌어올리자."
+    "intro_advanced": "예리한 귀, {1}! 나는 {0}. 빠른 라운드와 1대1 결투로 너의 유창함을 더 끌어올리자.",
+    "hatch_ready_title": "부화 준비 완료!",
+    "hatch_now_cta": "버디 부화하기",
+    "tap_egg_semantics": "알을 탭해 버디를 만나보세요",
+    "checks_complete_note": "3단계 체크 모두 완료",
+    "unlocked_badge": "나만의 버디 잠금 해제",
+    "edit_short": "수정",
+    "rename": "버디 이름 수정",
+    "companion_subtitle": "Vowl 학습 파트너",
+    "voice_intro_label": "음성 인사",
+    "listen": "듣기",
+    "companion_greeting": "안녕 {0}! 난 너의 Vowl 친구 {1}야. 차근차근 영어를 실력을 쌓아보자!",
+    "day_one_focus_label": "첫날 목표",
+    "adjust": "조정",
+    "adjust_focus_semantics": "첫날 목표 {0}. 탭해서 조정하기.",
+    "adjust_focus_title": "첫날 학습 목표 선택",
+    "adjust_level_subtitle_v2": "첫 홈 퀘스트를 설정합니다 — {0}와 코인은 유지돼요.",
+    "starter_bonus_label": "시작 보너스",
+    "switch_buddies_short": "언제든 시작 버디 변경 가능"
   },
   "hint": {
     "already_used_semantic": "힌트 이미 사용됨",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "10 XP 얻고 랭킹 참여하기 ›",
     "words_learned_stat": "{0}단어 학습 완료",
     "daily_words_catch_cta": "드롭 열기",
-    "word_drop_caught": "획득 ✓"
+    "word_drop_caught": "획득 ✓",
+    "claimed_badge": "수령 완료",
+    "league_prize_claimed_heading": "#{0} 보상 수령 완료",
+    "reward_claimed_badge": "보상 수령 완료",
+    "notif_banner_eyebrow": "알림 꺼짐",
+    "notif_banner_title": "스마트 알림 켜기",
+    "notif_banner_subtitle": "오전 9시 단어, 오후 8:30 연속 기록 & 일요일 리그",
+    "enable_btn": "허용",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "다른 학습자들이 XP를 모으고 있습니다. 순위를 지키세요!",
     "leaderboard_title": "순위표에 올라보세요 🏆",
     "league_reset_body": "상위 3위는 최대 3일 무료 VIP! 지금 순위를 확보하세요.",
-    "league_reset_title": "주간 리그 초기화까지 4시간 남음! 🏆"
+    "league_reset_title": "주간 리그 초기화까지 4시간 남음! 🏆",
+    "enabled_snackbar": "알림이 켜졌습니다! 연속 기록과 주간 리그 알림이 활성화됩니다.",
+    "primer_eyebrow": "스마트 알림",
+    "primer_title": "스팸 없이 꾸준히 학습하기",
+    "primer_blocked_title": "기기 설정에서 알림 켜기",
+    "primer_subtitle": "학습 리마인더와 일요일 리그 알림만\n받으며 설정에서 언제든 끌 수 있어요.",
+    "primer_blocked_subtitle": "기기에서 알림이 꺼져 있습니다.\n설정에서 언제든 허용할 수 있어요.",
+    "benefit_streak_title": "매일 & 연속 기록",
+    "benefit_streak_sub": "오전 9시 단어 & 오후 8:30 연속 알림",
+    "benefit_prize_title": "주간 리그",
+    "benefit_prize_sub": "일요일 8시 마감 & 순위 도전 알림",
+    "enable_btn": "알림 켜기",
+    "open_settings_btn": "기기 설정 열기",
+    "not_now_btn": "나중에"
   },
   "onboarding": {
     "continue": "계속",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "실제 플레이어와 시간 제한 단어 대결을 펼쳐 랭크를 올리고 코인을 얻으세요.",
     "slide4_f1": "실시간 1v1\n매치",
     "slide4_f2": "시간 제한\n라운드",
-    "slide4_f3": "랭크 및\n코인"
+    "slide4_f3": "랭크 및\n코인",
+    "already_have_account": "이미 계정이 있나요?"
   },
   "practice": {
     "go_premium": "무제한 마스터리 잠금 해제",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "수동 테마 고정됨. 시스템을 탭해 다시 동기화하세요.",
     "theme_status_system": "기기 설정과 자동 동기화 중 ({0})",
     "theme_system": "시스템",
-    "theme_system_sub": "기기 설정 따름"
+    "theme_system_sub": "기기 설정 따름",
+    "logout": "로그아웃",
+    "notifications_blocked_subtitle": "기기 설정에서 차단됨 — 탭하여 열기"
   },
   "settings_dialogs": {
     "account_deleted_success": "귀하의 계정이 성공적으로 삭제되었습니다.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "눌러서 선택하기",
     "egg_cue_subtitle": "당신의 악센트에 계란이 깨어날 수 있도록 목소리를 조정하십시오!",
     "nickname_hint": "귀하의 닉네임(선택사항)",
-    "wake_egg_cta": "계란을 깨워라"
+    "wake_egg_cta": "계란을 깨워라",
+    "translation_short": "번역 언어",
+    "translation_not_selected": "언어 선택"
   },
   "prologue": {
     "step_setup": "설정",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "정중하고 자연스럽게 거절하기",
     "situation_rune_coffee_catchup": "오랜만에 친구와 안부 나누기",
     "situation_rune_calm_reassure": "상대방 안심시키기",
-    "situation_rune_honest_thought": "망설여지는 마음 솔직히 말하기"
+    "situation_rune_honest_thought": "망설여지는 마음 솔직히 말하기",
+    "tag_glitch_going_home": "일상 대화",
+    "tag_glitch_yesterday_movie": "일상 대화",
+    "tag_glitch_two_tickets": "일상 대화",
+    "tag_glitch_doesnt_drink": "일상 대화",
+    "tag_glitch_need_go": "일상 대화",
+    "tag_glitch_alarm_off": "자연스러운 표현",
+    "tag_glitch_look_forward": "자연스러운 표현",
+    "tag_glitch_depend_on": "자연스러운 표현",
+    "tag_glitch_make_sense": "자연스러운 표현",
+    "tag_glitch_run_out": "자연스러운 표현",
+    "echo_tag": "오디오 매치",
+    "round_counter": "체크 {0} / {1}",
+    "step_listen": "듣고 맞추기",
+    "step_fix": "찾아 고치기",
+    "step_build": "문장 만들기",
+    "track_beginner_desc": "1일 차 플래시카드 • 핵심 어휘 다지기",
+    "track_intermediate_desc": "1일 차 시제 마스터 • 문법 정확도",
+    "track_advanced_desc": "1일 차 상황별 회화 • 자연스러운 흐름"
   },
   "voice_discovery": {
     "title": "알고 계셨나요?",
@@ -5328,5 +5414,21 @@
     "learn": "학습",
     "practice": "연습",
     "test": "테스트"
+  },
+  "pre_home_steps": {
+    "step1": "설정",
+    "step2": "레벨 체크",
+    "step3": "버디 만나기",
+    "semantics": "{1}단계 중 {0}단계: {2}"
+  },
+  "save_progress": {
+    "headline": "{0}와 학습 기록을 잃지 마세요",
+    "subtitle_short": "앱을 삭제하거나 기기를 바꾸면 게스트 기록이 사라집니다.",
+    "at_risk_tag": "위험",
+    "unsaved_tag": "미저장",
+    "ready_tag": "준비됨",
+    "coins_point": "{0} 코인",
+    "vault_backup_title": "무료 클라우드 백업",
+    "create_profile_cta": "무료 프로필 만들기"
   }
 }

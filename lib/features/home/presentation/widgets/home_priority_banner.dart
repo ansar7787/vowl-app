@@ -3,13 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/widgets/notification_permission_sheet.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
@@ -46,10 +49,43 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
   final GlobalKey _vipClaimOriginKey = GlobalKey();
   bool _streakDismissed = false;
   bool _offlineDismissed = false;
+  bool _notifDismissed = false;
+  bool _showNotifBanner = false;
   bool _vipClaimPending = false;
   Offset? _pendingVipOrigin;
   Timer? _vipResetTimer;
   StreamSubscription<EconomyState>? _economySub;
+  AppLifecycleListener? _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(onResume: _refreshNotifBanner);
+    NotificationPermissionHelper.permissionRevision.addListener(_refreshNotifBanner);
+    _refreshNotifBanner();
+  }
+
+  Future<void> _refreshNotifBanner() async {
+    final shouldShow = await NotificationPermissionHelper.shouldShowHomeBanner();
+    if (mounted && shouldShow != _showNotifBanner) setState(() => _showNotifBanner = shouldShow);
+  }
+  Future<void> _onEnableReminders() async {
+    _haptic(selection: true);
+    final res = await NotificationPermissionHelper.requestPermission();
+    if (!mounted) return;
+    if (res.granted) {
+      setState(() => _showNotifBanner = false);
+      CustomSnackBar.show(context: context, message: context.tr('notifications.enabled_snackbar', fallback: 'Reminders enabled! Your streak and rewards are covered.'), type: CustomSnackBarType.success);
+      return;
+    }
+    if (res.permanentlyDenied) {
+      await NotificationPermissionSheet.show(context, isPermanentlyDenied: true);
+      await _refreshNotifBanner();
+    } else {
+      await NotificationPermissionHelper.recordDismissed();
+      if (mounted) setState(() => _notifDismissed = true);
+    }
+  }
 
   @override
   void didUpdateWidget(covariant HomePriorityBanner oldWidget) {
@@ -58,11 +94,11 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
       _vipResetTimer?.cancel();
       _streakDismissed = false;
       _offlineDismissed = false;
+      _notifDismissed = false;
       _vipClaimPending = false;
       _pendingVipOrigin = null;
-    } else if (oldWidget.user.isVipGiftAvailable &&
-        !widget.user.isVipGiftAvailable &&
-        _pendingVipOrigin != null) {
+      _refreshNotifBanner();
+    } else if (oldWidget.user.isVipGiftAvailable && !widget.user.isVipGiftAvailable && _pendingVipOrigin != null) {
       _fireVipCoinBurst(UserGameConstants.kVipDailyGiftReward);
     }
   }
@@ -93,6 +129,8 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
 
   @override
   void dispose() {
+    NotificationPermissionHelper.permissionRevision.removeListener(_refreshNotifBanner);
+    _lifecycleListener?.dispose();
     _vipResetTimer?.cancel();
     _economySub?.cancel();
     super.dispose();
@@ -105,6 +143,24 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
 
   EconomyBloc? _maybeReadEconomyBloc(BuildContext context) {
     try { return context.read<EconomyBloc>(); } catch (_) { return null; }
+  }
+
+  void _onClaimVipGift() {
+    if (_vipClaimPending) return;
+    _haptic(selection: true);
+    final economyBloc = _maybeReadEconomyBloc(context);
+    if (economyBloc == null) { context.go(AppRouter.profileRoute); return; }
+    final box = _vipClaimOriginKey.currentContext?.findRenderObject() as RenderBox?;
+    final size = MediaQuery.sizeOf(context);
+    _pendingVipOrigin = (box != null && box.hasSize && box.attached)
+        ? box.localToGlobal(box.size.center(Offset.zero))
+        : Offset(size.width * 0.8, size.height * 0.22);
+    _vipResetTimer?.cancel();
+    setState(() => _vipClaimPending = true);
+    _vipResetTimer = Timer(const Duration(seconds: 8), () {
+      if (mounted && _vipClaimPending) { _pendingVipOrigin = null; setState(() => _vipClaimPending = false); }
+    });
+    economyBloc.add(const EconomyClaimVipGiftRequested());
   }
 
   @override
@@ -148,31 +204,16 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
       final vaultPrefix = context.tr('home.vault_prefix', fallback: 'Vault:');
       final ratioLabel = '${user.coins}/$repairCost';
       final suffixLabel = canAffordRepair
-          ? context.tr(
-              'home.streak_lost_suffix_afford',
-              args: ['${lostCount + 1}'],
-              fallback: 'to restore ${lostCount + 1}d',
-            )
-          : context.tr(
-              'home.streak_lost_suffix_free',
-              fallback: 'or Day 1 free',
-            );
+          ? context.tr('home.streak_lost_suffix_afford', args: ['${lostCount + 1}'], fallback: 'to restore ${lostCount + 1}d')
+          : context.tr('home.streak_lost_suffix_free', fallback: 'or Day 1 free');
       final tokens = context.tokens;
-      final subStyle = Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: tokens.textSecondary,
-        height: 1.3,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      );
+      final subStyle = Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens.textSecondary, height: 1.3, fontFeatures: const [FontFeature.tabularFigures()]);
       final ratioColor = canAffordRepair ? freshEmerald : freshRedInk;
       final subtitlePlain = '$vaultPrefix $ratioLabel $suffixLabel';
       return HomeActionBannerCard(
         icon: Icons.local_fire_department_rounded,
         accentColor: freshAmberInk,
-        title: context.tr(
-          'home.streak_lost_title',
-          args: [lostCount.toString()],
-          fallback: 'Restore $lostCount-Day Streak',
-        ),
+        title: context.tr('home.streak_lost_title', args: [lostCount.toString()], fallback: 'Restore $lostCount-Day Streak'),
         subtitle: subtitlePlain,
         subtitleContent: Semantics(
           label: subtitlePlain,
@@ -181,20 +222,8 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
               style: subStyle,
               children: [
                 TextSpan(text: '$vaultPrefix '),
-                const WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 4),
-                    child: VowlCoinIcon(size: 13),
-                  ),
-                ),
-                TextSpan(
-                  text: ratioLabel,
-                  style: subStyle?.copyWith(
-                    color: ratioColor,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+                const WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: EdgeInsets.only(right: 4), child: VowlCoinIcon(size: 13))),
+                TextSpan(text: ratioLabel, style: subStyle?.copyWith(color: ratioColor, fontWeight: FontWeight.w800)),
                 TextSpan(text: ' $suffixLabel'),
               ],
             ),
@@ -202,63 +231,40 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
           ),
         ),
         ctaLabel: canAffordRepair
-            ? context.tr(
-                'home.streak_repair_short_btn',
-                args: [repairCost.toString()],
-                fallback: 'Repair · $repairCost',
-              )
-            : context.tr(
-                'home.open_streak_vault_btn',
-                fallback: 'Open Streak Vault',
-              ),
-        onTap: () {
-          _haptic(selection: true);
-          context.push(AppRouter.streakRoute);
-        },
-        onDismiss: () {
-          _haptic(selection: false);
-          setState(() => _streakDismissed = true);
-        },
+            ? context.tr('home.streak_repair_short_btn', args: [repairCost.toString()], fallback: 'Repair · $repairCost')
+            : context.tr('home.open_streak_vault_btn', fallback: 'Open Streak Vault'),
+        onTap: () { _haptic(selection: true); context.push(AppRouter.streakRoute); },
+        onDismiss: () { _haptic(selection: false); setState(() => _streakDismissed = true); },
       );
     }
 
     if (user.isVipGiftAvailable) {
       const vipCoins = UserGameConstants.kVipDailyGiftReward;
+      final tokens = context.tokens;
+      final vipInk = isDark ? const Color(0xFFA78BFA) : const Color(0xFF7C3AED);
+      final vipCta = isDark ? AppColors.violet500 : const Color(0xFF7C3AED);
+      final vipTintBg = Color.alphaBlend(vipInk.withValues(alpha: isDark ? 0.10 : 0.05), tokens.surface);
+      final vipBorder = vipInk.withValues(alpha: isDark ? 0.42 : 0.32);
+
       return HomeCompactRewardBanner(
         claimButtonKey: _vipClaimOriginKey,
         badgeIcon: Icons.workspace_premium_rounded,
-        badgeColor: freshGoldInk,
+        badgeColor: vipInk,
+        badgeBackgroundColor: vipInk.withValues(alpha: isDark ? 0.18 : 0.10),
+        badgeBorderColor: vipBorder,
+        cardBackgroundColor: vipTintBg,
+        cardBorderColor: vipBorder,
+        ctaBackgroundColor: vipCta,
+        ctaForegroundColor: Colors.white,
         heading: context.tr('home.vip_daily_gift_eyebrow', fallback: 'VIP MEMBER BONUS'),
-        headingColor: freshGoldInk,
+        headingColor: vipInk,
         coins: vipCoins,
         secondaryIcon: Icons.card_giftcard_rounded,
         secondaryLabel: context.tr('home.vip_daily_gift_tag', fallback: 'Daily Gift'),
-        secondaryColor: freshIndigoInk,
+        secondaryColor: freshGoldInk,
         ctaLabel: context.tr('home.claim_btn', fallback: 'Claim'),
         isClaiming: _vipClaimPending,
-        onClaim: () {
-          if (_vipClaimPending) return;
-          _haptic(selection: true);
-          final economyBloc = _maybeReadEconomyBloc(context);
-          if (economyBloc != null) {
-            final box = _vipClaimOriginKey.currentContext?.findRenderObject() as RenderBox?;
-            final size = MediaQuery.sizeOf(context);
-            _pendingVipOrigin = (box != null && box.hasSize && box.attached)
-                ? box.localToGlobal(box.size.center(Offset.zero))
-                : Offset(size.width * 0.8, size.height * 0.22);
-            _vipResetTimer?.cancel();
-            setState(() => _vipClaimPending = true);
-            _vipResetTimer = Timer(const Duration(seconds: 8), () {
-              if (mounted && _vipClaimPending) {
-                _pendingVipOrigin = null;
-                setState(() => _vipClaimPending = false);
-              }
-            });
-            economyBloc.add(const EconomyClaimVipGiftRequested());
-          } else {
-            context.go(AppRouter.profileRoute);
-          }
-        },
+        onClaim: _onClaimVipGift,
       );
     }
 
@@ -266,30 +272,26 @@ class _HomePriorityBannerState extends State<HomePriorityBanner> {
       return HomeActionBannerCard(
         icon: Icons.offline_bolt_rounded,
         accentColor: freshIndigoInk,
-        eyebrow: context.tr(
-          'home.offline_mode_eyebrow',
-          fallback: 'OFFLINE READY',
-        ),
-        title: context.tr(
-          'home.offline_mode_title',
-          fallback: 'Offline Ready Mode',
-        ),
-        subtitle: context.tr(
-          'home.offline_mode_subtitle',
-          fallback: 'Lessons, Word Bank & Practice vs Revo work offline',
-        ),
+        eyebrow: context.tr('home.offline_mode_eyebrow', fallback: 'OFFLINE READY'),
+        title: context.tr('home.offline_mode_title', fallback: 'Offline Ready Mode'),
+        subtitle: context.tr('home.offline_mode_subtitle', fallback: 'Lessons, Word Bank & Practice vs Revo work offline'),
         ctaLabel: context.tr('home.practice_btn', fallback: 'Practice'),
-        onTap: () {
-          _haptic(selection: true);
-          context.go(AppRouter.gamesRoute);
-        },
-        onDismiss: () {
-          _haptic(selection: false);
-          setState(() => _offlineDismissed = true);
-        },
+        onTap: () { _haptic(selection: true); context.go(AppRouter.gamesRoute); },
+        onDismiss: () { _haptic(selection: false); setState(() => _offlineDismissed = true); },
       );
     }
-
+    if (_showNotifBanner && !_notifDismissed) {
+      return HomeActionBannerCard(
+        icon: Icons.notifications_active_rounded,
+        accentColor: freshIndigoInk,
+        eyebrow: context.tr('home.notif_banner_eyebrow', fallback: 'REMINDERS OFF'),
+        title: context.tr('home.notif_banner_title', fallback: 'Enable Smart Reminders'),
+        subtitle: context.tr('home.notif_banner_subtitle', fallback: '9 AM words, 8:30 PM streak & Sunday League alerts'),
+        ctaLabel: context.tr('home.enable_btn', fallback: 'Allow'),
+        onTap: _onEnableReminders,
+        onDismiss: () { _haptic(selection: false); unawaited(NotificationPermissionHelper.recordDismissed()); setState(() => _notifDismissed = true); },
+      );
+    }
     return const SizedBox.shrink();
   }
 }

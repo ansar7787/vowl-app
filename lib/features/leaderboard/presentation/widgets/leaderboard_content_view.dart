@@ -48,7 +48,6 @@ class _LeaderboardContentViewState extends State<LeaderboardContentView> {
   late final ScrollController _scrollController;
   final GlobalKey _myRankKey = GlobalKey();
   bool _ownsController = false;
-  bool _isClaiming = false;
 
   @override
   void initState() {
@@ -118,13 +117,8 @@ class _LeaderboardContentViewState extends State<LeaderboardContentView> {
 
   Future<void> _handleClaim(int rank, int vipDays, int coins, String weekKey) async {
     final user = widget.currentUser;
-    if (_isClaiming || user == null) return;
-    setState(() => _isClaiming = true);
-    try {
-      await WeeklyLeagueRewardHelper.claimReward(context: context, user: user, rank: rank, vipDays: vipDays, coins: coins, weekKey: weekKey);
-    } finally {
-      if (mounted) setState(() => _isClaiming = false);
-    }
+    if (user == null) return;
+    await WeeklyLeagueRewardHelper.claimReward(context: context, user: user, rank: rank, vipDays: vipDays, coins: coins, weekKey: weekKey);
   }
 
   void _handleUserTap(UserEntity tappedUser, int rank, bool isMe) {
@@ -231,10 +225,9 @@ class _LeaderboardContentViewState extends State<LeaderboardContentView> {
             slivers: [
               if (isWeekly && widget.currentUser != null)
                 SliverToBoxAdapter(
-                  child: LeaderboardUnclaimedBanner(
+                  child: WeeklyLeagueRewardBanner(
                     user: widget.currentUser!,
-                    isClaiming: _isClaiming,
-                    onClaim: _handleClaim,
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                   ),
                 ),
               SliverToBoxAdapter(

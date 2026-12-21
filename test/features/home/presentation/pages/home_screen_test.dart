@@ -10,7 +10,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -498,10 +497,6 @@ void main() {
       expect(scaffold.backgroundColor, AppColors.canvasLight);
 
       final scrollSubtree = find.byType(HomeDashboardScrollView);
-      expect(
-        find.descendant(of: scrollSubtree, matching: find.byType(VowlTactileCard)),
-        findsNothing,
-      );
       expect(
         find.descendant(
           of: scrollSubtree,

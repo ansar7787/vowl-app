@@ -8,6 +8,7 @@ import 'package:vowl/core/utils/discovery_helper.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
@@ -72,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
         context.read<EconomyBloc>().add(const EconomyCheckDailyRewardRequested());
         OnboardingService.evaluateUserProgress(u.totalLevelsCompleted);
         _prewarmBuddyEmotions(u);
+        unawaited(NotificationPermissionHelper.maybePromptOnHome(context, u));
       }
     });
   }
@@ -194,6 +196,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
                   if (firstUserLoad || switchedUser || levelsChanged) {
                     OnboardingService.evaluateUserProgress(u.totalLevelsCompleted);
+                    unawaited(NotificationPermissionHelper.maybePromptOnHome(context, u));
                   }
                   _prewarmBuddyEmotions(u);
                   if (_cachedLeaderboardUsers != null && !switchedUser) {

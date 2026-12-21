@@ -12,6 +12,7 @@ import 'package:vowl/core/utils/app_update_service.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/core/utils/review_service.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 
@@ -58,10 +59,12 @@ class SettingsActionsHelper {
     final prefs = await SharedPreferences.getInstance();
     final preset = await TtsVoiceHelper.getSavedPreset();
     final cacheMb = await calculateCacheSizeMB();
+    final osStatus = await NotificationPermissionHelper.checkOsStatus();
+    final storedNotif = prefs.getBool('notifications_enabled') ?? true;
 
     return SettingsInitialSnapshot(
       appVersion: version,
-      notificationsEnabled: prefs.getBool('notifications_enabled') ?? true,
+      notificationsEnabled: osStatus == NotificationOsStatus.granted ? storedNotif : false,
       soundEnabled: prefs.getBool('sound_enabled') ?? true,
       gameSoundsEnabled: prefs.getBool('game_sounds_enabled') ?? true,
       hapticsEnabled: prefs.getBool('haptics_enabled') ?? true,

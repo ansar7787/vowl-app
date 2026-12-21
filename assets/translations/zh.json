@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "{0}级别 新手 {1}",
     "save_buddy_subtitle": "{0}级别已准备就绪",
     "sign_in_continue": "登录以继续学习",
-    "create_account_title": "创建你的免费 Vowl 账户"
+    "create_account_title": "创建你的免费 Vowl 账户",
+    "login_swiss_title": "登录 Vowl",
+    "login_swiss_subtitle": "同步连胜记录与课程",
+    "signup_swiss_title": "加入 Vowl",
+    "signup_swiss_subtitle": "保存连胜与学习进度",
+    "forgot_swiss_title": "重置密码",
+    "forgot_swiss_subtitle": "我们将发送重置链接到你的邮箱",
+    "or_short": "或",
+    "create_account_cta": "创建账号",
+    "forgot_password_short": "忘记密码？",
+    "i_agree_prefix": "我同意 ",
+    "and_connector": " 和 ",
+    "resend_in_short": "重发 ({0}秒)",
+    "signing_in_overlay": "正在登录...",
+    "creating_account_overlay": "正在创建账号...",
+    "syncing_workspace": "正在同步你的 Vowl 进度",
+    "please_wait": "请稍候",
+    "step_connecting_account": "正在连接账号",
+    "step_opening_workspace": "正在进入学习空间",
+    "step_creating_profile": "正在设置个人档案",
+    "step_saving_buddy": "正在保存伙伴与金币",
+    "step_preparing_lessons": "正在准备第 1 天课程",
+    "step_saving_progress": "正在保存学习进度",
+    "step_securing_account": "正在保护账号安全",
+    "step_clearing_session": "正在清理会话"
   },
   "auth_companion": {
     "default_forgot": "让我们让你重回正轨。",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "保存 {0} 并开始",
     "intro_beginner": "咕！我是 {0}，欢迎 {1}。每个流利的说话者都是从某个地方开始的——让我们一步步建立你的英语。",
     "intro_intermediate": "干得好，{1}！我是{0}。你已经知道基础知识了——让我们一起练习自然对话吧。",
-    "intro_advanced": "耳朵尖，{1}！我是{0}。让我们通过快速轮次和1v1对决进一步提高你的流利度。"
+    "intro_advanced": "耳朵尖，{1}！我是{0}。让我们通过快速轮次和1v1对决进一步提高你的流利度。",
+    "hatch_ready_title": "即将破壳而出！",
+    "hatch_now_cta": "孵化伙伴",
+    "tap_egg_semantics": "轻点蛋壳，遇见你的学习伙伴",
+    "checks_complete_note": "已完成 3/3 项测试",
+    "unlocked_badge": "已为你解锁",
+    "edit_short": "编辑",
+    "rename": "修改伙伴名称",
+    "companion_subtitle": "你的 Vowl 学习伙伴",
+    "voice_intro_label": "语音问候",
+    "listen": "试听",
+    "companion_greeting": "嗨 {0}！我是 {1}，你的 Vowl 伙伴。让我们一步步提升英语吧！",
+    "day_one_focus_label": "首日目标",
+    "adjust": "调整",
+    "adjust_focus_semantics": "首日目标为 {0}。轻点可调整。",
+    "adjust_focus_title": "选择首日重点",
+    "adjust_level_subtitle_v2": "设置你的首个主线任务 — 保留 {0} 与金币。",
+    "starter_bonus_label": "新手奖励",
+    "switch_buddies_short": "可随时切换初始伙伴"
   },
   "hint": {
     "already_used_semantic": "提示已使用",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "获取 10 XP 加入排行榜 ›",
     "words_learned_stat": "已学 {0} 词",
     "daily_words_catch_cta": "打开词卡",
-    "word_drop_caught": "已掌握 ✓"
+    "word_drop_caught": "已掌握 ✓",
+    "claimed_badge": "已领取",
+    "league_prize_claimed_heading": "#{0} 奖励已领取",
+    "reward_claimed_badge": "奖励已领取",
+    "notif_banner_eyebrow": "提醒已关闭",
+    "notif_banner_title": "开启智能提醒",
+    "notif_banner_subtitle": "早9点词汇、晚8:30连胜与周日联赛提醒",
+    "enable_btn": "允许",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "其他学习者正在赚取 XP，保住你的排名！",
     "leaderboard_title": "冲击排行榜 🏆",
     "league_reset_body": "前三名最高可得 3 天免费 VIP！立即稳固你的排名。",
-    "league_reset_title": "每周联赛结算：仅剩 4 小时！🏆"
+    "league_reset_title": "每周联赛结算：仅剩 4 小时！🏆",
+    "enabled_snackbar": "提醒已开启！连胜与周榜提醒现已生效。",
+    "primer_eyebrow": "智能提醒",
+    "primer_title": "保持节奏，绝无打扰",
+    "primer_blocked_title": "在设备设置中开启提醒",
+    "primer_subtitle": "仅发送每日学习与周日联赛提醒，\n可随时在设置中关闭。",
+    "primer_blocked_subtitle": "设备通知当前处于关闭状态。\n可随时在系统设置中开启。",
+    "benefit_streak_title": "每日与连胜",
+    "benefit_streak_sub": "早9点词汇与晚8:30连胜保护提醒",
+    "benefit_prize_title": "周榜联赛",
+    "benefit_prize_sub": "周日晚8点结算与排名动态提醒",
+    "enable_btn": "开启通知",
+    "open_settings_btn": "打开设备设置",
+    "not_now_btn": "暂不"
   },
   "onboarding": {
     "continue": "继续",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "与真实玩家进行计时 1v1 回合，提升段位并赢取金币。",
     "slide4_f1": "实时 1v1\n对战",
     "slide4_f2": "计时\n回合",
-    "slide4_f3": "段位\n与金币"
+    "slide4_f3": "段位\n与金币",
+    "already_have_account": "已有账号？"
   },
   "practice": {
     "go_premium": "解锁无限精通",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "手动外观已锁定。点击系统以重新同步。",
     "theme_status_system": "正在自动与设备设置同步 ({0})",
     "theme_system": "系统",
-    "theme_system_sub": "跟随设备"
+    "theme_system_sub": "跟随设备",
+    "logout": "退出登录",
+    "notifications_blocked_subtitle": "已在设备设置中屏蔽 — 点击打开"
   },
   "settings_dialogs": {
     "account_deleted_success": "您的账户已成功删除。",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "点击选择",
     "egg_cue_subtitle": "调整你的声音，让你的鸡蛋在你的口音中醒来！",
     "nickname_hint": "您的昵称（可选）",
-    "wake_egg_cta": "唤醒你的蛋"
+    "wake_egg_cta": "唤醒你的蛋",
+    "translation_short": "翻译语言",
+    "translation_not_selected": "选择语言"
   },
   "prologue": {
     "step_setup": "设置",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "礼貌自然地改天再约",
     "situation_rune_coffee_catchup": "和老朋友叙叙旧",
     "situation_rune_calm_reassure": "让对方放宽心",
-    "situation_rune_honest_thought": "坦诚分享犹豫的想法"
+    "situation_rune_honest_thought": "坦诚分享犹豫的想法",
+    "tag_glitch_going_home": "日常对话",
+    "tag_glitch_yesterday_movie": "日常对话",
+    "tag_glitch_two_tickets": "日常对话",
+    "tag_glitch_doesnt_drink": "日常对话",
+    "tag_glitch_need_go": "日常对话",
+    "tag_glitch_alarm_off": "地道表达",
+    "tag_glitch_look_forward": "地道表达",
+    "tag_glitch_depend_on": "地道表达",
+    "tag_glitch_make_sense": "地道表达",
+    "tag_glitch_run_out": "地道表达",
+    "echo_tag": "听音配对",
+    "round_counter": "第 {0}/{1} 关",
+    "step_listen": "听音匹配",
+    "step_fix": "纠错改写",
+    "step_build": "拼句练习",
+    "track_beginner_desc": "第1天学习闪卡 • 夯实核心词汇",
+    "track_intermediate_desc": "第1天专攻时态 • 精准提升语法",
+    "track_advanced_desc": "第1天情景对话 • 练就地道流利"
   },
   "voice_discovery": {
     "title": "你知道吗？",
@@ -5328,5 +5414,21 @@
     "learn": "学习",
     "practice": "练习",
     "test": "测验"
+  },
+  "pre_home_steps": {
+    "step1": "设置",
+    "step2": "水平测试",
+    "step3": "遇见伙伴",
+    "semantics": "第 {0} 步（共 {1} 步）：{2}"
+  },
+  "save_progress": {
+    "headline": "别丢失 {0} 和你的进度",
+    "subtitle_short": "卸载应用或更换设备后，游客进度将被清除。",
+    "at_risk_tag": "有风险",
+    "unsaved_tag": "未保存",
+    "ready_tag": "已就绪",
+    "coins_point": "{0} 金币",
+    "vault_backup_title": "免费云端备份",
+    "create_profile_cta": "免费创建档案"
   }
 }

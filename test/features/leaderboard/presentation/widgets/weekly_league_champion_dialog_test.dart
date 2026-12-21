@@ -35,6 +35,7 @@ void main() {
     );
     await tester.pump();
 
+    expect(find.text('REWARD CLAIMED'), findsOneWidget);
     expect(find.text('Weekly League Champion'), findsOneWidget);
     expect(find.text('7d VIP'), findsOneWidget);
     expect(find.text('+500 Coins'), findsOneWidget);

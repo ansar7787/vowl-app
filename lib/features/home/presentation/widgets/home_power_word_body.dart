@@ -10,8 +10,8 @@ import 'package:vowl/features/home/presentation/widgets/home_power_word_parts.da
 import 'package:vowl/features/home/presentation/widgets/home_power_word_translate.dart';
 
 /// Full-width interactive Clean Swiss Bento Power Word challenge:
-/// - Unsolved 3-choice quiz: `Hear Clue` + fixed-height `Translate` (`Voice | English`),
-///   balanced definition weight, and status-dot cloze blank row (`● ... ____ ...`).
+/// - Unsolved 3-choice quiz: 1 compact segmented `[🔊 | 🌐 Translate]` / `[🔊 | 🌐 EN]`
+///   pill, balanced definition weight, and status-dot cloze blank row (`● ... ____ ...`).
 /// - Solved/reveal: unlocks Word + IPA, `Listen` + true `0.3×`, filled blank, and `Next Word ›`.
 class PowerWordFullBody extends StatelessWidget {
   final DailyWord word;
@@ -34,7 +34,6 @@ class PowerWordFullBody extends StatelessWidget {
   final VoidCallback onSpeakNormal;
   final VoidCallback onSpeakSlow;
   final VoidCallback onToggleTranslate;
-  final VoidCallback onSpeakTranslated;
   final ValueChanged<String> onChoiceTap;
   final VoidCallback onReveal;
   final VoidCallback onNextWord;
@@ -61,35 +60,57 @@ class PowerWordFullBody extends StatelessWidget {
     required this.onSpeakNormal,
     required this.onSpeakSlow,
     required this.onToggleTranslate,
-    required this.onSpeakTranslated,
     required this.onChoiceTap,
     required this.onReveal,
     required this.onNextWord,
   });
 
-  InlineSpan _buildClozeSpan(BuildContext context, String rawCloze, TextStyle? baseStyle) {
-    final parts = rawCloze.split('____');
-    if (parts.length < 2) return TextSpan(text: rawCloze, style: baseStyle);
+  TextStyle? _accentWordStyle(TextStyle? baseStyle, Color accent) => baseStyle?.copyWith(
+        fontWeight: FontWeight.w800,
+        color: accent,
+        decoration: TextDecoration.underline,
+        decorationColor: accent,
+        decorationThickness: 1.5,
+      );
+
+  InlineSpan _buildClozeSpan(
+    BuildContext context,
+    String rawCloze,
+    TextStyle? baseStyle, {
+    required String fillWord,
+    String? translatedFullExample,
+  }) {
+    final parts = rawCloze.replaceAll(RegExp(r'_{2,}'), '____').split('____');
     final blankColor = solved
         ? emeraldInk
         : (wrongOptions.isNotEmpty ? (context.isDark ? AppColors.rose500 : AppColors.rose700) : indigoInk);
+    if (parts.length < 2) {
+      final full = translatedFullExample?.trim() ?? '';
+      if (solved && full.isNotEmpty) return _highlightWordSpan(full, fillWord, baseStyle, blankColor);
+      return TextSpan(text: rawCloze, style: baseStyle);
+    }
+    final highlightStyle = _accentWordStyle(baseStyle, blankColor);
     return TextSpan(
       style: baseStyle,
       children: [
         for (int i = 0; i < parts.length; i++) ...[
           TextSpan(text: parts[i]),
-          if (i < parts.length - 1)
-            TextSpan(
-              text: solved ? word.word : '_____',
-              style: baseStyle?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: blankColor,
-                decoration: TextDecoration.underline,
-                decorationColor: blankColor,
-                decorationThickness: 1.5,
-              ),
-            ),
+          if (i < parts.length - 1) TextSpan(text: solved ? fillWord : '_____', style: highlightStyle),
         ],
+      ],
+    );
+  }
+
+  InlineSpan _highlightWordSpan(String sentence, String target, TextStyle? baseStyle, Color accent) {
+    final trimmed = target.trim();
+    final idx = trimmed.isEmpty ? -1 : sentence.toLowerCase().indexOf(trimmed.toLowerCase());
+    if (idx < 0) return TextSpan(text: sentence, style: baseStyle);
+    return TextSpan(
+      style: baseStyle,
+      children: [
+        if (idx > 0) TextSpan(text: sentence.substring(0, idx)),
+        TextSpan(text: sentence.substring(idx, idx + trimmed.length), style: _accentWordStyle(baseStyle, accent)),
+        if (idx + trimmed.length < sentence.length) TextSpan(text: sentence.substring(idx + trimmed.length)),
       ],
     );
   }
@@ -108,6 +129,10 @@ class PowerWordFullBody extends StatelessWidget {
         : null;
     final shownDef = activeTranslation?.definition.isNotEmpty == true ? activeTranslation!.definition : word.definition;
     final shownCloze = activeTranslation?.example.isNotEmpty == true ? activeTranslation!.example : cloze;
+    final fillWord = activeTranslation != null && activeTranslation.word.isNotEmpty
+        ? activeTranslation.word
+        : word.word;
+    final translatedFull = activeTranslation?.fullExample;
     final pos = word.partOfSpeech.trim();
     final phonetic = word.phonetic.trim();
     final ratio = totalCount > 0 ? (doneCount / totalCount).clamp(0.0, 1.0) : 0.0;
@@ -157,7 +182,6 @@ class PowerWordFullBody extends StatelessWidget {
       onSpeakNormal: onSpeakNormal,
       onSpeakSlow: onSpeakSlow,
       onToggleTranslate: onToggleTranslate,
-      onSpeakTranslated: onSpeakTranslated,
     );
 
     return LayoutBuilder(
@@ -211,7 +235,18 @@ class PowerWordFullBody extends StatelessWidget {
                 children: [
                   Container(width: 6, height: 6, margin: const EdgeInsets.only(top: 5), decoration: BoxDecoration(color: statusDotColor, shape: BoxShape.circle)),
                   const SizedBox(width: 6),
-                  Expanded(child: Text.rich(_buildClozeSpan(context, shownCloze, clozeStyle), softWrap: true)),
+                  Expanded(
+                    child: Text.rich(
+                      _buildClozeSpan(
+                        context,
+                        shownCloze,
+                        clozeStyle,
+                        fillWord: fillWord,
+                        translatedFullExample: solved ? translatedFull : null,
+                      ),
+                      softWrap: true,
+                    ),
+                  ),
                 ],
               ),
             ],

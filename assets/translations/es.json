@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "Nivel {0} Inicial {1}",
     "save_buddy_subtitle": "Nivel {0} listo para empezar",
     "sign_in_continue": "Inicia sesión para seguir aprendiendo",
-    "create_account_title": "Crea tu cuenta gratis en Vowl"
+    "create_account_title": "Crea tu cuenta gratis en Vowl",
+    "login_swiss_title": "Inicia sesión en Vowl",
+    "login_swiss_subtitle": "Sincroniza rachas y lecciones",
+    "signup_swiss_title": "Únete a Vowl",
+    "signup_swiss_subtitle": "Guarda rachas y progreso",
+    "forgot_swiss_title": "Restablecer contraseña",
+    "forgot_swiss_subtitle": "Te enviaremos un enlace",
+    "or_short": "O",
+    "create_account_cta": "Crear cuenta",
+    "forgot_password_short": "¿Olvidaste tu contraseña?",
+    "i_agree_prefix": "Acepto los ",
+    "and_connector": " y la ",
+    "resend_in_short": "Reenviar ({0}s)",
+    "signing_in_overlay": "Iniciando sesión...",
+    "creating_account_overlay": "Creando tu cuenta...",
+    "syncing_workspace": "Sincronizando tu progreso de Vowl",
+    "please_wait": "Por favor, espera un momento",
+    "step_connecting_account": "Conectando tu cuenta",
+    "step_opening_workspace": "Abriendo tu espacio",
+    "step_creating_profile": "Configurando tu perfil",
+    "step_saving_buddy": "Guardando tu compañero y monedas",
+    "step_preparing_lessons": "Preparando tus lecciones del Día 1",
+    "step_saving_progress": "Guardando tu progreso",
+    "step_securing_account": "Protegiendo tu cuenta",
+    "step_clearing_session": "Cerrando sesión"
   },
   "auth_companion": {
     "default_forgot": "Volvamos a encaminarte.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "Guardar {0} y comenzar",
     "intro_beginner": "¡¡Hoot!! Soy {0}, bienvenido {1}. Todo hablante fluido empieza en algún lugar: construyamos tu inglés paso a paso.",
     "intro_intermediate": "Gran comienzo, {1}! Soy {0}. Ya conoces lo básico: practiquemos conversación natural juntos.",
-    "intro_advanced": "¡Oído agudo, {1}! Estoy {0}. Vamos a impulsar tu fluidez con rondas rápidas y duelos uno a uno."
+    "intro_advanced": "¡Oído agudo, {1}! Estoy {0}. Vamos a impulsar tu fluidez con rondas rápidas y duelos uno a uno.",
+    "hatch_ready_title": "¡Listo para nacer!",
+    "hatch_now_cta": "Abrir huevo",
+    "tap_egg_semantics": "Toca el huevo para conocer a tu compañero",
+    "checks_complete_note": "3 de 3 pruebas listas",
+    "unlocked_badge": "Desbloqueado para ti",
+    "edit_short": "Editar",
+    "rename": "Editar nombre",
+    "companion_subtitle": "Tu compañero de aprendizaje Vowl",
+    "voice_intro_label": "VOZ DE SALUDO",
+    "listen": "Escuchar",
+    "companion_greeting": "¡Hola, {0}! Soy {1}, tu compañero de Vowl. ¡Mejoremos tu inglés paso a paso!",
+    "day_one_focus_label": "Meta Día 1",
+    "adjust": "Ajustar",
+    "adjust_focus_semantics": "Meta Día 1: {0}. Toca para ajustar.",
+    "adjust_focus_title": "Elige tu enfoque Día 1",
+    "adjust_level_subtitle_v2": "Define tu primera misión — mantiene a {0} y monedas.",
+    "starter_bonus_label": "Bono inicial",
+    "switch_buddies_short": "Cambia de compañero cuando quieras"
   },
   "hint": {
     "already_used_semantic": "Pista ya usada",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "Gana 10 XP para entrar al ranking ›",
     "words_learned_stat": "{0} palabras aprendidas",
     "daily_words_catch_cta": "Abrir lote",
-    "word_drop_caught": "ATRAPADA ✓"
+    "word_drop_caught": "ATRAPADA ✓",
+    "claimed_badge": "Reclamado",
+    "league_prize_claimed_heading": "PREMIO #{0} OBTENIDO",
+    "reward_claimed_badge": "RECOMPENSA RECLAMADA",
+    "notif_banner_eyebrow": "AVISOS DESACTIVADOS",
+    "notif_banner_title": "Activa recordatorios",
+    "notif_banner_subtitle": "Palabras 9:00, racha 20:30 y Liga del domingo",
+    "enable_btn": "Permitir",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "Otros estudiantes están sumando XP. ¡Defiende tu rango!",
     "leaderboard_title": "Sube en la clasificación 🏆",
     "league_reset_body": "¡Los puestos del podio ganan hasta 3 días de VIP gratis! Asegura tu rango ahora.",
-    "league_reset_title": "Reinicio de Liga Semanal: ¡quedan 4 horas! 🏆"
+    "league_reset_title": "Reinicio de Liga Semanal: ¡quedan 4 horas! 🏆",
+    "enabled_snackbar": "¡Recordatorios activados! Tu racha y avisos semanales están listos.",
+    "primer_eyebrow": "RECORDATORIOS",
+    "primer_title": "Constancia sin spam",
+    "primer_blocked_title": "Activa alertas en Ajustes",
+    "primer_subtitle": "Solo avisos de práctica y Liga del domingo.\nDesactívalos cuando quieras en Ajustes.",
+    "primer_blocked_subtitle": "Las notificaciones están bloqueadas.\nPermítelas en Ajustes cuando quieras.",
+    "benefit_streak_title": "Diario y Racha",
+    "benefit_streak_sub": "9:00 palabras y 20:30 proteger racha",
+    "benefit_prize_title": "Liga Semanal",
+    "benefit_prize_sub": "Cierre domingo 20:00 y retos de rango",
+    "enable_btn": "Activar notificaciones",
+    "open_settings_btn": "Abrir Ajustes",
+    "not_now_btn": "Ahora no"
   },
   "onboarding": {
     "continue": "Continuar",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "Compite con jugadores reales por tiempo para subir de rango y ganar monedas.",
     "slide4_f1": "Duelos 1v1\nen vivo",
     "slide4_f2": "Rondas con\ntiempo",
-    "slide4_f3": "Rangos y\nmonedas"
+    "slide4_f3": "Rangos y\nmonedas",
+    "already_have_account": "¿Ya tienes una cuenta?"
   },
   "practice": {
     "go_premium": "Desbloquea Maestría Ilimitada",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "Apariencia manual bloqueada. Toca Sistema para sincronizar.",
     "theme_status_system": "Sincronizando automáticamente con el dispositivo ({0})",
     "theme_system": "Sistema",
-    "theme_system_sub": "Según dispositivo"
+    "theme_system_sub": "Según dispositivo",
+    "logout": "Cerrar sesión",
+    "notifications_blocked_subtitle": "Bloqueado en Ajustes del dispositivo — toca para abrir"
   },
   "settings_dialogs": {
     "account_deleted_success": "Tu cuenta ha sido eliminada con éxito.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "Toca para elegir",
     "egg_cue_subtitle": "¡Afina tu voz para que tu huevo despierte con tu acento!",
     "nickname_hint": "Tu apodo (opcional)",
-    "wake_egg_cta": "Despierta tu huevo"
+    "wake_egg_cta": "Despierta tu huevo",
+    "translation_short": "Traducción",
+    "translation_not_selected": "Elegir idioma"
   },
   "prologue": {
     "step_setup": "Configuración",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "Rechazar con educación y fluidez",
     "situation_rune_coffee_catchup": "Ponerse al día con un amigo",
     "situation_rune_calm_reassure": "Tranquilizar a alguien",
-    "situation_rune_honest_thought": "Compartir una duda con naturalidad"
+    "situation_rune_honest_thought": "Compartir una duda con naturalidad",
+    "tag_glitch_going_home": "Charla diaria",
+    "tag_glitch_yesterday_movie": "Charla diaria",
+    "tag_glitch_two_tickets": "Charla diaria",
+    "tag_glitch_doesnt_drink": "Charla diaria",
+    "tag_glitch_need_go": "Charla diaria",
+    "tag_glitch_alarm_off": "Fluidez real",
+    "tag_glitch_look_forward": "Fluidez real",
+    "tag_glitch_depend_on": "Fluidez real",
+    "tag_glitch_make_sense": "Fluidez real",
+    "tag_glitch_run_out": "Fluidez real",
+    "echo_tag": "Audio y pareja",
+    "round_counter": "Prueba {0} de {1}",
+    "step_listen": "Escucha y une",
+    "step_fix": "Detecta y corrige",
+    "step_build": "Arma la frase",
+    "track_beginner_desc": "Día 1 con Tarjetas • vocabulario esencial",
+    "track_intermediate_desc": "Día 1 con Tiempos Verbales • afina gramática",
+    "track_advanced_desc": "Día 1 con Situaciones Reales • fluidez real"
   },
   "voice_discovery": {
     "title": "¿Sabías que...?",
@@ -5328,5 +5414,21 @@
     "learn": "Aprender",
     "practice": "Practicar",
     "test": "Prueba"
+  },
+  "pre_home_steps": {
+    "step1": "Ajustes",
+    "step2": "Nivel",
+    "step3": "Compañero",
+    "semantics": "Paso {0} de {1}: {2}"
+  },
+  "save_progress": {
+    "headline": "No pierdas a {0} ni tu progreso",
+    "subtitle_short": "El progreso de invitado se borra si desinstalas o cambias de equipo.",
+    "at_risk_tag": "En riesgo",
+    "unsaved_tag": "Sin guardar",
+    "ready_tag": "Listo",
+    "coins_point": "{0} Monedas",
+    "vault_backup_title": "Copia en la nube gratis",
+    "create_profile_cta": "Crear perfil gratis"
   }
 }

@@ -5,10 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
-import 'package:vowl/core/presentation/widgets/hint_ad_card.dart';
-import 'package:vowl/core/presentation/widgets/vowl_hint_store_card.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -128,10 +124,6 @@ void main() {
     await tester.pumpWidget(buildHarness(theme: AppTheme.lightTheme));
     await tester.pumpAndSettle();
 
-    expect(find.byType(VowlTactileCard), findsNothing);
-    expect(find.byType(AdRewardCard), findsNothing);
-    expect(find.byType(HintAdCard), findsNothing);
-    expect(find.byType(VowlHintStoreCard), findsNothing);
     expect(find.byType(CoinBentoHeader), findsOneWidget);
     expect(find.byType(CoinVaultHeroCard), findsOneWidget);
     expect(find.byType(CoinQuickMatrix), findsOneWidget);

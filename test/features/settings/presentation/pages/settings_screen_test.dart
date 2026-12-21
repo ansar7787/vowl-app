@@ -15,6 +15,7 @@ import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/core/utils/notification_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/core/utils/tts_service.dart';
@@ -67,6 +68,9 @@ void main() {
   });
 
   setUp(() async {
+    NotificationPermissionHelper.testStatusOverride = null;
+    NotificationPermissionHelper.testRequestOverride = null;
+    NotificationPermissionHelper.testOpenSettingsOverride = null;
     VowlMotion.lowAnimationModeOverride.value = true;
     SharedPreferences.setMockInitialValues({});
     TtsVoiceHelper.invalidatePresetCache();
@@ -125,6 +129,9 @@ void main() {
   });
 
   tearDown(() async {
+    NotificationPermissionHelper.testStatusOverride = null;
+    NotificationPermissionHelper.testRequestOverride = null;
+    NotificationPermissionHelper.testOpenSettingsOverride = null;
     VowlMotion.lowAnimationModeOverride.value = false;
     await di.sl.reset();
   });
@@ -378,6 +385,32 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       }
+    });
+
+    testWidgets('syncs Push Notifications toggle honestly with OS status and opens Device Settings sheet when permanently denied', (tester) async {
+      NotificationPermissionHelper.testStatusOverride = () async => NotificationOsStatus.permanentlyDenied;
+      when(() => notificationService.requestPermissions()).thenAnswer((_) async => false);
+
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(buildApp());
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(find.text('Push Notifications'), 250);
+      await tester.ensureVisible(find.text('Push Notifications'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Blocked in device settings — tap to open'), findsOneWidget);
+
+      await tester.tap(find.text('Push Notifications'));
+      await tester.pumpAndSettle();
+
+      verify(() => notificationService.requestPermissions()).called(1);
+      expect(find.text('Turn On Alerts in Device Settings'), findsOneWidget);
+      expect(find.text('Open Device Settings'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

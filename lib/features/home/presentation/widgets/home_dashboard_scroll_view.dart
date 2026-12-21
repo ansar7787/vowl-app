@@ -74,7 +74,7 @@ class _HomeDashboardScrollViewState extends State<HomeDashboardScrollView> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomNavClearance = MediaQuery.paddingOf(context).bottom + 24.0;
+    final bottomNavClearance = MediaQuery.paddingOf(context).bottom + 32.0;
     final size = MediaQuery.sizeOf(context);
     final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
     final pinHeader = size.height >= 580 && textScale < 1.45;

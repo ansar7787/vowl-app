@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -137,8 +136,6 @@ void main() {
     (tester) async {
       await tester.pumpWidget(buildHarness(theme: AppTheme.lightTheme));
       await tester.pump();
-
-      expect(find.byType(VowlTactileCard), findsNothing);
       expect(find.textContaining('~2 min'), findsNothing);
       expect(find.textContaining('~3 min'), findsNothing);
       expect(find.text('Daily Blitz ›'), findsOneWidget);

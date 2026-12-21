@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "{0} Level Starter {1}",
     "save_buddy_subtitle": "{0} Level ready to start",
     "sign_in_continue": "Sign in to continue learning",
-    "create_account_title": "Create your free Vowl account"
+    "create_account_title": "Create your free Vowl account",
+    "login_swiss_title": "Log in to Vowl",
+    "login_swiss_subtitle": "Sync streaks and lessons",
+    "signup_swiss_title": "Join Vowl",
+    "signup_swiss_subtitle": "Save streaks and progress",
+    "forgot_swiss_title": "Reset password",
+    "forgot_swiss_subtitle": "We'll email you a reset link",
+    "or_short": "Or",
+    "create_account_cta": "Create Account",
+    "forgot_password_short": "Forgot password?",
+    "i_agree_prefix": "I agree to the ",
+    "and_connector": " and ",
+    "resend_in_short": "Resend ({0}s)",
+    "signing_in_overlay": "Signing you in...",
+    "creating_account_overlay": "Creating your account...",
+    "syncing_workspace": "Syncing your Vowl progress",
+    "please_wait": "Please wait a moment",
+    "step_connecting_account": "Connecting your account",
+    "step_opening_workspace": "Opening your workspace",
+    "step_creating_profile": "Setting up your profile",
+    "step_saving_buddy": "Saving your buddy & coins",
+    "step_preparing_lessons": "Preparing your Day-1 lessons",
+    "step_saving_progress": "Saving your progress",
+    "step_securing_account": "Securing your account",
+    "step_clearing_session": "Clearing session"
   },
   "auth_companion": {
     "default_forgot": "Let's get you back on track.",
@@ -1128,15 +1152,33 @@
     "something_happening": "Something is happening...",
     "tap_to_begin": "Tap to begin",
     "tap_to_hatch_ready": "Egg cracked! Tap to hatch your buddy!",
+    "hatch_ready_title": "Ready to hatch!",
     "mystery_egg_badge": "Mystery Buddy Inside",
     "tier_badge": "{0} Level",
     "starter_gift_badge": "Starter {0}",
     "rename_buddy_title": "Name your buddy",
+    "unlocked_badge": "Unlocked for You",
+    "edit_short": "Edit",
+    "companion_subtitle": "Your Vowl learning partner",
+    "voice_intro_label": "VOICE INTRO",
+    "companion_greeting": "Hi {0}! I'm {1}, your Vowl companion. Let's build your English step by step!",
+    "day_one_focus_label": "Day-1 Focus",
+    "adjust_focus_title": "Choose Day-1 Focus",
+    "adjust_level_subtitle_v2": "Sets your first Home quest — keeps {0} & coins.",
     "switch_buddies_note": "All 4 starter buddies are yours to switch anytime in Buddy Room.",
+    "switch_buddies_short": "Switch starter buddies anytime",
     "save_buddy_cta": "Save {0} & Start",
     "intro_beginner": "Hoot! I'm {0}, welcome {1}. Every fluent speaker starts somewhere—let's build your English step by step.",
     "intro_intermediate": "Great start, {1}! I'm {0}. You already know the basics—let's practice natural conversation together.",
-    "intro_advanced": "Sharp ear, {1}! I'm {0}. Let's push your fluency further with fast rounds and 1v1 duels."
+    "intro_advanced": "Sharp ear, {1}! I'm {0}. Let's push your fluency further with fast rounds and 1v1 duels.",
+    "hatch_now_cta": "Hatch Buddy",
+    "tap_egg_semantics": "Tap egg to meet your buddy",
+    "checks_complete_note": "3 of 3 checks complete",
+    "rename": "Edit buddy name",
+    "listen": "Listen",
+    "adjust": "Adjust",
+    "adjust_focus_semantics": "Day-1 focus {0}. Tap to adjust.",
+    "starter_bonus_label": "Starter Bonus"
   },
   "hint": {
     "already_used_semantic": "Hint already used",
@@ -1615,7 +1657,15 @@
     "back_to_english_cta": "English",
     "translate_cta": "Translate",
     "leitner_due_one": "1 word due for review — Practice ›",
-    "leitner_due_bar": "{0} words due for review — Practice ›"
+    "leitner_due_bar": "{0} words due for review — Practice ›",
+    "claimed_badge": "Claimed",
+    "league_prize_claimed_heading": "#{0} PRIZE CLAIMED",
+    "reward_claimed_badge": "REWARD CLAIMED",
+    "notif_banner_eyebrow": "REMINDERS OFF",
+    "notif_banner_title": "Enable Smart Reminders",
+    "notif_banner_subtitle": "9 AM words, 8:30 PM streak & Sunday League alerts",
+    "enable_btn": "Allow",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3195,7 +3245,20 @@
     "leaderboard_body": "Other learners are gaining XP. Defend your rank!",
     "leaderboard_title": "Climb the leaderboard 🏆",
     "league_reset_body": "Podium spots earn up to 3 Days Free VIP! Secure your rank now.",
-    "league_reset_title": "Weekly League Reset: 4 Hours Left! 🏆"
+    "league_reset_title": "Weekly League Reset: 4 Hours Left! 🏆",
+    "enabled_snackbar": "Reminders enabled! Your streak and weekly alerts are active.",
+    "primer_eyebrow": "SMART REMINDERS",
+    "primer_title": "Stay Consistent Without Spam",
+    "primer_blocked_title": "Turn On Alerts in Device Settings",
+    "primer_subtitle": "Only helpful practice & Sunday League\nalerts — turn off anytime in Settings.",
+    "primer_blocked_subtitle": "Notifications are off on your device.\nAllow them in Settings anytime.",
+    "benefit_streak_title": "Daily & Streak",
+    "benefit_streak_sub": "9 AM word drops & 8:30 PM streak save",
+    "benefit_prize_title": "Weekly League",
+    "benefit_prize_sub": "Sunday 8 PM reset & rank challenges",
+    "enable_btn": "Enable Notifications",
+    "open_settings_btn": "Open Device Settings",
+    "not_now_btn": "Not Now"
   },
   "onboarding": {
     "continue": "Continue",
@@ -3227,7 +3290,8 @@
     "slide4_subtitle": "Face real players in timed 1v1 word rounds to climb ranks and win coins.",
     "slide4_f1": "Live 1v1\nMatches",
     "slide4_f2": "Timed\nRounds",
-    "slide4_f3": "Ranks\n& Coins"
+    "slide4_f3": "Ranks\n& Coins",
+    "already_have_account": "Already have an account?"
   },
   "practice": {
     "go_premium": "Unlock Unlimited Mastery",
@@ -3655,7 +3719,9 @@
     "theme_status_manual": "Manual appearance locked. Tap System to re-sync.",
     "theme_status_system": "Automatically syncing with device settings ({0})",
     "theme_system": "System",
-    "theme_system_sub": "Match Device"
+    "theme_system_sub": "Match Device",
+    "logout": "Sign Out",
+    "notifications_blocked_subtitle": "Blocked in device settings — tap to open"
   },
   "settings_dialogs": {
     "account_deleted_success": "Your account has been successfully deleted.",
@@ -5053,7 +5119,9 @@
     "translation_prompt": "Tap to choose",
     "egg_cue_subtitle": "Tune your voice so your egg wakes up in your accent!",
     "nickname_hint": "Your nickname (optional)",
-    "wake_egg_cta": "Wake Up Your Egg"
+    "wake_egg_cta": "Wake Up Your Egg",
+    "translation_short": "Translation",
+    "translation_not_selected": "Choose Language"
   },
   "prologue": {
     "step_setup": "Setup",
@@ -5095,7 +5163,25 @@
     "situation_rune_polite_raincheck": "Polite, fluent raincheck",
     "situation_rune_coffee_catchup": "Reconnect with a friend",
     "situation_rune_calm_reassure": "Put someone at ease",
-    "situation_rune_honest_thought": "Share an undecided view"
+    "situation_rune_honest_thought": "Share an undecided view",
+    "tag_glitch_going_home": "Everyday Chat",
+    "tag_glitch_yesterday_movie": "Everyday Chat",
+    "tag_glitch_two_tickets": "Everyday Chat",
+    "tag_glitch_doesnt_drink": "Everyday Chat",
+    "tag_glitch_need_go": "Everyday Chat",
+    "tag_glitch_alarm_off": "Real-Life Flow",
+    "tag_glitch_look_forward": "Real-Life Flow",
+    "tag_glitch_depend_on": "Real-Life Flow",
+    "tag_glitch_make_sense": "Real-Life Flow",
+    "tag_glitch_run_out": "Real-Life Flow",
+    "echo_tag": "Audio Match",
+    "round_counter": "Check {0} of {1}",
+    "step_listen": "Listen & Match",
+    "step_fix": "Spot & Fix",
+    "step_build": "Build Phrase",
+    "track_beginner_desc": "Starts Day-1 on Flashcards • builds core vocab",
+    "track_intermediate_desc": "Starts Day-1 on Tense Mastery • sharpens grammar",
+    "track_advanced_desc": "Starts Day-1 on Situational Response • real flow"
   },
   "voice_discovery": {
     "title": "Did you know?",
@@ -5444,5 +5530,21 @@
     "learn": "Learn",
     "practice": "Practice",
     "test": "Test"
+  },
+  "pre_home_steps": {
+    "step1": "Setup",
+    "step2": "Level Check",
+    "step3": "Meet Buddy",
+    "semantics": "Step {0} of {1}: {2}"
+  },
+  "save_progress": {
+    "headline": "Don't lose {0} & your progress",
+    "subtitle_short": "Guest progress clears if you uninstall or switch devices.",
+    "at_risk_tag": "At risk",
+    "unsaved_tag": "Unsaved",
+    "ready_tag": "Ready",
+    "coins_point": "{0} Coins",
+    "vault_backup_title": "Free Cloud Backup",
+    "create_profile_cta": "Create Free Profile"
   }
 }

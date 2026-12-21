@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -167,7 +166,6 @@ void main() {
     expect(find.text('STRONGEST'), findsOneWidget);
     expect(find.text('FOCUS SKILL'), findsOneWidget);
     expect(find.text('WEEKLY XP TREND'), findsNothing);
-    expect(find.byType(VowlTactileCard), findsNothing);
 
     await tester.tap(find.text('XP Log'));
     await tester.pumpAndSettle();

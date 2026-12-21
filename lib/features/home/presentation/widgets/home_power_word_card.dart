@@ -160,18 +160,20 @@ class _HomePowerWordCardState extends State<HomePowerWordCard> {
 
   void _openDailyWords() => context.push(AppRouter.dailyWordsRoute);
   void _openPremium() => context.push(AppRouter.premiumRoute);
-  void _speak(DailyWord? word, {bool slow = false}) { if (word != null) HomePowerWordLogic.speakWord(word.word, slow: slow); }
+  void _speak(DailyWord? word, {bool slow = false}) {
+    if (word == null) return;
+    final tr = !slow && _showingTranslated && _translation?.wordId == word.id ? _translation : null;
+    HomePowerWordLogic.speakWord(
+      tr != null && tr.word.isNotEmpty ? tr.word : word.word,
+      slow: slow,
+      locale: tr?.locale,
+    );
+  }
 
   void _speakClue(DailyWord? word) {
     if (word == null) return;
     final tr = _showingTranslated && _translation?.wordId == word.id ? _translation : null;
     HomePowerWordLogic.speakWord(tr != null && tr.definition.isNotEmpty ? tr.definition : word.definition, locale: tr?.locale);
-  }
-
-  void _speakTranslated(DailyWord? word, bool canReveal) {
-    if (word == null || _translation?.wordId != word.id) return;
-    final tr = _translation!;
-    HomePowerWordLogic.speakWord(canReveal && tr.word.isNotEmpty ? tr.word : tr.definition, locale: tr.locale);
   }
 
   Future<void> _toggleTranslate(DailyWord? word) async {
@@ -234,7 +236,7 @@ class _HomePowerWordCardState extends State<HomePowerWordCard> {
             onOpenDailyWords: _openDailyWords,
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 7),
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             child: PowerWordContentSlot(
               isLoading: _isLoading,
               showDoneState: showDoneState,
@@ -260,7 +262,6 @@ class _HomePowerWordCardState extends State<HomePowerWordCard> {
               onSpeakNormal: () => _speak(activeWord),
               onSpeakSlow: () => _speak(activeWord, slow: true),
               onToggleTranslate: () => _toggleTranslate(activeWord),
-              onSpeakTranslated: () => _speakTranslated(activeWord, _solved || wordSet!.words.length < 3),
               onChoiceTap: (c) { if (activeWord != null) _handleChoiceTap(c, activeWord); },
               onReveal: () => setState(() => _revealed = true),
               onNextWord: _advanceToNextWord,

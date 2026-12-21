@@ -354,4 +354,27 @@ void main() {
       }
     },
   );
+
+  testWidgets('floors coin count accurately so 1,296 renders as 1.29k (never rounded up to 1.3k)', (
+    tester,
+  ) async {
+    expect(HomeTrioHudCapsule.formatCompactCount(1296), '1.29k');
+    expect(HomeTrioHudCapsule.formatCompactCount(1999), '1.99k');
+    expect(HomeTrioHudCapsule.formatCompactCount(1200), '1.2k');
+    expect(HomeTrioHudCapsule.formatCompactCount(1050), '1.05k');
+    expect(HomeTrioHudCapsule.formatCompactCount(1000), '1k');
+    expect(HomeTrioHudCapsule.formatCompactCount(10500), '10.5k');
+    expect(HomeTrioHudCapsule.formatCompactCount(999), '999');
+
+    const user1296 = UserEntity(
+      id: 'u_1296',
+      email: 'c1296@vowl.app',
+      displayName: 'Maya',
+      coins: 1296,
+    );
+    await tester.pumpWidget(wrap(user: user1296));
+    await tester.pumpAndSettle();
+    expect(find.text('1.29k'), findsOneWidget);
+    expect(find.text('1.3k'), findsNothing);
+  });
 }

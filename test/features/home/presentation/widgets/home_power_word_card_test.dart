@@ -301,8 +301,9 @@ void main() {
       expect(find.text('· Core'), findsNothing);
       expect(find.text('0/3'), findsOneWidget);
       expect(find.text('Full Deck ›'), findsOneWidget);
-      // Before solving, Hear Clue speaks definition only (NEVER the secret answer), and Listen/0.3x stay hidden.
-      expect(find.text('Hear Clue'), findsOneWidget);
+      // Before solving, 1 compact [🔊 | 🌐 Translate] pill speaks definition only (NEVER secret answer) and keeps Hear Clue text hidden.
+      expect(find.bySemanticsLabel('Hear Clue'), findsOneWidget);
+      expect(find.text('Hear Clue'), findsNothing);
       expect(find.text('Listen'), findsNothing);
       expect(find.text('0.3×'), findsNothing);
       expect(find.text('ADJECTIVE'), findsOneWidget);
@@ -313,18 +314,19 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.text('Hear Clue'));
+      await tester.tap(find.bySemanticsLabel('Hear Clue'));
       verify(() => mockTts.speak(word1.definition)).called(1);
       verifyNever(() => mockTts.speak('articulate'));
 
-      // Translate clue -> shows Voice icon + English toggle cleanly in 1 bar; tapping English switches back.
+      // Translate clue -> single [🔊 | 🌐 EN] pill speaks translated clue and switches cleanly back.
       await tester.tap(find.text('Translate'));
       await tester.pumpAndSettle();
       expect(find.text('[HI] ${word1.definition}'), findsOneWidget);
-      expect(find.text('English'), findsOneWidget);
-      await tester.tap(find.bySemanticsLabel('Voice'));
+      expect(find.text('EN'), findsOneWidget);
+      expect(find.bySemanticsLabel('Voice'), findsNothing);
+      await tester.tap(find.bySemanticsLabel('Hear Clue'));
       verify(() => mockTts.speak('[HI] ${word1.definition}', locale: 'hi-IN')).called(1);
-      await tester.tap(find.text('English'));
+      await tester.tap(find.text('EN'));
       await tester.pumpAndSettle();
       expect(find.text(word1.definition), findsOneWidget);
 
@@ -362,10 +364,21 @@ void main() {
 
       await tester.tap(find.text('Translate'));
       await tester.pumpAndSettle();
-      final englishRect = tester.getRect(find.text('English'));
-      expect((tester.getRect(find.text('Listen')).center.dy - englishRect.center.dy).abs(), lessThan(2.0));
-      await tester.tap(find.text('English'));
+      final enRect = tester.getRect(find.text('EN'));
+      expect((tester.getRect(find.text('Listen')).center.dy - enRect.center.dy).abs(), lessThan(2.0));
+      // Solved cloze blank must fill with the translated word (never English word.word) when translated.
+      expect(
+        find.text('[HI] She was remarkably [HI] articulate during the panel.', findRichText: true),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Listen'));
+      verify(() => mockTts.speak('[HI] articulate', locale: 'hi-IN')).called(1);
+      await tester.tap(find.text('EN'));
       await tester.pumpAndSettle();
+      expect(
+        find.text('She was remarkably articulate during the panel.', findRichText: true),
+        findsOneWidget,
+      );
 
       await tester.tap(find.text('Listen'));
       verify(() => mockTts.speak('articulate')).called(1);
@@ -662,6 +675,58 @@ void main() {
           findsNothing,
         );
       }
+    },
+  );
+
+  testWidgets(
+    'free user translates after watching rewarded ad, plays translated TTS, and toggles cleanly back to English',
+    (tester) async {
+      when(
+        () => mockAdService.showRewardedAd(
+          context: any(named: 'context'),
+          isPremium: any(named: 'isPremium'),
+          onUserEarnedReward: any(named: 'onUserEarnedReward'),
+          onDismissed: any(named: 'onDismissed'),
+        ),
+      ).thenAnswer((inv) async {
+        // Real AdMob ad.show() returns immediately while user watches the ad;
+        // callbacks fire asynchronously later when the reward completes.
+        final onEarned =
+            inv.namedArguments[#onUserEarnedReward] as void Function(RewardItem);
+        final onDismiss = inv.namedArguments[#onDismissed] as VoidCallback;
+        Future<void>.delayed(const Duration(milliseconds: 40), () {
+          onEarned(RewardItem(1, 'translate'));
+          onDismiss();
+        });
+      });
+
+      await tester.pumpWidget(
+        wrap(user: const UserEntity(id: 'u_free_tr', email: 'free@vowl.app', isPremium: false)),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Translate'));
+      await tester.pumpAndSettle();
+      expect(find.text('Watch Ad (1 Translation)'), findsOneWidget);
+
+      await tester.tap(find.text('Watch Ad (1 Translation)'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      await tester.pumpAndSettle();
+
+      expect(find.text('[HI] ${word1.definition}'), findsOneWidget);
+      expect(find.text('EN'), findsOneWidget);
+      expect(find.bySemanticsLabel('Voice'), findsNothing);
+
+      await tester.tap(find.bySemanticsLabel('Hear Clue'));
+      verify(() => mockTts.speak('[HI] ${word1.definition}', locale: 'hi-IN')).called(1);
+
+      await tester.tap(find.text('EN'));
+      await tester.pumpAndSettle();
+      expect(find.text(word1.definition), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Hear Clue'));
+      verify(() => mockTts.speak(word1.definition)).called(1);
     },
   );
 }

@@ -12,6 +12,7 @@ import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_help
 import 'package:vowl/features/leaderboard/domain/utils/weekly_league_winners_resolver.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/last_week_winner_row.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/last_week_winners_header.dart';
+import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_unclaimed_banner.dart';
 import 'package:vowl/features/leaderboard/presentation/widgets/league_prize_tiers_view.dart';
 
 /// Unified Clean Swiss Bento sheet housing `Last Week Winners` (ranks 1–10)
@@ -71,40 +72,6 @@ class LastWeekWinnersBottomSheet extends StatefulWidget {
 class _LastWeekWinnersBottomSheetState
     extends State<LastWeekWinnersBottomSheet> {
   late int _tabIndex = widget.initialTabIndex.clamp(0, 1);
-  bool _isClaiming = false;
-  final Set<String> _locallyClaimedWeekKeys = {};
-
-  Future<void> _handleClaim(
-    BuildContext context,
-    UserEntity user,
-    int rank,
-    int vipDays,
-    int coins,
-    String targetWeekKey,
-  ) async {
-    if (_isClaiming) return;
-    setState(() => _isClaiming = true);
-    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
-    try {
-      bool ok = true;
-      if (widget.onClaimReward != null) {
-        await widget.onClaimReward!(rank, vipDays, coins, targetWeekKey);
-      } else {
-        ok = await WeeklyLeagueRewardHelper.claimReward(
-          context: context,
-          user: user,
-          rank: rank,
-          vipDays: vipDays,
-          coins: coins,
-          weekKey: targetWeekKey,
-        );
-      }
-      if (ok && mounted) setState(() => _locallyClaimedWeekKeys.add(targetWeekKey));
-    } catch (_) {
-    } finally {
-      if (mounted) setState(() => _isClaiming = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -112,8 +79,6 @@ class _LastWeekWinnersBottomSheetState
     final textTheme = Theme.of(context).textTheme;
     final isDark = context.isDark;
     final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
-    final amberAccent = isDark ? AppColors.amber400 : AppColors.amber600;
-    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     UserEntity? effectiveUser = widget.currentUser;
     try {
@@ -144,14 +109,12 @@ class _LastWeekWinnersBottomSheetState
               : null);
     final alreadyClaimed =
         effectiveUser != null &&
-        (effectiveUser.claimedWeeklyRewardWeekKeys.contains(resolvedWeekKey) ||
-            _locallyClaimedWeekKeys.contains(resolvedWeekKey));
-    final canClaim =
+        effectiveUser.claimedWeeklyRewardWeekKeys.contains(resolvedWeekKey);
+    final showBanner =
         effectiveUser != null &&
         myEligibleRank != null &&
         myEligibleRank >= 1 &&
-        myEligibleRank <= 10 &&
-        !alreadyClaimed;
+        myEligibleRank <= 10;
 
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.84),
@@ -177,40 +140,21 @@ class _LastWeekWinnersBottomSheetState
             onClose: () => Navigator.pop(context),
             onTabChanged: (idx) => setState(() => _tabIndex = idx),
           ),
-          if (canClaim) ...[
-            const SizedBox(height: 10),
-            VowlBentoButton(
-              label: _isClaiming
-                  ? '...'
-                  : 'Claim #$myEligibleRank Prize · ${WeeklyLeagueRewardHelper.getPrizeSummary(myEligibleRank)}',
-              backgroundColor: amberAccent,
-              onTap: _isClaiming
+          if (showBanner)
+            WeeklyLeagueRewardBanner(
+              user: effectiveUser,
+              padding: const EdgeInsets.only(top: 10),
+              rankOverride: myEligibleRank,
+              weekKeyOverride: resolvedWeekKey,
+              forceClaimed: alreadyClaimed,
+              keepClaimedVisible: true,
+              onClaimOverride: widget.onClaimReward == null
                   ? null
-                  : () => _handleClaim(
-                      context,
-                      effectiveUser!,
-                      myEligibleRank,
-                      WeeklyLeagueRewardHelper.getVipDays(myEligibleRank),
-                      WeeklyLeagueRewardHelper.getCoins(myEligibleRank),
-                      resolvedWeekKey,
-                    ),
+                  : (rank, vipDays, coins, wk) async {
+                      await widget.onClaimReward!(rank, vipDays, coins, wk);
+                      return true;
+                    },
             ),
-          ] else if (alreadyClaimed && myEligibleRank != null) ...[
-            const SizedBox(height: 10),
-            VowlBentoCard(
-              borderRadius: 12,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              borderColor: emeraldAccent,
-              backgroundColor: tokens.bentoCompartment,
-              child: Text(
-                'Claimed · ${WeeklyLeagueRewardHelper.getPrizeSummary(myEligibleRank)}',
-                style: textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: emeraldAccent,
-                ),
-              ),
-            ),
-          ],
           const SizedBox(height: 12),
           Flexible(
             child: SingleChildScrollView(

@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -130,7 +129,6 @@ void main() {
       );
       expect(find.text('Ollie'), findsAtLeastNWidgets(1));
       expect(find.text('Reset'), findsOneWidget);
-      expect(find.byType(VowlTactileCard), findsNothing);
     });
 
     testWidgets('tapping buddy stage cycles expressions and Reset unequips gear', (

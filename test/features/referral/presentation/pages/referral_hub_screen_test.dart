@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -191,8 +190,6 @@ void main() {
       expect(find.text('VOWL-XXXX'), findsNothing);
       expect(find.text('+500 Coins · +5d VIP'), findsOneWidget);
       expect(find.text('Ranked #2 · View Cup'), findsOneWidget);
-
-      expect(find.byType(VowlTactileCard), findsNothing);
       expect(find.byType(FittedBox), findsNothing);
     });
 

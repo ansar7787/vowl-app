@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/presentation/widgets/vowl_transition_cover_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
@@ -235,36 +235,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 if (isLoggingOut)
                   Positioned.fill(
-                    child: Container(
-                      color: Colors.black45,
-                      alignment: Alignment.center,
-                      child: VowlBentoCard(
-                        borderRadius: 16,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 16,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: indigoAccent,
+                    child: AbsorbPointer(
+                      child: ColoredBox(
+                        color: context.tokens.scrim,
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 340),
+                              child: VowlTransitionCoverCard(
+                                title: context.tr('settings.signing_out_overlay', fallback: 'Signing out...'),
+                                statusSteps: [
+                                  context.tr('auth.step_saving_progress', fallback: 'Saving your progress'),
+                                  context.tr('auth.step_securing_account', fallback: 'Securing your account'),
+                                  context.tr('auth.step_clearing_session', fallback: 'Clearing session'),
+                                ],
                               ),
                             ),
-                            const SizedBox(width: 12),
-                            Text(
-                              context.tr(
-                                'settings.signing_out_overlay',
-                                fallback: 'Signing out...',
-                              ),
-                              style: Theme.of(context).textTheme.labelLarge
-                                  ?.copyWith(fontWeight: FontWeight.w800),
-                            ),
-                          ],
+                          ),
                         ),
                       ),
                     ),

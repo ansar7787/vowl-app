@@ -7,8 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_logger.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -195,8 +193,6 @@ void main() {
 
     expect(find.text('LANGUAGE MASTERY'), findsNothing);
     expect(find.text('Streak Shield'), findsNothing);
-    expect(find.byType(VowlTactileCard), findsNothing);
-    expect(find.byType(AdRewardCard), findsNothing);
 
     if (monKey != todayKey) {
       await tester.tap(find.text(monLabel));

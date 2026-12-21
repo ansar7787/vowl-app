@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "Уровень {0} Старт {1}",
     "save_buddy_subtitle": "Уровень {0} готов к старту",
     "sign_in_continue": "Войдите, чтобы продолжить обучение",
-    "create_account_title": "Создайте бесплатный аккаунт Vowl"
+    "create_account_title": "Создайте бесплатный аккаунт Vowl",
+    "login_swiss_title": "Войти в Vowl",
+    "login_swiss_subtitle": "Синхронизация серий и уроков",
+    "signup_swiss_title": "Начать в Vowl",
+    "signup_swiss_subtitle": "Сохраните серии и прогресс",
+    "forgot_swiss_title": "Сброс пароля",
+    "forgot_swiss_subtitle": "Отправим ссылку на почту",
+    "or_short": "Или",
+    "create_account_cta": "Создать аккаунт",
+    "forgot_password_short": "Забыли пароль?",
+    "i_agree_prefix": "Я принимаю ",
+    "and_connector": " и ",
+    "resend_in_short": "Повтор ({0}с)",
+    "signing_in_overlay": "Вход в аккаунт...",
+    "creating_account_overlay": "Создание аккаунта...",
+    "syncing_workspace": "Синхронизация прогресса Vowl",
+    "please_wait": "Пожалуйста, подождите",
+    "step_connecting_account": "Подключение аккаунта",
+    "step_opening_workspace": "Открываем учебное пространство",
+    "step_creating_profile": "Настройка профиля",
+    "step_saving_buddy": "Сохраняем друга и монеты",
+    "step_preparing_lessons": "Готовим уроки Дня 1",
+    "step_saving_progress": "Сохранение прогресса",
+    "step_securing_account": "Защита аккаунта",
+    "step_clearing_session": "Завершение сеанса"
   },
   "auth_companion": {
     "default_forgot": "Давай вернём тебя на правильный путь.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "Сохраните {0} и начните",
     "intro_beginner": "Ух! Я {0}, добро пожаловать {1}. Каждый беглый говорящий начинает с чего-то — давайте будем строить ваш английский шаг за шагом.",
     "intro_intermediate": "Отличное начало, {1}! Я {0}. Ты уже знаешь основы — давай вместе попрактикуемся в естественном разговоре.",
-    "intro_advanced": "Острое ухо, {1}! Я {0}. Давай продвинем твою беглость дальше с быстрыми раундами и дуэлями один на один."
+    "intro_advanced": "Острое ухо, {1}! Я {0}. Давай продвинем твою беглость дальше с быстрыми раундами и дуэлями один на один.",
+    "hatch_ready_title": "Готово вылупиться!",
+    "hatch_now_cta": "Вылупить",
+    "tap_egg_semantics": "Нажмите на яйцо, чтобы встретить друга",
+    "checks_complete_note": "Пройдено 3 из 3",
+    "unlocked_badge": "Открыто для вас",
+    "edit_short": "Изм.",
+    "rename": "Изменить имя друга",
+    "companion_subtitle": "Ваш напарник в Vowl",
+    "voice_intro_label": "ГОЛОСОВОЕ ИНТРО",
+    "listen": "Слушать",
+    "companion_greeting": "Привет, {0}! Я {1}, твой друг в Vowl. Давай учить английский шаг за шагом!",
+    "day_one_focus_label": "Фокус Дня 1",
+    "adjust": "Изменить",
+    "adjust_focus_semantics": "Фокус Дня 1: {0}. Нажмите, чтобы изменить.",
+    "adjust_focus_title": "Выбор фокуса Дня 1",
+    "adjust_level_subtitle_v2": "Задаёт первый квест — {0} и монеты сохранятся.",
+    "starter_bonus_label": "Бонус старта",
+    "switch_buddies_short": "Друга можно сменить в любое время"
   },
   "hint": {
     "already_used_semantic": "Подсказка уже использована",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "Наберите 10 XP для рейтинга ›",
     "words_learned_stat": "Изучено слов: {0}",
     "daily_words_catch_cta": "Открыть слова",
-    "word_drop_caught": "ПОЙМАНО ✓"
+    "word_drop_caught": "ПОЙМАНО ✓",
+    "claimed_badge": "Получено",
+    "league_prize_claimed_heading": "#{0} ПРИЗ ПОЛУЧЕН",
+    "reward_claimed_badge": "НАГРАДА ПОЛУЧЕНА",
+    "notif_banner_eyebrow": "НАПОМИНАНИЯ ВЫКЛ.",
+    "notif_banner_title": "Включите напоминания",
+    "notif_banner_subtitle": "Слова в 9:00, серия в 20:30 и лига в воскресенье",
+    "enable_btn": "Разрешить",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "Другие ученики набирают XP. Защитите своё место!",
     "leaderboard_title": "Поднимайтесь в рейтинге 🏆",
     "league_reset_body": "Призёры получают до 3 дней VIP бесплатно! Закрепите место сейчас.",
-    "league_reset_title": "Сброс недельной лиги через 4 часа! 🏆"
+    "league_reset_title": "Сброс недельной лиги через 4 часа! 🏆",
+    "enabled_snackbar": "Напоминания включены! Серия и недельные алерты активны.",
+    "primer_eyebrow": "УМНЫЕ НАПОМИНАНИЯ",
+    "primer_title": "Занимайтесь регулярно без спама",
+    "primer_blocked_title": "Включите уведомления в настройках",
+    "primer_subtitle": "Только уведомления об учёбе и лиге.\nОтключайте в любой момент в настройках.",
+    "primer_blocked_subtitle": "Уведомления отключены на устройстве.\nРазрешите их в настройках приложения.",
+    "benefit_streak_title": "День и Серия",
+    "benefit_streak_sub": "Слова в 9:00 и серия в 20:30",
+    "benefit_prize_title": "Лига недели",
+    "benefit_prize_sub": "Итоги в вс 20:00 и вызовы ранга",
+    "enable_btn": "Включить уведомления",
+    "open_settings_btn": "Открыть настройки",
+    "not_now_btn": "Не сейчас"
   },
   "onboarding": {
     "continue": "Продолжить",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "Сыграйте на время с реальными игроками, чтобы повысить ранг и взять монеты.",
     "slide4_f1": "Живые 1v1\nматчи",
     "slide4_f2": "Раунды\nна время",
-    "slide4_f3": "Ранги и\nмонеты"
+    "slide4_f3": "Ранги и\nмонеты",
+    "already_have_account": "Уже есть аккаунт?"
   },
   "practice": {
     "go_premium": "Откройте Безграничное Мастерство",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "Ручная тема зафиксирована. Нажмите Система для синхронизации.",
     "theme_status_system": "Синхронизация с настройками устройства ({0})",
     "theme_system": "Система",
-    "theme_system_sub": "Как на устройстве"
+    "theme_system_sub": "Как на устройстве",
+    "logout": "Выйти",
+    "notifications_blocked_subtitle": "Заблокировано в настройках — нажмите, чтобы открыть"
   },
   "settings_dialogs": {
     "account_deleted_success": "Ваш аккаунт был успешно удалён.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "Нажмите для выбора",
     "egg_cue_subtitle": "Настройте свой голос, чтобы яйцо просыпалось с вашим акцентом!",
     "nickname_hint": "Ваш никнейм (необязательно)",
-    "wake_egg_cta": "Разбуди свое яйцо"
+    "wake_egg_cta": "Разбуди свое яйцо",
+    "translation_short": "Перевод",
+    "translation_not_selected": "Выбрать язык"
   },
   "prologue": {
     "step_setup": "Настройка",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "Вежливо и естественно отказаться",
     "situation_rune_coffee_catchup": "Пообщаться со старым другом",
     "situation_rune_calm_reassure": "Успокоить собеседника",
-    "situation_rune_honest_thought": "Поделиться сомнением"
+    "situation_rune_honest_thought": "Поделиться сомнением",
+    "tag_glitch_going_home": "Повседневная речь",
+    "tag_glitch_yesterday_movie": "Повседневная речь",
+    "tag_glitch_two_tickets": "Повседневная речь",
+    "tag_glitch_doesnt_drink": "Повседневная речь",
+    "tag_glitch_need_go": "Повседневная речь",
+    "tag_glitch_alarm_off": "Живой английский",
+    "tag_glitch_look_forward": "Живой английский",
+    "tag_glitch_depend_on": "Живой английский",
+    "tag_glitch_make_sense": "Живой английский",
+    "tag_glitch_run_out": "Живой английский",
+    "echo_tag": "Аудио-пара",
+    "round_counter": "Этап {0} из {1}",
+    "step_listen": "Слушай",
+    "step_fix": "Исправь",
+    "step_build": "Собери фразу",
+    "track_beginner_desc": "День 1: Карточки • базовый словарь",
+    "track_intermediate_desc": "День 1: Времена • точность грамматики",
+    "track_advanced_desc": "День 1: Ситуации • живая речь"
   },
   "voice_discovery": {
     "title": "А вы знали?",
@@ -5328,5 +5414,21 @@
     "learn": "Учить",
     "practice": "Практика",
     "test": "Тест"
+  },
+  "pre_home_steps": {
+    "step1": "Настройка",
+    "step2": "Уровень",
+    "step3": "Друг",
+    "semantics": "Шаг {0} из {1}: {2}"
+  },
+  "save_progress": {
+    "headline": "Не потеряйте {0} и прогресс",
+    "subtitle_short": "Гостевой прогресс пропадёт при удалении или смене устройства.",
+    "at_risk_tag": "Под угрозой",
+    "unsaved_tag": "Не сохр.",
+    "ready_tag": "Готово",
+    "coins_point": "{0} Монет",
+    "vault_backup_title": "Облачный бэкап",
+    "create_profile_cta": "Создать профиль"
   }
 }

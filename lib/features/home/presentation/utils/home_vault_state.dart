@@ -5,7 +5,6 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/error/failures.dart';
 import 'package:vowl/core/network/network_info.dart';
@@ -186,9 +185,10 @@ class HomeVaultState {
         ? originContext
         : context;
     final renderBox = anchorContext.findRenderObject() as RenderBox?;
+    final viewport = MediaQuery.sizeOf(context);
     final origin = (renderBox != null && renderBox.hasSize && renderBox.attached)
         ? renderBox.localToGlobal(renderBox.size.center(Offset.zero))
-        : Offset(1.sw * 0.5, 1.sh * 0.35);
+        : Offset(viewport.width * 0.5, viewport.height * 0.35);
 
     if (di.sl.isRegistered<NetworkInfo>()) {
       final isOnline = await di.sl<NetworkInfo>().hasRealConnection;

@@ -21,6 +21,7 @@ class PowerWordTranslationData {
   final String word;
   final String definition;
   final String example;
+  final String fullExample;
   final String? locale;
 
   const PowerWordTranslationData({
@@ -28,6 +29,7 @@ class PowerWordTranslationData {
     required this.word,
     required this.definition,
     required this.example,
+    this.fullExample = '',
     this.locale,
   });
 }
@@ -57,12 +59,16 @@ class HomePowerWordTranslateHelper {
     if (!di.sl.isRegistered<TranslationService>()) return null;
     final service = di.sl<TranslationService>();
     try {
+      var locale = await service.getTargetLanguageBcpCode();
       var isConfigured = await service.isLanguageConfigured();
-      if (!isConfigured) {
+      if (!isConfigured || locale == null || locale.isEmpty || locale == 'en') {
         if (!context.mounted) return null;
         await LanguageSelectionBottomSheet.show(context);
         isConfigured = await service.isLanguageConfigured();
-        if (!isConfigured) return null;
+        locale = await service.getTargetLanguageBcpCode();
+        if (!isConfigured || locale == null || locale.isEmpty || locale == 'en') {
+          return null;
+        }
       }
 
       final isDownloaded = await service.isTargetModelDownloaded();
@@ -70,15 +76,20 @@ class HomePowerWordTranslateHelper {
       if (!permitted) {
         if (!context.mounted) return null;
         final gateCompleter = Completer<bool>();
+        void finish(bool value) {
+          if (!gateCompleter.isCompleted) gateCompleter.complete(value);
+        }
+
         await TranslationMonetizationController.attemptTranslation(
           context,
-          onSuccess: () {
-            if (!gateCompleter.isCompleted) gateCompleter.complete(true);
-          },
+          isPremiumOverride: isPremium,
+          onSuccess: () => finish(true),
+          onCancel: () => finish(false),
         );
-        permitted = gateCompleter.isCompleted
-            ? await gateCompleter.future
-            : false;
+        permitted = await gateCompleter.future.timeout(
+          const Duration(minutes: 2),
+          onTimeout: () => false,
+        );
       }
       if (!permitted) return null;
 
@@ -89,17 +100,20 @@ class HomePowerWordTranslateHelper {
         );
       }
 
-      final locale = await service.getTargetLanguageBcpCode();
-      if (locale != null && locale.isNotEmpty && di.sl.isRegistered<TtsService>()) {
+      if (locale.isNotEmpty && di.sl.isRegistered<TtsService>()) {
         unawaited(di.sl<TtsService>().preWarm(locale: locale));
       }
 
       final clozeSource = HomePowerWordLogic.formatClozePrompt(word);
+      final rawExample = word.example.trim();
       final tWord = await service.translate(word.word);
       final tDef = await service.translate(word.definition);
       final tEx = clozeSource.isNotEmpty
           ? await service.translate(clozeSource)
           : '';
+      final tFullEx = rawExample.isNotEmpty && rawExample != clozeSource
+          ? await service.translate(rawExample)
+          : tEx;
 
       if (di.sl.isRegistered<HapticService>()) {
         di.sl<HapticService>().success();
@@ -109,6 +123,7 @@ class HomePowerWordTranslateHelper {
         word: tWord,
         definition: tDef,
         example: tEx,
+        fullExample: tFullEx,
         locale: locale,
       );
     } catch (_) {
@@ -128,7 +143,9 @@ class HomePowerWordTranslateHelper {
 }
 
 /// Fixed-height single-row Clean Swiss Bento audio & translation toolbar for
-/// `HomePowerWordCard` (`Hear Clue` + unified `Translate` / `Voice | English` control).
+/// `HomePowerWordCard`:
+/// - Unsolved clue state: 1 compact segmented pill `[🔊 | 🌐 Translate]` / `[🔊 | 🌐 EN]`
+/// - Solved word state: `[🔊 Listen]` `[⚡ 0.3×]` + `[🌐 Translate]` / `[🌐 EN]`
 class PowerWordActionStrip extends StatelessWidget {
   final bool showWordAudio;
   final bool isTranslating;
@@ -141,7 +158,6 @@ class PowerWordActionStrip extends StatelessWidget {
   final VoidCallback onSpeakNormal;
   final VoidCallback onSpeakSlow;
   final VoidCallback onToggleTranslate;
-  final VoidCallback onSpeakTranslated;
 
   const PowerWordActionStrip({
     super.key,
@@ -156,58 +172,79 @@ class PowerWordActionStrip extends StatelessWidget {
     required this.onSpeakNormal,
     required this.onSpeakSlow,
     required this.onToggleTranslate,
-    required this.onSpeakTranslated,
   });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final textTheme = Theme.of(context).textTheme;
+    final isTranslated = showingTranslated && hasTranslation;
 
-    final translateControl = showingTranslated && hasTranslation
-        ? Container(
-            constraints: const BoxConstraints(minHeight: 34),
-            decoration: BoxDecoration(
-              color: tokens.bentoCompartment,
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: emeraldInk.withValues(alpha: 0.45)),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Semantics(
-                  button: true,
-                  label: context.tr('home.translated_voice_cta', fallback: 'Voice'),
-                  child: InkWell(
-                    onTap: onSpeakTranslated,
-                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(8)),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-                      child: Icon(Icons.record_voice_over_rounded, size: 15, color: emeraldInk),
-                    ),
-                  ),
+    if (!showWordAudio) {
+      final accent = isTranslated ? emeraldInk : indigoInk;
+      final rightLabel = isTranslated
+          ? context.tr('home.back_to_en_short', fallback: 'EN')
+          : (isTranslating
+                ? context.tr('common.loading', fallback: '...')
+                : context.tr('home.translate_cta', fallback: 'Translate'));
+
+      return Container(
+        constraints: const BoxConstraints(minHeight: 34),
+        decoration: BoxDecoration(
+          color: tokens.bentoCompartment,
+          borderRadius: BorderRadius.circular(9),
+          border: Border.all(
+            color: isTranslated ? emeraldInk.withValues(alpha: 0.45) : tokens.border,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              button: true,
+              label: context.tr('home.hear_clue_cta', fallback: 'Hear Clue'),
+              child: InkWell(
+                onTap: onSpeakClue,
+                borderRadius: const BorderRadius.horizontal(left: Radius.circular(8)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
+                  child: Icon(Icons.volume_up_rounded, size: 15, color: accent),
                 ),
-                Container(width: 1, height: 14, color: tokens.divider),
-                InkWell(
-                  onTap: onToggleTranslate,
-                  borderRadius: const BorderRadius.horizontal(right: Radius.circular(8)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.translate_rounded, size: 14, color: emeraldInk),
-                        const SizedBox(width: 4),
-                        Text(
-                          context.tr('home.back_to_english_cta', fallback: 'English'),
-                          style: textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700, color: emeraldInk),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
+            Container(width: 1, height: 14, color: tokens.divider),
+            InkWell(
+              onTap: onToggleTranslate,
+              borderRadius: const BorderRadius.horizontal(right: Radius.circular(8)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.translate_rounded, size: 14, color: isTranslated ? emeraldInk : defaultInk),
+                    const SizedBox(width: 4),
+                    Text(
+                      rightLabel,
+                      style: textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: isTranslated ? emeraldInk : defaultInk,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final translateControl = isTranslated
+        ? PowerWordAudioChip(
+            icon: Icons.translate_rounded,
+            label: context.tr('home.back_to_en_short', fallback: 'EN'),
+            color: emeraldInk,
+            onTap: onToggleTranslate,
           )
         : PowerWordAudioChip(
             icon: Icons.translate_rounded,
@@ -217,23 +254,6 @@ class PowerWordActionStrip extends StatelessWidget {
             color: defaultInk,
             onTap: onToggleTranslate,
           );
-
-    if (!showWordAudio) {
-      return Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          PowerWordAudioChip(
-            icon: Icons.volume_up_rounded,
-            label: context.tr('home.hear_clue_cta', fallback: 'Hear Clue'),
-            color: indigoInk,
-            onTap: onSpeakClue,
-          ),
-          translateControl,
-        ],
-      );
-    }
 
     final listenChip = PowerWordAudioChip(
       icon: Icons.volume_up_rounded,
@@ -251,7 +271,7 @@ class PowerWordActionStrip extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-        final singleRow = constraints.maxWidth >= 250 && scale < 1.35;
+        final singleRow = constraints.maxWidth >= 270 && scale < 1.35;
         if (singleRow) {
           return Row(
             children: [

@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "المستوى {0} بداية {1}",
     "save_buddy_subtitle": "المستوى {0} جاهز للبدء",
     "sign_in_continue": "سجّل الدخول لمواصلة التعلّم",
-    "create_account_title": "أنشئ حسابك المجاني على Vowl"
+    "create_account_title": "أنشئ حسابك المجاني على Vowl",
+    "login_swiss_title": "تسجيل الدخول إلى Vowl",
+    "login_swiss_subtitle": "مزامنة السلاسل والدروس",
+    "signup_swiss_title": "انضم إلى Vowl",
+    "signup_swiss_subtitle": "احفظ السلاسل والتقدم",
+    "forgot_swiss_title": "إعادة تعيين كلمة المرور",
+    "forgot_swiss_subtitle": "سنرسل لك رابط إعادة التعيين",
+    "or_short": "أو",
+    "create_account_cta": "إنشاء حساب",
+    "forgot_password_short": "نسيت كلمة المرور؟",
+    "i_agree_prefix": "أوافق على ",
+    "and_connector": " و",
+    "resend_in_short": "إعادة ({0}ث)",
+    "signing_in_overlay": "جاري تسجيل الدخول...",
+    "creating_account_overlay": "جاري إنشاء حسابك...",
+    "syncing_workspace": "مزامنة تقدمك في Vowl",
+    "please_wait": "يرجى الانتظار لحظة",
+    "step_connecting_account": "جارٍ ربط حسابك",
+    "step_opening_workspace": "جارٍ فتح مساحة التعلّم",
+    "step_creating_profile": "إعداد ملفك الشخصي",
+    "step_saving_buddy": "حفظ الرفيق والعملات",
+    "step_preparing_lessons": "تحضير دروس اليوم 1",
+    "step_saving_progress": "حفظ تقدمك",
+    "step_securing_account": "تأمين حسابك",
+    "step_clearing_session": "إنهاء الجلسة"
   },
   "auth_companion": {
     "default_forgot": "دعنا نعيدك إلى المسار الصحيح.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "احفظ {0}_ وابدأ",
     "intro_beginner": "هووت! أنا {0}، مرحبًا {1}. كل متحدث طليق يبدأ من مكان ما—لننمي لغتك الإنجليزية خطوة بخطوة.",
     "intro_intermediate": "بداية رائعة، {1}! أنا {0}. أنت بالفعل تعرف الأساسيات—لنتدرب على المحادثة الطبيعية معًا.",
-    "intro_advanced": "أذن حادة، {1}! أنا {0}. لنرفع طلاقتك إلى المستوى التالي بجولات سريعة ومعارك فردية 1 ضد 1."
+    "intro_advanced": "أذن حادة، {1}! أنا {0}. لنرفع طلاقتك إلى المستوى التالي بجولات سريعة ومعارك فردية 1 ضد 1.",
+    "hatch_ready_title": "جاهز للفقس!",
+    "hatch_now_cta": "افقس الرفيق",
+    "tap_egg_semantics": "اضغط على البيضة لمقابلة رفيقك",
+    "checks_complete_note": "اكتملت 3 من 3 اختبارات",
+    "unlocked_badge": "مفتوح لك",
+    "edit_short": "تعديل",
+    "rename": "تعديل اسم الرفيق",
+    "companion_subtitle": "شريكك لتعلّم Vowl",
+    "voice_intro_label": "مقدمة صوتية",
+    "listen": "استمع",
+    "companion_greeting": "مرحبًا {0}! أنا {1}، رفيقك في Vowl. لنبنِ إنجليزيتك خطوة بخطوة!",
+    "day_one_focus_label": "تركيز اليوم 1",
+    "adjust": "تعديل",
+    "adjust_focus_semantics": "تركيز اليوم 1 {0}. اضغط للتعديل.",
+    "adjust_focus_title": "اختر تركيز اليوم 1",
+    "adjust_level_subtitle_v2": "يضبط مهمتك الأولى مع الحفاظ على {0} والعملات.",
+    "starter_bonus_label": "مكافأة البداية",
+    "switch_buddies_short": "بدّل رفقاء البداية في أي وقت"
   },
   "hint": {
     "already_used_semantic": "التلميح مستخدم بالفعل",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "اكسب 10 XP للانضمام للتصنيف ›",
     "words_learned_stat": "{0} كلمة متعلمة",
     "daily_words_catch_cta": "افتح الكلمات",
-    "word_drop_caught": "تم الصيد ✓"
+    "word_drop_caught": "تم الصيد ✓",
+    "claimed_badge": "تم الاستلام",
+    "league_prize_claimed_heading": "جائزة #{0} مُستلمة",
+    "reward_claimed_badge": "تم استلام المكافأة",
+    "notif_banner_eyebrow": "التذكيرات متوقفة",
+    "notif_banner_title": "فعّل التذكيرات الذكية",
+    "notif_banner_subtitle": "كلمات 9 ص، السلسلة 8:30 م وتنبيهات دوري الأحد",
+    "enable_btn": "سماح",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "المتعلمون الآخرون يكسبون XP. دافع عن مركزك!",
     "leaderboard_title": "ارتق في لوحة المتصدرين 🏆",
     "league_reset_body": "مراكز المنصة تمنح حتى 3 أيام VIP مجانا! أمّن مركزك الآن.",
-    "league_reset_title": "إعادة تعيين الدوري الأسبوعي: متبقي 4 ساعات! 🏆"
+    "league_reset_title": "إعادة تعيين الدوري الأسبوعي: متبقي 4 ساعات! 🏆",
+    "enabled_snackbar": "تم تفعيل التذكيرات! تنبيهات السلسلة والدوري نشطة.",
+    "primer_eyebrow": "تذكيرات ذكية",
+    "primer_title": "التزم بالتعلّم دون إزعاج",
+    "primer_blocked_title": "فعّل التنبيهات من إعدادات الجهاز",
+    "primer_subtitle": "تنبيهات التمرين ودوري الأحد فقط —\nأوقفها متى شئت من الإعدادات.",
+    "primer_blocked_subtitle": "الإشعارات متوقفة على جهازك.\nاسمح بها من الإعدادات في أي وقت.",
+    "benefit_streak_title": "اليومي والسلسلة",
+    "benefit_streak_sub": "كلمات 9 ص وتنبيه السلسلة 8:30 م",
+    "benefit_prize_title": "الدوري الأسبوعي",
+    "benefit_prize_sub": "إغلاق الأحد 8 م وتحديثات الترتيب",
+    "enable_btn": "تفعيل الإشعارات",
+    "open_settings_btn": "فتح الإعدادات",
+    "not_now_btn": "ليس الآن"
   },
   "onboarding": {
     "continue": "متابعة",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "واجه لاعبين حقيقيين في جولات كلمات مؤقتة لرفع رتبتك وكسب العملات.",
     "slide4_f1": "مباريات\n1v1 حية",
     "slide4_f2": "جولات\nمؤقتة",
-    "slide4_f3": "رتب\nوعملات"
+    "slide4_f3": "رتب\nوعملات",
+    "already_have_account": "هل لديك حساب؟"
   },
   "practice": {
     "go_premium": "افتح السيطرة اللامحدودة",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "المظهر اليدوي مقفل. اضغط النظام للمزامنة.",
     "theme_status_system": "يتزامن تلقائيا مع إعدادات الجهاز ({0})",
     "theme_system": "النظام",
-    "theme_system_sub": "مطابقة الجهاز"
+    "theme_system_sub": "مطابقة الجهاز",
+    "logout": "تسجيل الخروج",
+    "notifications_blocked_subtitle": "محظور في إعدادات الجهاز — اضغط للفتح"
   },
   "settings_dialogs": {
     "account_deleted_success": "تم حذف حسابك بنجاح.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "اضغط للاختيار",
     "egg_cue_subtitle": "اضبط صوتك حتى تستيقظ بيضتك بلهجتك!",
     "nickname_hint": "لقبك (اختياري)",
-    "wake_egg_cta": "استيقظ بيضتك"
+    "wake_egg_cta": "استيقظ بيضتك",
+    "translation_short": "الترجمة",
+    "translation_not_selected": "اختر اللغة"
   },
   "prologue": {
     "step_setup": "الإعداد",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "اعتذار مهذب وسلس",
     "situation_rune_coffee_catchup": "تواصل مجدداً مع صديق",
     "situation_rune_calm_reassure": "طمئن شخصاً ما",
-    "situation_rune_honest_thought": "شارك رأياً غير محسوم"
+    "situation_rune_honest_thought": "شارك رأياً غير محسوم",
+    "tag_glitch_going_home": "محادثة يومية",
+    "tag_glitch_yesterday_movie": "محادثة يومية",
+    "tag_glitch_two_tickets": "محادثة يومية",
+    "tag_glitch_doesnt_drink": "محادثة يومية",
+    "tag_glitch_need_go": "محادثة يومية",
+    "tag_glitch_alarm_off": "حديث طبيعي",
+    "tag_glitch_look_forward": "حديث طبيعي",
+    "tag_glitch_depend_on": "حديث طبيعي",
+    "tag_glitch_make_sense": "حديث طبيعي",
+    "tag_glitch_run_out": "حديث طبيعي",
+    "echo_tag": "تطابق صوتي",
+    "round_counter": "اختبار {0} من {1}",
+    "step_listen": "استمع وطابق",
+    "step_fix": "اكتشف وأصلح",
+    "step_build": "ركّب الجملة",
+    "track_beginner_desc": "اليوم 1: البطاقات • بناء المفردات الأساسية",
+    "track_intermediate_desc": "اليوم 1: الأزمنة • إتقان القواعد",
+    "track_advanced_desc": "اليوم 1: المواقف • طلاقة واقعية"
   },
   "voice_discovery": {
     "title": "هل تعلم؟",
@@ -5328,5 +5414,21 @@
     "learn": "تعلّم",
     "practice": "تدرّب",
     "test": "اختبار"
+  },
+  "pre_home_steps": {
+    "step1": "الإعداد",
+    "step2": "تحديد المستوى",
+    "step3": "رفيقك",
+    "semantics": "الخطوة {0} من {1}: {2}"
+  },
+  "save_progress": {
+    "headline": "لا تفقد {0} وتقدمك",
+    "subtitle_short": "يُمسح تقدم الضيف عند الحذف أو تغيير الجهاز.",
+    "at_risk_tag": "معرّض للفقد",
+    "unsaved_tag": "غير محفوظ",
+    "ready_tag": "جاهز",
+    "coins_point": "{0} عملة",
+    "vault_backup_title": "نسخ سحابي مجاني",
+    "create_profile_cta": "أنشئ ملفًا مجانيًا"
   }
 }

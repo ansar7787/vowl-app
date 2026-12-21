@@ -188,7 +188,31 @@
     "save_buddy_subtitle_coins": "Niveau {0} Départ {1}",
     "save_buddy_subtitle": "Niveau {0} prêt à commencer",
     "sign_in_continue": "Connectez-vous pour continuer à apprendre",
-    "create_account_title": "Créez votre compte Vowl gratuit"
+    "create_account_title": "Créez votre compte Vowl gratuit",
+    "login_swiss_title": "Connexion à Vowl",
+    "login_swiss_subtitle": "Synchronisez séries et leçons",
+    "signup_swiss_title": "Rejoindre Vowl",
+    "signup_swiss_subtitle": "Sauvez séries et progrès",
+    "forgot_swiss_title": "Mot de passe oublié",
+    "forgot_swiss_subtitle": "Nous vous enverrons un lien",
+    "or_short": "Ou",
+    "create_account_cta": "Créer un compte",
+    "forgot_password_short": "Mot de passe oublié ?",
+    "i_agree_prefix": "J'accepte les ",
+    "and_connector": " et la ",
+    "resend_in_short": "Renvoyer ({0}s)",
+    "signing_in_overlay": "Connexion en cours...",
+    "creating_account_overlay": "Création du compte...",
+    "syncing_workspace": "Synchronisation de vos progrès Vowl",
+    "please_wait": "Veuillez patienter un instant",
+    "step_connecting_account": "Connexion au compte",
+    "step_opening_workspace": "Ouverture de votre espace",
+    "step_creating_profile": "Configuration du profil",
+    "step_saving_buddy": "Sauvegarde du compagnon et pièces",
+    "step_preparing_lessons": "Préparation des leçons du Jour 1",
+    "step_saving_progress": "Sauvegarde des progrès",
+    "step_securing_account": "Sécurisation du compte",
+    "step_clearing_session": "Fermeture de session"
   },
   "auth_companion": {
     "default_forgot": "Remettons-vous sur les rails.",
@@ -1136,7 +1160,25 @@
     "save_buddy_cta": "Enregistrez {0} et commencez",
     "intro_beginner": "Hou ! Je suis {0}, bienvenue {1}. Chaque locuteur fluent commence quelque part—construisons votre anglais étape par étape.",
     "intro_intermediate": "Super début, {1} ! Je suis {0}. Tu connais déjà les bases — pratiquons la conversation naturelle ensemble.",
-    "intro_advanced": "Oreille attentive, {1} ! Je suis {0}. Poussont ta fluidité plus loin avec des rounds rapides et des duels en 1 contre 1."
+    "intro_advanced": "Oreille attentive, {1} ! Je suis {0}. Poussont ta fluidité plus loin avec des rounds rapides et des duels en 1 contre 1.",
+    "hatch_ready_title": "Prêt à éclore !",
+    "hatch_now_cta": "Faire éclore",
+    "tap_egg_semantics": "Touchez l'œuf pour rencontrer votre compagnon",
+    "checks_complete_note": "3 tests sur 3 terminés",
+    "unlocked_badge": "Débloqué pour vous",
+    "edit_short": "Modifier",
+    "rename": "Renommer le compagnon",
+    "companion_subtitle": "Votre partenaire Vowl",
+    "voice_intro_label": "INTRO VOCALE",
+    "listen": "Écouter",
+    "companion_greeting": "Salut {0} ! Je suis {1}, ton compagnon Vowl. Progressons en anglais pas à pas !",
+    "day_one_focus_label": "Cap Jour 1",
+    "adjust": "Ajuster",
+    "adjust_focus_semantics": "Cap Jour 1 : {0}. Toucher pour ajuster.",
+    "adjust_focus_title": "Choisir le cap Jour 1",
+    "adjust_level_subtitle_v2": "Définit votre 1re quête — garde {0} et vos pièces.",
+    "starter_bonus_label": "Bonus de départ",
+    "switch_buddies_short": "Changez de compagnon à tout moment"
   },
   "hint": {
     "already_used_semantic": "Indice déjà utilisé",
@@ -1499,7 +1541,15 @@
     "join_league_nudge": "Gagnez 10 XP pour le classement ›",
     "words_learned_stat": "{0} mots appris",
     "daily_words_catch_cta": "Ouvrir le lot",
-    "word_drop_caught": "ATTRAPÉ ✓"
+    "word_drop_caught": "ATTRAPÉ ✓",
+    "claimed_badge": "Réclamé",
+    "league_prize_claimed_heading": "PRIX #{0} RÉCLAMÉ",
+    "reward_claimed_badge": "RÉCOMPENSE RÉCLAMÉE",
+    "notif_banner_eyebrow": "RAPPELS COUPÉS",
+    "notif_banner_title": "Activer les rappels",
+    "notif_banner_subtitle": "Mots à 9h, série à 20h30 et Ligue du dimanche",
+    "enable_btn": "Autoriser",
+    "back_to_en_short": "EN"
   },
   "instructions": {
     "academicWord": {
@@ -3079,7 +3129,20 @@
     "leaderboard_body": "D'autres apprenants gagnent de l'XP. Défendez votre rang !",
     "leaderboard_title": "Grimpez au classement 🏆",
     "league_reset_body": "Les places du podium offrent jusqu'à 3 jours VIP gratuits ! Sécurisez votre rang.",
-    "league_reset_title": "Fin de la Ligue Hebdomadaire : 4 h restantes ! 🏆"
+    "league_reset_title": "Fin de la Ligue Hebdomadaire : 4 h restantes ! 🏆",
+    "enabled_snackbar": "Rappels activés ! Série et alertes hebdomadaires actives.",
+    "primer_eyebrow": "RAPPELS UTILES",
+    "primer_title": "Restez régulier sans spam",
+    "primer_blocked_title": "Activez les alertes dans Réglages",
+    "primer_subtitle": "Uniquement pratique et Ligue du dimanche.\nDésactivable à tout moment dans Réglages.",
+    "primer_blocked_subtitle": "Les alertes sont coupées sur l’appareil.\nAutorisez-les dans les Réglages.",
+    "benefit_streak_title": "Quotidien & Série",
+    "benefit_streak_sub": "Mots à 9h et rappel série à 20h30",
+    "benefit_prize_title": "Ligue Hebdo",
+    "benefit_prize_sub": "Reset dimanche 20h et défis de rang",
+    "enable_btn": "Activer les notifications",
+    "open_settings_btn": "Ouvrir les Réglages",
+    "not_now_btn": "Plus tard"
   },
   "onboarding": {
     "continue": "Continuer",
@@ -3111,7 +3174,8 @@
     "slide4_subtitle": "Affrontez de vrais joueurs en manches chronométrées pour monter de rang et gagner des pièces.",
     "slide4_f1": "Matchs 1v1\nen direct",
     "slide4_f2": "Manches\nchrono",
-    "slide4_f3": "Rangs et\npièces"
+    "slide4_f3": "Rangs et\npièces",
+    "already_have_account": "Déjà un compte ?"
   },
   "practice": {
     "go_premium": "Déverrouillez la maîtrise illimitée",
@@ -3539,7 +3603,9 @@
     "theme_status_manual": "Apparence manuelle verrouillée. Appuyez sur Système.",
     "theme_status_system": "Synchronisé avec les paramètres de l'appareil ({0})",
     "theme_system": "Système",
-    "theme_system_sub": "Suivre l'appareil"
+    "theme_system_sub": "Suivre l'appareil",
+    "logout": "Déconnexion",
+    "notifications_blocked_subtitle": "Bloqué dans les Réglages — appuyez pour ouvrir"
   },
   "settings_dialogs": {
     "account_deleted_success": "Votre compte a été supprimé avec succès.",
@@ -4937,7 +5003,9 @@
     "translation_prompt": "Appuyez pour choisir",
     "egg_cue_subtitle": "Ajustez votre voix pour que votre œuf se réveille avec votre accent !",
     "nickname_hint": "Votre pseudo (facultatif)",
-    "wake_egg_cta": "Réveillez votre œuf"
+    "wake_egg_cta": "Réveillez votre œuf",
+    "translation_short": "Traduction",
+    "translation_not_selected": "Choisir la langue"
   },
   "prologue": {
     "step_setup": "Configuration",
@@ -4979,7 +5047,25 @@
     "situation_rune_polite_raincheck": "Reporter poliment et naturellement",
     "situation_rune_coffee_catchup": "Reprendre contact avec un ami",
     "situation_rune_calm_reassure": "Rassurer quelqu’un",
-    "situation_rune_honest_thought": "Partager un avis indécis"
+    "situation_rune_honest_thought": "Partager un avis indécis",
+    "tag_glitch_going_home": "Discussion du quotidien",
+    "tag_glitch_yesterday_movie": "Discussion du quotidien",
+    "tag_glitch_two_tickets": "Discussion du quotidien",
+    "tag_glitch_doesnt_drink": "Discussion du quotidien",
+    "tag_glitch_need_go": "Discussion du quotidien",
+    "tag_glitch_alarm_off": "Anglais naturel",
+    "tag_glitch_look_forward": "Anglais naturel",
+    "tag_glitch_depend_on": "Anglais naturel",
+    "tag_glitch_make_sense": "Anglais naturel",
+    "tag_glitch_run_out": "Anglais naturel",
+    "echo_tag": "Écoute & Duo",
+    "round_counter": "Test {0} sur {1}",
+    "step_listen": "Écouter",
+    "step_fix": "Corriger",
+    "step_build": "Construire",
+    "track_beginner_desc": "Jour 1 sur Cartes • vocabulaire essentiel",
+    "track_intermediate_desc": "Jour 1 sur Temps • affine la grammaire",
+    "track_advanced_desc": "Jour 1 sur Mises en situation • fluidité réelle"
   },
   "voice_discovery": {
     "title": "Le saviez-vous ?",
@@ -5328,5 +5414,21 @@
     "learn": "Apprendre",
     "practice": "Pratiquer",
     "test": "Test"
+  },
+  "pre_home_steps": {
+    "step1": "Réglages",
+    "step2": "Niveau",
+    "step3": "Compagnon",
+    "semantics": "Étape {0} sur {1} : {2}"
+  },
+  "save_progress": {
+    "headline": "Ne perdez pas {0} ni vos progrès",
+    "subtitle_short": "La session invité s'efface en cas de suppression ou changement d'appareil.",
+    "at_risk_tag": "À risque",
+    "unsaved_tag": "Non sauvé",
+    "ready_tag": "Prêt",
+    "coins_point": "{0} Pièces",
+    "vault_backup_title": "Sauvegarde cloud gratuite",
+    "create_profile_cta": "Créer un profil gratuit"
   }
 }

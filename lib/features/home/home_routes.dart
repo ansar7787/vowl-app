@@ -5,6 +5,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/splash/presentation/pages/splash_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/egg_challenge_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/hatching_page.dart';
+import 'package:vowl/features/onboarding/presentation/pages/save_progress_page.dart';
 import 'package:vowl/features/onboarding/presentation/pages/welcome_setup_page.dart';
 import 'package:vowl/features/home/presentation/pages/main_wrapper.dart';
 import 'package:vowl/features/home/presentation/pages/home_screen.dart';
@@ -76,6 +77,9 @@ class HomeRoutes {
   /// Post-onboarding pet hatching route path.
   static const String hatchingRoute = '/hatching';
 
+  /// Post-hatching loss-aversion conversion checkpoint before account creation.
+  static const String saveProgressRoute = '/save-progress';
+
   /// Companion mascot showcase and customization route path.
   static const String vowlMascotRoute = '/vowl-mascot';
 
@@ -144,6 +148,10 @@ class HomeRoutes {
         );
         return HatchingPage(userName: name);
       },
+    ),
+    GoRoute(
+      path: saveProgressRoute,
+      builder: (context, state) => const SaveProgressPage(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {

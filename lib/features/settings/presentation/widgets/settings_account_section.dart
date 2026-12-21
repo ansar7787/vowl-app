@@ -12,6 +12,7 @@ class SettingsAccountSection extends StatelessWidget {
   final bool isAuthenticated;
   final String userEmail;
   final bool notificationsEnabled;
+  final String? notificationsSubtitle;
   final bool analyticsEnabled;
   final double cacheSizeMB;
   final String appVersion;
@@ -25,6 +26,7 @@ class SettingsAccountSection extends StatelessWidget {
     required this.isAuthenticated,
     required this.userEmail,
     required this.notificationsEnabled,
+    this.notificationsSubtitle,
     required this.analyticsEnabled,
     required this.cacheSizeMB,
     required this.appVersion,
@@ -55,6 +57,7 @@ class SettingsAccountSection extends StatelessWidget {
                 'settings.push_notifications',
                 fallback: 'Push Notifications',
               ),
+              subtitle: notificationsSubtitle,
               value: notificationsEnabled,
               onChanged: onNotificationsChanged,
             ),

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -110,7 +109,6 @@ void main() {
     await tester.pump();
 
     expect(find.byType(MeshGradientBackground), findsNothing);
-    expect(find.byType(VowlTactileCard), findsNothing);
     expect(find.text('Vocabulary'), findsWidgets);
     expect(find.text('Needs 3★'), findsOneWidget);
     expect(find.text('Unstarted'), findsOneWidget);

@@ -4,7 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -136,10 +137,15 @@ void main() {
     await tester.pump();
 
     expect(find.byType(MeshGradientBackground), findsNothing);
-    expect(find.byType(VowlTactileCard), findsNothing);
     expect(find.byType(LeaderboardStandingHeroPair), findsOneWidget);
     expect(find.byType(LeaderboardBentoPodium), findsOneWidget);
+    expect(find.text('#2 WEEKLY PRIZE'), findsOneWidget);
+    expect(find.text('300'), findsOneWidget);
+    expect(find.text('3d VIP'), findsOneWidget);
     expect(find.text('Claim'), findsOneWidget);
+    final lbClaimBtn = tester.widget<VowlBentoButton>(find.byType(VowlBentoButton));
+    expect(lbClaimBtn.backgroundColor, AppColors.amber600);
+    expect(lbClaimBtn.foregroundColor, Colors.white);
     expect(find.text('#5 Tariq'), findsOneWidget);
     expect(find.text('+41 XP needed'), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -195,16 +196,22 @@ final class WeeklyLeagueRewardHelper {
         'lastRewardTimestamp': FieldValue.serverTimestamp(),
       });
 
-      if (context.mounted) {
-        if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().success();
-        if (di.sl.isRegistered<SoundService>()) {
-          di.sl<SoundService>().playCoinTally(count: 8);
-        }
-        context.read<AuthBloc>().add(const AuthRefreshUser());
-        context.read<AuthBloc>().add(const AuthReloadUser());
+      if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().success();
+      if (di.sl.isRegistered<SoundService>()) {
+        di.sl<SoundService>().playRewardClaimed(isPodium: vipDays > 0);
+      }
+
+      // Calling banner may unmount as soon as Firestore snapshots emit; fall back
+      // to rootNavigatorKey so the Emerald confirmation card always appears.
+      final uiContext = context.mounted ? context : AppRouter.rootNavigatorKey.currentContext;
+      if (uiContext != null && uiContext.mounted) {
+        try {
+          uiContext.read<AuthBloc>().add(const AuthRefreshUser());
+          uiContext.read<AuthBloc>().add(const AuthReloadUser());
+        } catch (_) {}
         if (showCelebrationDialog) {
           WeeklyLeagueChampionDialog.show(
-            context: context,
+            context: uiContext,
             user: user,
             rank: rank,
             vipDays: vipDays,
@@ -212,21 +219,23 @@ final class WeeklyLeagueRewardHelper {
             weekKey: weekKey,
             isAlreadyClaimed: true,
           );
+        } else {
+          CustomSnackBar.show(
+            context: uiContext,
+            message: vipDays > 0
+                ? 'Reward Claimed! Enjoy your $vipDays day${vipDays > 1 ? "s" : ""} VIP & $coins coins.'
+                : 'Reward Claimed! Enjoy your $coins coins.',
+            type: CustomSnackBarType.success,
+          );
         }
-        CustomSnackBar.show(
-          context: context,
-          message: vipDays > 0
-              ? 'Reward Claimed! Enjoy your $vipDays day${vipDays > 1 ? "s" : ""} VIP & $coins coins.'
-              : 'Reward Claimed! Enjoy your $coins coins.',
-          type: CustomSnackBarType.success,
-        );
       }
       return true;
     } catch (e) {
       debugPrint('[WeeklyLeagueRewardHelper] claimReward error: $e');
-      if (context.mounted) {
+      final errCtx = context.mounted ? context : AppRouter.rootNavigatorKey.currentContext;
+      if (errCtx != null && errCtx.mounted) {
         CustomSnackBar.show(
-          context: context,
+          context: errCtx,
           message: 'Failed to claim reward. Please check your connection.',
           type: CustomSnackBarType.error,
         );

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 
 /// Clean Swiss Bento skeleton loader rendered on entry to `WordBankScreen`,
@@ -13,7 +12,7 @@ class WordBankShimmerLoading extends StatelessWidget {
     final tokens = context.tokens;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -112,6 +111,62 @@ class WordBankShimmerLoading extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Clean Swiss Bento skeleton loader matching `DailyWordsActiveBody` 1:1.
+class DailyWordsShimmerLoading extends StatelessWidget {
+  const DailyWordsShimmerLoading({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: tokens.surface,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: tokens.border, width: 1.0),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ShimmerLoading.rounded(width: 140, height: 14, borderRadius: 4),
+                      const SizedBox(height: 22),
+                      ShimmerLoading.rounded(width: 180, height: 34, borderRadius: 8),
+                      const SizedBox(height: 10),
+                      ShimmerLoading.rounded(width: 120, height: 16, borderRadius: 5),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ShimmerLoading.rounded(width: 76, height: 34, borderRadius: 9),
+                          const SizedBox(width: 8),
+                          ShimmerLoading.rounded(width: 68, height: 34, borderRadius: 9),
+                          const SizedBox(width: 8),
+                          ShimmerLoading.rounded(width: 86, height: 34, borderRadius: 9),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              ShimmerLoading.rounded(height: 52, borderRadius: 14),
+            ],
+          ),
+        ),
       ),
     );
   }

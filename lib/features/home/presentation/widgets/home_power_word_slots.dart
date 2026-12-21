@@ -78,7 +78,7 @@ class PowerWordContentSlot extends StatelessWidget {
   final Set<String> wrongOptions;
   final PowerWordTranslationUiState translationState;
   final Color indigoInk, emeraldInk, amberInk;
-  final VoidCallback onOpenDailyWords, onSpeakClue, onSpeakNormal, onSpeakSlow, onToggleTranslate, onSpeakTranslated, onReveal, onNextWord, onWatchAd, onGoPremium;
+  final VoidCallback onOpenDailyWords, onSpeakClue, onSpeakNormal, onSpeakSlow, onToggleTranslate, onReveal, onNextWord, onWatchAd, onGoPremium;
   final ValueChanged<String> onChoiceTap;
 
   const PowerWordContentSlot({
@@ -107,7 +107,6 @@ class PowerWordContentSlot extends StatelessWidget {
     required this.onSpeakNormal,
     required this.onSpeakSlow,
     required this.onToggleTranslate,
-    required this.onSpeakTranslated,
     required this.onChoiceTap,
     required this.onReveal,
     required this.onNextWord,
@@ -182,7 +181,6 @@ class PowerWordContentSlot extends StatelessWidget {
       onSpeakNormal: onSpeakNormal,
       onSpeakSlow: onSpeakSlow,
       onToggleTranslate: onToggleTranslate,
-      onSpeakTranslated: onSpeakTranslated,
       onChoiceTap: onChoiceTap,
       onReveal: onReveal,
       onNextWord: onNextWord,

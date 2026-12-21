@@ -6,6 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/presentation/widgets/notification_permission_sheet.dart';
 import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
@@ -16,9 +18,11 @@ import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/notification_permission_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/home/presentation/widgets/home_action_banner_card.dart';
+import 'package:vowl/features/home/presentation/widgets/home_compact_reward_banner.dart';
 import 'package:vowl/features/home/presentation/widgets/home_priority_banner.dart';
 import 'package:vowl/features/home/presentation/widgets/weekly_league_reward_home_card.dart';
 import 'package:vowl/features/leaderboard/domain/utils/weekly_league_reward_helper.dart';
@@ -45,6 +49,10 @@ void main() {
   });
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    NotificationPermissionHelper.testStatusOverride = null;
+    NotificationPermissionHelper.testRequestOverride = null;
+    NotificationPermissionHelper.testOpenSettingsOverride = null;
     VowlMotion.lowAnimationModeOverride.value = true;
     navigatedRoutes = [];
     mockEconomyBloc = MockEconomyBloc();
@@ -84,6 +92,9 @@ void main() {
   });
 
   tearDown(() {
+    NotificationPermissionHelper.testStatusOverride = null;
+    NotificationPermissionHelper.testRequestOverride = null;
+    NotificationPermissionHelper.testOpenSettingsOverride = null;
     VowlMotion.lowAnimationModeOverride.value = false;
     if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
   });
@@ -183,10 +194,10 @@ void main() {
     expect(find.text('Offline Ready Mode'), findsNothing);
     final lightBtn = tester.widget<VowlBentoButton>(find.byType(VowlBentoButton));
     expect(lightBtn.foregroundColor, Colors.white);
-    expect(lightBtn.backgroundColor, AppColors.indigo600);
+    expect(lightBtn.backgroundColor, AppColors.amber600);
     expect(lightBtn.minHeight, 36);
 
-    // Midnight + 320x568 2.0x RTL: clean single-line copy + pure white CTA text
+    // Midnight + 320x568 2.0x RTL: clean single-line copy + matching Gold amber600 CTA & white text
     await tester.pumpWidget(
       wrap(
         user: winner,
@@ -200,8 +211,38 @@ void main() {
     expect(tester.takeException(), isNull);
     final midnightBtn = tester.widget<VowlBentoButton>(find.byType(VowlBentoButton));
     expect(midnightBtn.foregroundColor, Colors.white);
-    expect(midnightBtn.backgroundColor, AppColors.indigo500);
+    expect(midnightBtn.backgroundColor, AppColors.amber400);
     expect(midnightBtn.expandWidth, isTrue);
+
+    // Claimed receipt state shows clean Emerald Claimed pill instead of active CTA.
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(size: Size(375, 812)),
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: HomeCompactRewardBanner(
+              badgeIcon: Icons.emoji_events_rounded,
+              badgeColor: AppColors.amber600,
+              heading: '#1 PRIZE CLAIMED',
+              headingColor: AppColors.amber600,
+              coins: 500,
+              secondaryLabel: '7d VIP',
+              ctaLabel: 'Claim',
+              claimedLabel: 'Claimed',
+              isClaimed: true,
+              onClaim: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('#1 PRIZE CLAIMED'), findsOneWidget);
+    final claimedText = tester.widget<Text>(find.text('Claimed'));
+    expect(claimedText.style?.color, Colors.white);
+    expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(2));
+    expect(find.byType(VowlBentoButton), findsNothing);
   });
 
   testWidgets(
@@ -434,5 +475,118 @@ void main() {
     await tester.pumpWidget(wrap(user: accountB));
     await tester.pumpAndSettle();
     expect(find.text('Restore 3-Day Streak'), findsOneWidget);
+  });
+
+  testWidgets('shows tier-5 Enable Smart Reminders banner when OS permission denied and triggers OS prompt or Settings sheet', (
+    tester,
+  ) async {
+    const idleUser = UserEntity(id: 'u_notif', email: 'notif@vowl.app', currentStreak: 2);
+    var osStatus = NotificationOsStatus.denied;
+    NotificationPermissionHelper.testStatusOverride = () async => osStatus;
+    var requested = false;
+    var settingsOpened = false;
+    NotificationPermissionHelper.testRequestOverride = () async {
+      requested = true;
+      osStatus = NotificationOsStatus.granted;
+      return true;
+    };
+    NotificationPermissionHelper.testOpenSettingsOverride = () async {
+      settingsOpened = true;
+      return true;
+    };
+
+    await tester.pumpWidget(wrap(user: idleUser));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enable Smart Reminders'), findsOneWidget);
+    expect(find.text('Allow'), findsOneWidget);
+    expect(find.text('9 AM words, 8:30 PM streak & Sunday League alerts'), findsOneWidget);
+
+    await tester.tap(find.text('Allow'));
+    await tester.pumpAndSettle();
+    expect(requested, isTrue);
+    expect(find.text('Enable Smart Reminders'), findsNothing);
+
+    // Pair cards render at identical height on 390px phone and never auto-show banner when permanentlyDenied or dismissed twice
+    NotificationPermissionHelper.testStatusOverride = () async => NotificationOsStatus.permanentlyDenied;
+    expect(await NotificationPermissionHelper.shouldShowHomeBanner(), isFalse);
+
+    NotificationPermissionHelper.testStatusOverride = () async => NotificationOsStatus.denied;
+    await NotificationPermissionHelper.recordDismissed();
+    expect(await NotificationPermissionHelper.shouldShowHomeBanner(), isFalse);
+    await NotificationPermissionHelper.recordDismissed();
+    // Even after simulated 15d elapsed, 2nd dismissal permanently stops Home banner nagging
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      'notif_prompt_dismissed_at_ms',
+      DateTime.now().subtract(const Duration(days: 15)).millisecondsSinceEpoch,
+    );
+    expect(await NotificationPermissionHelper.shouldShowHomeBanner(), isFalse);
+
+    // Soft-primer sheet pair cards render visually consistent heights with real copy
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(size: Size(390, 844)),
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Builder(
+            builder: (ctx) => Scaffold(
+              body: TextButton(
+                onPressed: () => NotificationPermissionSheet.show(ctx),
+                child: const Text('OPEN_STANDARD_PRIMER'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OPEN_STANDARD_PRIMER'));
+    await tester.pumpAndSettle();
+    expect(find.text('Daily & Streak'), findsOneWidget);
+    expect(find.text('Weekly League'), findsOneWidget);
+    expect(find.text('9 AM word drops & 8:30 PM streak save'), findsOneWidget);
+    expect(find.text('Sunday 8 PM reset & rank challenges'), findsOneWidget);
+
+    final pairCards = tester.widgetList<VowlBentoCard>(find.descendant(
+      of: find.byType(NotificationPermissionSheet),
+      matching: find.byType(VowlBentoCard),
+    ));
+    expect(pairCards.length, 2);
+    final leftBox = tester.getSize(find.byWidget(pairCards.first));
+    final rightBox = tester.getSize(find.byWidget(pairCards.last));
+    expect(leftBox.height, rightBox.height);
+
+    await tester.tap(find.text('Not Now'));
+    await tester.pumpAndSettle();
+
+    // Permanently-denied soft primer sheet opens Device Settings cleanly on 320x568
+    await tester.pumpWidget(
+      MediaQuery(
+        key: UniqueKey(),
+        data: const MediaQueryData(size: Size(320, 568)),
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: Builder(
+            builder: (ctx) => Scaffold(
+              body: TextButton(
+                onPressed: () => NotificationPermissionSheet.show(ctx, isPermanentlyDenied: true),
+                child: const Text('OPEN_PRIMER'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OPEN_PRIMER'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Turn On Alerts in Device Settings'), findsOneWidget);
+    expect(find.text('Open Device Settings'), findsOneWidget);
+    await tester.tap(find.text('Open Device Settings'));
+    await tester.pumpAndSettle();
+    expect(settingsOpened, isTrue);
+    expect(tester.takeException(), isNull);
   });
 }
