@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/core/domain/utils/phase_parse_utils.dart';
 
 /// One situation-to-idiom match pair inside a Practice board.
 @immutable
@@ -79,7 +79,7 @@ class IdiomPracticeBoard {
     Map<String, dynamic> json, {
     required int fallbackLevel,
   }) {
-    final lv = (json['level'] as num?)?.toInt() ?? fallbackLevel;
+    final lv = PhaseParseUtils.asInt(json['level'], fallback: fallbackLevel);
     final rawPairs = json['pairs'] as List<dynamic>? ?? const [];
     final pairs = rawPairs
         .whereType<Map>()
@@ -87,20 +87,17 @@ class IdiomPracticeBoard {
         .where((p) => p.situation.isNotEmpty && p.idiom.isNotEmpty)
         .toList();
 
-    final rawWords = json['repairSentenceWords'] as List<dynamic>? ?? const [];
-    final words = rawWords
-        .map((w) => w.toString())
-        .where((w) => w.isNotEmpty)
-        .toList();
+    final words = PhaseParseUtils.asStringList(
+      json['repairSentenceWords'],
+      skipEmpty: true,
+    );
     final safeWords = words.isNotEmpty ? words : const ['Idiom', 'phrase'];
-    final rawIdx = (json['brokenWordIndex'] as num?)?.toInt() ?? 0;
+    final rawIdx = PhaseParseUtils.asInt(json['brokenWordIndex'], fallback: 0);
 
     return IdiomPracticeBoard(
       id: json['id']?.toString() ?? 'ELT_IDIOMMATCH_L${lv}_PRACTICE',
       level: lv,
-      cefr: (json['cefr']?.toString().trim().isNotEmpty ?? false)
-          ? json['cefr'].toString().trim().toUpperCase()
-          : PhasedQuest.getCefrForLevel(lv),
+      cefr: PhaseParseUtils.resolveCefr(json['cefr'], level: lv),
       boardTitle: json['boardTitle']?.toString() ?? 'Context Match Board',
       pairs: pairs,
       decoyIdiom: json['decoyIdiom']?.toString() ?? '',

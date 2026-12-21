@@ -8,6 +8,7 @@ import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_s
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_practice_controller.dart';
 import 'package:vowl/features/vocabulary/antonym_search/presentation/controllers/antonym_tts_helper.dart';
@@ -112,7 +113,7 @@ class _AntonymSearchPracticeScreenState
             isLoading: true,
             isActionEnabled: false,
             onComplete: () {},
-            child: const VocabularyPhaseShimmer(primaryColor: Colors.amber),
+            child: const VocabularyPhaseShimmer(primaryColor: CategoryColors.vocabulary),
           );
         }
 

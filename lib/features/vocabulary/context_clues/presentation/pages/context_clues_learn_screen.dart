@@ -8,6 +8,7 @@ import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_nav
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
@@ -188,7 +189,7 @@ class _ContextCluesLearnScreenState extends State<ContextCluesLearnScreen> {
           },
           onComplete: _onContinue,
           child: loading
-              ? const VocabularyPhaseShimmer(primaryColor: AppColors.indigo500)
+              ? const VocabularyPhaseShimmer(primaryColor: CategoryColors.vocabulary)
               : errorMsg != null || item == null
               ? GameErrorView(
                   message:

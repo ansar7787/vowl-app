@@ -19,7 +19,9 @@ import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
+import 'package:vowl/features/elite_mastery/presentation/themes/elite_level_theme.dart';
 import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
 
 /// Mastery Phase screen for Accent Shadowing: "Live Fluency Ring Gauntlet".
 ///
@@ -84,6 +86,12 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
   }
 
   @override
+  void onMasteryLoadingReset() {
+    _comboCount.value = 0;
+    _voice.resetForNewPrompt();
+  }
+
+  @override
   void onQuestionReset() {
     _voice.resetForNewPrompt();
     if (_scrollController.hasClients) {
@@ -116,15 +124,13 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final theme = LevelThemeHelper.getTheme(
+    final eliteTheme = EliteLevelTheme.of(
+      context,
       widget.gameType.name,
       level: widget.level,
-      isDark: isDark,
-      isMidnight: isMidnight,
     );
+    final isDark = eliteTheme.isDark;
+    final theme = eliteTheme.source;
 
     return BlocConsumer<EliteMasteryBloc, EliteMasteryState>(
       listenWhen: eliteMasteryListenWhen,
@@ -190,7 +196,9 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
     bool? isCorrect,
   ) {
     if (state is EliteMasteryLoaded) {
-      if (state.quests.isEmpty) return const SizedBox.shrink();
+      if (state.quests.isEmpty) {
+        return ElitePhaseShimmer(primaryColor: theme.primaryColor);
+      }
       return _buildGauntlet(
         context,
         state,
@@ -201,23 +209,21 @@ class _AccentShadowingScreenState extends State<AccentShadowingScreen>
       );
     }
     if (state is EliteMasteryGameOver && state.quests.isNotEmpty) {
-      return Opacity(
+      return buildGameOverBackdrop(
         opacity: 0.45,
-        child: AbsorbPointer(
-          child: _buildGauntlet(
-            context,
-            EliteMasteryLoaded(
-              gameType: state.gameType,
-              level: state.level,
-              quests: state.quests,
-              currentIndex: state.currentIndex,
-              livesRemaining: 0,
-            ),
-            isDark,
-            theme,
-            isAnswered,
-            isCorrect,
+        child: _buildGauntlet(
+          context,
+          EliteMasteryLoaded(
+            gameType: state.gameType,
+            level: state.level,
+            quests: state.quests,
+            currentIndex: state.currentIndex,
+            livesRemaining: 0,
           ),
+          isDark,
+          theme,
+          isAnswered,
+          isCorrect,
         ),
       );
     }

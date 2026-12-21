@@ -1,6 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/features/elite_mastery/data/services/elite_local_progress_store.dart';
 
 /// Compact local record of an idiom the learner missed or struggled with.
 @immutable
@@ -34,64 +33,46 @@ class WeakIdiomEntry {
   }
 }
 
-/// Zero-cost cross-session store remembering missed idioms in [SharedPreferences].
+/// Zero-cost cross-session store remembering missed idioms in `SharedPreferences`.
 class IdiomWeakMemoryStore {
   IdiomWeakMemoryStore._();
 
   static const String _prefsKey = 'idiom_match_weak_idioms_v1';
   static const int _maxStored = 8;
 
-  static Future<List<WeakIdiomEntry>> loadAll() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_prefsKey);
-      if (raw == null || raw.isEmpty) return const [];
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return const [];
-      return decoded
-          .whereType<Map>()
-          .map((m) => WeakIdiomEntry.fromJson(Map<String, dynamic>.from(m)))
-          .where((e) => e.idiom.trim().isNotEmpty)
-          .toList();
-    } catch (_) {
-      return const [];
-    }
+  static String _identity(WeakIdiomEntry e) => e.idiom;
+  static bool _isValid(WeakIdiomEntry e) => e.idiom.trim().isNotEmpty;
+  static Map<String, dynamic> _toJson(WeakIdiomEntry e) => e.toJson();
+
+  static Future<List<WeakIdiomEntry>> loadAll() {
+    return EliteLocalProgressStore.loadEntries<WeakIdiomEntry>(
+      _prefsKey,
+      WeakIdiomEntry.fromJson,
+      where: _isValid,
+    );
   }
 
-  static Future<void> recordWeak(WeakIdiomEntry entry) async {
-    final normalized = entry.idiom.trim().toLowerCase();
-    if (normalized.isEmpty) return;
-    try {
-      final existing = await loadAll();
-      final updated = <WeakIdiomEntry>[
-        entry,
-        for (final item in existing)
-          if (item.idiom.trim().toLowerCase() != normalized) item,
-      ];
-      final capped = updated.take(_maxStored).toList();
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _prefsKey,
-        jsonEncode(capped.map((e) => e.toJson()).toList()),
-      );
-    } catch (_) {}
+  static Future<void> recordWeak(WeakIdiomEntry entry) {
+    return EliteLocalProgressStore.upsertEntry<WeakIdiomEntry>(
+      key: _prefsKey,
+      entry: entry,
+      fromJson: WeakIdiomEntry.fromJson,
+      toJson: _toJson,
+      identityOf: _identity,
+      where: _isValid,
+      maxEntries: _maxStored,
+    );
   }
 
-  static Future<void> markMastered(String idiom) async {
-    final normalized = idiom.trim().toLowerCase();
-    if (normalized.isEmpty) return;
-    try {
-      final existing = await loadAll();
-      final filtered = existing
-          .where((e) => e.idiom.trim().toLowerCase() != normalized)
-          .toList();
-      if (filtered.length == existing.length) return;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _prefsKey,
-        jsonEncode(filtered.map((e) => e.toJson()).toList()),
-      );
-    } catch (_) {}
+  static Future<void> markMastered(String idiom) {
+    return EliteLocalProgressStore.removeEntry<WeakIdiomEntry>(
+      key: _prefsKey,
+      identity: idiom,
+      fromJson: WeakIdiomEntry.fromJson,
+      toJson: _toJson,
+      identityOf: _identity,
+      where: _isValid,
+    );
   }
 
   /// Picks the most recent weak idiom not duplicated inside [excludeIdioms].

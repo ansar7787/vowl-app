@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_practice_controller.dart';
@@ -13,6 +11,9 @@ import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idi
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_weak_review_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_word_repair_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_practice_hint_banner.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 
 /// Interactive Practice Phase screen for Idiom Match ("Connections Clear + Word Repair").
 class IdiomMatchPracticeScreen extends StatefulWidget {
@@ -144,20 +145,15 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
           onComplete: () =>
               _controller.advanceBoard(onComplete: _completePracticePhase),
           child: isLoading
-              ? const GameShimmerLoading(
-                  primaryColor: CategoryColors.eliteMastery,
-                  includeHeader: false,
-                  includeFooter: false,
-                )
+              ? const ElitePhaseShimmer()
               : (err != null || board == null)
               ? GameErrorView(
                   message: err ?? 'Unable to load practice boards.',
                   primaryColor: CategoryColors.eliteMastery,
                   onRetry: _controller.load,
                 )
-              : PhaseScrollbar(
+              : EliteScrollbar(
                   controller: _scrollController,
-                  category: 'elite_mastery',
                   child: SingleChildScrollView(
                     controller: _scrollController,
                     physics: const BouncingScrollPhysics(),
@@ -182,9 +178,8 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                               ),
                             if (_controller.showHint.value &&
                                 board.hint.trim().isNotEmpty)
-                              Container(
-                                key: const Key('practice_hint_banner'),
-                                margin: EdgeInsets.only(bottom: 12.h),
+                              ElitePracticeHintBanner(
+                                hint: board.hint,
                                 padding: EdgeInsets.all(14.r),
                                 decoration: IdiomSurfaceStyle.flatCard(
                                   context,
@@ -193,52 +188,32 @@ class _IdiomMatchPracticeScreenState extends State<IdiomMatchPracticeScreen> {
                                   ).withValues(alpha: 0.45),
                                   radius: 14,
                                 ),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          Icons.lightbulb_rounded,
-                                          size: 17.sp,
-                                          color:
-                                              IdiomSurfaceStyle.categoryTextInk(
-                                                context,
-                                              ),
-                                        ),
-                                        SizedBox(width: 8.w),
-                                        Expanded(
-                                          child: Text(
-                                            board.hint,
-                                            softWrap: true,
-                                            style: IdiomSurfaceStyle.bodyStyle(
-                                              ElitePhaseHelper.primaryInk(
-                                                context,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    IdiomSurfaceStyle.translateBar(
-                                      context,
-                                      buttonKey: const Key(
-                                        'practice_hint_translate_button',
-                                      ),
-                                      toggleKey: const Key(
-                                        'practice_hint_translate_toggle',
-                                      ),
-                                      text: board.hint,
-                                      label: context.tr(
-                                        'games.idiom_match_translate_hint',
-                                        fallback: 'Translate hint',
-                                      ),
-                                    ),
-                                  ],
+                                iconColor: IdiomSurfaceStyle.categoryTextInk(
+                                  context,
                                 ),
+                                iconSize: 17,
+                                textStyle: IdiomSurfaceStyle.bodyStyle(
+                                  ElitePhaseHelper.primaryInk(context),
+                                ),
+                                translateButtonKey: const Key(
+                                  'practice_hint_translate_button',
+                                ),
+                                translateToggleKey: const Key(
+                                  'practice_hint_translate_toggle',
+                                ),
+                                translateLabel: context.tr(
+                                  'games.idiom_match_translate_hint',
+                                  fallback: 'Translate hint',
+                                ),
+                                backToEnglishLabel: context.tr(
+                                  'games.idiom_match_back_to_english',
+                                  fallback: 'Back to English',
+                                ),
+                                showTranslationLabel: context.tr(
+                                  'games.idiom_match_show_translation',
+                                  fallback: 'Show translation',
+                                ),
+                                translateTopSpacing: 10,
                               ),
                             IdiomConnectionsBoard(
                               board: board,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
 /// Zero-cost spaced mistake review pill shown at the top of Learn whenever
@@ -136,7 +136,7 @@ class _LearnTroubleWordsCardState extends State<LearnTroubleWordsCard> {
                                       color: mutedInk,
                                     ),
                                   ),
-                                  PhaseTranslateBar(
+                                  EliteTranslateBar(
                                     originalText: entry.rule,
                                     accentColor: categoryInk,
                                     label: 'Translate rule',

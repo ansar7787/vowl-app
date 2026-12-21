@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/learn_memory_shutter_card.dart';
@@ -119,11 +119,7 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
     int currentIndex,
   ) {
     if (isLoading) {
-      return const GameShimmerLoading(
-        includeHeader: false,
-        includeFooter: false,
-        primaryColor: CategoryColors.eliteMastery,
-      );
+      return const ElitePhaseShimmer();
     }
 
     return ValueListenableBuilder<String?>(
@@ -150,9 +146,8 @@ class _SpeedSpellingLearnScreenState extends State<SpeedSpellingLearnScreen> {
           CategoryColors.eliteMasteryDark,
         );
 
-        return PhaseScrollbar(
+        return EliteScrollbar(
           controller: _scrollController,
-          category: 'elite_mastery',
           child: SingleChildScrollView(
             controller: _scrollController,
             physics: const BouncingScrollPhysics(),

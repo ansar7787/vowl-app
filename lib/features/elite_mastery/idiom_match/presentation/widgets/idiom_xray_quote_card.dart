@@ -7,6 +7,7 @@ import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_surface_style.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_rush_hud_parts.dart';
 
 /// Displays the target idiom, CEFR/register tags, natural quote with bolded
 /// idiom highlight, speed-calibrated TTS playback, and native translation bar.
@@ -133,64 +134,22 @@ class IdiomXrayQuoteCard extends StatelessWidget {
                         isPlaying: activeAudioSource == 'quote',
                         onTap: onSpeakQuote,
                       ),
-                      Semantics(
-                        button: true,
-                        label: isSlowSpeed
+                      EliteSpeedToggleChip(
+                        key: const Key('learn_speed_toggle'),
+                        isSlow: isSlowSpeed,
+                        onToggle: onToggleSpeed,
+                        label: isSlowSpeed ? 'Slow' : 'Normal',
+                        semanticLabel: isSlowSpeed
                             ? 'Playback speed Slow. Tap for Normal.'
                             : 'Playback speed Normal. Tap for Slow.',
-                        child: ScaleButton(
-                          key: const Key('learn_speed_toggle'),
-                          onTap: onToggleSpeed,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 8.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isSlowSpeed
-                                    ? catAccent.withValues(alpha: 0.14)
-                                    : (dark
-                                          ? AppColors.slate800
-                                          : AppColors.slate100),
-                                borderRadius: BorderRadius.circular(12.r),
-                                border: Border.all(
-                                  color: isSlowSpeed
-                                      ? catAccent
-                                      : (dark
-                                            ? AppColors.slate600
-                                            : AppColors.slate300),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.speed_rounded,
-                                    size: 16.sp,
-                                    color: isSlowSpeed
-                                        ? catTextInk
-                                        : primaryInk,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Flexible(
-                                    child: Text(
-                                      isSlowSpeed ? 'Slow' : 'Normal',
-                                      softWrap: true,
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 12.5.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: primaryInk,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                        activeColor: catAccent,
+                        activeTextColor: catTextInk,
+                        inactiveTextColor: primaryInk,
+                        inactiveBorderColor: dark
+                            ? AppColors.slate600
+                            : AppColors.slate300,
+                        isDark: dark,
+                        icon: Icons.speed_rounded,
                       ),
                     ],
                   ),

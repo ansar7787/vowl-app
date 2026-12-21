@@ -10,10 +10,12 @@ import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
+import 'package:vowl/features/elite_mastery/presentation/themes/elite_level_theme.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
 import '../controllers/story_builder_controller.dart';
 import '../widgets/story_mastery_body.dart';
 
-/// Fresh Mastery Phase screen for Story Builder ("Live Story Stitch + Voice Finale").
+/// Mastery Phase screen for Story Builder ("Live Story Stitch").
 class StoryBuilderScreen extends StatefulWidget {
   final int level;
   final GameSubtype gameType;
@@ -85,6 +87,17 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
   }
 
   @override
+  void onMasteryLoadingReset() {
+    _activeQuestIndex = -1;
+    _hintAppliedForQuest = false;
+    _hadMistakeOnQuest = false;
+    _hintLockedSlot0.value = false;
+    _brokenSeamIndex.value = null;
+    _comboStreak.value = 0;
+    _stitchedIndices.value = const [];
+  }
+
+  @override
   void onQuestionReset() {
     final blocState = context.read<EliteMasteryBloc>().state;
     final currentIdx = blocState is EliteMasteryLoaded
@@ -117,7 +130,7 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
   }
 
   void _onCardTap(int sentenceIdx) {
-    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    if (isAnsweredNotifier.value) return;
     if (_stitchedIndices.value.contains(sentenceIdx)) return;
 
     hapticService.selection();
@@ -126,7 +139,7 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
   }
 
   void _onPopFromPosition(int pos) {
-    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    if (isAnsweredNotifier.value) return;
     if (pos < 0 || pos >= _stitchedIndices.value.length) return;
     if (_hintLockedSlot0.value && pos == 0) return;
 
@@ -139,9 +152,7 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
   }
 
   void _applyHintAutoLock(EliteMasteryQuest quest) {
-    if (_hintAppliedForQuest ||
-        isAnsweredNotifier.value ||
-        isFirstStagePassedNotifier.value) {
+    if (_hintAppliedForQuest || isAnsweredNotifier.value) {
       return;
     }
     _hintAppliedForQuest = true;
@@ -156,20 +167,18 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
 
   void _submitStitch(EliteMasteryQuest quest) {
     if (!StoryBuilderController.isValidMasteryQuest(quest)) return;
-    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    if (isAnsweredNotifier.value) return;
 
     final current = _stitchedIndices.value;
     if (current.length != quest.sentences!.length) return;
 
     if (StoryBuilderController.isStitchCorrect(current, quest.correctOrder)) {
       timerKey?.currentState?.stop();
-      hapticService.success();
       if (!_hadMistakeOnQuest) {
         _comboStreak.value = _comboStreak.value + 1;
       }
       _brokenSeamIndex.value = null;
-      isFirstStagePassedNotifier.value = true;
-      _scrollToBottom();
+      submitCorrectAnswer();
     } else {
       _hadMistakeOnQuest = true;
       _comboStreak.value = 0;
@@ -195,7 +204,7 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
   }
 
   void _onTimeUp(EliteMasteryQuest quest) {
-    if (isAnsweredNotifier.value || isFirstStagePassedNotifier.value) return;
+    if (isAnsweredNotifier.value) return;
     _hadMistakeOnQuest = true;
     _comboStreak.value = 0;
     _shakeCount.value++;
@@ -214,49 +223,13 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
     );
   }
 
-  void _submitVoiceFinale(bool confirmed, EliteMasteryQuest quest) {
-    if (isAnsweredNotifier.value) return;
-    if (confirmed) {
-      submitCorrectAnswer();
-    } else {
-      final expected = (quest.sentences != null && quest.correctOrder != null)
-          ? StoryBuilderController.buildStitchedParagraph(
-              quest.correctOrder!,
-              quest.sentences!,
-            )
-          : 'Read the story aloud';
-      submitWrongAnswer(
-        quest: quest.copyWith(
-          question: 'Speak the story',
-          correctAnswer: expected,
-        ),
-        userAnswer: '[Skipped speaking]',
-      );
-    }
-  }
-
-  void _scrollToBottom() {
-    Future.delayed(const Duration(milliseconds: 140), () {
-      if (!mounted || !_scrollController.hasClients) return;
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 450),
-        curve: Curves.easeOutCubic,
-      );
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final theme = LevelThemeHelper.getTheme(
+    final theme = EliteLevelTheme.of(
+      context,
       widget.gameType.name,
       level: widget.level,
-      isDark: isDark,
-      isMidnight: isMidnight,
-    );
+    ).source;
 
     return BlocConsumer<EliteMasteryBloc, EliteMasteryState>(
       listenWhen: eliteMasteryListenWhen,
@@ -291,14 +264,13 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
               disablePadding: true,
               fullScreenContent: true,
               onPause: () {
+                PhaseTtsHelper.stopAll(stopService: true);
                 soundService.stopTts();
                 soundService.stopAudio();
                 onGamePaused();
               },
               onResume: onGameResumed,
-              onContinue: () => context.read<EliteMasteryBloc>().add(
-                const NextEliteQuestion(),
-              ),
+              onContinue: dispatchNextQuestion,
               onHint: () {},
               child: _buildBody(context, state, theme),
             );
@@ -314,21 +286,21 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
     ThemeResult theme,
   ) {
     if (state is EliteMasteryLoaded) {
-      if (state.quests.isEmpty) return const SizedBox.shrink();
+      if (state.quests.isEmpty) {
+        return ElitePhaseShimmer(primaryColor: theme.primaryColor);
+      }
       return _buildBodyWatcher(state, theme);
     }
     if (state is EliteMasteryGameOver && state.quests.isNotEmpty) {
-      return Opacity(
+      return buildGameOverBackdrop(
         opacity: 0.5,
-        child: AbsorbPointer(
-          child: _buildBodyWatcher(
-            EliteMasteryLoaded(
-              quests: state.quests,
-              currentIndex: state.currentIndex,
-              livesRemaining: 0,
-            ),
-            theme,
+        child: _buildBodyWatcher(
+          EliteMasteryLoaded(
+            quests: state.quests,
+            currentIndex: state.currentIndex,
+            livesRemaining: 0,
           ),
+          theme,
         ),
       );
     }
@@ -343,7 +315,6 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
         _comboStreak,
         _shakeCount,
         _hintLockedSlot0,
-        isFirstStagePassedNotifier,
         isAnsweredNotifier,
       ]),
       builder: (context, _) => StoryMasteryBody(
@@ -357,13 +328,11 @@ class _StoryBuilderScreenState extends State<StoryBuilderScreen>
         comboStreak: _comboStreak.value,
         shakeCount: _shakeCount.value,
         hintLockedSlot0: _hintLockedSlot0.value,
-        isFirstStagePassed: isFirstStagePassedNotifier.value,
         isAnswered: isAnsweredNotifier.value,
         onCardTap: _onCardTap,
         onPopFromPosition: _onPopFromPosition,
         onSubmitStitch: () => _submitStitch(state.currentQuest),
         onTimeUp: () => _onTimeUp(state.currentQuest),
-        onVoiceFinale: (ok) => _submitVoiceFinale(ok, state.currentQuest),
       ),
     );
   }

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_misuse_buster_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_quote_card.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_xray_token_panel.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 
 /// Interactive Learn Phase screen for Idiom Match ("Idiom X-Ray & Misuse Buster").
 class IdiomMatchLearnScreen extends StatefulWidget {
@@ -110,20 +110,15 @@ class _IdiomMatchLearnScreenState extends State<IdiomMatchLearnScreen> {
           onComplete: () =>
               _controller.nextItem(onComplete: _completeLearnPhase),
           child: isLoading
-              ? const GameShimmerLoading(
-                  primaryColor: CategoryColors.eliteMastery,
-                  includeHeader: false,
-                  includeFooter: false,
-                )
+              ? const ElitePhaseShimmer()
               : (err != null || item == null)
               ? GameErrorView(
                   message: err ?? 'Unable to load idioms for this level.',
                   primaryColor: CategoryColors.eliteMastery,
                   onRetry: _controller.load,
                 )
-              : PhaseScrollbar(
+              : EliteScrollbar(
                   controller: _scrollController,
-                  category: 'elite_mastery',
                   child: SingleChildScrollView(
                     controller: _scrollController,
                     physics: const BouncingScrollPhysics(),

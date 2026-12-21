@@ -6,6 +6,7 @@ import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -276,7 +277,7 @@ class _FlashcardsPracticeScreenState extends State<FlashcardsPracticeScreen> {
         isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: const VocabularyPhaseShimmer(primaryColor: Colors.amber),
+        child: const VocabularyPhaseShimmer(primaryColor: CategoryColors.vocabulary),
       );
     }
 

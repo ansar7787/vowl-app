@@ -2,8 +2,6 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_practice_models.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/models/idiom_weak_memory_store.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
@@ -322,15 +320,11 @@ class IdiomPracticeController {
   }
 
   void _triggerHaptic({required bool success}) {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        if (success) {
-          di.sl<HapticService>().success();
-        } else {
-          di.sl<HapticService>().error();
-        }
-      }
-    } catch (_) {}
+    if (success) {
+      ElitePhaseHelper.playSuccessHaptic();
+    } else {
+      ElitePhaseHelper.playErrorHaptic();
+    }
   }
 
   void dispose() {

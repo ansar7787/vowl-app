@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_practice_hint_banner.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 import '../controllers/story_builder_controller.dart';
 import '../widgets/story_doctor_board.dart';
 import '../widgets/story_practice_header_card.dart';
-import '../widgets/story_translate_bar.dart';
 
 /// Fresh Practice Phase screen for Story Builder ("Story Doctor").
 class StoryBuilderPracticeScreen extends StatefulWidget {
@@ -237,27 +237,7 @@ class _StoryBuilderPracticeScreenState
     required PracticeStoryItem? item,
   }) {
     if (isLoading) {
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        child: Column(
-          children: [
-            ShimmerLoading.rounded(
-              width: double.infinity,
-              height: 80.h,
-              borderRadius: 16,
-            ),
-            SizedBox(height: 14.h),
-            for (var i = 0; i < 4; i++) ...[
-              ShimmerLoading.rounded(
-                width: double.infinity,
-                height: 60.h,
-                borderRadius: 14,
-              ),
-              SizedBox(height: 10.h),
-            ],
-          ],
-        ),
-      );
+      return const ElitePhaseShimmer();
     }
 
     if (error != null || item == null) {
@@ -267,9 +247,8 @@ class _StoryBuilderPracticeScreenState
       );
     }
 
-    return PhaseScrollbar(
+    return EliteScrollbar(
       controller: _scrollController,
-      category: 'elite_mastery',
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),
@@ -297,33 +276,34 @@ class _StoryBuilderPracticeScreenState
                 if (!showHint || _isHealed.value || item.hint.trim().isEmpty) {
                   return const SizedBox.shrink();
                 }
-                return Container(
-                  key: const Key('practice_hint_banner'),
-                  margin: EdgeInsets.only(bottom: 12.h),
-                  padding: EdgeInsets.all(12.r),
+                return ElitePracticeHintBanner(
+                  hint: item.hint,
+                  showIcon: false,
                   decoration: ElitePhaseHelper.cardDecoration(
                     context,
                     borderAccent: AppColors.indigo500,
                     radius: 12,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.hint,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          color: ElitePhaseHelper.primaryInk(context),
-                          height: 1.4,
-                        ),
-                      ),
-                      StoryTranslateBar(
-                        text: item.hint,
-                        label: 'Translate hint',
-                      ),
-                    ],
+                  textStyle: TextStyle(
+                    fontFamily: 'Outfit',
+                    fontSize: 13.sp,
+                    color: ElitePhaseHelper.primaryInk(context),
+                    height: 1.4,
                   ),
+                  translateAccentColor: ElitePhaseHelper.accentInk(
+                    context,
+                    AppColors.indigo400,
+                    AppColors.indigo600,
+                  ),
+                  translateLabel: 'Translate hint',
+                  translateButtonKey: null,
+                  translateMinTouchTarget: 40,
+                  translateBodyFontSize: 13.sp,
+                  translateButtonPadding: EdgeInsets.symmetric(
+                    horizontal: 6.w,
+                    vertical: 4.h,
+                  ),
+                  translateTopSpacing: 6,
                 );
               },
             ),

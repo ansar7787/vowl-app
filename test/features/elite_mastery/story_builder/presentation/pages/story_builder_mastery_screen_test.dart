@@ -300,7 +300,7 @@ void main() {
   );
 
   testWidgets(
-    'stitches cards onto live canvas, marks wrong seam on retry, and opens Voice Finale on right stitch',
+    'stitches cards onto live canvas, marks wrong seam on retry, and submits true directly on right stitch',
     (tester) async {
       await pumpMastery(tester);
 
@@ -354,13 +354,22 @@ void main() {
         find.byKey(const Key('story_builder_finalize_button')),
       );
       await tester.tap(find.byKey(const Key('story_builder_finalize_button')));
+      await tester.pump();
+
+      verify(() => mockBloc.add(const SubmitEliteAnswer(true))).called(1);
+
+      final correctState = loadedUnanswered.copyWith(
+        answerStatus: AnswerStatus.correct,
+      );
+      when(() => mockBloc.state).thenReturn(correctState);
+      streamController.add(correctState);
       await tester.pumpAndSettle();
 
-      // Stage 1 passed after retry -> no combo streak yet + Voice Finale visible + timer hidden
+      // Answered after retry -> no combo streak yet + no SpeakToConfirmOverlay + timer hidden
       expect(find.byKey(const Key('mastery_combo_badge')), findsNothing);
       expect(
         find.byKey(const Key('story_builder_speak_overlay')),
-        findsOneWidget,
+        findsNothing,
       );
       expect(find.byType(SpeedChallengeTimer), findsNothing);
     },
@@ -391,14 +400,25 @@ void main() {
         find.byKey(const Key('story_builder_finalize_button')),
       );
       await tester.tap(find.byKey(const Key('story_builder_finalize_button')));
+      await tester.pump();
+
+      verify(() => mockBloc.add(const SubmitEliteAnswer(true))).called(1);
+
+      final correctState = loadedUnanswered.copyWith(
+        answerStatus: AnswerStatus.correct,
+      );
+      when(() => mockBloc.state).thenReturn(correctState);
+      streamController.add(correctState);
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('mastery_combo_badge')), findsOneWidget);
       expect(find.byKey(const Key('mastery_locked_paragraph')), findsOneWidget);
       expect(find.text('Flow pattern: Time Order'), findsOneWidget);
-      await tester.ensureVisible(find.byKey(const Key('mastery_focus_chip_0')));
-      await tester.tap(find.byKey(const Key('mastery_focus_chip_0')));
-      verify(() => mockSound.playTts('cold kettle', speed: 0.38)).called(1);
+      expect(find.byKey(const Key('mastery_focus_chip_0')), findsOneWidget);
+      expect(
+        find.byKey(const Key('story_builder_speak_overlay')),
+        findsNothing,
+      );
     },
   );
 

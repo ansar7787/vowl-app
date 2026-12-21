@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_practice_hint_banner.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 
 /// Silent-environment Practice ear check: instead of skipping a pass for free,
 /// learners listen and tap the stressed anchor word(s) to unlock the step.
@@ -191,10 +192,8 @@ class PracticeHintCard extends StatelessWidget {
       AppColors.amber400,
       CategoryColors.eliteMasteryDark,
     );
-    return Container(
-      key: const Key('practice_hint_banner'),
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(12.r),
+    return ElitePracticeHintBanner(
+      hint: hint,
       decoration: BoxDecoration(
         color: CategoryColors.eliteMastery.withValues(
           alpha: dark ? 0.12 : 0.10,
@@ -204,37 +203,27 @@ class PracticeHintCard extends StatelessWidget {
           color: CategoryColors.eliteMastery.withValues(alpha: 0.4),
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.lightbulb_rounded, size: 16.sp, color: goldInk),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Text(
-                  hint,
-                  softWrap: true,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    color: ElitePhaseHelper.primaryInk(context),
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8.h),
-          buildShadowingTranslateBar(
-            context,
-            key: ValueKey('practice_hint_translate_$hint'),
-            text: hint,
-            accentColor: goldInk,
-          ),
-        ],
+      iconColor: goldInk,
+      textStyle: TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 13.sp,
+        color: ElitePhaseHelper.primaryInk(context),
+        height: 1.4,
       ),
+      translateKey: ValueKey('practice_hint_translate_$hint'),
+      translateButtonKey: null,
+      translateAccentColor: goldInk,
+      translateLabel: context.tr('common.translate', fallback: 'Translate'),
+      backToEnglishLabel: context.tr(
+        'games.accent_shadowing_back_to_english',
+        fallback: 'Back to English',
+      ),
+      showTranslationLabel: context.tr(
+        'games.accent_shadowing_show_translation',
+        fallback: 'Show translation',
+      ),
+      translateMinTouchTarget: 44,
+      translateTopSpacing: 8,
     );
   }
 }
@@ -248,7 +237,7 @@ Widget buildShadowingTranslateBar(
   required Color accentColor,
 }) {
   if (text.trim().isEmpty) return const SizedBox.shrink();
-  return PhaseTranslateBar(
+  return EliteTranslateBar(
     key: key,
     originalText: text,
     accentColor: accentColor,

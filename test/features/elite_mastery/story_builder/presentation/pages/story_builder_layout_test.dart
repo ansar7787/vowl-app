@@ -70,6 +70,7 @@ void main() {
   late _MockAuthBloc mockAuthBloc;
   late _MockEconomyBloc mockEconomyBloc;
   late ThemeCubit themeCubit;
+  late StreamController<EliteMasteryState> streamController;
 
   const questLong = EliteMasteryQuest(
     id: 'ELT_STORYBUILDER_L1_MASTERY_Q1',
@@ -114,11 +115,12 @@ void main() {
     mockAuthBloc = _MockAuthBloc();
     mockEconomyBloc = _MockEconomyBloc();
     themeCubit = ThemeCubit();
+    streamController = StreamController<EliteMasteryState>.broadcast();
 
     when(() => mockBloc.state).thenReturn(loaded);
     whenListen(
       mockBloc,
-      Stream<EliteMasteryState>.value(loaded),
+      streamController.stream,
       initialState: loaded,
     );
     when(() => mockAuthBloc.state).thenReturn(
@@ -199,6 +201,7 @@ void main() {
   });
 
   tearDown(() async {
+    await streamController.close();
     await themeCubit.close();
     VowlMotion.lowAnimationModeOverride.value = false;
     await di.sl.reset();
@@ -382,7 +385,7 @@ void main() {
           expect(find.byKey(const Key('mastery_deck_wrap')), findsOneWidget);
         }
 
-        // Verify Mastery Stage 2 (focus chips + SpeakToConfirmOverlay) also renders zero overflow at 1.4x
+        // Verify stitching all 4 cards and revealing the Check Order CTA renders zero overflow at 1.4x
         for (final idx in [2, 1, 3, 0]) {
           await tester.ensureVisible(find.byKey(Key('mastery_deck_card_$idx')));
           await tester.tap(find.byKey(Key('mastery_deck_card_$idx')));
@@ -391,14 +394,12 @@ void main() {
         await tester.ensureVisible(
           find.byKey(const Key('story_builder_finalize_button')),
         );
-        await tester.tap(
-          find.byKey(const Key('story_builder_finalize_button')),
-        );
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 300));
         expect(tester.takeException(), isNull);
+        expect(find.text('Check Order'), findsOneWidget);
         expect(
-          find.byKey(const Key('mastery_locked_paragraph')),
-          findsOneWidget,
+          find.byKey(const Key('story_builder_speak_overlay')),
+          findsNothing,
         );
       },
     );

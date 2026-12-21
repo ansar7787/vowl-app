@@ -10,1140 +10,1140 @@
       "level": 11,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L11_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L11_Q1",
+      "storyTitle": "Buying a Train Ticket",
+      "realWorldUse": "Buying a ticket for a short trip",
       "lines": [
-        "PLACEHOLDER_line1_L11_Q1 linkA.",
-        "PLACEHOLDER_line2_L11_Q1 linkB.",
-        "PLACEHOLDER_line3_L11_Q1 linkC.",
-        "PLACEHOLDER_line4_L11_Q1 linkD."
+        "Ji-woo needed to visit her aunt, so she went to the station.",
+        "At the machine, she chose her destination and selected a return ticket.",
+        "She paid by card, and the machine printed the ticket immediately.",
+        "Then she checked the departure board and walked quickly to platform two."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L11_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L11_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L11_Q1"
+          "fromPhrase": "the station",
+          "toPhrase": "the machine",
+          "ruleTag": "Place -> Object",
+          "whyItWorks": "A station has ticket machines, so 'the machine' fits the place she just reached.",
+          "ifSwappedWarning": "She cannot use the machine before arriving at the station."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L11_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L11_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L11_Q1"
+          "fromPhrase": "a return ticket",
+          "toPhrase": "the ticket",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The ticket' is the one she selected on the screen.",
+          "ifSwappedWarning": "The machine cannot print a ticket she has not chosen."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L11_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L11_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L11_Q1"
+          "fromPhrase": "printed the ticket",
+          "toPhrase": "Then she checked",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'Then' shows what she does once she holds the ticket.",
+          "ifSwappedWarning": "Checking the board makes little sense if she has no ticket yet."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L11_Q1"
+      "takeaway": "Moving from 'a ticket' to 'the ticket' shows the same item continuing through the story."
     },
     {
       "id": "ELT_STORYBUILDER_L11_LEARN_Q2",
       "level": 11,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L11_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L11_Q2",
+      "storyTitle": "Making Scrambled Eggs",
+      "realWorldUse": "Explaining a simple breakfast recipe",
       "lines": [
-        "PLACEHOLDER_line1_L11_Q2 linkA.",
-        "PLACEHOLDER_line2_L11_Q2 linkB.",
-        "PLACEHOLDER_line3_L11_Q2 linkC.",
-        "PLACEHOLDER_line4_L11_Q2 linkD."
+        "Tomas cracked three eggs into a bowl and added a little salt.",
+        "He whisked them until the yellow and white were completely mixed.",
+        "Then he poured the mixture into a hot pan and stirred gently.",
+        "Soon the eggs were soft and creamy, so he served them with toast."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L11_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L11_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L11_Q2"
+          "fromPhrase": "three eggs",
+          "toPhrase": "whisked them",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'Them' points to the eggs in the bowl.",
+          "ifSwappedWarning": "He cannot whisk 'them' before the eggs are cracked."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L11_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L11_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L11_Q2"
+          "fromPhrase": "completely mixed",
+          "toPhrase": "the mixture",
+          "ruleTag": "Summary Phrase",
+          "whyItWorks": "'The mixture' names the mixed eggs and salt.",
+          "ifSwappedWarning": "There is no mixture to pour until the eggs are whisked."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L11_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L11_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L11_Q2"
+          "fromPhrase": "stirred gently",
+          "toPhrase": "Soon the eggs were soft",
+          "ruleTag": "Cause & Result",
+          "whyItWorks": "Stirring in the hot pan is why the eggs turn soft and creamy.",
+          "ifSwappedWarning": "The eggs cannot be creamy before they are cooked."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L11_Q2"
+      "takeaway": "Pronouns like 'them' and summary words like 'the mixture' keep a recipe easy to follow."
     },
     {
       "id": "ELT_STORYBUILDER_L11_LEARN_Q3",
       "level": 11,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L11_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L11_Q3",
+      "storyTitle": "Feeding the Neighbour’s Cat",
+      "realWorldUse": "Describing a favour you did for someone",
       "lines": [
-        "PLACEHOLDER_line1_L11_Q3 linkA.",
-        "PLACEHOLDER_line2_L11_Q3 linkB.",
-        "PLACEHOLDER_line3_L11_Q3 linkC.",
-        "PLACEHOLDER_line4_L11_Q3 linkD."
+        "Rosa promised to look after her neighbour’s cat for the weekend.",
+        "On Saturday morning, she opened a tin and filled the cat’s bowl.",
+        "The hungry cat ate quickly and then purred on her lap.",
+        "On Monday, Rosa returned the key and her neighbour thanked her warmly."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L11_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L11_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L11_Q3"
+          "fromPhrase": "the weekend",
+          "toPhrase": "On Saturday morning",
+          "ruleTag": "Time Detail",
+          "whyItWorks": "'Saturday morning' gives a specific time inside the weekend she promised.",
+          "ifSwappedWarning": "Without the promise, there is no reason to feed the cat."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L11_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L11_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L11_Q3"
+          "fromPhrase": "filled the cat’s bowl",
+          "toPhrase": "The hungry cat",
+          "ruleTag": "Same Object",
+          "whyItWorks": "'The hungry cat' appears once its food is ready.",
+          "ifSwappedWarning": "The cat cannot eat before the bowl is filled."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L11_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L11_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L11_Q3"
+          "fromPhrase": "purred on her lap",
+          "toPhrase": "On Monday",
+          "ruleTag": "Time Jump",
+          "whyItWorks": "'On Monday' skips ahead to when the weekend job is over.",
+          "ifSwappedWarning": "She cannot return the key before the job is finished."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L11_Q3"
+      "takeaway": "Specific time words like 'Saturday morning' and 'Monday' place events inside a longer plan."
     },
     {
       "id": "ELT_STORYBUILDER_L12_LEARN_Q1",
       "level": 12,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L12_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L12_Q1",
+      "storyTitle": "Booking a Table by Phone",
+      "realWorldUse": "Making a reservation politely",
       "lines": [
-        "PLACEHOLDER_line1_L12_Q1 linkA.",
-        "PLACEHOLDER_line2_L12_Q1 linkB.",
-        "PLACEHOLDER_line3_L12_Q1 linkC.",
-        "PLACEHOLDER_line4_L12_Q1 linkD."
+        "Miguel wanted to celebrate his sister’s birthday at a nice restaurant.",
+        "He phoned the restaurant and asked for a table for six people.",
+        "The waiter checked the list and confirmed seven o’clock on Saturday evening.",
+        "On Saturday, the family arrived on time and sat by the window."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L12_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L12_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L12_Q1"
+          "fromPhrase": "a nice restaurant",
+          "toPhrase": "phoned the restaurant",
+          "ruleTag": "Same Object",
+          "whyItWorks": "The restaurant mentioned first is the one he phones.",
+          "ifSwappedWarning": "He cannot phone a restaurant he has not chosen."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L12_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L12_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L12_Q1"
+          "fromPhrase": "a table for six people",
+          "toPhrase": "The waiter checked",
+          "ruleTag": "Request -> Response",
+          "whyItWorks": "The waiter replies after Miguel asks for a table.",
+          "ifSwappedWarning": "No confirmation can come before the request."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L12_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L12_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L12_Q1"
+          "fromPhrase": "Saturday evening",
+          "toPhrase": "On Saturday",
+          "ruleTag": "Time Link",
+          "whyItWorks": "'On Saturday' repeats the confirmed day, so the visit follows.",
+          "ifSwappedWarning": "The family cannot arrive before a time is confirmed."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L12_Q1"
+      "takeaway": "Repeating a day or time word shows that a plan is now happening."
     },
     {
       "id": "ELT_STORYBUILDER_L12_LEARN_Q2",
       "level": 12,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L12_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L12_Q2",
+      "storyTitle": "Borrowing a Neighbour’s Ladder",
+      "realWorldUse": "Asking a neighbour for help politely",
       "lines": [
-        "PLACEHOLDER_line1_L12_Q2 linkA.",
-        "PLACEHOLDER_line2_L12_Q2 linkB.",
-        "PLACEHOLDER_line3_L12_Q2 linkC.",
-        "PLACEHOLDER_line4_L12_Q2 linkD."
+        "Anna needed to clean the high windows, but her ladder was broken.",
+        "She knocked on her neighbour’s door and asked politely for his ladder.",
+        "He smiled, carried it to her garden, and held it steady.",
+        "Later, Anna returned the ladder with a thank-you note and some cookies."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L12_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L12_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L12_Q2"
+          "fromPhrase": "her ladder was broken",
+          "toPhrase": "asked politely for his ladder",
+          "ruleTag": "Problem -> Action",
+          "whyItWorks": "Her broken ladder is the reason she asks to borrow his.",
+          "ifSwappedWarning": "She would not borrow a ladder if hers worked."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L12_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L12_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L12_Q2"
+          "fromPhrase": "his ladder",
+          "toPhrase": "carried it",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'It' means the ladder he agreed to lend.",
+          "ifSwappedWarning": "He cannot carry 'it' before she asks for the ladder."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L12_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L12_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L12_Q2"
+          "fromPhrase": "held it steady",
+          "toPhrase": "Later, Anna returned",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'Later' moves ahead to after the windows are cleaned.",
+          "ifSwappedWarning": "She cannot return the ladder before using it."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L12_Q2"
+      "takeaway": "A problem leads to a request, and 'later' leads to the thank-you."
     },
     {
       "id": "ELT_STORYBUILDER_L12_LEARN_Q3",
       "level": 12,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L12_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L12_Q3",
+      "storyTitle": "Learning to Ride a Bike",
+      "realWorldUse": "Talking about learning a new skill",
       "lines": [
-        "PLACEHOLDER_line1_L12_Q3 linkA.",
-        "PLACEHOLDER_line2_L12_Q3 linkB.",
-        "PLACEHOLDER_line3_L12_Q3 linkC.",
-        "PLACEHOLDER_line4_L12_Q3 linkD."
+        "Yusuf bought a secondhand bike because he wanted to cycle to work.",
+        "His friend held the seat while he practised in an empty car park.",
+        "After many falls, he finally kept his balance for a whole minute.",
+        "Two weeks later, he rode all the way to the office smiling."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L12_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L12_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L12_Q3"
+          "fromPhrase": "a secondhand bike",
+          "toPhrase": "the seat",
+          "ruleTag": "Part -> Whole",
+          "whyItWorks": "'The seat' is part of the bike he just bought.",
+          "ifSwappedWarning": "Without the bike, there is no seat to hold."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L12_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L12_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L12_Q3"
+          "fromPhrase": "practised in an empty car park",
+          "toPhrase": "After many falls",
+          "ruleTag": "Practice -> Progress",
+          "whyItWorks": "Falls happen during practice, before he improves.",
+          "ifSwappedWarning": "He cannot improve before he starts practising."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L12_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L12_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L12_Q3"
+          "fromPhrase": "kept his balance",
+          "toPhrase": "Two weeks later",
+          "ruleTag": "Time Jump",
+          "whyItWorks": "'Two weeks later' shows progress after the first success.",
+          "ifSwappedWarning": "He cannot ride to work before learning to balance."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L12_Q3"
+      "takeaway": "Learning stories follow a clear path: goal, practice, progress, success."
     },
     {
       "id": "ELT_STORYBUILDER_L13_LEARN_Q1",
       "level": 13,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L13_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L13_Q1",
+      "storyTitle": "Sending a Parcel at the Post Office",
+      "realWorldUse": "Posting a gift to someone",
       "lines": [
-        "PLACEHOLDER_line1_L13_Q1 linkA.",
-        "PLACEHOLDER_line2_L13_Q1 linkB.",
-        "PLACEHOLDER_line3_L13_Q1 linkC.",
-        "PLACEHOLDER_line4_L13_Q1 linkD."
+        "Leila wrapped a birthday gift for her cousin in brown paper.",
+        "She took the parcel to the post office and joined the queue.",
+        "The clerk weighed it, and Leila paid for express delivery.",
+        "Three days later, her cousin called to say thank you."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L13_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L13_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L13_Q1"
+          "fromPhrase": "brown paper",
+          "toPhrase": "the parcel",
+          "ruleTag": "Summary Phrase",
+          "whyItWorks": "'The parcel' names the wrapped gift in a new way.",
+          "ifSwappedWarning": "There is no parcel until the gift is wrapped."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L13_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L13_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L13_Q1"
+          "fromPhrase": "the queue",
+          "toPhrase": "The clerk weighed it",
+          "ruleTag": "Place -> Person",
+          "whyItWorks": "The clerk serves her once she reaches the front of the queue.",
+          "ifSwappedWarning": "The clerk cannot weigh a parcel she has not brought."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L13_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L13_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L13_Q1"
+          "fromPhrase": "express delivery",
+          "toPhrase": "Three days later",
+          "ruleTag": "Result",
+          "whyItWorks": "Express delivery explains why the gift arrives within days.",
+          "ifSwappedWarning": "Her cousin cannot call before the gift is sent."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L13_Q1"
+      "takeaway": "A new noun like 'the parcel' can replace an earlier description of the same object."
     },
     {
       "id": "ELT_STORYBUILDER_L13_LEARN_Q2",
       "level": 13,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L13_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L13_Q2",
+      "storyTitle": "Planting Herbs on a Windowsill",
+      "realWorldUse": "Describing a small gardening project",
       "lines": [
-        "PLACEHOLDER_line1_L13_Q2 linkA.",
-        "PLACEHOLDER_line2_L13_Q2 linkB.",
-        "PLACEHOLDER_line3_L13_Q2 linkC.",
-        "PLACEHOLDER_line4_L13_Q2 linkD."
+        "Maya filled three small pots with fresh soil from the garden shop.",
+        "She pressed basil seeds into the soil and added a little water.",
+        "Every morning, she moved the pots to the sunny windowsill.",
+        "After two weeks, tiny green leaves appeared and the kitchen smelled wonderful."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L13_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L13_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L13_Q2"
+          "fromPhrase": "three small pots",
+          "toPhrase": "the soil",
+          "ruleTag": "Same Object",
+          "whyItWorks": "'The soil' is what the pots were filled with.",
+          "ifSwappedWarning": "She cannot press seeds into soil that is not there."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L13_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L13_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L13_Q2"
+          "fromPhrase": "a little water",
+          "toPhrase": "Every morning",
+          "ruleTag": "Routine Marker",
+          "whyItWorks": "'Every morning' adds a daily routine after the seeds are planted.",
+          "ifSwappedWarning": "A daily routine means nothing before the seeds are planted."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L13_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L13_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L13_Q2"
+          "fromPhrase": "the sunny windowsill",
+          "toPhrase": "After two weeks",
+          "ruleTag": "Time Jump",
+          "whyItWorks": "'After two weeks' shows what the sunlight and water produce.",
+          "ifSwappedWarning": "Leaves cannot appear before the seeds have time to grow."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L13_Q2"
+      "takeaway": "Routine words like 'every morning' show repeated care, and time jumps show the result."
     },
     {
       "id": "ELT_STORYBUILDER_L13_LEARN_Q3",
       "level": 13,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L13_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L13_Q3",
+      "storyTitle": "Washing the Car",
+      "realWorldUse": "Describing a weekend chore in order",
       "lines": [
-        "PLACEHOLDER_line1_L13_Q3 linkA.",
-        "PLACEHOLDER_line2_L13_Q3 linkB.",
-        "PLACEHOLDER_line3_L13_Q3 linkC.",
-        "PLACEHOLDER_line4_L13_Q3 linkD."
+        "On Sunday morning, Peter decided his dusty car needed a proper wash.",
+        "He filled a bucket with soapy water and found a soft sponge.",
+        "After scrubbing every door, he rinsed the car with the garden hose.",
+        "Once it was dry, the paint shone brightly in the afternoon sun."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L13_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L13_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L13_Q3"
+          "fromPhrase": "needed a proper wash",
+          "toPhrase": "soapy water",
+          "ruleTag": "Need -> Tools",
+          "whyItWorks": "A wash needs water, soap and a sponge, so he gathers them.",
+          "ifSwappedWarning": "Without the need, he would not prepare a bucket."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L13_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L13_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L13_Q3"
+          "fromPhrase": "a soft sponge",
+          "toPhrase": "After scrubbing",
+          "ruleTag": "Tool -> Action",
+          "whyItWorks": "He scrubs only after finding the sponge.",
+          "ifSwappedWarning": "He cannot scrub every door without a sponge."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L13_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L13_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L13_Q3"
+          "fromPhrase": "the garden hose",
+          "toPhrase": "Once it was dry",
+          "ruleTag": "Condition -> Result",
+          "whyItWorks": "'Once it was dry' follows rinsing and shows the final result.",
+          "ifSwappedWarning": "The paint cannot shine while the car is still wet and soapy."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L13_Q3"
+      "takeaway": "'After' and 'once' link one finished action to the next one."
     },
     {
       "id": "ELT_STORYBUILDER_L14_LEARN_Q1",
       "level": 14,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L14_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L14_Q1",
+      "storyTitle": "Checking In at a Hotel",
+      "realWorldUse": "Checking in at a hotel desk",
       "lines": [
-        "PLACEHOLDER_line1_L14_Q1 linkA.",
-        "PLACEHOLDER_line2_L14_Q1 linkB.",
-        "PLACEHOLDER_line3_L14_Q1 linkC.",
-        "PLACEHOLDER_line4_L14_Q1 linkD."
+        "Elif arrived at the hotel after a long flight and felt very tired.",
+        "At the desk, she gave her name to the receptionist.",
+        "The receptionist found her booking and handed her a room key.",
+        "Upstairs, Elif opened the door, dropped her suitcase, and fell asleep."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L14_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L14_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L14_Q1"
+          "fromPhrase": "the hotel",
+          "toPhrase": "the desk",
+          "ruleTag": "Place -> Detail",
+          "whyItWorks": "A hotel has a desk, so 'the desk' fits the place.",
+          "ifSwappedWarning": "She cannot stand at the desk before entering the hotel."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L14_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L14_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L14_Q1"
+          "fromPhrase": "the receptionist",
+          "toPhrase": "The receptionist found",
+          "ruleTag": "Same Person",
+          "whyItWorks": "The same person she gave her name to now finds her booking.",
+          "ifSwappedWarning": "The booking cannot be found before she gives her name."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L14_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L14_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L14_Q1"
+          "fromPhrase": "a room key",
+          "toPhrase": "opened the door",
+          "ruleTag": "Object -> Use",
+          "whyItWorks": "She uses the key to open the room door.",
+          "ifSwappedWarning": "She cannot open the door without the key."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L14_Q1"
+      "takeaway": "Repeating a job title like 'the receptionist' keeps the same person in focus."
     },
     {
       "id": "ELT_STORYBUILDER_L14_LEARN_Q2",
       "level": 14,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L14_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L14_Q2",
+      "storyTitle": "Printing Photos at a Shop",
+      "realWorldUse": "Getting photos printed for someone",
       "lines": [
-        "PLACEHOLDER_line1_L14_Q2 linkA.",
-        "PLACEHOLDER_line2_L14_Q2 linkB.",
-        "PLACEHOLDER_line3_L14_Q2 linkC.",
-        "PLACEHOLDER_line4_L14_Q2 linkD."
+        "Sam wanted to print holiday photos for his grandmother’s wall.",
+        "At the photo shop, he plugged in his phone and chose twelve pictures.",
+        "The machine printed them in five minutes, and Sam paid at the counter.",
+        "That weekend, his grandmother hung the pictures and smiled proudly at him."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L14_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L14_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L14_Q2"
+          "fromPhrase": "holiday photos",
+          "toPhrase": "twelve pictures",
+          "ruleTag": "Synonym Link",
+          "whyItWorks": "'Twelve pictures' names the holiday photos in a new way.",
+          "ifSwappedWarning": "He cannot choose pictures before deciding to print."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L14_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L14_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L14_Q2"
+          "fromPhrase": "twelve pictures",
+          "toPhrase": "printed them",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'Them' means the twelve pictures he chose.",
+          "ifSwappedWarning": "The machine cannot print pictures he has not chosen."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L14_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L14_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L14_Q2"
+          "fromPhrase": "paid at the counter",
+          "toPhrase": "That weekend",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'That weekend' follows the printing and payment.",
+          "ifSwappedWarning": "His grandmother cannot hang pictures that are not printed."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L14_Q2"
+      "takeaway": "Different words for the same thing, like 'photos' and 'pictures', connect sentences."
     },
     {
       "id": "ELT_STORYBUILDER_L14_LEARN_Q3",
       "level": 14,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L14_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L14_Q3",
+      "storyTitle": "Staying Home with a Cold",
+      "realWorldUse": "Explaining why you missed work",
       "lines": [
-        "PLACEHOLDER_line1_L14_Q3 linkA.",
-        "PLACEHOLDER_line2_L14_Q3 linkB.",
-        "PLACEHOLDER_line3_L14_Q3 linkC.",
-        "PLACEHOLDER_line4_L14_Q3 linkD."
+        "Greta woke up with a sore throat and a heavy head.",
+        "She called her manager, explained the problem, and stayed home to rest.",
+        "All day she drank warm tea, slept often, and watched old movies.",
+        "By the next evening, she felt much better and ready for work."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L14_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L14_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L14_Q3"
+          "fromPhrase": "a sore throat",
+          "toPhrase": "the problem",
+          "ruleTag": "Problem -> Report",
+          "whyItWorks": "'The problem' means her sore throat and heavy head.",
+          "ifSwappedWarning": "She cannot explain a problem before she feels ill."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L14_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L14_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L14_Q3"
+          "fromPhrase": "stayed home to rest",
+          "toPhrase": "All day",
+          "ruleTag": "Time Link",
+          "whyItWorks": "'All day' describes how she spends the rest at home.",
+          "ifSwappedWarning": "She cannot rest at home before deciding to stay."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L14_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L14_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L14_Q3"
+          "fromPhrase": "watched old movies",
+          "toPhrase": "By the next evening",
+          "ruleTag": "Result",
+          "whyItWorks": "Resting for a day explains why she feels better the next evening.",
+          "ifSwappedWarning": "She cannot feel better before she has rested."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L14_Q3"
+      "takeaway": "A problem, a decision and a result make a clear everyday story."
     },
     {
       "id": "ELT_STORYBUILDER_L15_LEARN_Q1",
       "level": 15,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L15_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L15_Q1",
+      "storyTitle": "Visiting a Museum on Sunday",
+      "realWorldUse": "Describing a day out in your city",
       "lines": [
-        "PLACEHOLDER_line1_L15_Q1 linkA.",
-        "PLACEHOLDER_line2_L15_Q1 linkB.",
-        "PLACEHOLDER_line3_L15_Q1 linkC.",
-        "PLACEHOLDER_line4_L15_Q1 linkD."
+        "Hiroshi had a free Sunday, so he decided to visit the city museum.",
+        "At the entrance, he bought a ticket and picked up a small map.",
+        "Using the map, he explored three floors and read many interesting signs.",
+        "At closing time, he left the building with a postcard for his mother."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L15_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L15_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L15_Q1"
+          "fromPhrase": "the city museum",
+          "toPhrase": "the entrance",
+          "ruleTag": "Place -> Detail",
+          "whyItWorks": "A museum has an entrance, so 'the entrance' fits.",
+          "ifSwappedWarning": "He cannot buy a ticket before arriving."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L15_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L15_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L15_Q1"
+          "fromPhrase": "a small map",
+          "toPhrase": "Using the map",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The map' is the small map he just picked up.",
+          "ifSwappedWarning": "He cannot use the map before getting it."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L15_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L15_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L15_Q1"
+          "fromPhrase": "interesting signs",
+          "toPhrase": "At closing time",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'At closing time' marks the end of his visit.",
+          "ifSwappedWarning": "He cannot leave before exploring."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L15_Q1"
+      "takeaway": "A day-out story often moves from decision to arrival, activity and departure."
     },
     {
       "id": "ELT_STORYBUILDER_L15_LEARN_Q2",
       "level": 15,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L15_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L15_Q2",
+      "storyTitle": "Making a Fruit Smoothie",
+      "realWorldUse": "Explaining how to make a healthy drink",
       "lines": [
-        "PLACEHOLDER_line1_L15_Q2 linkA.",
-        "PLACEHOLDER_line2_L15_Q2 linkB.",
-        "PLACEHOLDER_line3_L15_Q2 linkC.",
-        "PLACEHOLDER_line4_L15_Q2 linkD."
+        "Camila peeled a banana and cut some fresh strawberries into pieces.",
+        "She put the fruit in a blender and added cold milk.",
+        "The blender ran for thirty seconds until the drink looked smooth and pink.",
+        "She poured it into a tall glass and drank it slowly."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L15_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L15_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L15_Q2"
+          "fromPhrase": "cut some fresh strawberries",
+          "toPhrase": "the fruit",
+          "ruleTag": "Summary Phrase",
+          "whyItWorks": "'The fruit' covers the banana and strawberries together.",
+          "ifSwappedWarning": "There is no prepared fruit to put in until it is cut."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L15_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L15_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L15_Q2"
+          "fromPhrase": "added cold milk",
+          "toPhrase": "The blender ran",
+          "ruleTag": "Same Object",
+          "whyItWorks": "'The blender' repeats the machine she just filled.",
+          "ifSwappedWarning": "The blender cannot run before it is filled."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L15_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L15_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L15_Q2"
+          "fromPhrase": "smooth and pink",
+          "toPhrase": "poured it",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'It' means the finished smoothie.",
+          "ifSwappedWarning": "She cannot pour 'it' before the drink is smooth."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L15_Q2"
+      "takeaway": "'The fruit' and 'it' replace repeated nouns so the recipe flows smoothly."
     },
     {
       "id": "ELT_STORYBUILDER_L15_LEARN_Q3",
       "level": 15,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L15_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L15_Q3",
+      "storyTitle": "Finding a Lost Wallet",
+      "realWorldUse": "Describing a good deed and its result",
       "lines": [
-        "PLACEHOLDER_line1_L15_Q3 linkA.",
-        "PLACEHOLDER_line2_L15_Q3 linkB.",
-        "PLACEHOLDER_line3_L15_Q3 linkC.",
-        "PLACEHOLDER_line4_L15_Q3 linkD."
+        "Viktor saw a brown wallet lying on the bench outside the station.",
+        "He opened it carefully and found an identity card with an address.",
+        "That evening, he visited the address and gave the wallet to its owner.",
+        "The owner thanked him warmly and offered a small reward."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L15_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L15_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L15_Q3"
+          "fromPhrase": "a brown wallet",
+          "toPhrase": "opened it",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'It' means the wallet he just noticed.",
+          "ifSwappedWarning": "He cannot open 'it' before he finds the wallet."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L15_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L15_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L15_Q3"
+          "fromPhrase": "an address",
+          "toPhrase": "the address",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The address' is the one on the identity card.",
+          "ifSwappedWarning": "He cannot visit an address he has not found."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L15_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L15_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L15_Q3"
+          "fromPhrase": "its owner",
+          "toPhrase": "The owner",
+          "ruleTag": "Same Person",
+          "whyItWorks": "'The owner' is the person he returned the wallet to.",
+          "ifSwappedWarning": "The owner cannot thank him before getting the wallet back."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L15_Q3"
+      "takeaway": "A -> The and pronouns like 'it' show how new information is reused in later sentences."
     },
     {
       "id": "ELT_STORYBUILDER_L16_LEARN_Q1",
       "level": 16,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L16_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L16_Q1",
+      "storyTitle": "Buying Shoes in a Sale",
+      "realWorldUse": "Shopping and choosing during a sale",
       "lines": [
-        "PLACEHOLDER_line1_L16_Q1 linkA.",
-        "PLACEHOLDER_line2_L16_Q1 linkB.",
-        "PLACEHOLDER_line3_L16_Q1 linkC.",
-        "PLACEHOLDER_line4_L16_Q1 linkD."
+        "Nina’s old shoes were worn out, so she visited a shoe shop.",
+        "A sign said everything was half price, which made her very happy.",
+        "She tried on three pairs and decided the black ones fitted best.",
+        "At the till, she paid and left with her comfortable new shoes."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L16_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L16_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L16_Q1"
+          "fromPhrase": "a shoe shop",
+          "toPhrase": "A sign",
+          "ruleTag": "Place -> Detail",
+          "whyItWorks": "A shop displays signs about prices and sales.",
+          "ifSwappedWarning": "She cannot read a sign in a shop she has not entered."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L16_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L16_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L16_Q1"
+          "fromPhrase": "half price",
+          "toPhrase": "three pairs",
+          "ruleTag": "Reason -> Action",
+          "whyItWorks": "The low price encourages her to try several pairs.",
+          "ifSwappedWarning": "She would not try on shoes before knowing the prices."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L16_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L16_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L16_Q1"
+          "fromPhrase": "the black ones fitted best",
+          "toPhrase": "At the till",
+          "ruleTag": "Choice -> Payment",
+          "whyItWorks": "She pays for the pair she chose.",
+          "ifSwappedWarning": "She cannot pay for a pair before choosing one."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L16_Q1"
+      "takeaway": "A reason, a choice and a payment often appear in this order when you shop."
     },
     {
       "id": "ELT_STORYBUILDER_L16_LEARN_Q2",
       "level": 16,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L16_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L16_Q2",
+      "storyTitle": "Making Tomato Soup",
+      "realWorldUse": "Following a recipe with clear steps",
       "lines": [
-        "PLACEHOLDER_line1_L16_Q2 linkA.",
-        "PLACEHOLDER_line2_L16_Q2 linkB.",
-        "PLACEHOLDER_line3_L16_Q2 linkC.",
-        "PLACEHOLDER_line4_L16_Q2 linkD."
+        "Ahmed chopped four ripe tomatoes and a small onion on the board.",
+        "He fried the onion in oil until it became soft and golden.",
+        "Next, he added the tomatoes and some water and let everything simmer.",
+        "Twenty minutes later, he blended the soup and served it with bread."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L16_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L16_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L16_Q2"
+          "fromPhrase": "a small onion",
+          "toPhrase": "the onion",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The onion' is the one he just chopped.",
+          "ifSwappedWarning": "He cannot fry an onion he has not chopped."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L16_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L16_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L16_Q2"
+          "fromPhrase": "soft and golden",
+          "toPhrase": "Next, he added",
+          "ruleTag": "Sequence Word",
+          "whyItWorks": "'Next' adds the tomatoes after the onion is cooked.",
+          "ifSwappedWarning": "Adding tomatoes too early would stop the onion from browning."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L16_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L16_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L16_Q2"
+          "fromPhrase": "let everything simmer",
+          "toPhrase": "Twenty minutes later",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'Twenty minutes later' counts the simmering time.",
+          "ifSwappedWarning": "He cannot blend the soup before it has cooked."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L16_Q2"
+      "takeaway": "Sequence words and time markers turn a list of actions into a clear process."
     },
     {
       "id": "ELT_STORYBUILDER_L16_LEARN_Q3",
       "level": 16,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L16_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L16_Q3",
+      "storyTitle": "Getting a Library Card",
+      "realWorldUse": "Registering for a public service",
       "lines": [
-        "PLACEHOLDER_line1_L16_Q3 linkA.",
-        "PLACEHOLDER_line2_L16_Q3 linkB.",
-        "PLACEHOLDER_line3_L16_Q3 linkC.",
-        "PLACEHOLDER_line4_L16_Q3 linkD."
+        "Isabel wanted to borrow books, so she went to the public library.",
+        "She filled out a short form and showed a bill with her address.",
+        "The librarian typed her details and printed a blue membership card.",
+        "Straight away, Isabel chose three novels and borrowed them at the desk."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L16_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L16_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L16_Q3"
+          "fromPhrase": "the public library",
+          "toPhrase": "a short form",
+          "ruleTag": "Place -> Task",
+          "whyItWorks": "A library asks new members to complete a form.",
+          "ifSwappedWarning": "She cannot fill out a library form before going there."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L16_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L16_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L16_Q3"
+          "fromPhrase": "her address",
+          "toPhrase": "her details",
+          "ruleTag": "Information -> Use",
+          "whyItWorks": "'Her details' include the information she gave on the form.",
+          "ifSwappedWarning": "The librarian cannot type details she has not provided."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L16_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L16_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L16_Q3"
+          "fromPhrase": "membership card",
+          "toPhrase": "Straight away",
+          "ruleTag": "Result",
+          "whyItWorks": "The new card allows her to borrow books immediately.",
+          "ifSwappedWarning": "She cannot borrow books before she has a card."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L16_Q3"
+      "takeaway": "'Straight away' shows an action that follows right after a result."
     },
     {
       "id": "ELT_STORYBUILDER_L17_LEARN_Q1",
       "level": 17,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L17_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L17_Q1",
+      "storyTitle": "Waiting for a Delivery",
+      "realWorldUse": "Waiting for and receiving an online order",
       "lines": [
-        "PLACEHOLDER_line1_L17_Q1 linkA.",
-        "PLACEHOLDER_line2_L17_Q1 linkB.",
-        "PLACEHOLDER_line3_L17_Q1 linkC.",
-        "PLACEHOLDER_line4_L17_Q1 linkD."
+        "Carla ordered a new desk lamp online and chose next-day delivery.",
+        "The next morning, she stayed home and kept checking the tracking page.",
+        "At noon, a courier knocked on the door and handed her the box.",
+        "She unpacked the lamp, plugged it in, and placed it on her desk."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L17_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L17_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L17_Q1"
+          "fromPhrase": "next-day delivery",
+          "toPhrase": "The next morning",
+          "ruleTag": "Plan -> Time",
+          "whyItWorks": "'The next morning' is the day she chose for delivery.",
+          "ifSwappedWarning": "She cannot wait for delivery before ordering."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L17_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L17_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L17_Q1"
+          "fromPhrase": "tracking page",
+          "toPhrase": "a courier",
+          "ruleTag": "Waiting -> Arrival",
+          "whyItWorks": "The courier arrives after she waits and checks tracking.",
+          "ifSwappedWarning": "The courier cannot deliver the box before it is ordered."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L17_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L17_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L17_Q1"
+          "fromPhrase": "the box",
+          "toPhrase": "unpacked the lamp",
+          "ruleTag": "Object -> Action",
+          "whyItWorks": "She opens the box she was just handed.",
+          "ifSwappedWarning": "She cannot unpack a lamp she has not received."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L17_Q1"
+      "takeaway": "Time words like 'the next morning' and 'at noon' guide the order of events."
     },
     {
       "id": "ELT_STORYBUILDER_L17_LEARN_Q2",
       "level": 17,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L17_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L17_Q2",
+      "storyTitle": "Painting a Bedroom Wall",
+      "realWorldUse": "Planning and finishing a home project",
       "lines": [
-        "PLACEHOLDER_line1_L17_Q2 linkA.",
-        "PLACEHOLDER_line2_L17_Q2 linkB.",
-        "PLACEHOLDER_line3_L17_Q2 linkC.",
-        "PLACEHOLDER_line4_L17_Q2 linkD."
+        "Samuel chose a light blue colour and bought two cans of paint.",
+        "He covered the furniture with plastic sheets and taped the window frames.",
+        "Then he painted the wall with two coats, waiting an hour between them.",
+        "The next day, the paint was dry and the room felt fresh."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L17_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L17_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L17_Q2"
+          "fromPhrase": "two cans of paint",
+          "toPhrase": "the furniture",
+          "ruleTag": "Preparation Link",
+          "whyItWorks": "Having paint means he must now protect the room.",
+          "ifSwappedWarning": "He would not cover furniture without paint to use."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L17_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L17_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L17_Q2"
+          "fromPhrase": "taped the window frames",
+          "toPhrase": "Then he painted",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'Then' shows painting starts after the room is protected.",
+          "ifSwappedWarning": "Painting first would splash paint on the furniture."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L17_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L17_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L17_Q2"
+          "fromPhrase": "between them",
+          "toPhrase": "The next day",
+          "ruleTag": "Time Jump",
+          "whyItWorks": "'The next day' follows painting while the paint dries.",
+          "ifSwappedWarning": "The wall cannot be dry before it is painted."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L17_Q2"
+      "takeaway": "Preparation steps come before the main action, and time jumps show the final result."
     },
     {
       "id": "ELT_STORYBUILDER_L17_LEARN_Q3",
       "level": 17,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L17_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L17_Q3",
+      "storyTitle": "Taking a Ferry to an Island",
+      "realWorldUse": "Describing a short trip by boat",
       "lines": [
-        "PLACEHOLDER_line1_L17_Q3 linkA.",
-        "PLACEHOLDER_line2_L17_Q3 linkB.",
-        "PLACEHOLDER_line3_L17_Q3 linkC.",
-        "PLACEHOLDER_line4_L17_Q3 linkD."
+        "Zara wanted a quiet day, so she planned a trip to an island.",
+        "She bought a ferry ticket at the harbour and waited near the gate.",
+        "The ferry crossed the sea slowly while she watched seabirds.",
+        "After an hour, she stepped onto the island and walked along the beach."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L17_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L17_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L17_Q3"
+          "fromPhrase": "a trip to an island",
+          "toPhrase": "a ferry ticket",
+          "ruleTag": "Plan -> Preparation",
+          "whyItWorks": "A ferry ticket is needed for the island trip.",
+          "ifSwappedWarning": "She would not buy a ferry ticket without the trip plan."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L17_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L17_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L17_Q3"
+          "fromPhrase": "near the gate",
+          "toPhrase": "The ferry",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The ferry' is the one her ticket is for.",
+          "ifSwappedWarning": "The ferry cannot carry her before she is ready to board."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L17_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L17_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L17_Q3"
+          "fromPhrase": "watched seabirds",
+          "toPhrase": "After an hour",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'After an hour' shows how long the crossing took.",
+          "ifSwappedWarning": "She cannot step onto the island before the ferry arrives."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L17_Q3"
+      "takeaway": "A plan, a ticket, a journey and an arrival make a simple travel story."
     },
     {
       "id": "ELT_STORYBUILDER_L18_LEARN_Q1",
       "level": 18,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L18_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L18_Q1",
+      "storyTitle": "Renting a Bicycle in the Park",
+      "realWorldUse": "Renting equipment for a short activity",
       "lines": [
-        "PLACEHOLDER_line1_L18_Q1 linkA.",
-        "PLACEHOLDER_line2_L18_Q1 linkB.",
-        "PLACEHOLDER_line3_L18_Q1 linkC.",
-        "PLACEHOLDER_line4_L18_Q1 linkD."
+        "Liam wanted some exercise, so he went to the park on Saturday.",
+        "A small stand near the lake rented out bicycles by the hour.",
+        "He chose a red bicycle, paid for two hours, and adjusted the seat.",
+        "For two hours, he cycled around the lake and enjoyed the fresh air."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L18_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L18_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L18_Q1"
+          "fromPhrase": "the park",
+          "toPhrase": "A small stand",
+          "ruleTag": "Place -> Detail",
+          "whyItWorks": "A stand in the park is where bikes are rented.",
+          "ifSwappedWarning": "He cannot find a stand before entering the park."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L18_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L18_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L18_Q1"
+          "fromPhrase": "rented out bicycles",
+          "toPhrase": "a red bicycle",
+          "ruleTag": "General -> Specific",
+          "whyItWorks": "He picks one bicycle from those the stand rents.",
+          "ifSwappedWarning": "He cannot choose a bicycle that is not offered."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L18_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L18_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L18_Q1"
+          "fromPhrase": "paid for two hours",
+          "toPhrase": "For two hours",
+          "ruleTag": "Repetition Link",
+          "whyItWorks": "'For two hours' repeats the time he paid for.",
+          "ifSwappedWarning": "He cannot cycle before paying and adjusting the seat."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L18_Q1"
+      "takeaway": "Repeating key details, like 'two hours', connects a payment to its use."
     },
     {
       "id": "ELT_STORYBUILDER_L18_LEARN_Q2",
       "level": 18,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L18_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L18_Q2",
+      "storyTitle": "Packing for a Weekend Trip",
+      "realWorldUse": "Preparing carefully before travelling",
       "lines": [
-        "PLACEHOLDER_line1_L18_Q2 linkA.",
-        "PLACEHOLDER_line2_L18_Q2 linkB.",
-        "PLACEHOLDER_line3_L18_Q2 linkC.",
-        "PLACEHOLDER_line4_L18_Q2 linkD."
+        "Julia checked the weather forecast before planning her weekend trip.",
+        "She packed warm clothes, a raincoat, and a phone charger.",
+        "At the last moment, she remembered her passport and added it.",
+        "Then she locked the door and hurried to catch the early train."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L18_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L18_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L18_Q2"
+          "fromPhrase": "the weather forecast",
+          "toPhrase": "warm clothes",
+          "ruleTag": "Information -> Action",
+          "whyItWorks": "The forecast tells her which clothes to pack.",
+          "ifSwappedWarning": "She cannot choose clothes without checking the weather."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L18_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L18_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L18_Q2"
+          "fromPhrase": "a phone charger",
+          "toPhrase": "At the last moment",
+          "ruleTag": "Time Marker",
+          "whyItWorks": "'At the last moment' adds something she nearly forgot after packing.",
+          "ifSwappedWarning": "She cannot remember something late before she starts packing."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L18_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L18_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L18_Q2"
+          "fromPhrase": "added it",
+          "toPhrase": "Then she locked the door",
+          "ruleTag": "Sequence Word",
+          "whyItWorks": "'Then' shows she leaves once everything is packed.",
+          "ifSwappedWarning": "Leaving before packing means forgetting things."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L18_Q2"
+      "takeaway": "Information first, action second, departure last is a common travel-preparation pattern."
     },
     {
       "id": "ELT_STORYBUILDER_L18_LEARN_Q3",
       "level": 18,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L18_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L18_Q3",
+      "storyTitle": "Calling Customer Service",
+      "realWorldUse": "Getting technical help by phone",
       "lines": [
-        "PLACEHOLDER_line1_L18_Q3 linkA.",
-        "PLACEHOLDER_line2_L18_Q3 linkB.",
-        "PLACEHOLDER_line3_L18_Q3 linkC.",
-        "PLACEHOLDER_line4_L18_Q3 linkD."
+        "Fiona’s internet stopped working, so she phoned her provider’s helpline.",
+        "A friendly agent asked for her account number and checked the connection.",
+        "He asked her to restart the router and wait two minutes.",
+        "After the lights turned green, the internet worked again and she thanked him."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L18_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L18_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L18_Q3"
+          "fromPhrase": "her provider’s helpline",
+          "toPhrase": "A friendly agent",
+          "ruleTag": "Place -> Person",
+          "whyItWorks": "An agent answers the helpline she phoned.",
+          "ifSwappedWarning": "No agent can help before she calls."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L18_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L18_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L18_Q3"
+          "fromPhrase": "checked the connection",
+          "toPhrase": "He asked her",
+          "ruleTag": "Pronoun Link",
+          "whyItWorks": "'He' means the agent who checked the connection.",
+          "ifSwappedWarning": "'He' has no meaning before the agent is introduced."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L18_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L18_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L18_Q3"
+          "fromPhrase": "wait two minutes",
+          "toPhrase": "After the lights turned green",
+          "ruleTag": "Time Clause",
+          "whyItWorks": "The lights change after she restarts and waits.",
+          "ifSwappedWarning": "The internet cannot work before the router restarts."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L18_Q3"
+      "takeaway": "'He' and 'she' keep two people clear in a conversation story."
     },
     {
       "id": "ELT_STORYBUILDER_L19_LEARN_Q1",
       "level": 19,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L19_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L19_Q1",
+      "storyTitle": "Fixing a Bicycle Puncture",
+      "realWorldUse": "Explaining a quick repair",
       "lines": [
-        "PLACEHOLDER_line1_L19_Q1 linkA.",
-        "PLACEHOLDER_line2_L19_Q1 linkB.",
-        "PLACEHOLDER_line3_L19_Q1 linkC.",
-        "PLACEHOLDER_line4_L19_Q1 linkD."
+        "Marcus noticed his back tyre was flat when he left home.",
+        "He turned the bike over and found a small nail in the rubber.",
+        "After removing the nail, he patched the hole and pumped up the tyre.",
+        "Ten minutes later, he was riding to work again, feeling pleased."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L19_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L19_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L19_Q1"
+          "fromPhrase": "was flat",
+          "toPhrase": "found a small nail",
+          "ruleTag": "Problem -> Cause",
+          "whyItWorks": "The nail explains why the tyre is flat.",
+          "ifSwappedWarning": "He cannot find a cause before noticing the problem."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L19_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L19_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L19_Q1"
+          "fromPhrase": "a small nail",
+          "toPhrase": "removing the nail",
+          "ruleTag": "Same Object",
+          "whyItWorks": "The nail he found is the one he removes.",
+          "ifSwappedWarning": "He cannot remove a nail he has not found."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L19_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L19_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L19_Q1"
+          "fromPhrase": "pumped up the tyre",
+          "toPhrase": "Ten minutes later",
+          "ruleTag": "Result",
+          "whyItWorks": "A repaired and inflated tyre lets him ride again.",
+          "ifSwappedWarning": "He cannot ride before the tyre is fixed."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L19_Q1"
+      "takeaway": "A problem leads to a cause, a repair and a result."
     },
     {
       "id": "ELT_STORYBUILDER_L19_LEARN_Q2",
       "level": 19,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L19_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L19_Q2",
+      "storyTitle": "Buying a Birthday Present",
+      "realWorldUse": "Choosing a gift for a family member",
       "lines": [
-        "PLACEHOLDER_line1_L19_Q2 linkA.",
-        "PLACEHOLDER_line2_L19_Q2 linkB.",
-        "PLACEHOLDER_line3_L19_Q2 linkC.",
-        "PLACEHOLDER_line4_L19_Q2 linkD."
+        "Emma needed a present for her father, who loved hiking.",
+        "She walked around the shopping centre and finally entered a sports shop.",
+        "There, she chose a strong water bottle and asked for gift wrapping.",
+        "The cashier wrapped it in green paper, and Emma paid happily."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L19_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L19_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L19_Q2"
+          "fromPhrase": "loved hiking",
+          "toPhrase": "a sports shop",
+          "ruleTag": "Reason -> Choice",
+          "whyItWorks": "A sports shop suits a father who loves hiking.",
+          "ifSwappedWarning": "She would not enter a sports shop without that idea."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L19_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L19_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L19_Q2"
+          "fromPhrase": "a sports shop",
+          "toPhrase": "There",
+          "ruleTag": "Place Link",
+          "whyItWorks": "'There' means inside the sports shop.",
+          "ifSwappedWarning": "She cannot choose a bottle before entering the shop."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L19_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L19_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L19_Q2"
+          "fromPhrase": "gift wrapping",
+          "toPhrase": "wrapped it",
+          "ruleTag": "Request -> Action",
+          "whyItWorks": "The cashier does what she asked for.",
+          "ifSwappedWarning": "The cashier cannot wrap it before she asks."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L19_Q2"
+      "takeaway": "'There' and 'it' point back to a place and an object from the sentence before."
     },
     {
       "id": "ELT_STORYBUILDER_L19_LEARN_Q3",
       "level": 19,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L19_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L19_Q3",
+      "storyTitle": "Planting a Small Tree",
+      "realWorldUse": "Describing a long-term gardening task",
       "lines": [
-        "PLACEHOLDER_line1_L19_Q3 linkA.",
-        "PLACEHOLDER_line2_L19_Q3 linkB.",
-        "PLACEHOLDER_line3_L19_Q3 linkC.",
-        "PLACEHOLDER_line4_L19_Q3 linkD."
+        "Pedro received a young apple tree from his neighbour as a gift.",
+        "He dug a deep hole in the garden and loosened the soil.",
+        "Carefully, he placed the roots inside, covered them with earth, and watered it.",
+        "Months later, the tree grew taller and produced its first small apples."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L19_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L19_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L19_Q3"
+          "fromPhrase": "a young apple tree",
+          "toPhrase": "a deep hole",
+          "ruleTag": "Gift -> Action",
+          "whyItWorks": "He digs a hole because he has a tree to plant.",
+          "ifSwappedWarning": "He would not dig a hole without a tree to put in."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L19_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L19_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L19_Q3"
+          "fromPhrase": "the soil",
+          "toPhrase": "the roots inside",
+          "ruleTag": "Setup & Action",
+          "whyItWorks": "The roots go into the hole he dug.",
+          "ifSwappedWarning": "He cannot place roots in a hole that does not exist."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L19_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L19_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L19_Q3"
+          "fromPhrase": "watered it",
+          "toPhrase": "Months later",
+          "ruleTag": "Time Jump",
+          "whyItWorks": "'Months later' shows growth after planting.",
+          "ifSwappedWarning": "The tree cannot produce apples before it is planted."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L19_Q3"
+      "takeaway": "Time jumps like 'months later' show that a result needs time after the action."
     },
     {
       "id": "ELT_STORYBUILDER_L20_LEARN_Q1",
       "level": 20,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L20_Q1",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L20_Q1",
+      "storyTitle": "Lining Up at the Cinema",
+      "realWorldUse": "Going to the cinema with friends",
       "lines": [
-        "PLACEHOLDER_line1_L20_Q1 linkA.",
-        "PLACEHOLDER_line2_L20_Q1 linkB.",
-        "PLACEHOLDER_line3_L20_Q1 linkC.",
-        "PLACEHOLDER_line4_L20_Q1 linkD."
+        "Sara and her friends decided to watch a new comedy on Friday.",
+        "They arrived at the cinema early and joined a long queue.",
+        "At the counter, Sara bought four tickets and a large bucket of popcorn.",
+        "Inside the dark room, they found their seats and laughed all evening."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L20_Q1",
-          "whyItWorks": "PLACEHOLDER_why1_L20_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L20_Q1"
+          "fromPhrase": "a new comedy",
+          "toPhrase": "the cinema",
+          "ruleTag": "Plan -> Place",
+          "whyItWorks": "A film is watched at the cinema.",
+          "ifSwappedWarning": "They cannot queue at a cinema they have not chosen."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L20_Q1",
-          "whyItWorks": "PLACEHOLDER_why2_L20_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L20_Q1"
+          "fromPhrase": "a long queue",
+          "toPhrase": "the counter",
+          "ruleTag": "Queue -> Service",
+          "whyItWorks": "The counter is the end of the queue.",
+          "ifSwappedWarning": "She cannot buy tickets before reaching the counter."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L20_Q1",
-          "whyItWorks": "PLACEHOLDER_why3_L20_Q1",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L20_Q1"
+          "fromPhrase": "four tickets",
+          "toPhrase": "found their seats",
+          "ruleTag": "Object -> Use",
+          "whyItWorks": "The tickets allow them into the room and to their seats.",
+          "ifSwappedWarning": "They cannot sit inside without tickets."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L20_Q1"
+      "takeaway": "A plan, a place, a purchase and an experience make a smooth outing story."
     },
     {
       "id": "ELT_STORYBUILDER_L20_LEARN_Q2",
       "level": 20,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L20_Q2",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L20_Q2",
+      "storyTitle": "Cooking Dinner for a Sick Friend",
+      "realWorldUse": "Helping a friend in a kind way",
       "lines": [
-        "PLACEHOLDER_line1_L20_Q2 linkA.",
-        "PLACEHOLDER_line2_L20_Q2 linkB.",
-        "PLACEHOLDER_line3_L20_Q2 linkC.",
-        "PLACEHOLDER_line4_L20_Q2 linkD."
+        "Daniela heard her friend was ill, so she decided to cook for her.",
+        "She bought chicken and vegetables and made a warm soup at home.",
+        "She carried the soup in a thermos and knocked on her friend’s door.",
+        "Her friend smiled weakly, ate slowly, and said it felt wonderful."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L20_Q2",
-          "whyItWorks": "PLACEHOLDER_why1_L20_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L20_Q2"
+          "fromPhrase": "decided to cook",
+          "toPhrase": "made a warm soup",
+          "ruleTag": "Plan -> Action",
+          "whyItWorks": "The soup is the meal she decided to cook.",
+          "ifSwappedWarning": "She cannot make a soup before deciding to cook."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L20_Q2",
-          "whyItWorks": "PLACEHOLDER_why2_L20_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L20_Q2"
+          "fromPhrase": "a warm soup",
+          "toPhrase": "the soup",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The soup' is the one she just made.",
+          "ifSwappedWarning": "She cannot carry soup she has not made."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L20_Q2",
-          "whyItWorks": "PLACEHOLDER_why3_L20_Q2",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L20_Q2"
+          "fromPhrase": "knocked on her friend’s door",
+          "toPhrase": "Her friend smiled",
+          "ruleTag": "Action -> Reaction",
+          "whyItWorks": "The friend reacts once the soup arrives.",
+          "ifSwappedWarning": "Her friend cannot enjoy the soup before it is delivered."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L20_Q2"
+      "takeaway": "A kind plan leads to action, delivery and a happy reaction."
     },
     {
       "id": "ELT_STORYBUILDER_L20_LEARN_Q3",
       "level": 20,
       "phase": "learn",
       "cefr": "A2",
-      "storyTitle": "PLACEHOLDER_storyTitle_L20_Q3",
-      "realWorldUse": "PLACEHOLDER_realWorldUse_L20_Q3",
+      "storyTitle": "Locked Out of the House",
+      "realWorldUse": "Handling an unexpected problem calmly",
       "lines": [
-        "PLACEHOLDER_line1_L20_Q3 linkA.",
-        "PLACEHOLDER_line2_L20_Q3 linkB.",
-        "PLACEHOLDER_line3_L20_Q3 linkC.",
-        "PLACEHOLDER_line4_L20_Q3 linkD."
+        "Mohammed closed the front door and realized his keys were inside.",
+        "He called a locksmith, who promised to arrive within twenty minutes.",
+        "The locksmith opened the lock with a special tool and charged forty dollars.",
+        "Back inside, Mohammed made a cup of tea and hid a spare key."
       ],
       "links": [
         {
-          "fromPhrase": "linkA",
-          "toPhrase": "linkB",
-          "ruleTag": "PLACEHOLDER_tag1_L20_Q3",
-          "whyItWorks": "PLACEHOLDER_why1_L20_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn1_L20_Q3"
+          "fromPhrase": "his keys were inside",
+          "toPhrase": "called a locksmith",
+          "ruleTag": "Problem -> Action",
+          "whyItWorks": "He calls a locksmith because he cannot get in.",
+          "ifSwappedWarning": "He would not call a locksmith if he had the keys."
         },
         {
-          "fromPhrase": "linkB",
-          "toPhrase": "linkC",
-          "ruleTag": "PLACEHOLDER_tag2_L20_Q3",
-          "whyItWorks": "PLACEHOLDER_why2_L20_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn2_L20_Q3"
+          "fromPhrase": "a locksmith",
+          "toPhrase": "The locksmith",
+          "ruleTag": "A -> The",
+          "whyItWorks": "'The locksmith' is the person he called.",
+          "ifSwappedWarning": "'The locksmith' cannot open anything before he arrives."
         },
         {
-          "fromPhrase": "linkC",
-          "toPhrase": "linkD",
-          "ruleTag": "PLACEHOLDER_tag3_L20_Q3",
-          "whyItWorks": "PLACEHOLDER_why3_L20_Q3",
-          "ifSwappedWarning": "PLACEHOLDER_warn3_L20_Q3"
+          "fromPhrase": "charged forty dollars",
+          "toPhrase": "Back inside",
+          "ruleTag": "Place Change",
+          "whyItWorks": "'Back inside' shows he is now in the house.",
+          "ifSwappedWarning": "He cannot be back inside before the door opens."
         }
       ],
-      "takeaway": "PLACEHOLDER_takeaway_L20_Q3"
+      "takeaway": "A problem leads to a call, a solution and a lesson learned."
     }
   ]
 }

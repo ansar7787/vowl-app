@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_rush_hud_parts.dart';
 
 /// Top arcade strip for Mastery Story Builder: CEFR/Tier pills, rolling combo
 /// streak counter, Story Title, and [SpeedChallengeTimer].
@@ -136,21 +137,13 @@ class _PillBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return EliteMetaPill(
+      label: label,
+      backgroundColor: color.withValues(alpha: 0.12),
+      textColor: textColor,
       padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w600,
-          color: textColor,
-        ),
-      ),
+      borderRadius: 8,
+      softWrap: false,
     );
   }
 }

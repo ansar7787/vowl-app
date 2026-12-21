@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 import '../controllers/story_builder_controller.dart';
 import '../widgets/story_break_link_board.dart';
 import '../widgets/story_learn_header_card.dart';
@@ -209,27 +209,7 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
     required int index,
   }) {
     if (isLoading) {
-      return Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-        child: Column(
-          children: [
-            ShimmerLoading.rounded(
-              width: double.infinity,
-              height: 84.h,
-              borderRadius: 16,
-            ),
-            SizedBox(height: 14.h),
-            for (var i = 0; i < 4; i++) ...[
-              ShimmerLoading.rounded(
-                width: double.infinity,
-                height: 62.h,
-                borderRadius: 14,
-              ),
-              SizedBox(height: 10.h),
-            ],
-          ],
-        ),
-      );
+      return const ElitePhaseShimmer();
     }
 
     if (error != null || _items.isEmpty) {
@@ -241,9 +221,8 @@ class _StoryBuilderLearnScreenState extends State<StoryBuilderLearnScreen> {
 
     final item = _items[index];
 
-    return PhaseScrollbar(
+    return EliteScrollbar(
       controller: _scrollController,
-      category: 'elite_mastery',
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),

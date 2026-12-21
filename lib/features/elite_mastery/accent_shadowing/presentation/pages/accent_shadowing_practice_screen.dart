@@ -2,17 +2,18 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/domain/models/accent_shadowing_phase_models.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_coach_pad.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_pacing_strip.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_quiet_rhythm_quiz.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 
 /// Practice Phase screen for Accent Shadowing: "Fading-Cue Coaching Lab".
 class AccentShadowingPracticeScreen extends StatefulWidget {
@@ -44,9 +45,8 @@ class _AccentShadowingPracticeScreenState
 
   final ValueNotifier<bool> _isLoading = ValueNotifier(true);
   final ValueNotifier<String?> _loadError = ValueNotifier(null);
-  final ValueNotifier<List<Map<String, dynamic>>> _quests = ValueNotifier(
-    const [],
-  );
+  final ValueNotifier<List<AccentShadowingPracticeItem>> _quests =
+      ValueNotifier(const []);
   final ValueNotifier<int> _exerciseIndex = ValueNotifier(0);
   final ValueNotifier<int> _passNumber = ValueNotifier(1);
   final ValueNotifier<bool> _isPassCleared = ValueNotifier(false);
@@ -100,7 +100,9 @@ class _AccentShadowingPracticeScreenState
       if (levelQuests.isEmpty) {
         _loadError.value = 'No practice drills found for this level.';
       } else {
-        _quests.value = levelQuests;
+        _quests.value = levelQuests
+            .map(AccentShadowingPracticeItem.fromJson)
+            .toList();
       }
     } catch (_) {
       if (mounted) {
@@ -112,18 +114,17 @@ class _AccentShadowingPracticeScreenState
     }
   }
 
-  void _startSweepForSpeech(Map<String, dynamic> quest) {
-    final baseMs = (quest['paceDurationMs'] as num? ?? 2200).toInt();
+  void _startSweepForSpeech(AccentShadowingPracticeItem quest) {
+    final baseMs = quest.paceDurationMs;
     _sweepController.duration = Duration(
       milliseconds: _isSlowSpeed.value ? (baseMs * 1.28).round() : baseMs,
     );
     _sweepController.forward(from: 0.0);
   }
 
-  void _playAndSweep(Map<String, dynamic> quest) {
-    final phrase = quest['targetPhrase'] as String? ?? '';
-    final baseSpeed = (quest['speedLevel'] as num? ?? 0.90).toDouble();
-    final speed = _isSlowSpeed.value ? 0.75 : baseSpeed;
+  void _playAndSweep(AccentShadowingPracticeItem quest) {
+    final phrase = quest.targetPhrase;
+    final speed = _isSlowSpeed.value ? 0.75 : quest.speedLevel;
     _startSweepForSpeech(quest);
     _voice.playTts(text: phrase, speedMultiplier: speed, label: 'practice');
   }
@@ -200,7 +201,7 @@ class _AccentShadowingPracticeScreenState
         final current = quests.isNotEmpty && index < quests.length
             ? quests[index]
             : null;
-        final hint = current?['hint'] as String? ?? '';
+        final hint = current?.hint ?? '';
 
         return PracticePhaseScaffold(
           title: 'Accent Shadowing Practice',
@@ -227,13 +228,10 @@ class _AccentShadowingPracticeScreenState
     BuildContext context,
     bool loading,
     String? error,
-    Map<String, dynamic>? current,
+    AccentShadowingPracticeItem? current,
   ) {
     if (loading) {
-      return const GameShimmerLoading(
-        includeHeader: false,
-        includeFooter: false,
-      );
+      return const ElitePhaseShimmer();
     }
     if (error != null || current == null) {
       return GameErrorView(
@@ -243,35 +241,22 @@ class _AccentShadowingPracticeScreenState
       );
     }
 
-    final targetPhrase = current['targetPhrase'] as String? ?? '';
-    final words =
-        (current['words'] as List<dynamic>?)
-            ?.map((e) => e.toString())
-            .toList() ??
-        targetPhrase.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    final anchorIndices =
-        (current['anchorIndices'] as List<dynamic>?)
-            ?.map((e) => (e as num).toInt())
-            .toSet() ??
-        const <int>{0};
-    final variants =
-        (current['acceptedVariants'] as List<dynamic>?)
-            ?.map((e) => e.toString())
-            .toList() ??
-        const <String>[];
-    final spokenCues = current['spokenCues'] as String? ?? targetPhrase;
-    final ipa = current['ipa'] as String? ?? '';
-    final scenario = current['scenario'] as String? ?? '';
-    final cefr = (current['cefr'] as String? ?? '').trim();
-    final intonationTone = current['intonationTone'] as String? ?? 'fall';
-    final targetWpm = (current['targetWpm'] as num?)?.toInt();
-    final hint = current['hint'] as String? ?? '';
-    final explanation = current['explanation'] as String? ?? '';
-    final instruction = current['instruction'] as String? ?? '';
+    final targetPhrase = current.targetPhrase;
+    final words = current.words;
+    final anchorIndices = current.anchorIndices;
+    final variants = current.acceptedVariants;
+    final spokenCues = current.spokenCues;
+    final ipa = current.ipa;
+    final scenario = current.scenario;
+    final cefr = current.cefr;
+    final intonationTone = current.intonationTone;
+    final targetWpm = current.targetWpm;
+    final hint = current.hint;
+    final explanation = current.explanation;
+    final instruction = current.instruction;
 
-    return PhaseScrollbar(
+    return EliteScrollbar(
       controller: _scrollController,
-      category: 'elite_mastery',
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),
@@ -350,9 +335,7 @@ class _AccentShadowingPracticeScreenState
                 onPlayTempo: () => _playAndSweep(current),
                 onSpeechStarted: () => _startSweepForSpeech(current),
                 onHearAndShadow: () {
-                  final baseSpeed = (current['speedLevel'] as num? ?? 0.90)
-                      .toDouble();
-                  final spd = _isSlowSpeed.value ? 0.75 : baseSpeed;
+                  final spd = _isSlowSpeed.value ? 0.75 : current.speedLevel;
                   _startSweepForSpeech(current);
                   _voice.playThenShadow(
                     text: targetPhrase,

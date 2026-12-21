@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/core/domain/utils/phase_parse_utils.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 
 /// Single spoken sound beat and its expected grapheme chunk in Practice.
@@ -75,7 +73,7 @@ class SpeedSpellingPracticeItem {
     required int fallbackLevel,
   }) {
     final word = (json['word'] ?? '').toString().trim();
-    final level = (json['level'] as num?)?.toInt() ?? fallbackLevel;
+    final level = PhaseParseUtils.asInt(json['level'], fallback: fallbackLevel);
     final rawBeats = json['soundBeats'] as List<dynamic>?;
     final beats = rawBeats != null && rawBeats.isNotEmpty
         ? rawBeats
@@ -96,18 +94,15 @@ class SpeedSpellingPracticeItem {
               ),
           ];
 
-    final rawPool = (json['chunkPool'] as List<dynamic>?)
-        ?.map((e) => e.toString())
-        .where((e) => e.isNotEmpty)
-        .toList();
-    final pool = (rawPool != null && rawPool.isNotEmpty)
+    final rawPool = PhaseParseUtils.asStringList(
+      json['chunkPool'],
+      skipEmpty: true,
+    );
+    final pool = rawPool.isNotEmpty
         ? rawPool
         : beats.map((b) => b.targetChunk).toList();
 
-    final cefrRaw = (json['cefr'] ?? '').toString().trim();
-    final cefr = cefrRaw.isNotEmpty
-        ? cefrRaw.toUpperCase()
-        : PhasedQuest.getCefrForLevel(level);
+    final cefr = PhaseParseUtils.resolveCefr(json['cefr'], level: level);
 
     return SpeedSpellingPracticeItem(
       id: (json['id'] ?? '').toString(),
@@ -327,7 +322,7 @@ class SpeedSpellingPracticeController {
 
   /// Toggles normal (1.0x) vs slow (0.7x) audio playback and replays current word.
   void toggleAudioSpeed() {
-    _haptic((h) => h.selection());
+    ElitePhaseHelper.playSelectionHaptic();
     isSlowAudio.value = !isSlowAudio.value;
     final item = currentItem;
     if (item != null) playAudio(item.word);
@@ -337,7 +332,7 @@ class SpeedSpellingPracticeController {
   void playAudio(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    _haptic((h) => h.light());
+    ElitePhaseHelper.playLightHaptic();
     PhaseTtsHelper.speak(trimmed, rate: isSlowAudio.value ? 0.34 : 0.46);
   }
 
@@ -345,29 +340,21 @@ class SpeedSpellingPracticeController {
   void next(VoidCallback onFinished) {
     PhaseTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
-      _haptic((h) => h.light());
+      ElitePhaseHelper.playLightHaptic();
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetForItem(items.value[nextIdx]);
       PhaseTtsHelper.preWarm();
     } else {
-      _haptic((h) => h.success());
+      ElitePhaseHelper.playSuccessHaptic();
       onFinished();
     }
   }
 
-  void _haptic(Future<void> Function(HapticService service) action) {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        action(di.sl<HapticService>());
-      }
-    } catch (_) {}
-  }
-
-  void _hapticSelection() => _haptic((h) => h.selection());
-  void _hapticLight() => _haptic((h) => h.light());
-  void _hapticSuccess() => _haptic((h) => h.success());
-  void _hapticError() => _haptic((h) => h.error());
+  void _hapticSelection() => ElitePhaseHelper.playSelectionHaptic();
+  void _hapticLight() => ElitePhaseHelper.playLightHaptic();
+  void _hapticSuccess() => ElitePhaseHelper.playSuccessHaptic();
+  void _hapticError() => ElitePhaseHelper.playErrorHaptic();
 
   /// Releases all notifiers and stops pending TTS.
   void dispose() {

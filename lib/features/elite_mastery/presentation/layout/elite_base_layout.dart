@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:vowl/core/domain/entities/game_quest.dart';
+import 'package:vowl/features/elite_mastery/presentation/themes/elite_level_theme.dart';
 
-import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-
+import 'package:vowl/core/presentation/widgets/game_dialog_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_feedback_card.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
 import 'package:vowl/core/utils/locale_service.dart';
@@ -98,17 +98,14 @@ class EliteBaseLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     context.watch<ThemeCubit>();
-    final isMidnight =
-        (Theme.of(context).brightness == Brightness.dark &&
-        Theme.of(context).scaffoldBackgroundColor == Colors.black);
-    final theme = LevelThemeHelper.getTheme(
+    final eliteTheme = EliteLevelTheme.of(
+      context,
       gameType.name,
       level: level,
-      isDark: isDark,
-      isMidnight: isMidnight,
     );
+    final isDark = eliteTheme.isDark;
+    final theme = eliteTheme.source;
 
     final wrappedChild = fullScreenContent
         ? child
@@ -162,17 +159,18 @@ class EliteBaseLayout extends StatelessWidget {
       headerBuilder: (context, dynamicState, progress, lives) {
         final isLoaded = dynamicState is EliteMasteryLoaded;
         final currentQuest = isLoaded ? dynamicState.currentQuestOrNull : null;
-        final hasHint = currentQuest?.hint != null && currentQuest!.hint!.trim().isNotEmpty;
+        final hintShouldBeEnabled = currentQuest != null && !isAnswered;
 
         return VowlUniversalGameHeader(
           level: level,
           category: 'elitemastery',
+          phaseBadge: null,
           progress: progress,
           lives: lives,
-          showHint: hasHint,
           hintText: currentQuest?.hint,
           isHintUsedOnCurrentQuest: isLoaded ? dynamicState.isHintUsed : false,
-          isHintEnabled: !isAnswered,
+          isHintEnabled: hintShouldBeEnabled,
+          showHint: !isAnswered,
           onPause: () {
             onPause?.call();
             VowlPauseBottomSheet.show(
@@ -182,6 +180,16 @@ class EliteBaseLayout extends StatelessWidget {
               onRestart: () {
                 context.read<EliteMasteryBloc>().add(
                   FetchEliteMasteryQuests(gameType: gameType, level: level),
+                );
+              },
+              onQuit: () {
+                GameDialogHelper.showExitConfirmation(
+                  context,
+                  title: 'QUIT MASTERY?',
+                  description:
+                      'Your Learn and Practice progress are safe! This mastery round will end without saving your score.',
+                  continueButtonText: 'KEEP PLAYING',
+                  onQuit: () => Navigator.of(context).pop(),
                 );
               },
             );

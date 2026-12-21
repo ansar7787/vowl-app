@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 
 /// Flat, zero-gradient, zero-glow surface and typography helpers scoped to Idiom Match,
 /// unified around [CategoryColors.eliteMastery].
@@ -90,7 +90,7 @@ class IdiomSurfaceStyle {
     if (text.trim().isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(top: 10.h),
-      child: PhaseTranslateBar(
+      child: EliteTranslateBar(
         buttonKey: buttonKey,
         toggleKey: toggleKey,
         translatedBoxKey: translatedBoxKey,

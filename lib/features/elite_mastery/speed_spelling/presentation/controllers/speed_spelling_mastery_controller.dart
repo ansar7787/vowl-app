@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_keypad_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
@@ -159,7 +158,7 @@ class SpeedSpellingMasteryController {
 
   /// Toggles the optional IPA pronunciation cue for muted/noisy environments.
   void toggleIpaClue() {
-    _haptic((h) => h.selection());
+    ElitePhaseHelper.playSelectionHaptic();
     showIpaClue.value = !showIpaClue.value;
   }
 
@@ -330,16 +329,8 @@ class SpeedSpellingMasteryController {
     PhaseTtsHelper.speak(text, rate: rate);
   }
 
-  void _haptic(Future<void> Function(HapticService service) action) {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        action(di.sl<HapticService>());
-      }
-    } catch (_) {}
-  }
-
-  void _hapticLight() => _haptic((h) => h.light());
-  void _hapticSelection() => _haptic((h) => h.selection());
+  void _hapticLight() => ElitePhaseHelper.playLightHaptic();
+  void _hapticSelection() => ElitePhaseHelper.playSelectionHaptic();
 
   /// Releases all ValueNotifiers.
   void dispose() {

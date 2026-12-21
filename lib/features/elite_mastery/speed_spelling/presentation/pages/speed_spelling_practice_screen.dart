@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/phases/practice_phase_scaffold.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_practice_hint_banner.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/practice_chunk_pool.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/practice_sound_beat_rail.dart';
@@ -135,11 +135,7 @@ class _SpeedSpellingPracticeScreenState
     int currentIndex,
   ) {
     if (isLoading) {
-      return const GameShimmerLoading(
-        includeHeader: false,
-        includeFooter: false,
-        primaryColor: CategoryColors.eliteMastery,
-      );
+      return const ElitePhaseShimmer();
     }
 
     final errorMessage = _controller.errorMessage.value;
@@ -156,9 +152,8 @@ class _SpeedSpellingPracticeScreenState
 
     final item = items[currentIndex.clamp(0, items.length - 1)];
 
-    return PhaseScrollbar(
+    return EliteScrollbar(
       controller: _scrollController,
-      category: 'elite_mastery',
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),
@@ -174,58 +169,9 @@ class _SpeedSpellingPracticeScreenState
                     item.hint.trim().isEmpty) {
                   return const SizedBox.shrink();
                 }
-                final categoryInk = ElitePhaseHelper.accentInk(
-                  context,
-                  CategoryColors.accessibleAccent(
-                    CategoryColors.eliteMastery,
-                    isDark: true,
-                  ),
-                  CategoryColors.eliteMasteryDark,
-                );
-                return Container(
-                  key: const Key('practice_hint_banner'),
-                  margin: EdgeInsets.only(bottom: 12.h),
-                  padding: EdgeInsets.all(12.r),
-                  decoration: ElitePhaseHelper.cardDecoration(
-                    context,
-                    borderAccent: CategoryColors.eliteMastery,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.lightbulb_rounded,
-                            size: 16.sp,
-                            color: categoryInk,
-                          ),
-                          SizedBox(width: 8.w),
-                          Expanded(
-                            child: Text(
-                              item.hint,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.5.sp,
-                                color: ElitePhaseHelper.primaryInk(context),
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 4.h),
-                      PhaseTranslateBar(
-                        buttonKey: const Key('practice_hint_translate_button'),
-                        originalText: item.hint,
-                        accentColor: categoryInk,
-                        label: 'Translate hint',
-                        minTouchTarget: 48,
-                        stopAudioOnToggle: true,
-                      ),
-                    ],
-                  ),
+                return ElitePracticeHintBanner(
+                  hint: item.hint,
+                  translateLabel: 'Translate hint',
                 );
               },
             ),

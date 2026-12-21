@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 
 /// Compact native-language translation bar with cached `Back to English` toggle,
 /// translated TTS playback, and automatic budget-device voice pre-warming.
@@ -34,7 +34,7 @@ class StoryTranslateBar extends StatelessWidget {
 
     return Padding(
       padding: margin ?? EdgeInsets.only(top: 6.h),
-      child: PhaseTranslateBar(
+      child: EliteTranslateBar(
         originalText: text,
         accentColor: ink,
         label: label ?? context.tr('common.translate', fallback: 'Translate'),

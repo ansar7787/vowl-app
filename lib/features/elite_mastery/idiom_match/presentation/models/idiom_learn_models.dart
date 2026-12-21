@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/core/domain/utils/phase_parse_utils.dart';
 
 /// Immutable word-level breakdown inside an Idiom Match Learn item.
 @immutable
@@ -62,8 +62,8 @@ class IdiomLearnItem {
     Map<String, dynamic> json, {
     required int fallbackLevel,
   }) {
-    final lv = (json['level'] as num?)?.toInt() ?? fallbackLevel;
-    final idiom = json['idiom']?.toString().trim() ?? '';
+    final lv = PhaseParseUtils.asInt(json['level'], fallback: fallbackLevel);
+    final idiom = PhaseParseUtils.asString(json['idiom']).trim();
     final rawTokens = json['wordBreakdown'] as List<dynamic>? ?? const [];
     final tokens = rawTokens
         .whereType<Map>()
@@ -88,9 +88,7 @@ class IdiomLearnItem {
     return IdiomLearnItem(
       id: json['id']?.toString() ?? 'ELT_IDIOMMATCH_L${lv}_LEARN',
       level: lv,
-      cefr: (json['cefr']?.toString().trim().isNotEmpty ?? false)
-          ? json['cefr'].toString().trim().toUpperCase()
-          : PhasedQuest.getCefrForLevel(lv),
+      cefr: PhaseParseUtils.resolveCefr(json['cefr'], level: lv),
       idiom: idiom,
       registerTag: json['registerTag']?.toString() ?? 'Everyday English',
       naturalQuote: json['naturalQuote']?.toString() ?? idiom,

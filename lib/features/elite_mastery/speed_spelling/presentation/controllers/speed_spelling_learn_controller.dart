@@ -1,8 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/core/domain/utils/phase_parse_utils.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
-import 'package:vowl/core/utils/haptic_service.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_stats_store.dart';
 
@@ -126,7 +124,7 @@ class SpeedSpellingLearnItem {
     required int fallbackLevel,
   }) {
     final word = (json['word'] ?? json['targetWord'] ?? '').toString().trim();
-    final level = (json['level'] as num?)?.toInt() ?? fallbackLevel;
+    final level = PhaseParseUtils.asInt(json['level'], fallback: fallbackLevel);
     final rawGroups = json['patternGroups'] as List<dynamic>?;
     final groups = rawGroups != null && rawGroups.isNotEmpty
         ? rawGroups
@@ -154,19 +152,18 @@ class SpeedSpellingLearnItem {
         ? Map<String, dynamic>.from(json['commonTrap'] as Map)
         : const <String, dynamic>{};
 
-    final cefrRaw = (json['cefr'] ?? '').toString().trim();
-    final cefr = cefrRaw.isNotEmpty
-        ? cefrRaw.toUpperCase()
-        : PhasedQuest.getCefrForLevel(level);
+    final cefr = PhaseParseUtils.resolveCefr(json['cefr'], level: level);
 
-    final rawSyllables = (json['syllables'] as List<dynamic>?)
-        ?.map((e) => e.toString().trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
-    final rawRelated = (json['relatedWords'] as List<dynamic>?)
-        ?.map((e) => e.toString().trim())
-        .where((e) => e.isNotEmpty)
-        .toList();
+    final rawSyllables = PhaseParseUtils.asStringList(
+      json['syllables'],
+      skipEmpty: true,
+      trim: true,
+    );
+    final rawRelated = PhaseParseUtils.asStringList(
+      json['relatedWords'],
+      skipEmpty: true,
+      trim: true,
+    );
 
     return SpeedSpellingLearnItem(
       id: (json['id'] ?? '').toString(),
@@ -175,8 +172,8 @@ class SpeedSpellingLearnItem {
       word: word,
       ipa: (json['ipa'] ?? '').toString(),
       partOfSpeech: (json['partOfSpeech'] ?? '').toString(),
-      syllables: rawSyllables ?? const [],
-      relatedWords: rawRelated ?? const [],
+      syllables: rawSyllables,
+      relatedWords: rawRelated,
       difficultyTier: (json['difficultyTier'] ?? 'Common').toString(),
       spellingRule: (json['spellingRule'] ?? 'Spelling Pattern').toString(),
       patternGroups: groups,
@@ -281,14 +278,14 @@ class SpeedSpellingLearnController {
   void selectPatternGroup(int index) {
     final item = currentItem;
     if (item == null || index < 0 || index >= item.patternGroups.length) return;
-    _haptic((h) => h.selection);
+    ElitePhaseHelper.playSelectionHaptic();
     activeGroupIndex.value = index;
     playWordAudio(item.word);
   }
 
   /// Toggles normal (1.0x) vs slow (0.7x) speech playback and replays the word.
   void toggleAudioSpeed() {
-    _haptic((h) => h.selection);
+    ElitePhaseHelper.playSelectionHaptic();
     isSlowAudio.value = !isSlowAudio.value;
     final item = currentItem;
     if (item != null) {
@@ -300,13 +297,13 @@ class SpeedSpellingLearnController {
   void playWordAudio(String text) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    _haptic((h) => h.light);
+    ElitePhaseHelper.playLightHaptic();
     PhaseTtsHelper.speak(trimmed, rate: isSlowAudio.value ? 0.35 : 0.5);
   }
 
   /// Opens or closes the Look-Cover-Flash memory shutter.
   void toggleShutter() {
-    _haptic((h) => h.selection);
+    ElitePhaseHelper.playSelectionHaptic();
     final nextClosed = !isShutterClosed.value;
     isShutterClosed.value = nextClosed;
     if (nextClosed && isShutterCorrect.value != true) {
@@ -322,12 +319,12 @@ class SpeedSpellingLearnController {
     selectedShutterChoice.value = choice;
 
     if (choice == item.shutterPrompt.answer) {
-      _haptic((h) => h.success);
+      ElitePhaseHelper.playSuccessHaptic();
       isShutterCorrect.value = true;
       isShutterClosed.value = false;
       recalledIds.value = {...recalledIds.value, item.id};
     } else {
-      _haptic((h) => h.light);
+      ElitePhaseHelper.playLightHaptic();
       isShutterCorrect.value = false;
       shutterShakeCount.value++;
     }
@@ -337,13 +334,13 @@ class SpeedSpellingLearnController {
   void next(VoidCallback onFinished) {
     PhaseTtsHelper.stopAll();
     if (currentIndex.value < items.value.length - 1) {
-      _haptic((h) => h.light);
+      ElitePhaseHelper.playLightHaptic();
       final nextIdx = currentIndex.value + 1;
       currentIndex.value = nextIdx;
       _resetPerWordState(items.value[nextIdx]);
       PhaseTtsHelper.preWarm();
     } else {
-      _haptic((h) => h.success);
+      ElitePhaseHelper.playSuccessHaptic();
       onFinished();
     }
   }
@@ -352,19 +349,11 @@ class SpeedSpellingLearnController {
   void previous() {
     if (currentIndex.value <= 0) return;
     PhaseTtsHelper.stopAll();
-    _haptic((h) => h.selection);
+    ElitePhaseHelper.playSelectionHaptic();
     final prevIdx = currentIndex.value - 1;
     currentIndex.value = prevIdx;
     _resetPerWordState(items.value[prevIdx]);
     PhaseTtsHelper.preWarm();
-  }
-
-  void _haptic(VoidCallback Function(HapticService) trigger) {
-    try {
-      if (di.sl.isRegistered<HapticService>()) {
-        trigger(di.sl<HapticService>())();
-      }
-    } catch (_) {}
   }
 
   /// Releases all notifiers and stops pending TTS playback.

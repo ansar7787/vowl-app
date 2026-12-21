@@ -108,8 +108,8 @@ class IdiomLinkBridge extends StatelessWidget {
                 Text(
                   isLocked
                       ? context.tr(
-                          'games.idiom_match_linked_say_aloud',
-                          fallback: 'Matched — now say it aloud',
+                          'games.idiom_match_linked_matched',
+                          fallback: 'Idiom matched!',
                         )
                       : (firstHalf != null
                             ? 'Now pick the second half (or tap 1st slot to clear)'

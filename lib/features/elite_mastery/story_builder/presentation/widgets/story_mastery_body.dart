@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
-import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
@@ -27,13 +26,11 @@ class StoryMasteryBody extends StatelessWidget {
   final int comboStreak;
   final int shakeCount;
   final bool hintLockedSlot0;
-  final bool isFirstStagePassed;
   final bool isAnswered;
   final ValueChanged<int> onCardTap;
   final ValueChanged<int> onPopFromPosition;
   final VoidCallback onSubmitStitch;
   final VoidCallback onTimeUp;
-  final ValueChanged<bool> onVoiceFinale;
 
   const StoryMasteryBody({
     super.key,
@@ -47,13 +44,11 @@ class StoryMasteryBody extends StatelessWidget {
     required this.comboStreak,
     required this.shakeCount,
     required this.hintLockedSlot0,
-    required this.isFirstStagePassed,
     required this.isAnswered,
     required this.onCardTap,
     required this.onPopFromPosition,
     required this.onSubmitStitch,
     required this.onTimeUp,
-    required this.onVoiceFinale,
   });
 
   @override
@@ -77,10 +72,11 @@ class StoryMasteryBody extends StatelessWidget {
         if (!stitchedIndices.contains(i)) i,
     ];
     final readyToLock =
-        !isFirstStagePassed &&
         !isAnswered &&
         sentences.isNotEmpty &&
         stitchedIndices.length == sentences.length;
+    final isCorrectlyAnswered =
+        isAnswered && state.answerStatus == AnswerStatus.correct;
     final fullStory =
         (quest.textToSpeak != null && quest.textToSpeak!.trim().isNotEmpty)
         ? quest.textToSpeak!.trim()
@@ -112,7 +108,7 @@ class StoryMasteryBody extends StatelessWidget {
             theme: theme,
             timerSeconds: timerSec,
             timerKey: timerKey,
-            showTimer: !isFirstStagePassed && !isAnswered,
+            showTimer: !isAnswered,
             comboStreak: comboStreak,
             onTimeUp: onTimeUp,
           ),
@@ -129,7 +125,7 @@ class StoryMasteryBody extends StatelessWidget {
               sequenceLogic: quest.sequenceLogic,
               showRoleHints: showRoles,
               brokenSeamIndex: brokenSeamIndex,
-              isLocked: isFirstStagePassed,
+              isLocked: isCorrectlyAnswered,
               isHintLockedSlot0: hintLockedSlot0,
               theme: theme,
               onPopFromPosition: onPopFromPosition,
@@ -138,7 +134,7 @@ class StoryMasteryBody extends StatelessWidget {
             ),
           ),
           SizedBox(height: 12.h),
-          if (!isFirstStagePassed && !isAnswered) ...[
+          if (!isAnswered) ...[
             if (remaining.isNotEmpty) ...[
               Text(
                 showRoles
@@ -190,7 +186,7 @@ class StoryMasteryBody extends StatelessWidget {
                       SizedBox(width: 8.w),
                       Flexible(
                         child: Text(
-                          'Check & Read Aloud',
+                          'Check Order',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Outfit',
@@ -206,21 +202,6 @@ class StoryMasteryBody extends StatelessWidget {
               ).animate().fadeIn(duration: 180.ms).slideY(begin: 0.12),
             ],
           ],
-          if (isFirstStagePassed && !isAnswered)
-            SpeakToConfirmOverlay(
-              key: const Key('story_builder_speak_overlay'),
-              expectedText: fullStory,
-              ttsText: fullStory,
-              hideExpectedText: true,
-              threshold: 0.55,
-              title: 'Read Your Story Aloud',
-              subtitle:
-                  'Read your finished story aloud to complete this round.',
-              primaryColor: theme.primaryColor,
-              isPositioned: false,
-              onConfirmed: () => onVoiceFinale(true),
-              onSkipped: () => onVoiceFinale(false),
-            ),
           SizedBox(height: isAnswered ? 160.h : 48.h),
         ],
       ),

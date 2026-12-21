@@ -140,7 +140,7 @@ class StoryStitchCanvas extends StatelessWidget {
               children: [
                 if (linkCues.isNotEmpty) ...[
                   Text(
-                    'Focus on these key phrases as you read aloud:',
+                    'Key linking phrases:',
                     style: TextStyle(
                       fontFamily: 'Outfit',
                       fontSize: 12.sp,

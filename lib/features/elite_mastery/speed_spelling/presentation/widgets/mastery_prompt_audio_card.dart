@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/tts_speak_icon.dart';
 
 /// Real-world context prompt card with 1.0x / 0.7x playback and optional
@@ -83,7 +83,7 @@ class MasteryPromptAudioCard extends StatelessWidget {
               ),
             ),
             SizedBox(height: 6.h),
-            PhaseTranslateBar(
+            EliteTranslateBar(
               buttonKey: const Key('mastery_clue_translate_button'),
               originalText: quest.question!,
               accentColor: instructionInk,

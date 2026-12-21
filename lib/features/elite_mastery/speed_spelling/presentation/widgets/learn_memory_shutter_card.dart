@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/learn_trap_context_cards.dart';
 
@@ -228,7 +228,7 @@ class LearnMemoryShutterCard extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(height: 6.h),
-                                PhaseTranslateBar(
+                                EliteTranslateBar(
                                   buttonKey: const Key(
                                     'learn_shutter_translate_button',
                                   ),

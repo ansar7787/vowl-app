@@ -21,6 +21,9 @@ mixin EliteMasteryGameScreenMixin<T extends StatefulWidget>
 
   /// Evaluates whether the BlocListener should react to a state transition.
   bool eliteMasteryListenWhen(EliteMasteryState prev, EliteMasteryState curr) {
+    if (curr is EliteMasteryLoading && prev is! EliteMasteryLoading) {
+      return true;
+    }
     if (curr is EliteMasteryGameComplete && prev is! EliteMasteryGameComplete) {
       return true;
     }
@@ -46,11 +49,24 @@ mixin EliteMasteryGameScreenMixin<T extends StatefulWidget>
     return false;
   }
 
+  /// Hook invoked when [EliteMasteryBloc] transitions into [EliteMasteryLoading]
+  /// (e.g. Pause → Restart), allowing Mastery screens to reset local state.
+  void onMasteryLoadingReset() {}
+
   /// Handles incoming [state] changes emitted by [EliteMasteryBloc].
   void onEliteMasteryStateChanged(
     BuildContext context,
     EliteMasteryState state,
   ) {
+    if (state is EliteMasteryLoading) {
+      lastProcessedIndex = -1;
+      isAnsweredNotifier.value = false;
+      isCorrectNotifier.value = null;
+      showConfettiNotifier.value = false;
+      isFirstStagePassedNotifier.value = false;
+      onMasteryLoadingReset();
+      return;
+    }
     if (state is EliteMasteryLoaded) {
       handleStateUpdate(
         currentIndex: state.currentIndex,
@@ -66,6 +82,17 @@ mixin EliteMasteryGameScreenMixin<T extends StatefulWidget>
         coinsEarned: state.coinsEarned,
       );
     }
+  }
+
+  /// Builds a dimmed, non-interactive snapshot behind the Game Over dialog.
+  Widget buildGameOverBackdrop({
+    required Widget child,
+    double opacity = 0.45,
+  }) {
+    return Opacity(
+      opacity: opacity,
+      child: AbsorbPointer(child: child),
+    );
   }
 
   /// Handles an incorrect answer submission, playing haptics/audio and notifying [EliteMasteryBloc].

@@ -4,6 +4,7 @@ import 'package:vowl/core/data/models/phased_quest_model.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_rush_hud_parts.dart';
 
 /// Pause-aware arcade speed bar + combo streak + CEFR badge for Mastery.
 class MasterySpeedComboBar extends StatelessWidget {
@@ -238,22 +239,20 @@ class _MetaPill extends StatelessWidget {
                     ? AppColors.emerald600
                     : CategoryColors.eliteMasteryDark));
 
-    return Container(
+    return EliteMetaPill(
+      label: label,
+      backgroundColor: color.withValues(alpha: isDark ? 0.18 : 0.12),
+      borderColor: color.withValues(alpha: 0.35),
+      textColor: textColor,
       padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: isDark ? 0.18 : 0.12),
-        borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 11.sp,
-          fontWeight: FontWeight.w700,
-          color: textColor,
-          letterSpacing: 0.4,
-        ),
+      borderRadius: 8,
+      softWrap: false,
+      textStyle: TextStyle(
+        fontFamily: 'Outfit',
+        fontSize: 11.sp,
+        fontWeight: FontWeight.w700,
+        color: textColor,
+        letterSpacing: 0.4,
       ),
     );
   }

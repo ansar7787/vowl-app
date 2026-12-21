@@ -3,13 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/data/services/phase_curriculum_loader.dart';
 import 'package:vowl/core/presentation/phases/phase_navigator.dart';
 import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/sound_service.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_practice_hint_banner.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 
 /// Shared helper for Elite Mastery Learn & Practice screens, connecting the
 /// Play Store phased infrastructure ([PhaseCurriculumLoader], [PhaseNavigator],
@@ -76,14 +77,25 @@ class ElitePhaseHelper {
     PhaseTtsHelper.speak(trimmed);
   }
 
-  /// Plays light selection haptic without throwing in bare test harnesses.
-  static void playSelectionHaptic() {
+  static void _runHaptic(void Function(HapticService h) action) {
     try {
       if (di.sl.isRegistered<HapticService>()) {
-        di.sl<HapticService>().selection();
+        action(di.sl<HapticService>());
       }
     } catch (_) {}
   }
+
+  /// Plays light selection haptic without throwing in bare test harnesses.
+  static void playSelectionHaptic() => _runHaptic((h) => h.selection());
+
+  /// Plays light impact haptic without throwing in bare test harnesses.
+  static void playLightHaptic() => _runHaptic((h) => h.light());
+
+  /// Plays success haptic without throwing in bare test harnesses.
+  static void playSuccessHaptic() => _runHaptic((h) => h.success());
+
+  /// Plays error haptic without throwing in bare test harnesses.
+  static void playErrorHaptic() => _runHaptic((h) => h.error());
 
   /// Plays step-advance click haptic and audio feedback.
   static void playStepFeedback() {
@@ -264,36 +276,19 @@ class ElitePhaseHelper {
   static Widget buildHintBanner(BuildContext context, String hint) {
     if (hint.trim().isEmpty) return const SizedBox.shrink();
     final dark = isDark(context);
-    return Container(
-      key: const Key('practice_hint_banner'),
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(12.r),
+    return ElitePracticeHintBanner(
+      hint: hint,
       decoration: BoxDecoration(
         color: AppColors.amber400.withValues(alpha: dark ? 0.12 : 0.14),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: AppColors.amber500.withValues(alpha: 0.4)),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.lightbulb_rounded,
-            size: 16.sp,
-            color: accentInk(context, AppColors.amber400, AppColors.amber600),
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              hint,
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: primaryInk(context),
-                height: 1.4,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-          ),
-        ],
+      iconColor: accentInk(context, AppColors.amber400, AppColors.amber600),
+      textStyle: TextStyle(
+        fontSize: 12.sp,
+        color: primaryInk(context),
+        height: 1.4,
+        fontStyle: FontStyle.italic,
       ),
     );
   }
@@ -307,12 +302,13 @@ class ElitePhaseHelper {
     if (text.trim().isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.only(top: 10.h),
-      child: PhaseTranslateBar(
+      child: EliteTranslateBar(
         originalText: text,
         accentColor:
             accentColor ??
             accentInk(context, AppColors.indigo400, AppColors.indigo600),
         label: context.tr('common.translate', fallback: 'Translate'),
+        stopAudioOnToggle: false,
       ),
     );
   }

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_mastery_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_prompt_audio_card.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_reusable_keypad.dart';
@@ -50,9 +50,8 @@ class MasteryGameBoard extends StatelessWidget {
 
     return Focus(
       onKeyEvent: (_, event) => onHardwareKey(event),
-      child: PhaseScrollbar(
+      child: EliteScrollbar(
         controller: scrollController,
-        category: 'elite_mastery',
         child: CustomScrollView(
           key: const Key('speed_spelling_scroll_view'),
           controller: scrollController,

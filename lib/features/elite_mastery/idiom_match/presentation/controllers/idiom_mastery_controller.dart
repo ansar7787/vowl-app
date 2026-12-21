@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/features/elite_mastery/data/services/elite_local_progress_store.dart';
 import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.dart';
 
 /// Outcome emitted when the player selects the second half on the Idiom Bridge.
@@ -59,14 +59,14 @@ class IdiomMasteryController {
 
   Future<void> loadBestTime(int level) async {
     _boundLevel = level;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (_disposed) return;
-      final saved = prefs.getInt('idiom_match_best_ms_L$level');
-      if (saved != null && saved > 0) {
-        bestSolveMs.value = saved;
-      }
-    } catch (_) {}
+    final saved = await EliteLocalProgressStore.loadBestTimeMs(
+      'idiom_match_best_ms_L$level',
+      requirePositive: true,
+    );
+    if (_disposed) return;
+    if (saved != null) {
+      bestSolveMs.value = saved;
+    }
   }
 
   /// Prepares shuffled halves and timer duration for [quest].
@@ -206,11 +206,11 @@ class IdiomMasteryController {
     }
   }
 
-  Future<void> _persistBestTime(int level, int elapsedMs) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt('idiom_match_best_ms_L$level', elapsedMs);
-    } catch (_) {}
+  Future<void> _persistBestTime(int level, int elapsedMs) {
+    return EliteLocalProgressStore.saveBestTimeMs(
+      'idiom_match_best_ms_L$level',
+      elapsedMs,
+    );
   }
 
   void clearSlotsForRetry() {

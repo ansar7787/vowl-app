@@ -7,6 +7,7 @@ import 'package:vowl/core/presentation/widgets/game_error_view.dart';
 import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_navigator.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/vocabulary/context_clues/data/datasources/context_clues_phase_data_source.dart';
@@ -141,13 +142,13 @@ class _ContextCluesPracticeScreenState
           actionLabel: isLast ? 'Start Quiz' : 'Next Exercise',
           onComplete: _onPrimaryAction,
           child: loading
-              ? const VocabularyPhaseShimmer(primaryColor: Colors.amber)
+              ? const VocabularyPhaseShimmer(primaryColor: CategoryColors.vocabulary)
               : errorMsg != null || item == null
               ? GameErrorView(
                   message:
                       errorMsg ??
                       'Could not load Context Clues Practice exercises.',
-                  primaryColor: Colors.amber,
+                  primaryColor: CategoryColors.vocabulary,
                   onRetry: _reloadLevel,
                   onExit: () => Navigator.of(context).maybePop(),
                 )

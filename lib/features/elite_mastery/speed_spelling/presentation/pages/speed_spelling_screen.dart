@@ -12,6 +12,8 @@ import 'package:vowl/features/elite_mastery/domain/entities/elite_mastery_quest.
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/layout/elite_base_layout.dart';
 import 'package:vowl/features/elite_mastery/presentation/mixins/elite_mastery_game_screen_mixin.dart';
+import 'package:vowl/features/elite_mastery/presentation/themes/elite_level_theme.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_mastery_controller.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/widgets/mastery_game_board.dart';
 
@@ -205,27 +207,26 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
   }
 
   @override
+  void onMasteryLoadingReset() {
+    _activeQuest = null;
+    _isPaused = false;
+    _timerController.stop();
+    _controller.resetSession();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final theme = LevelThemeHelper.getTheme(
+    final eliteTheme = EliteLevelTheme.of(
+      context,
       widget.gameType.name,
       level: widget.level,
-      isDark: isDark,
-      isMidnight: isMidnight,
     );
+    final isDark = eliteTheme.isDark;
+    final theme = eliteTheme.source;
 
     return BlocConsumer<EliteMasteryBloc, EliteMasteryState>(
-      listenWhen: (prev, curr) =>
-          curr is EliteMasteryLoading || eliteMasteryListenWhen(prev, curr),
+      listenWhen: eliteMasteryListenWhen,
       listener: (context, state) {
-        if (state is EliteMasteryLoading) {
-          _isPaused = false;
-          _timerController.stop();
-          _controller.resetSession();
-          return;
-        }
         if (state is EliteMasteryLoaded && state.answerStatus.isAnswered) {
           _timerController.stop();
         }
@@ -278,26 +279,28 @@ class _SpeedSpellingScreenState extends State<SpeedSpellingScreen>
     ThemeResult theme,
   ) {
     if (state is EliteMasteryLoaded) {
-      if (state.quests.isEmpty) return const SizedBox.shrink();
+      if (state.quests.isEmpty) {
+        return ElitePhaseShimmer(primaryColor: theme.primaryColor);
+      }
       return _buildGameUI(context, state, isDark, theme);
     }
     if (state is EliteMasteryGameOver) {
-      if (state.quests.isEmpty) return const SizedBox.shrink();
-      return Opacity(
+      if (state.quests.isEmpty) {
+        return ElitePhaseShimmer(primaryColor: theme.primaryColor);
+      }
+      return buildGameOverBackdrop(
         opacity: 0.45,
-        child: AbsorbPointer(
-          child: _buildGameUI(
-            context,
-            EliteMasteryLoaded(
-              gameType: state.gameType,
-              level: state.level,
-              quests: state.quests,
-              currentIndex: state.currentIndex,
-              livesRemaining: 0,
-            ),
-            isDark,
-            theme,
+        child: _buildGameUI(
+          context,
+          EliteMasteryLoaded(
+            gameType: state.gameType,
+            level: state.level,
+            quests: state.quests,
+            currentIndex: state.currentIndex,
+            livesRemaining: 0,
           ),
+          isDark,
+          theme,
         ),
       );
     }

@@ -1,29 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
-import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
-import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/controllers/idiom_mastery_controller.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_halves_grid.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_link_bridge.dart';
 import 'package:vowl/features/elite_mastery/idiom_match/presentation/widgets/idiom_rush_hud.dart';
 import 'package:vowl/features/elite_mastery/presentation/bloc/elite_mastery_bloc.dart';
 import 'package:vowl/features/elite_mastery/presentation/widgets/elite_hint_card.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 
 /// Scrollable Mastery Rush body hosting the HUD, Split-Half Bridge, optional
-/// visual/origin card, hint box, 6-tile halves grid, and voice confirmation.
+/// visual/origin card, hint box, and 6-tile halves grid.
 class IdiomMasteryArena extends StatelessWidget {
   final EliteMasteryLoaded state;
   final IdiomMasteryController controller;
   final ScrollController scrollController;
   final GlobalKey<SpeedChallengeTimerState> timerKey;
   final ThemeResult theme;
-  final bool isFirstStagePassed;
   final bool isAnswered;
   final VoidCallback onTimeUp;
   final ValueChanged<int> onTapHalf;
-  final ValueChanged<bool> onVerbalSubmit;
 
   const IdiomMasteryArena({
     super.key,
@@ -32,11 +29,9 @@ class IdiomMasteryArena extends StatelessWidget {
     required this.scrollController,
     required this.timerKey,
     required this.theme,
-    required this.isFirstStagePassed,
     required this.isAnswered,
     required this.onTimeUp,
     required this.onTapHalf,
-    required this.onVerbalSubmit,
   });
 
   @override
@@ -58,14 +53,9 @@ class IdiomMasteryArena extends StatelessWidget {
         controller.bestSolveMs,
       ]),
       builder: (context, _) {
-        final expectedIdiom =
-            quest.idiom ?? quest.correctAnswer ?? controller.assembledIdiom;
-
-        return RawScrollbar(
+        return EliteScrollbar(
           controller: scrollController,
           thumbColor: theme.primaryColor.withValues(alpha: 0.5),
-          radius: Radius.circular(8.r),
-          thickness: 4.w,
           child: CustomScrollView(
             key: const Key('idiom_match_scroll_view'),
             controller: scrollController,
@@ -139,30 +129,6 @@ class IdiomMasteryArena extends StatelessWidget {
                             primaryColor: theme.primaryColor,
                             onTapHalf: onTapHalf,
                           ),
-                          if (isFirstStagePassed && !isAnswered) ...[
-                            SizedBox(height: 16.h),
-                            SpeakToConfirmOverlay(
-                              expectedText: expectedIdiom,
-                              ttsText: quest.textToSpeak ?? expectedIdiom,
-                              displayText: expectedIdiom,
-                              title: context.tr(
-                                'games.idiom_match_speak_title',
-                                fallback: 'Say it aloud',
-                              ),
-                              subtitle: context.tr(
-                                'games.idiom_match_speak_subtitle',
-                                fallback:
-                                    'Say the full idiom clearly to lock it in',
-                              ),
-                              displayFontSize: 16.sp,
-                              displayFontWeight: FontWeight.w700,
-                              displayTextAlign: TextAlign.center,
-                              primaryColor: theme.primaryColor,
-                              isPositioned: false,
-                              onConfirmed: () => onVerbalSubmit(true),
-                              onSkipped: () => onVerbalSubmit(false),
-                            ),
-                          ],
                         ],
                       ),
                     ),

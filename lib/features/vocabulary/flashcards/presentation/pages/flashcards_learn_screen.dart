@@ -9,6 +9,7 @@ import 'package:vowl/features/vocabulary/presentation/utils/vocabulary_phase_nav
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_phase_shimmer.dart';
 import 'package:vowl/features/vocabulary/presentation/widgets/vocabulary_scrollbar.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/tts_service.dart';
@@ -173,7 +174,7 @@ class _FlashcardsLearnScreenState extends State<FlashcardsLearnScreen> {
         isLoading: true,
         isActionEnabled: false,
         onComplete: () {},
-        child: const VocabularyPhaseShimmer(primaryColor: AppColors.indigo500),
+        child: const VocabularyPhaseShimmer(primaryColor: CategoryColors.vocabulary),
       );
     }
 

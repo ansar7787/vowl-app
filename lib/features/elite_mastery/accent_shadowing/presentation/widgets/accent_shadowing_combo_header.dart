@@ -1,15 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_rush_hud_parts.dart';
 
 /// Mastery top bar uniting [SpeedChallengeTimer], CEFR/pace tier badge,
 /// and a live combo streak flame badge (`2x`, `3x`).
@@ -35,7 +34,6 @@ class AccentShadowingComboHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = VowlMotion.shouldReduceMotion(context);
     final showCombo = comboCount >= 2;
 
     return Column(
@@ -47,25 +45,16 @@ class AccentShadowingComboHeader extends StatelessWidget {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-              decoration: BoxDecoration(
-                color: primaryColor.withValues(alpha: isDark ? 0.18 : 0.10),
-                borderRadius: BorderRadius.circular(10.r),
-                border: Border.all(color: primaryColor.withValues(alpha: 0.35)),
+            EliteMetaPill(
+              label: tierLabel.isNotEmpty ? tierLabel : 'Timed Challenge',
+              backgroundColor: primaryColor.withValues(
+                alpha: isDark ? 0.18 : 0.10,
               ),
-              child: Text(
-                tierLabel.isNotEmpty ? tierLabel : 'Timed Challenge',
-                softWrap: true,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : AppColors.slate900,
-                ),
-              ),
+              borderColor: primaryColor.withValues(alpha: 0.35),
+              textColor: isDark ? Colors.white : AppColors.slate900,
+              wrapInFlexible: false,
             ),
-            if (showCombo) _buildComboPill(reduceMotion),
+            if (showCombo) _buildComboPill(),
           ],
         ),
         SizedBox(height: 10.h),
@@ -79,55 +68,19 @@ class AccentShadowingComboHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildComboPill(bool reduceMotion) {
-    final pillColor = isDark
-        ? AppColors.amber400
-        : CategoryColors.eliteMasteryDark;
-    final pill = Container(
+  Widget _buildComboPill() {
+    final pillColor = CategoryColors.ink('eliteMastery', isDark: isDark);
+    return EliteComboStreakBadge(
       key: const Key('mastery_combo_badge'),
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: CategoryColors.eliteMastery.withValues(
-          alpha: isDark ? 0.22 : 0.14,
-        ),
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(
-          color: CategoryColors.eliteMastery.withValues(alpha: 0.5),
-        ),
+      streak: comboCount,
+      iconSize: 15.sp,
+      label: '$comboCount in a row',
+      backgroundColor: CategoryColors.eliteMastery.withValues(
+        alpha: isDark ? 0.22 : 0.14,
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.local_fire_department_rounded,
-            size: 15.sp,
-            color: pillColor,
-          ),
-          SizedBox(width: 4.w),
-          Flexible(
-            child: Text(
-              '$comboCount in a row',
-              softWrap: true,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w600,
-                color: pillColor,
-              ),
-            ),
-          ),
-        ],
-      ),
+      borderColor: CategoryColors.eliteMastery.withValues(alpha: 0.5),
+      foregroundColor: pillColor,
     );
-
-    if (reduceMotion) return pill;
-    return pill
-        .animate(key: ValueKey(comboCount))
-        .scale(
-          begin: const Offset(0.9, 0.9),
-          end: const Offset(1.0, 1.0),
-          duration: 200.ms,
-        );
   }
 }
 

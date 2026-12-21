@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:vowl/core/data/models/phased_quest_model.dart';
+import 'package:vowl/core/domain/utils/phase_parse_utils.dart';
 
 /// Link descriptor connecting two adjacent story sentences in the Learn Lab.
 class LearnStoryLink {
@@ -52,9 +52,7 @@ class LearnStoryItem {
   });
 
   factory LearnStoryItem.fromJson(Map<String, dynamic> json, int level) {
-    final rawLines =
-        (json['lines'] as List<dynamic>?)?.map((e) => e.toString()).toList() ??
-        const <String>[];
+    final rawLines = PhaseParseUtils.asStringList(json['lines']);
     final rawLinks =
         (json['links'] as List<dynamic>?)
             ?.whereType<Map>()
@@ -62,10 +60,8 @@ class LearnStoryItem {
             .toList() ??
         const <LearnStoryLink>[];
     return LearnStoryItem(
-      id: json['id']?.toString() ?? '',
-      cefr: json['cefr']?.toString().trim().isNotEmpty == true
-          ? json['cefr'].toString().toUpperCase()
-          : PhasedQuest.getCefrForLevel(level),
+      id: PhaseParseUtils.asString(json['id']),
+      cefr: PhaseParseUtils.resolveCefr(json['cefr'], level: level),
       storyTitle: json['storyTitle']?.toString() ?? 'Story Flow',
       realWorldUse: json['realWorldUse']?.toString() ?? 'Clear storytelling',
       lines: rawLines,
@@ -105,30 +101,20 @@ class PracticeStoryItem {
   });
 
   factory PracticeStoryItem.fromJson(Map<String, dynamic> json, int level) {
-    final rawStory =
-        (json['brokenStory'] as List<dynamic>?)
-            ?.map((e) => e.toString())
-            .toList() ??
-        const <String>[];
+    final rawStory = PhaseParseUtils.asStringList(json['brokenStory']);
     final maxIdx = math.max(0, rawStory.length - 1);
-    final rawGlitch = (json['glitchedIndex'] as num?)?.toInt() ?? 0;
-    final rawGap = (json['targetGapIndex'] as num?)?.toInt() ?? 0;
+    final rawGlitch = PhaseParseUtils.asInt(json['glitchedIndex']);
+    final rawGap = PhaseParseUtils.asInt(json['targetGapIndex']);
 
     return PracticeStoryItem(
-      id: json['id']?.toString() ?? '',
-      cefr: json['cefr']?.toString().trim().isNotEmpty == true
-          ? json['cefr'].toString().toUpperCase()
-          : PhasedQuest.getCefrForLevel(level),
+      id: PhaseParseUtils.asString(json['id']),
+      cefr: PhaseParseUtils.resolveCefr(json['cefr'], level: level),
       storyTitle: json['storyTitle']?.toString() ?? 'Story Repair',
       realWorldUse: json['realWorldUse']?.toString() ?? 'Everyday narrative',
       brokenStory: rawStory,
       glitchedIndex: rawStory.isEmpty ? 0 : rawGlitch.clamp(0, maxIdx),
       targetGapIndex: rawStory.isEmpty ? 0 : rawGap.clamp(0, maxIdx),
-      lineFeedback:
-          (json['lineFeedback'] as List<dynamic>?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          const <String>[],
+      lineFeedback: PhaseParseUtils.asStringList(json['lineFeedback']),
       healExplanation: json['healExplanation']?.toString() ?? '',
       hint: json['hint']?.toString() ?? '',
     );

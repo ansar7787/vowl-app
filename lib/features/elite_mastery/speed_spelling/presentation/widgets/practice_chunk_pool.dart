@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_practice_controller.dart';
 
 /// Grapheme chunk pool, beat-specific coaching banner, and post-check
@@ -127,7 +127,7 @@ class PracticeChunkPool extends StatelessWidget {
               ),
             ],
             SizedBox(height: 8.h),
-            PhaseTranslateBar(
+            EliteTranslateBar(
               buttonKey: const Key('practice_explanation_translate_button'),
               toggleKey: const Key('practice_explanation_translate_toggle'),
               originalText: item.realLifeTip.isNotEmpty
@@ -231,7 +231,7 @@ class PracticeChunkPool extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 6.h),
-                PhaseTranslateBar(
+                EliteTranslateBar(
                   buttonKey: const Key('practice_coaching_translate_button'),
                   originalText: coachingNote!,
                   accentColor: categoryInk,

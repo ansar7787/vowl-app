@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/features/elite_mastery/data/services/elite_local_progress_store.dart';
 
 /// Saved mistake record stored locally for free spaced review in Learn.
 @immutable
@@ -36,89 +34,58 @@ class SpeedSpellingTroubleWord {
 }
 
 /// Zero-cost local persistence for Speed Spelling trouble words and
-/// personal-best clear times using [SharedPreferences].
+/// personal-best clear times using `SharedPreferences`.
 class SpeedSpellingStatsStore {
   static const String _troubleWordsKey = 'speed_spelling_trouble_words_v1';
   static const String _bestTimePrefix = 'speed_spelling_best_ms_v1_';
   static const int _maxTroubleWords = 15;
 
-  Future<List<SpeedSpellingTroubleWord>> loadTroubleWords() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_troubleWordsKey);
-      if (raw == null || raw.isEmpty) return const [];
-      final list = (jsonDecode(raw) as List<dynamic>)
-          .whereType<Map>()
-          .map(
-            (e) =>
-                SpeedSpellingTroubleWord.fromJson(Map<String, dynamic>.from(e)),
-          )
-          .where((item) => item.word.isNotEmpty)
-          .toList();
-      return list;
-    } catch (_) {
-      return const [];
-    }
+  static String _identity(SpeedSpellingTroubleWord w) => w.word;
+  static bool _isValid(SpeedSpellingTroubleWord w) => w.word.isNotEmpty;
+  static Map<String, dynamic> _toJson(SpeedSpellingTroubleWord w) => w.toJson();
+
+  Future<List<SpeedSpellingTroubleWord>> loadTroubleWords() {
+    return EliteLocalProgressStore.loadEntries<SpeedSpellingTroubleWord>(
+      _troubleWordsKey,
+      SpeedSpellingTroubleWord.fromJson,
+      where: _isValid,
+    );
   }
 
-  Future<void> recordTroubleWord(SpeedSpellingTroubleWord entry) async {
-    final normalized = entry.word.trim().toLowerCase();
-    if (normalized.isEmpty) return;
-    try {
-      final current = await loadTroubleWords();
-      final filtered = current
-          .where((e) => e.word.toLowerCase() != normalized)
-          .toList();
-      final updated = [entry, ...filtered].take(_maxTroubleWords).toList();
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _troubleWordsKey,
-        jsonEncode(updated.map((e) => e.toJson()).toList()),
-      );
-    } catch (_) {}
+  Future<void> recordTroubleWord(SpeedSpellingTroubleWord entry) {
+    return EliteLocalProgressStore.upsertEntry<SpeedSpellingTroubleWord>(
+      key: _troubleWordsKey,
+      entry: entry,
+      fromJson: SpeedSpellingTroubleWord.fromJson,
+      toJson: _toJson,
+      identityOf: _identity,
+      where: _isValid,
+      maxEntries: _maxTroubleWords,
+    );
   }
 
-  Future<void> clearTroubleWord(String word) async {
-    final normalized = word.trim().toLowerCase();
-    if (normalized.isEmpty) return;
-    try {
-      final current = await loadTroubleWords();
-      final updated = current
-          .where((e) => e.word.toLowerCase() != normalized)
-          .toList();
-      if (updated.length == current.length) return;
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-        _troubleWordsKey,
-        jsonEncode(updated.map((e) => e.toJson()).toList()),
-      );
-    } catch (_) {}
+  Future<void> clearTroubleWord(String word) {
+    return EliteLocalProgressStore.removeEntry<SpeedSpellingTroubleWord>(
+      key: _troubleWordsKey,
+      identity: word,
+      fromJson: SpeedSpellingTroubleWord.fromJson,
+      toJson: _toJson,
+      identityOf: _identity,
+      where: _isValid,
+    );
   }
 
-  Future<int?> loadBestLevelTimeMs(int level) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getInt('$_bestTimePrefix$level');
-    } catch (_) {
-      return null;
-    }
+  Future<int?> loadBestLevelTimeMs(int level) {
+    return EliteLocalProgressStore.loadBestTimeMs('$_bestTimePrefix$level');
   }
 
   Future<({bool isNewRecord, int bestMs})> recordLevelClearTime(
     int level,
     int elapsedMs,
-  ) async {
-    final safeMs = elapsedMs.clamp(100, 300000);
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final prev = prefs.getInt('$_bestTimePrefix$level');
-      if (prev == null || safeMs < prev) {
-        await prefs.setInt('$_bestTimePrefix$level', safeMs);
-        return (isNewRecord: true, bestMs: safeMs);
-      }
-      return (isNewRecord: false, bestMs: prev);
-    } catch (_) {
-      return (isNewRecord: false, bestMs: safeMs);
-    }
+  ) {
+    return EliteLocalProgressStore.recordBestTimeMs(
+      '$_bestTimePrefix$level',
+      elapsedMs,
+    );
   }
 }

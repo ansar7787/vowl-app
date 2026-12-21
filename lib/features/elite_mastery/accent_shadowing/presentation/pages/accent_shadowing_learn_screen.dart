@@ -3,16 +3,17 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/presentation/phases/learn_phase_scaffold.dart';
-import 'package:vowl/core/presentation/phases/phase_scrollbar.dart';
 import 'package:vowl/core/presentation/phases/phase_tts_helper.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
+import 'package:vowl/features/elite_mastery/accent_shadowing/domain/models/accent_shadowing_phase_models.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/controllers/accent_shadowing_voice_controller.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_contrast_card.dart';
 import 'package:vowl/features/elite_mastery/accent_shadowing/presentation/widgets/accent_shadowing_learn_echo_card.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_phase_shimmer.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_scrollbar.dart';
 
 /// Learn Phase screen for Accent Shadowing: "Flat vs. Native Decoder".
 class AccentShadowingLearnScreen extends StatefulWidget {
@@ -42,7 +43,7 @@ class _AccentShadowingLearnScreenState
 
   final ValueNotifier<bool> _isLoading = ValueNotifier(true);
   final ValueNotifier<String?> _loadError = ValueNotifier(null);
-  final ValueNotifier<List<Map<String, dynamic>>> _quests = ValueNotifier(
+  final ValueNotifier<List<AccentShadowingLearnItem>> _quests = ValueNotifier(
     const [],
   );
   final ValueNotifier<int> _currentIndex = ValueNotifier(0);
@@ -87,7 +88,9 @@ class _AccentShadowingLearnScreenState
       if (levelQuests.isEmpty) {
         _loadError.value = 'No phrases found for this level yet.';
       } else {
-        _quests.value = levelQuests;
+        _quests.value = levelQuests
+            .map(AccentShadowingLearnItem.fromJson)
+            .toList();
       }
     } catch (_) {
       if (mounted) {
@@ -171,14 +174,11 @@ class _AccentShadowingLearnScreenState
     BuildContext context,
     bool loading,
     String? error,
-    List<Map<String, dynamic>> quests,
+    List<AccentShadowingLearnItem> quests,
     int index,
   ) {
     if (loading) {
-      return const GameShimmerLoading(
-        includeHeader: false,
-        includeFooter: false,
-      );
+      return const ElitePhaseShimmer();
     }
     if (error != null || quests.isEmpty) {
       return GameErrorView(
@@ -189,30 +189,19 @@ class _AccentShadowingLearnScreenState
     }
 
     final current = quests[index];
-    final targetPhrase = current['targetPhrase'] as String? ?? '';
-    final flatBreakdown =
-        current['flatBreakdown'] as String? ??
-        AccentShadowingVoiceController.toSpacedFlatText(targetPhrase);
-    final nativeGuide = current['nativeSpokenGuide'] as String? ?? targetPhrase;
-    final ipa = current['ipa'] as String? ?? '';
-    final scenario = current['scenario'] as String? ?? '';
-    final mouthTip = current['mouthTip'] as String? ?? '';
-    final linkingNotes = (current['linkingNotes'] as List<dynamic>? ?? const [])
-        .map((e) => e.toString())
-        .toList();
-    final speedLevel = (current['speedLevel'] as num? ?? 0.85).toDouble();
-    final cefr = (current['cefr'] as String? ?? '').trim();
-    final intonationTone = current['intonationTone'] as String? ?? 'fall';
-    final stressIndices =
-        (current['stressIndices'] as List<dynamic>?)
-            ?.map((e) => (e as num).toInt())
-            .toSet() ??
-        const <int>{};
-    final explanation = current['explanation'] as String? ?? '';
-    final words = targetPhrase
-        .split(RegExp(r'\s+'))
-        .where((w) => w.isNotEmpty)
-        .toList();
+    final targetPhrase = current.targetPhrase;
+    final flatBreakdown = current.flatBreakdown;
+    final nativeGuide = current.nativeSpokenGuide;
+    final ipa = current.ipa;
+    final scenario = current.scenario;
+    final mouthTip = current.mouthTip;
+    final linkingNotes = current.linkingNotes;
+    final speedLevel = current.speedLevel;
+    final cefr = current.cefr;
+    final intonationTone = current.intonationTone;
+    final stressIndices = current.stressIndices;
+    final explanation = current.explanation;
+    final words = current.words;
 
     final categoryInk = ElitePhaseHelper.accentInk(
       context,
@@ -220,9 +209,8 @@ class _AccentShadowingLearnScreenState
       CategoryColors.eliteMasteryDark,
     );
 
-    return PhaseScrollbar(
+    return EliteScrollbar(
       controller: _scrollController,
-      category: 'elite_mastery',
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),

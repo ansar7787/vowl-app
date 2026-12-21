@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/phases/phase_translate_bar.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/elite_mastery/presentation/utils/elite_phase_helper.dart';
+import 'package:vowl/features/elite_mastery/presentation/widgets/elite_translate_bar.dart';
 import 'package:vowl/features/elite_mastery/speed_spelling/presentation/controllers/speed_spelling_learn_controller.dart';
 
 /// Common misspelling trap contrast and real-world sentence cards
@@ -355,7 +355,7 @@ class LearnTrapContextCards extends StatelessWidget {
     required Key buttonKey,
     String label = 'Translate',
   }) {
-    return PhaseTranslateBar(
+    return EliteTranslateBar(
       buttonKey: buttonKey,
       originalText: text,
       accentColor: accent,

@@ -12,6 +12,7 @@ import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/presentation/game_mechanics/shared/speed_challenge_timer.dart';
 import 'package:vowl/core/presentation/game_mechanics/speaking/speak_to_confirm_overlay.dart';
 import 'package:vowl/core/presentation/widgets/game_error_view.dart';
+import 'package:vowl/core/presentation/widgets/games/headers/vowl_universal_game_header.dart';
 import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/theme_cubit.dart';
@@ -298,10 +299,16 @@ void main() {
     expect(find.byType(IdiomHalvesGrid), findsOneWidget);
     expect(find.byType(EliteHintCard), findsOneWidget);
     expect(find.text('Link beneath with climate.'), findsOneWidget);
+
+    final header = tester.widget<VowlUniversalGameHeader>(
+      find.byType(VowlUniversalGameHeader),
+    );
+    expect(header.phaseBadge, isNull);
+    expect(find.text('🏆 MASTERY'), findsNothing);
   });
 
   testWidgets(
-    'mismatch submits false; matching halves opens SpeakToConfirmOverlay',
+    'mismatch submits false; matching halves submits true directly without SpeakToConfirmOverlay',
     (tester) async {
       setPhoneViewport(tester);
       await tester.pumpWidget(wrap(const IdiomMatchMasteryScreen(level: 1)));
@@ -349,7 +356,7 @@ void main() {
       expect(timerState.isTimerActive, isTrue);
       expect(find.text('First half'), findsOneWidget);
 
-      // Now complete match -> Stage 2 Speak
+      // Now complete match -> submits true immediately without any stage-2 overlay
       await tester.ensureVisible(find.text('under the'));
       await tester.tap(find.text('under the'));
       await tester.pump();
@@ -358,14 +365,15 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 550));
 
-      expect(find.text('Matched — now say it aloud'), findsOneWidget);
+      verify(() => mockBloc.add(const SubmitEliteAnswer(true))).called(1);
+      expect(find.text('Idiom matched!'), findsOneWidget);
       expect(find.byKey(const Key('idiom_rush_speed_badge')), findsOneWidget);
       expect(find.textContaining('In conversation:'), findsOneWidget);
       expect(
         find.byKey(const Key('mastery_metaphor_origin_card')),
         findsOneWidget,
       );
-      expect(find.byType(SpeakToConfirmOverlay), findsOneWidget);
+      expect(find.byType(SpeakToConfirmOverlay), findsNothing);
     },
   );
 }
