@@ -751,7 +751,7 @@ void main() {
             uri: Uri.parse('/home'),
             authState: const AuthState.unauthenticated(),
           ),
-          AppRouter.signupRoute,
+          AppRouter.saveProgressRoute,
         );
       },
     );
@@ -830,7 +830,7 @@ void main() {
             uri: Uri.parse(AppRouter.homeRoute),
             authState: const AuthState.unauthenticated(),
           ),
-          AppRouter.signupRoute,
+          AppRouter.saveProgressRoute,
         );
 
         // If an already-authenticated user signed in BEFORE hatching and just

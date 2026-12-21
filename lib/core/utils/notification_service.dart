@@ -647,22 +647,27 @@ class NotificationService {
   /// Returns `true` if permissions were granted, `false` otherwise.
   Future<bool> requestPermissions() async {
     try {
-      final NotificationSettings settings = await _fcm.requestPermission(
-        alert: true,
-        badge: true,
-        sound: true,
-        provisional: false,
-      );
-
-      bool isGranted =
-          settings.authorizationStatus == AuthorizationStatus.authorized ||
-          settings.authorizationStatus == AuthorizationStatus.provisional;
-
-      if (isGranted) {
-        if (kDebugMode) {
-          debugPrint('User granted Firebase notification permission');
+      bool isGranted = false;
+      try {
+        final NotificationSettings settings = await _fcm.requestPermission(
+          alert: true,
+          badge: true,
+          sound: true,
+          provisional: false,
+        );
+        isGranted =
+            settings.authorizationStatus == AuthorizationStatus.authorized ||
+            settings.authorizationStatus == AuthorizationStatus.provisional;
+        if (isGranted) {
+          if (kDebugMode) {
+            debugPrint('User granted Firebase notification permission');
+          }
+          await _saveFCMTokenToFirestore(maxRetries: 3);
         }
-        await _saveFCMTokenToFirestore(maxRetries: 3);
+      } catch (fcmErr) {
+        if (kDebugMode) {
+          debugPrint('FCM requestPermission non-fatal error: $fcmErr');
+        }
       }
 
       // Request Local Notification permission for Android 13+
@@ -1508,6 +1513,7 @@ class NotificationService {
         );
       }
     } else {
+      await scheduleDailyWordsReminder();
       await scheduleWeeklyMotivation();
       await scheduleSundayLeagueResetReminder();
       if (kDebugMode) {

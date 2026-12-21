@@ -1,20 +1,14 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:flutter/services.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_color_tokens.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
 /// Global widget-tree error boundary.
 ///
-/// Intercepts [ErrorWidget.builder] at the framework level to catch widget
-/// rendering errors. On error:
-///  1. Immediately shows a minimal dark placeholder (context-free, no ScreenUtil).
-///  2. Schedules a post-frame state update to display the full premium error UI.
-///  3. On "Return to Base", clears the error flag and lets [child] rebuild.
-///
-/// IMPORTANT: Mount only **once** at the root. Multiple instances will override
-/// each other's [ErrorWidget.builder] registration.
+/// Intercepts [ErrorWidget.builder] to present a Clean-White Swiss Bento
+/// recovery screen with optional error detail copying using pure native `dp`.
 class GlobalErrorBoundary extends StatefulWidget {
   final Widget child;
 
@@ -28,8 +22,7 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
   bool _hasError = false;
   String _errorMessage = '';
   late ErrorWidgetBuilder _originalErrorBuilder;
-
-  late final ValueNotifier<int> _stateHash = ValueNotifier(0);
+  final ValueNotifier<int> _stateHash = ValueNotifier(0);
 
   void _updateState() {
     if (mounted) _stateHash.value++;
@@ -39,10 +32,7 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
   void initState() {
     super.initState();
     _originalErrorBuilder = ErrorWidget.builder;
-
     ErrorWidget.builder = (FlutterErrorDetails details) {
-      // Schedule a state update for the next frame — safe to call from any
-      // Flutter framework callback since addPostFrameCallback is thread-safe.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && !_hasError) {
           _hasError = true;
@@ -50,9 +40,6 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
           _updateState();
         }
       });
-      // Return a minimal, context-free placeholder that does NOT rely on
-      // ScreenUtil or Localizations (which may not be available at the
-      // point where the framework calls this callback).
       return const _MinimalErrorFallback();
     };
   }
@@ -60,7 +47,6 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
   @override
   void dispose() {
     _stateHash.dispose();
-    // Restore the original global builder to prevent leaking our override.
     ErrorWidget.builder = _originalErrorBuilder;
     super.dispose();
   }
@@ -74,11 +60,10 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
           return _FullErrorScreen(
             errorMessage: _errorMessage,
             onRetry: () {
-              if (mounted) {
-                _hasError = false;
-                _errorMessage = '';
-                _updateState();
-              }
+              if (!mounted) return;
+              _hasError = false;
+              _errorMessage = '';
+              _updateState();
             },
           );
         }
@@ -88,144 +73,179 @@ class _GlobalErrorBoundaryState extends State<GlobalErrorBoundary> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Minimal placeholder — shown for one frame while the state update schedules.
-// Must NOT use ScreenUtil, Localizations, or any BuildContext-dependent APIs.
-// ---------------------------------------------------------------------------
-
 class _MinimalErrorFallback extends StatelessWidget {
   const _MinimalErrorFallback();
 
   @override
-  Widget build(BuildContext context) {
-    return const SizedBox.shrink();
-  }
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
-// ---------------------------------------------------------------------------
-// Full premium error screen — shown once _hasError is true in build().
-// Has full access to BuildContext, ScreenUtil, and Localizations.
-// ---------------------------------------------------------------------------
-
-class _FullErrorScreen extends StatelessWidget {
+class _FullErrorScreen extends StatefulWidget {
   final String errorMessage;
   final VoidCallback onRetry;
 
-  const _FullErrorScreen({required this.errorMessage, required this.onRetry});
+  const _FullErrorScreen({
+    required this.errorMessage,
+    required this.onRetry,
+  });
+
+  @override
+  State<_FullErrorScreen> createState() => _FullErrorScreenState();
+}
+
+class _FullErrorScreenState extends State<_FullErrorScreen> {
+  bool _copied = false;
+
+  Future<void> _copyError() async {
+    await Clipboard.setData(ClipboardData(text: widget.errorMessage));
+    if (!mounted) return;
+    setState(() => _copied = true);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppColorTokens>()!;
-    final truncated = errorMessage.length > 100
-        ? '${errorMessage.substring(0, 100)}…'
-        : errorMessage;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final tokens = theme.extension<AppColorTokens>() ??
+        (isDark ? AppColorTokens.dark : AppColorTokens.light);
+    final textTheme = theme.textTheme;
+    final trimmed = widget.errorMessage.trim();
+    final preview = trimmed.length > 140
+        ? '${trimmed.substring(0, 140)}…'
+        : trimmed;
+    final errorAccent = tokens.error;
+    final title = context.tr(
+      'error.system_anomaly',
+      fallback: 'Something went wrong',
+    );
+    final description = context.tr(
+      'error.system_anomaly_description',
+      fallback:
+          'This view ran into an unexpected issue. Your learning progress is safe.',
+    );
+    final returnLabel = context.tr(
+      'error.return_to_base',
+      fallback: 'Return to Base',
+    );
 
     return Semantics(
-      label: context.tr('error.system_anomaly', fallback: 'SYSTEM ANOMALY'),
+      label: title,
       child: Scaffold(
-        backgroundColor: AppColors.slate900,
-        body: RepaintBoundary(
-          // FIX (RESPONSIVENESS/ACCESSIBILITY): a fixed Column centered
-          // directly in the viewport overflows at large accessibility
-          // text-scale factors (up to 3.0x) or with longer translations of
-          // the error copy, on small phones (320x568) - the same class of
-          // issue already fixed on this app's other standalone status
-          // pages (NoInternetPage, InsecureDeviceScreen, AppRouter's error
-          // page). LayoutBuilder + SingleChildScrollView +
-          // ConstrainedBox(minHeight) preserves the exact current centered
-          // look whenever content fits, and only scrolls (instead of
-          // overflowing) when it doesn't.
+        backgroundColor: tokens.surfaceDim,
+        body: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 24.h),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 24,
+                ),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
                     minHeight: constraints.maxHeight.isFinite
-                        ? constraints.maxHeight - 48.h
-                        : 300.h, // Fallback for infinite constraints
+                        ? (constraints.maxHeight - 48).clamp(0.0, 2000.0)
+                        : 300.0,
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ExcludeSemantics(
-                        child: Text('🛸', style: TextStyle(fontSize: 80.sp)),
-                      ),
-                      SizedBox(height: 24.h),
-                      Text(
-                        context.tr(
-                          'error.system_anomaly',
-                          fallback: 'SYSTEM ANOMALY',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 24.sp,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: 2,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      SizedBox(height: 16.h),
-                      Text(
-                        truncated,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          color: tokens.gameIncorrect.withValues(alpha: 0.8),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(height: 16.h),
-                      Text(
-                        context.tr(
-                          'error.system_anomaly_description',
-                          fallback:
-                              'Our systems encountered an unexpected error.',
-                        ),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 16.sp,
-                          color: Colors.white70,
-                        ),
-                      ),
-                      SizedBox(height: 40.h),
-                      Semantics(
-                        button: true,
-                        label: context.tr(
-                          'error.return_to_base',
-                          fallback: 'RETURN TO BASE',
-                        ),
-                        child: ScaleButton(
-                          onTap: onRetry,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 32.w,
-                              vertical: 16.h,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 420),
+                      child: VowlBentoCard(
+                        borderRadius: 18,
+                        backgroundColor: tokens.surface,
+                        borderColor: tokens.border,
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: tokens.errorContainer,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: errorAccent.withValues(alpha: 0.35),
+                                    ),
+                                  ),
+                                  child: Icon(
+                                    Icons.error_outline_rounded,
+                                    color: errorAccent,
+                                    size: 22,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    title,
+                                    softWrap: true,
+                                    style: textTheme.titleLarge?.copyWith(
+                                      fontWeight: FontWeight.w800,
+                                      color: tokens.textPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            constraints: BoxConstraints(minHeight: 48.h),
-                            decoration: BoxDecoration(
-                              color: AppColors.indigo500,
-                              borderRadius: BorderRadius.circular(20.r),
-                            ),
-                            child: Text(
-                              context.tr(
-                                'error.return_to_base',
-                                fallback: 'RETURN TO BASE',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 16.sp,
+                            const SizedBox(height: 12),
+                            Text(
+                              description,
+                              softWrap: true,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: tokens.textSecondary,
+                                height: 1.4,
                               ),
                             ),
-                          ),
+                            if (preview.isNotEmpty) ...[
+                              const SizedBox(height: 14),
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: tokens.bentoCompartment,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: tokens.border),
+                                ),
+                                child: Text(
+                                  preview,
+                                  softWrap: true,
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: errorAccent,
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 18),
+                            VowlBentoButton(
+                              label: returnLabel,
+                              backgroundColor: AppColors.indigo600,
+                              onTap: widget.onRetry,
+                            ),
+                            if (trimmed.isNotEmpty) ...[
+                              const SizedBox(height: 10),
+                              VowlBentoButton(
+                                label: _copied
+                                    ? context.tr(
+                                        'common.copied',
+                                        fallback: 'Details Copied',
+                                      )
+                                    : context.tr(
+                                        'error.copy_details',
+                                        fallback: 'Copy Error Details',
+                                      ),
+                                backgroundColor: tokens.surface,
+                                foregroundColor: tokens.textPrimary,
+                                borderColor: tokens.border,
+                                onTap: _copyError,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               );

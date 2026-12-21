@@ -1,37 +1,22 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 /// Visual variant for [VowlCoinIcon].
 enum VowlCoinVariant {
-  /// Single minted Vowl gold medallion for compact HUDs, stakes, and flying coins.
+  /// Single minted Vowl gold medallion for compact HUDs and stakes.
   single,
 
-  /// Two staggered coins for treasuries, store packs, chests, and coin rewards.
+  /// Two staggered coins for treasuries, store packs, and coin rewards.
   stack,
 }
 
-/// Custom vector currency emblem for Vowl Coins.
-///
-/// Renders synchronously via [CustomPaint] with crisp scale-aware geometry across
-/// Light, Charcoal Dark, and Midnight themes — zero asset-loading flicker and
-/// high visual distinction from `10dp` inline badges up to `48dp` reward heroes.
+/// Custom vector currency emblem for Vowl Coins rendered synchronously via [CustomPaint].
 class VowlCoinIcon extends StatelessWidget {
-  /// Logical square bounding size (both width and height).
   final double size;
-
-  /// Whether to render a single coin or stacked coin emblem.
   final VowlCoinVariant variant;
-
-  /// Optional solid monochrome override (e.g. `Colors.white` inside a colored
-  /// button). When `null`, renders the signature multi-tone minted gold coin.
   final Color? color;
-
-  /// Adds a subtle grounding shadow below the medallion (useful on floating coins
-  /// and large hero rewards).
   final bool showShadow;
 
-  /// Creates a single [VowlCoinIcon] medallion.
   const VowlCoinIcon({
     super.key,
     this.size = 16.0,
@@ -40,7 +25,6 @@ class VowlCoinIcon extends StatelessWidget {
     this.showShadow = false,
   });
 
-  /// Creates a stacked-coins [VowlCoinIcon] for treasuries, packs, and rewards.
   const VowlCoinIcon.stack({
     super.key,
     this.size = 20.0,
@@ -102,9 +86,6 @@ class _VowlCoinPainter extends CustomPainter {
     final frontRadius = s * 0.36;
     final gap = (s * 0.065).clamp(1.0, 2.4);
 
-    // Clip the back coin away from the front coin + cutout gap so separation
-    // is razor-sharp on any surface without leaving an outer halo around the
-    // front coin.
     final backClipPath = Path.combine(
       PathOperation.difference,
       Path()..addOval(
@@ -124,7 +105,6 @@ class _VowlCoinPainter extends CustomPainter {
     );
     canvas.restore();
 
-    // Front hero coin (lower-leading)
     _paintCoin(
       canvas: canvas,
       center: frontCenter,
@@ -144,11 +124,10 @@ class _VowlCoinPainter extends CustomPainter {
 
     if (monochromeColor != null) {
       final mono = monochromeColor!;
-      final fillAlpha = isBackCoin ? 0.14 : 0.24;
       canvas.drawCircle(
         center,
         radius,
-        Paint()..color = mono.withValues(alpha: fillAlpha),
+        Paint()..color = mono.withValues(alpha: isBackCoin ? 0.14 : 0.24),
       );
       canvas.drawCircle(
         center,
@@ -158,27 +137,23 @@ class _VowlCoinPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = (diameter * 0.105).clamp(1.1, 3.6),
       );
-      if (!isBackCoin) {
-        _drawVowlCrest(canvas, center, radius, mono, null);
-      }
+      if (!isBackCoin) _drawVowlCrest(canvas, center, radius, mono, null);
       return;
     }
 
-    // Ground shadow when requested (disabled on tiny HUD icons for crisp flatness)
     if (showShadow && !isBackCoin) {
       canvas.drawCircle(
         center.translate(0, diameter * 0.05),
         radius * 0.98,
         Paint()
-          ..color = const Color(0xFFB45309).withValues(alpha: isDark ? 0.38 : 0.24)
+          ..color = const Color(0xFFB45309).withValues(alpha: isDark ? 0.34 : 0.20)
           ..maskFilter = MaskFilter.blur(
             BlurStyle.normal,
-            (diameter * 0.10).clamp(1.0, 4.0),
+            (diameter * 0.08).clamp(1.0, 3.2),
           ),
       );
     }
 
-    // 1. Metallic outer bezel gradient
     final rimColors = isBackCoin
         ? (isDark
               ? const [Color(0xFFF59E0B), Color(0xFFB45309)]
@@ -186,15 +161,17 @@ class _VowlCoinPainter extends CustomPainter {
         : (isDark
               ? const [Color(0xFFFEF08A), Color(0xFFFBBF24), Color(0xFFD97706)]
               : const [Color(0xFFFDE047), Color(0xFFF59E0B), Color(0xFFD97706)]);
-    final rimPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: rimColors,
-      ).createShader(outerRect);
-    canvas.drawCircle(center, radius, rimPaint);
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: rimColors,
+        ).createShader(outerRect),
+    );
 
-    // 2. Crisp edge definition stroke
     final edgePaint = Paint()
       ..color = isDark
           ? const Color(0xFFFEF08A).withValues(alpha: isBackCoin ? 0.30 : 0.55)
@@ -203,37 +180,36 @@ class _VowlCoinPainter extends CustomPainter {
       ..strokeWidth = (diameter * 0.05).clamp(0.65, 1.8);
     canvas.drawCircle(center, radius - edgePaint.strokeWidth * 0.5, edgePaint);
 
-    // 3. Recessed stamped inner medallion face
     final innerRadius = radius * 0.72;
     final innerRect = Rect.fromCircle(center: center, radius: innerRadius);
-    final innerPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: isBackCoin
-            ? const [Color(0xFF92400E), Color(0xFFB45309)]
-            : (isDark
-                  ? const [Color(0xFFD97706), Color(0xFFF59E0B)]
-                  : const [Color(0xFFB45309), Color(0xFFF59E0B)]),
-      ).createShader(innerRect);
-    canvas.drawCircle(center, innerRadius, innerPaint);
+    final innerColors = isBackCoin
+        ? const [Color(0xFF92400E), Color(0xFFB45309)]
+        : (isDark
+              ? const [Color(0xFFD97706), Color(0xFFF59E0B)]
+              : const [Color(0xFFB45309), Color(0xFFF59E0B)]);
+    canvas.drawCircle(
+      center,
+      innerRadius,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: innerColors,
+        ).createShader(innerRect),
+    );
 
-    // Subtle specular highlight arc on the top-left bevel
     if (!isBackCoin) {
-      final highlightArc = Paint()
-        ..color = const Color(0xFFFFFBEB).withValues(alpha: 0.72)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = (diameter * 0.045).clamp(0.7, 1.6);
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: radius * 0.84),
         -math.pi * 0.82,
         math.pi * 0.46,
         false,
-        highlightArc,
+        Paint()
+          ..color = const Color(0xFFFFFBEB).withValues(alpha: 0.72)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = (diameter * 0.045).clamp(0.7, 1.6),
       );
-
-      // 4. Center Kit3 Owl Crest (wavy double-arch brow + V beak from vowl_logo)
       _drawVowlCrest(
         canvas,
         center,
@@ -244,8 +220,6 @@ class _VowlCoinPainter extends CustomPainter {
     }
   }
 
-  /// Stamps the minimalist Kit3 Owl emblem (wavy double-arch brow over the
-  /// rounded `V` beak from `vowl_logo.webp`) centered inside the medallion face.
   void _drawVowlCrest(
     Canvas canvas,
     Offset center,
@@ -256,7 +230,6 @@ class _VowlCoinPainter extends CustomPainter {
     final browStroke = (radius * 0.165).clamp(1.05, 3.8);
     final beakStroke = (radius * 0.185).clamp(1.15, 4.3);
     final shadowDy = radius * 0.045;
-
     final browHalfW = radius * 0.37;
     final browEndY = center.dy - radius * 0.18;
     final browMidY = center.dy - radius * 0.16;
@@ -281,7 +254,6 @@ class _VowlCoinPainter extends CustomPainter {
     final beakHalfW = radius * 0.19;
     final beakTopY = center.dy + radius * 0.05;
     final beakBottomY = center.dy + radius * 0.29;
-
     Path buildBeakPath(double dyOffset) => Path()
       ..moveTo(center.dx - beakHalfW, beakTopY + dyOffset)
       ..lineTo(center.dx, beakBottomY + dyOffset)
@@ -303,7 +275,6 @@ class _VowlCoinPainter extends CustomPainter {
       drawStroke(buildBrowPath(shadowDy), dropShadowColor, browStroke);
       drawStroke(buildBeakPath(shadowDy), dropShadowColor, beakStroke);
     }
-
     drawStroke(buildBrowPath(0), crestColor, browStroke);
     drawStroke(buildBeakPath(0), crestColor, beakStroke);
   }

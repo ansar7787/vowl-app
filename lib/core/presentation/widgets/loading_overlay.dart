@@ -1,18 +1,11 @@
-import 'dart:async';
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/presentation/widgets/vowl_transition_cover_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
-/// Premium glassmorphic full-screen loading overlay with cycling status text.
-///
-/// Announces itself to screen readers via [Semantics] so accessibility tools
-/// correctly report the loading state. All status strings are resolved through
-/// [context.tr] for full i18n support.
-class LoadingOverlay extends StatefulWidget {
+/// Clean-White Swiss Bento blocking overlay with cycling localized status steps
+/// and zero backdrop blur or decorative shimmer animations.
+class LoadingOverlay extends StatelessWidget {
   final bool isLoading;
   final Widget child;
   final String? message;
@@ -25,234 +18,41 @@ class LoadingOverlay extends StatefulWidget {
   });
 
   @override
-  State<LoadingOverlay> createState() => _LoadingOverlayState();
-}
-
-class _LoadingOverlayState extends State<LoadingOverlay> {
-  int _statusIndex = 0;
-  Timer? _timer;
-
-  late final ValueNotifier<int> _stateHash = ValueNotifier(0);
-
-  void _updateState() {
-    if (mounted) _stateHash.value++;
-  }
-
-  // Translation keys — resolved in build() via context.tr() for full i18n.
-  static const List<String> _statusKeys = [
-    'loading.status_encrypting',
-    'loading.status_syncing',
-    'loading.status_finalizing',
-    'loading.status_securing',
-    'loading.status_optimizing',
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.isLoading) _startRotation();
-  }
-
-  @override
-  void didUpdateWidget(covariant LoadingOverlay oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.isLoading && !oldWidget.isLoading) {
-      _startRotation();
-    } else if (!widget.isLoading && oldWidget.isLoading) {
-      _stopRotation();
-    }
-  }
-
-  void _startRotation() {
-    _statusIndex = 0;
-    _timer?.cancel();
-    if (VowlMotion.lowAnimationModeOverride.value) return;
-    _timer = Timer.periodic(const Duration(milliseconds: 1500), (_) {
-      if (mounted) {
-        _statusIndex = (_statusIndex + 1) % _statusKeys.length;
-        _updateState();
-      }
-    });
-  }
-
-  void _stopRotation() {
-    _timer?.cancel();
-    _timer = null;
-  }
-
-  @override
-  void dispose() {
-    _stateHash.dispose();
-    _stopRotation();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final reduceMotion =
-        MediaQuery.disableAnimationsOf(context) ||
-        VowlMotion.shouldReduceMotion(context);
+    if (!isLoading) return child;
+    final tokens = context.tokens;
+    final title =
+        message ?? context.tr('loading.synchronizing_title', fallback: 'Synchronizing');
+    final steps = [
+      context.tr('loading.status_encrypting', fallback: 'Encrypting session'),
+      context.tr('loading.status_syncing', fallback: 'Syncing progress'),
+      context.tr('loading.status_finalizing', fallback: 'Finalizing quest data'),
+      context.tr('loading.status_securing', fallback: 'Securing environment'),
+      context.tr('loading.status_optimizing', fallback: 'Optimizing assets'),
+    ];
 
-    Widget spinner = SizedBox(
-      width: 120.r,
-      height: 120.r,
-      child: CircularProgressIndicator(
-        strokeWidth: 2,
-        valueColor: AlwaysStoppedAnimation<Color>(
-          AppColors.indigo500.withValues(alpha: 0.5),
-        ),
-      ),
-    );
-
-    if (!reduceMotion) {
-      spinner = spinner
-          .animate(onPlay: (c) => c.repeat())
-          .rotate(duration: 2000.ms);
-    }
-
-    Widget logo = Container(
-      width: 80.r,
-      height: 80.r,
-      padding: EdgeInsets.all(12.r),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: 0.05),
-      ),
-      child: Image.asset(
-        'assets/images/vowl_logo.webp',
-        cacheWidth: 192,
-        cacheHeight: 192,
-        fit: BoxFit.contain,
-        semanticLabel: 'Vowl Logo',
-      ),
-    );
-
-    if (!reduceMotion) {
-      logo = logo
-          .animate(onPlay: (c) => c.repeat(reverse: true))
-          .scale(
-            duration: 1000.ms,
-            begin: const Offset(1.0, 1.0),
-            end: const Offset(1.1, 1.1),
-            curve: Curves.easeInOut,
-          );
-    }
-
-    Widget label = Text(
-      (widget.message ??
-              context.tr(
-                'loading.synchronizing_title',
-                fallback: 'SYNCHRONIZING',
-              ))
-          .toUpperCase(),
-      style: TextStyle(
-        fontFamily: 'Outfit',
-        fontSize: 16.sp,
-        fontWeight: FontWeight.w900,
-        color: isDark ? Colors.white : AppColors.slate800,
-        letterSpacing: 4.0,
-      ),
-    );
-
-    if (!reduceMotion) {
-      label = label
-          .animate(onPlay: (c) => c.repeat(reverse: true))
-          .fadeIn(duration: 1000.ms)
-          .shimmer(color: AppColors.indigo500.withValues(alpha: 0.3));
-    }
-
-    Widget content = Stack(
-      fit: StackFit.expand,
+    return Stack(
       children: [
-        // 1. Isolated blur layer
-        BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-          child: const SizedBox.expand(),
-        ),
-
-        // 2. Solid color tint layer
-        ColoredBox(
-          color: (isDark ? AppColors.slate950 : AppColors.white).withValues(
-            alpha: 0.85,
-          ),
-        ),
-
-        // 3. Animated content layer
-        RepaintBoundary(
-          child: Material(
-            type: MaterialType.transparency,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Spinner + pulsing logo
-                  RepaintBoundary(
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [spinner, logo],
+        child,
+        Positioned.fill(
+          child: AbsorbPointer(
+            child: ColoredBox(
+              color: tokens.scrim,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 340),
+                    child: VowlTransitionCoverCard(
+                      title: title,
+                      statusSteps: steps,
                     ),
                   ),
-
-                  SizedBox(height: 48.h),
-
-                  // Main loading label
-                  RepaintBoundary(child: label),
-
-                  SizedBox(height: 12.h),
-
-                  // Dynamic status sub-text
-                  RepaintBoundary(
-                    child: ValueListenableBuilder<int>(
-                      valueListenable: _stateHash,
-                      builder: (context, _, child) {
-                        return AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 500),
-                          child: Text(
-                            context.tr(_statusKeys[_statusIndex]),
-                            key: ValueKey(_statusIndex),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w700,
-                              color:
-                                  (isDark ? Colors.white : AppColors.slate500)
-                                      .withValues(alpha: 0.4),
-                              letterSpacing: 1.5,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
         ),
-      ],
-    );
-
-    if (!reduceMotion) {
-      content = Animate(
-        effects: const [FadeEffect(duration: Duration(milliseconds: 300))],
-        child: content,
-      );
-    }
-
-    return Stack(
-      children: [
-        widget.child,
-        if (widget.isLoading)
-          Semantics(
-            // Inform screen readers that content is loading.
-            liveRegion: true,
-            label: context.tr(
-              'loading.synchronizing_title',
-              fallback: 'SYNCHRONIZING',
-            ),
-            child: AbsorbPointer(child: content),
-          ),
       ],
     );
   }

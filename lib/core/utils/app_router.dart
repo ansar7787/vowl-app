@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'dart:async';
 
 import 'package:vowl/core/utils/auth_verification_helper.dart';
@@ -78,6 +79,7 @@ class AppRouter {
   static const String welcomeSetupRoute = '/welcome-setup';
   static const String eggChallengeRoute = '/egg-challenge';
   static const String hatchingRoute = '/hatching';
+  static const String saveProgressRoute = HomeRoutes.saveProgressRoute;
   static const String vowlMascotRoute = '/vowl-mascot';
 
   // ── Router instance ───────────────────────────────────────────────────────
@@ -102,6 +104,7 @@ class AppRouter {
     welcomeSetupRoute,
     eggChallengeRoute,
     hatchingRoute,
+    saveProgressRoute,
   };
 
   /// Returns `true` if [pathOrUri] targets a root bottom-navigation shell tab.
@@ -413,7 +416,8 @@ class AppRouter {
     final isPrologueRoute =
         path == welcomeSetupRoute ||
         path == eggChallengeRoute ||
-        path == hatchingRoute;
+        path == hatchingRoute ||
+        path == saveProgressRoute;
     final isAllowedUnauth =
         isAuthRoute || isSplashRoute || isOnboardingRoute || isPrologueRoute;
 
@@ -440,7 +444,7 @@ class AppRouter {
       }
       if (!isAllowedUnauth) {
         if (PreAuthOnboardingCache.hasCompletedOrSyncedHatching) {
-          return signupRoute;
+          return saveProgressRoute;
         }
         // Signed-out and deleted-account sessions land cleanly on /login
         // instead of replaying pre-auth WelcomeSetup / EggChallenge.
@@ -604,80 +608,89 @@ class _RouterErrorPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localeService = di.sl<LocaleService>();
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
-        // FIX (RESPONSIVENESS/ACCESSIBILITY/LOCALIZATION): a fixed Column
-        // centered directly in the viewport overflows at large accessibility
-        // text-scale factors (up to 3.0x) or with longer translations of the
-        // error copy, on small phones (320x568) - same class of issue fixed
-        // on the other standalone status pages in this app (NoInternetPage,
-        // InsecureDeviceScreen). LayoutBuilder + SingleChildScrollView +
-        // ConstrainedBox(minHeight) preserves the exact current centered
-        // look whenever content fits, and only scrolls (instead of
-        // overflowing) when it doesn't.
         child: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 24.h),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  minHeight: constraints.maxHeight - 48.h,
+                  minHeight: (constraints.maxHeight - 48).clamp(
+                    0.0,
+                    double.infinity,
+                  ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.explore_off_rounded,
-                      size: 64.r,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    SizedBox(height: 24.h),
-                    Text(
-                      localeService.tr(
-                        'router.error.no_route_defined',
-                        fallback: 'No route defined',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.w900,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 8.h),
-                    Text(
-                      path,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.sp,
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.5),
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    SizedBox(height: 40.h),
-                    ElevatedButton.icon(
-                      onPressed: () => context.go(AppRouter.homeRoute),
-                      icon: const Icon(Icons.home_rounded),
-                      label: Text(
-                        localeService.tr(
-                          'router.error.go_home',
-                          fallback: 'Go Home',
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        VowlBentoCard(
+                          borderRadius: 18,
+                          backgroundColor: tokens.surfaceVariant,
+                          padding: const EdgeInsets.all(22),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  color: tokens.error.withValues(alpha: 0.12),
+                                  shape: BoxShape.circle,
+                                ),
+                                alignment: Alignment.center,
+                                child: Icon(
+                                  Icons.explore_off_rounded,
+                                  size: 28,
+                                  color: tokens.error,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                localeService.tr(
+                                  'router.error.no_route_defined',
+                                  fallback: 'Page Not Found',
+                                ),
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: textTheme.headlineSmall?.copyWith(
+                                  color: tokens.textPrimary,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                path,
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: tokens.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        style: const TextStyle(
-                          fontFamily: 'Outfit',
-                          fontWeight: FontWeight.w700,
+                        const SizedBox(height: 20),
+                        VowlBentoButton(
+                          label: localeService.tr(
+                            'router.error.go_home',
+                            fallback: 'Go Home',
+                          ),
+                          leadingIcon: Icons.home_rounded,
+                          borderRadius: 14,
+                          minHeight: 52,
+                          onTap: () => context.go(AppRouter.homeRoute),
                         ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: Size(double.infinity, 52.h),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16.r),
-                        ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             );

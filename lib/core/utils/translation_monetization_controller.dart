@@ -1,15 +1,14 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:vowl/core/utils/ad_service.dart';
-import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:vowl/features/premium/presentation/pages/premium_screen.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/presentation/widgets/premium_upsell_content.dart';
 import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/ad_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/premium/presentation/pages/premium_screen.dart';
 
 /// Manages the monetization flow for ML Kit Translations.
 ///
@@ -21,12 +20,19 @@ class TranslationMonetizationController {
   /// Attempts to perform a translation action.
   ///
   /// [onSuccess] is called if the user is Premium, or if they successfully watch an ad.
+  /// [onCancel] is called if the user dismisses or cancels without completing the ad.
   static Future<void> attemptTranslation(
     BuildContext context, {
     required VoidCallback onSuccess,
+    VoidCallback? onCancel,
+    bool? isPremiumOverride,
   }) async {
-    final authState = context.read<AuthBloc>().state;
-    final isPremium = authState.user?.isPremium ?? false;
+    var isPremium = isPremiumOverride ?? false;
+    if (isPremiumOverride == null) {
+      try {
+        isPremium = context.read<AuthBloc>().state.user?.isPremium ?? false;
+      } catch (_) {}
+    }
 
     if (isPremium) {
       await TtsSpeakerButtonWidget.stopAll();
@@ -37,77 +43,52 @@ class TranslationMonetizationController {
     // Immediately silence audio before presenting ad/upsell dialog
     await TtsSpeakerButtonWidget.stopAll();
 
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      onCancel?.call();
+      return;
+    }
 
-    // Show Free User Dialog (Watch Ad or Upgrade)
+    // Show Clean-White Swiss Bento Free User Dialog (Watch Ad or Upgrade)
     final result = await showDialog<String>(
       context: context,
       builder: (ctx) {
-        final isDark = Theme.of(ctx).brightness == Brightness.dark;
-        final isMidnight =
-            isDark &&
-            (Theme.of(ctx).scaffoldBackgroundColor == AppColors.midnightBase ||
-                Theme.of(ctx).colorScheme.surface ==
-                    AppColors.midnightSurface ||
-                Theme.of(ctx).colorScheme.surface == AppColors.midnightBase);
+        final tokens = ctx.tokens;
         return Dialog(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28.r),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-              child: Container(
-                padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
-                decoration: BoxDecoration(
-                  color: isMidnight
-                      ? AppColors.midnightSurface
-                      : (isDark
-                            ? AppColors.midnightNavy.withValues(alpha: 0.92)
-                            : Colors.white.withValues(alpha: 0.9)),
-                  border: Border.all(
-                    color: isMidnight
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : (isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : AppColors.slate200),
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(28.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 20,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 380),
+            child: VowlBentoCard(
+              borderRadius: 18,
+              borderColor: tokens.border,
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 20),
+              child: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Top right X button
                     Align(
                       alignment: Alignment.topRight,
-                      child: GestureDetector(
+                      child: InkWell(
                         onTap: () => Navigator.pop(ctx),
+                        borderRadius: BorderRadius.circular(999),
                         child: Container(
-                          padding: EdgeInsets.all(6.r),
+                          width: 30,
+                          height: 30,
                           decoration: BoxDecoration(
-                            color: isDark
-                                ? Colors.white10
-                                : Colors.black.withValues(alpha: 0.05),
+                            color: tokens.bentoCompartment,
                             shape: BoxShape.circle,
+                            border: Border.all(color: tokens.border),
                           ),
                           child: Icon(
                             Icons.close_rounded,
-                            size: 18.r,
-                            color: isDark ? Colors.white70 : Colors.black54,
+                            size: 16,
+                            color: tokens.textSecondary,
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(height: 4.h),
+                    const SizedBox(height: 4),
                     PremiumUpsellContent(
                       titleKey: 'translation.premium_upsell',
                       titleFallback: 'Instant Translation',
@@ -128,30 +109,39 @@ class TranslationMonetizationController {
       },
     );
 
-    if (!context.mounted) return;
+    if (!context.mounted) {
+      onCancel?.call();
+      return;
+    }
 
     if (result == 'premium') {
+      onCancel?.call();
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const PremiumScreen()),
       );
     } else if (result == 'ad') {
-      // User chose to watch ad
       final adService = di.sl<AdService>();
-
-      adService.showRewardedAd(
-        context: context,
-        isPremium: isPremium, // We know it's false here
-        onUserEarnedReward: (RewardItem item) {
-          // Ad watched successfully
-          if (context.mounted) {
+      var earned = false;
+      var dismissedCalled = false;
+      try {
+        await adService.showRewardedAd(
+          context: context,
+          isPremium: isPremium,
+          onUserEarnedReward: (RewardItem item) {
+            earned = true;
             onSuccess();
-          }
-        },
-        onDismissed: () {
-          // If they dismissed the ad early, onUserEarnedReward won't fire.
-        },
-      );
+          },
+          onDismissed: () {
+            dismissedCalled = true;
+            if (!earned) onCancel?.call();
+          },
+        );
+      } catch (_) {
+        if (!earned && !dismissedCalled) onCancel?.call();
+      }
+    } else {
+      onCancel?.call();
     }
   }
 }

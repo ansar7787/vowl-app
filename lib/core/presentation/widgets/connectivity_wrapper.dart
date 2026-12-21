@@ -40,6 +40,11 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
   static const _offlineSilentRoutes = <String>{
     AppRouter.premiumRoute,
     AppRouter.splashRoute,
+    AppRouter.onboardingRoute,
+    AppRouter.welcomeSetupRoute,
+    AppRouter.eggChallengeRoute,
+    AppRouter.hatchingRoute,
+    AppRouter.saveProgressRoute,
     AppRouter.loginRoute,
     AppRouter.signupRoute,
     AppRouter.forgotPasswordRoute,
@@ -197,14 +202,12 @@ class _ConnectivityWrapperState extends State<ConnectivityWrapper> {
                           ),
                         ),
                         if (shouldShowBanner)
-                          Positioned(
+                          const Positioned(
                             top: 0,
                             left: 0,
                             right: 0,
                             child: OfflineBanner(
-                              key: ValueKey(
-                                'connectivity_soft_banner_${gate.remainingOfflinePlays}',
-                              ),
+                              key: ValueKey('connectivity_soft_banner'),
                             ),
                           ),
                       ],

@@ -1,7 +1,7 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
+import 'package:vowl/core/presentation/widgets/vowl_transition_cover_card.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/pages/login_page.dart';
 import 'package:vowl/features/home/presentation/pages/home_screen.dart';
@@ -52,21 +52,23 @@ class _LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // BUG FIX (THEME USAGE): previously hardcoded `Colors.white`
-    // regardless of theme, so dark-mode users saw a jarring white flash
-    // while auth state resolved, inconsistent with the app's full
-    // dark-mode support (AppTheme/ThemeCubit). Uses the exact same dark
-    // scaffold color (Slate 900) already used consistently across this
-    // codebase's other full-screen states (NoInternetPage,
-    // InsecureDeviceScreen, GlobalErrorBoundary) rather than introducing
-    // a new color.
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       key: const ValueKey('auth_loading'),
-      backgroundColor: isDark ? AppColors.slate900 : Colors.white,
-      body: const Center(
-        child: RepaintBoundary(
-          child: ShimmerLoading.circular(width: 50, height: 50),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: VowlTransitionCoverCard(
+              title: context.tr('auth.signing_in_overlay', fallback: 'Signing you in...'),
+              statusSteps: [
+                context.tr('auth.step_connecting_account', fallback: 'Connecting your account'),
+                context.tr('auth.syncing_workspace', fallback: 'Syncing your Vowl progress'),
+                context.tr('auth.step_opening_workspace', fallback: 'Opening your workspace'),
+              ],
+            ),
+          ),
         ),
       ),
     );

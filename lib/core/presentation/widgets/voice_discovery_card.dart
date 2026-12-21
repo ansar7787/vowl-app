@@ -1,11 +1,8 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
@@ -15,15 +12,16 @@ import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
 import 'package:vowl/features/settings/presentation/widgets/tts_voice_selection_bottom_sheet.dart';
 
-/// One-time contextual prompt surfaced after a user completes their first
-/// speaking or accent game, introducing pronunciation voice customization.
+/// Clean-White Swiss Bento sheet surfaced after a first voice game introducing
+/// free multi-accent pronunciation customization (US, UK, AU, IN).
 class VoiceDiscoveryCard extends StatelessWidget {
   const VoiceDiscoveryCard({super.key});
 
   static bool _isScheduling = false;
 
-  /// Schedules the one-time discovery sheet after a short settle delay when
-  /// [gameType] is a voice-focused game and the root navigator is active.
+  static const _accentChips = <String>['US', 'UK', 'AU', 'IN'];
+
+  /// Schedules the one-time discovery sheet after a short settle delay.
   static Future<void> maybeScheduleAfterGame(String? gameType) async {
     if (_isScheduling) return;
     if (!VoiceDiscoveryService.shouldPromptForGameType(gameType)) return;
@@ -38,7 +36,6 @@ class VoiceDiscoveryCard extends StatelessWidget {
           AppRouter.rootNavigatorKey.currentState?.overlay?.context;
       if (overlayCtx == null || !overlayCtx.mounted) return;
       if (!VoiceDiscoveryService.shouldPromptForGameType(gameType)) return;
-
       await show(overlayCtx);
     } finally {
       _isScheduling = false;
@@ -71,191 +68,178 @@ class VoiceDiscoveryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final reduceMotion = VowlMotion.shouldReduceMotion(context);
-    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-    final safeBottom = bottomInset > 0 ? bottomInset + 16.h : 24.h;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final brandColor = context.isDark
+        ? AppColors.indigo400
+        : AppColors.indigo600;
 
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-
-    final content = Container(
-      margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, safeBottom),
-      padding: EdgeInsets.all(20.r),
+    return Container(
       decoration: BoxDecoration(
-        color: cardBg,
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: borderColor, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
-            blurRadius: 24,
-            offset: const Offset(0, -4),
-          ),
-        ],
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        border: Border.all(color: tokens.border, width: 1.0),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                width: 44.r,
-                height: 44.r,
-                decoration: BoxDecoration(
-                  color: AppColors.indigo500.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
-                child: Icon(
-                  Icons.record_voice_over_rounded,
-                  color: AppColors.indigo500,
-                  size: 22.r,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr(
-                        'voice_discovery.title',
-                        fallback: 'Did you know?',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 17.sp,
-                        fontWeight: FontWeight.w800,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      context.tr(
-                        'voice_discovery.tag',
-                        fallback: 'Free Accent Customization',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.indigo500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 14.h),
-          Text(
-            context.tr(
-              'voice_discovery.subtitle',
-              fallback:
-                  'You can customize your learning voice! Try American, British, Australian, or Indian English, all included free.',
-            ),
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 14.sp,
-              height: 1.45,
-              color: isDark ? Colors.white70 : AppColors.slate600,
-            ),
-          ),
-          SizedBox(height: 18.h),
-          Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Semantics(
-                  button: true,
-                  child: ScaleButton(
-                    onTap: () {
-                      if (di.sl.isRegistered<HapticService>()) {
-                        di.sl<HapticService>().selection();
-                      }
-                      Navigator.of(context).pop(true);
-                    },
-                    child: Container(
-                      height: 46.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.indigo600, AppColors.indigo500],
-                        ),
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      child: Text(
-                        context.tr(
-                          'voice_discovery.explore_cta',
-                          fallback: 'Explore Voices',
-                        ),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: tokens.border,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
-              SizedBox(width: 10.w),
-              Expanded(
-                flex: 2,
-                child: Semantics(
-                  button: true,
-                  child: ScaleButton(
-                    onTap: () {
-                      if (di.sl.isRegistered<HapticService>()) {
-                        di.sl<HapticService>().light();
-                      }
-                      Navigator.of(context).pop(false);
-                    },
-                    child: Container(
-                      height: 46.h,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : AppColors.slate100,
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      child: Text(
-                        context.tr('voice_discovery.later', fallback: 'Later'),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white70 : AppColors.slate700,
-                        ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: tokens.brandTint,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: brandColor.withValues(alpha: 0.35),
                       ),
                     ),
+                    child: Icon(
+                      Icons.record_voice_over_rounded,
+                      color: brandColor,
+                      size: 22,
+                    ),
                   ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.tr(
+                            'voice_discovery.title',
+                            fallback: 'Did you know?',
+                          ),
+                          softWrap: true,
+                          style: textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: tokens.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          context.tr(
+                            'voice_discovery.tag',
+                            fallback: 'Free Accent Customization',
+                          ),
+                          softWrap: true,
+                          style: textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: brandColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text(
+                context.tr(
+                  'voice_discovery.subtitle',
+                  fallback:
+                      'You can customize your learning voice! Try American, British, Australian, or Indian English, all included free.',
                 ),
+                softWrap: true,
+                style: textTheme.bodyMedium?.copyWith(
+                  height: 1.45,
+                  color: tokens.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 12),
+              VowlBentoCard(
+                borderRadius: 12,
+                backgroundColor: tokens.bentoCompartment,
+                borderColor: tokens.border,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: _accentChips
+                      .map(
+                        (code) => Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: tokens.surface,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: tokens.border),
+                          ),
+                          child: Text(
+                            code,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: tokens.textPrimary,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      )
+                      .toList(growable: false),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: VowlBentoButton(
+                      label: context.tr(
+                        'voice_discovery.explore_cta',
+                        fallback: 'Explore Voices',
+                      ),
+                      backgroundColor: AppColors.indigo600,
+                      onTap: () {
+                        if (di.sl.isRegistered<HapticService>()) {
+                          di.sl<HapticService>().selection();
+                        }
+                        Navigator.of(context).pop(true);
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: VowlBentoButton(
+                      label: context.tr(
+                        'voice_discovery.later',
+                        fallback: 'Later',
+                      ),
+                      backgroundColor: tokens.surface,
+                      foregroundColor: tokens.textPrimary,
+                      borderColor: tokens.border,
+                      onTap: () {
+                        if (di.sl.isRegistered<HapticService>()) {
+                          di.sl<HapticService>().light();
+                        }
+                        Navigator.of(context).pop(false);
+                      },
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
-
-    if (reduceMotion) return content;
-    return content
-        .animate()
-        .fadeIn(duration: 240.ms, curve: Curves.easeOut)
-        .slideY(
-          begin: 0.12,
-          end: 0,
-          duration: 280.ms,
-          curve: Curves.easeOutCubic,
-        );
   }
 }

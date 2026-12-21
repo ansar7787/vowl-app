@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
-/// Formatter that strips non-digits and isolates a clean 10-digit Indian phone number.
+/// Strips non-digits and isolates a clean 10-digit Indian phone number.
 class IndiaPhoneInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
@@ -20,9 +18,7 @@ class IndiaPhoneInputFormatter extends TextInputFormatter {
     } else if (digits.startsWith('0') && digits.length > 10) {
       digits = digits.substring(1);
     }
-    if (digits.length > 10) {
-      digits = digits.substring(0, 10);
-    }
+    if (digits.length > 10) digits = digits.substring(0, 10);
     return TextEditingValue(
       text: digits,
       selection: TextSelection.collapsed(offset: digits.length),
@@ -30,7 +26,7 @@ class IndiaPhoneInputFormatter extends TextInputFormatter {
   }
 }
 
-/// Bottom sheet dialog prompting the user for a phone number for UPI/payment processing.
+/// Clean-White Swiss Bento sheet capturing a 10-digit UPI payment mobile number.
 class ContactPhoneBottomSheet extends StatefulWidget {
   const ContactPhoneBottomSheet({super.key});
 
@@ -41,7 +37,7 @@ class ContactPhoneBottomSheet extends StatefulWidget {
       useRootNavigator: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) => const ContactPhoneBottomSheet(),
+      builder: (_) => const ContactPhoneBottomSheet(),
     );
   }
 
@@ -51,15 +47,8 @@ class ContactPhoneBottomSheet extends StatefulWidget {
 }
 
 class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
-  late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController();
-    _focusNode = FocusNode();
-  }
+  final TextEditingController _controller = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void dispose() {
@@ -68,272 +57,165 @@ class _ContactPhoneBottomSheetState extends State<ContactPhoneBottomSheet> {
     super.dispose();
   }
 
+  void _submit() {
+    final value = _controller.text.trim();
+    if (value.length == 10) Navigator.of(context).pop(value);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isValid = _controller.text.trim().length == 10;
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final systemBottomPadding = MediaQuery.viewPaddingOf(context).bottom;
-    final safeBottom =
-        (systemBottomPadding > 0 ? systemBottomPadding : 24.h) +
-        bottomInset +
-        12.h;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final count = _controller.text.trim().length;
+    final isValid = count == 10;
+    final validColor = tokens.success;
+    final brandColor = context.isDark
+        ? AppColors.indigo400
+        : AppColors.indigo600;
+    final viewInsets = MediaQuery.viewInsetsOf(context).bottom;
 
     return Container(
-      padding: EdgeInsets.only(
-        left: AppSpacing.screen,
-        right: AppSpacing.screen,
-        top: 20.h,
-        bottom: safeBottom,
-      ),
       decoration: BoxDecoration(
-        color: isDark
-            ? (context.isMidnight
-                  ? AppColors.midnightSurface
-                  : AppColors.midnightNavy)
-            : Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-        border: Border.all(
-          color: isDark
-              ? (context.isMidnight
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : Colors.white.withValues(alpha: 0.08))
-              : AppColors.slate200,
-          width: 1.0,
-        ),
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        border: Border.all(color: tokens.border, width: 1.0),
       ),
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(20, 12, 20, viewInsets + 16),
           physics: const ClampingScrollPhysics(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(
                 child: Container(
-                  width: 40.w,
-                  height: 4.h,
+                  width: 36,
+                  height: 4,
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.white24 : AppColors.slate300,
-                    borderRadius: BorderRadius.circular(2.r),
+                    color: tokens.border,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
-              SizedBox(height: 18.h),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.all(10.r),
+                    width: 42,
+                    height: 42,
                     decoration: BoxDecoration(
-                      color: AppColors.indigo500.withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
+                      color: tokens.brandTint,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: brandColor.withValues(alpha: 0.35)),
                     ),
-                    child: Icon(
-                      Icons.phone_android_rounded,
-                      color: AppColors.indigo500,
-                      size: 24.sp,
-                    ),
+                    child: Icon(Icons.phone_android_rounded, color: brandColor, size: 21),
                   ),
-                  SizedBox(width: 14.w),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.tr(
-                            'premium.contact_prompt_title',
-                            fallback: 'UPI & Payment Mobile Number',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white : AppColors.slate900,
-                          ),
+                          context.tr('premium.contact_prompt_title', fallback: 'UPI & Payment Mobile Number'),
+                          softWrap: true,
+                          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary),
                         ),
-                        SizedBox(height: 2.h),
+                        const SizedBox(height: 2),
                         Text(
-                          context.tr(
-                            'premium.contact_prompt_subtitle',
-                            fallback:
-                                'Razorpay requires your phone number for UPI routing and receipts.',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            color: isDark ? Colors.white60 : AppColors.slate600,
-                          ),
+                          context.tr('premium.contact_prompt_subtitle', fallback: 'Razorpay requires your phone number for UPI routing and receipts.'),
+                          softWrap: true,
+                          style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary, height: 1.35),
                         ),
                       ],
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 20.h),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    context.tr('premium.mobile_label', fallback: 'Mobile Number'),
+                    style: textTheme.labelMedium?.copyWith(color: tokens.textSecondary, fontWeight: FontWeight.w700),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: isValid ? tokens.successContainer : tokens.bentoCompartment,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: isValid ? validColor.withValues(alpha: 0.4) : tokens.border),
+                    ),
+                    child: Text(
+                      '$count/10',
+                      style: textTheme.labelSmall?.copyWith(
+                        color: isValid ? validColor : tokens.textSecondary,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _controller,
                 focusNode: _focusNode,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
                 autofocus: true,
-                cursorColor: AppColors.indigo500,
-                cursorWidth: 2.2,
-                cursorRadius: Radius.circular(2.r),
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  IndiaPhoneInputFormatter(),
-                ],
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly, IndiaPhoneInputFormatter()],
                 onChanged: (_) => setState(() {}),
-                onSubmitted: (_) {
-                  if (isValid) {
-                    Navigator.of(context).pop(_controller.text.trim());
-                  }
-                },
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : AppColors.slate900,
+                onSubmitted: (_) => _submit(),
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: tokens.textPrimary,
                   letterSpacing: 1.0,
+                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: isDark
-                      ? Colors.white.withValues(alpha: 0.05)
-                      : AppColors.slate100,
-                  prefixIcon: Icon(
-                    Icons.phone_android_rounded,
-                    color: isValid
-                        ? AppColors.indigo500
-                        : (isDark ? Colors.white38 : AppColors.slate400),
-                    size: 20.sp,
-                  ),
+                  fillColor: tokens.bentoCompartment,
+                  prefixIcon: Icon(Icons.phone_android_rounded, color: isValid ? brandColor : tokens.textTertiary, size: 20),
                   prefixText: '+91  ',
-                  prefixStyle: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                    letterSpacing: 0.5,
-                  ),
+                  prefixStyle: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary),
                   hintText: 'Enter 10-digit number',
-                  hintStyle: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
-                    color: isDark ? AppColors.slate400 : AppColors.slate500,
-                    letterSpacing: 0.2,
-                  ),
+                  hintStyle: textTheme.bodyMedium?.copyWith(color: tokens.textTertiary),
                   suffixIcon: _controller.text.isNotEmpty
                       ? IconButton(
-                          icon: Icon(
-                            Icons.cancel_rounded,
-                            size: 18.sp,
-                            color: isDark ? Colors.white38 : AppColors.slate400,
-                          ),
+                          tooltip: context.tr('common.clear', fallback: 'Clear'),
+                          icon: Icon(Icons.cancel_rounded, size: 18, color: tokens.textTertiary),
                           onPressed: () {
                             _controller.clear();
                             setState(() {});
                           },
                         )
                       : null,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 16.h,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                    borderSide: BorderSide(
-                      color: isDark ? Colors.white12 : AppColors.slate200,
-                      width: 1.5,
-                    ),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                    borderSide: BorderSide(
-                      color: isValid
-                          ? AppColors.indigo500
-                          : (isDark ? Colors.white12 : AppColors.slate200),
-                      width: 1.5,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                    borderSide: const BorderSide(
-                      color: AppColors.indigo500,
-                      width: 2.0,
-                    ),
-                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: tokens.border)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: isValid ? validColor : tokens.border, width: isValid ? 1.5 : 1.0)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: brandColor, width: 1.6)),
                 ),
               ),
-              SizedBox(height: 20.h),
-              ScaleButton(
-                onTap: isValid
-                    ? () {
-                        Navigator.of(context).pop(_controller.text.trim());
-                      }
-                    : null,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeInOut,
-                  width: double.infinity,
-                  height: 52.h,
-                  decoration: BoxDecoration(
-                    gradient: isValid
-                        ? const LinearGradient(
-                            colors: [AppColors.indigo500, AppColors.violet500],
-                          )
-                        : null,
-                    color: isValid
-                        ? null
-                        : (isDark ? Colors.white12 : AppColors.slate200),
-                    borderRadius: BorderRadius.circular(18.r),
-                    boxShadow: isValid
-                        ? [
-                            BoxShadow(
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.35,
-                              ),
-                              blurRadius: 16,
-                              offset: const Offset(0, 4),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    context.tr(
-                      'premium.continue_to_payment',
-                      fallback: 'Proceed to Payment Options',
-                    ),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isValid
-                          ? Colors.white
-                          : (isDark ? AppColors.slate400 : AppColors.slate600),
-                    ),
-                  ),
-                ),
+              const SizedBox(height: 16),
+              VowlBentoButton(
+                label: context.tr('premium.continue_to_payment', fallback: 'Proceed to Payment Options'),
+                backgroundColor: isValid ? AppColors.indigo600 : tokens.bentoCompartment,
+                foregroundColor: isValid ? Colors.white : tokens.textTertiary,
+                onTap: isValid ? _submit : null,
               ),
-              SizedBox(height: 8.h),
+              const SizedBox(height: 6),
               Center(
                 child: TextButton(
-                  onPressed: () {
-                    Navigator.of(context).pop('');
-                  },
+                  onPressed: () => Navigator.of(context).pop(''),
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 44)),
                   child: Text(
-                    context.tr(
-                      'common.skip',
-                      fallback: 'Skip and enter inside payment gateway',
-                    ),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      color: isDark ? AppColors.slate400 : AppColors.slate600,
-                    ),
+                    context.tr('common.skip', fallback: 'Skip and enter inside payment gateway'),
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),

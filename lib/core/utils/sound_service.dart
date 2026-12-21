@@ -66,6 +66,9 @@ abstract class SoundService {
   /// Plays fluid rolling coin cascade sound synced with victory and reward animations.
   Future<void> playCoinTally({int count = 10});
 
+  /// Plays celebratory victory chime layered with coin cascade on reward claim.
+  Future<void> playRewardClaimed({bool isPodium = false});
+
   /// Plays metallic blade clash when an Arena 1v1 duel opponent is matched.
   Future<void> playArenaMatchFound();
 
@@ -679,6 +682,25 @@ class SoundServiceImpl implements SoundService {
     requireGameSounds: true,
     volume: 0.85,
   );
+
+  @override
+  Future<void> playRewardClaimed({bool isPodium = false}) async {
+    await _initFuture;
+    if (_isMuted) return;
+    unawaited(
+      _playBundledSfx(
+        _overlayPlayer,
+        isPodium ? assetArenaVictory : assetLevelCompleted,
+        volume: 0.88,
+      ),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    await _playBundledSfx(
+      _player,
+      assetCoinCascade,
+      volume: 0.78,
+    );
+  }
 
   @override
   Future<void> playUrl(String url) async {

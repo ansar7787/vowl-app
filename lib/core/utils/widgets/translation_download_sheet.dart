@@ -1,21 +1,16 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'dart:async';
-import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/utils/custom_snack_bar.dart';
-import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
-
 import 'package:vowl/core/network/network_info.dart';
+import 'package:vowl/core/presentation/widgets/tts_speaker_button_widget.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 
-/// Modal bottom sheet tracking and displaying progress for offline language pack downloads.
+/// Clean-White Swiss Bento modal sheet tracking offline language-pack downloads.
 class TranslationDownloadSheet extends StatefulWidget {
-  /// The future that represents the actual download task.
   final Future<void> downloadTask;
 
   const TranslationDownloadSheet({super.key, required this.downloadTask});
@@ -32,8 +27,7 @@ class TranslationDownloadSheet extends StatefulWidget {
             context: context,
             message: context.tr(
               'translation.network_required',
-              fallback:
-                  'Internet connection required to download offline packs.',
+              fallback: 'Internet connection required to download offline packs.',
             ),
             type: CustomSnackBarType.error,
           );
@@ -52,75 +46,63 @@ class TranslationDownloadSheet extends StatefulWidget {
       isDismissible: true,
       enableDrag: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => TranslationDownloadSheet(downloadTask: task),
+      builder: (_) => TranslationDownloadSheet(downloadTask: task),
     );
   }
 
   @override
-  State<TranslationDownloadSheet> createState() =>
-      _TranslationDownloadSheetState();
+  State<TranslationDownloadSheet> createState() => _TranslationDownloadSheetState();
 }
 
 class _TranslationDownloadSheetState extends State<TranslationDownloadSheet> {
-  final ValueNotifier<double> _progress = ValueNotifier(0.0);
-  Timer? _timer;
-  final ValueNotifier<bool> _isFinished = ValueNotifier(false);
+  final ValueNotifier<double> _progress = ValueNotifier<double>(0.0);
+  final ValueNotifier<bool> _isFinished = ValueNotifier<bool>(false);
+  String? _errorText;
+  Timer? _progressTimer;
+  Timer? _closeTimer;
 
   @override
   void initState() {
     super.initState();
-    _startSimulatedProgress();
-    _listenToActualTask();
-  }
-
-  void _startSimulatedProgress() {
-    _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
+    _progressTimer = Timer.periodic(const Duration(milliseconds: 120), (_) {
       if (!mounted || _isFinished.value) return;
-
-      if (_progress.value < 0.6) {
-        _progress.value += 0.02; // Fast phase
-      } else if (_progress.value < 0.85) {
-        _progress.value += 0.01; // Medium phase
-      } else if (_progress.value < 0.96) {
-        _progress.value += 0.002; // Crawl phase
+      if (_progress.value < 0.65) {
+        _progress.value += 0.03;
+      } else if (_progress.value < 0.94) {
+        _progress.value += 0.008;
       }
     });
+    _awaitDownloadTask();
   }
 
-  Future<void> _listenToActualTask() async {
+  Future<void> _awaitDownloadTask() async {
     try {
       await widget.downloadTask;
-      if (mounted) {
-        _progress.value = 1.0;
-        _isFinished.value = true;
-        _timer?.cancel();
-
-        // Wait a tiny bit to let user see 100% and success state
-        Future.delayed(const Duration(milliseconds: 450), () {
-          if (mounted) {
-            Navigator.of(context).pop();
-          }
-        });
-      }
+      if (!mounted) return;
+      _progressTimer?.cancel();
+      _progress.value = 1.0;
+      _isFinished.value = true;
+      _closeTimer = Timer(const Duration(milliseconds: 350), () {
+        if (mounted && Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
+      });
     } catch (_) {
-      _timer?.cancel();
-      if (mounted) {
-        Navigator.of(context).pop();
-        CustomSnackBar.show(
-          context: context,
-          message: context.tr(
-            'translation.download_failed',
-            fallback: 'Failed to download language model.',
-          ),
-          type: CustomSnackBarType.error,
+      if (!mounted) return;
+      _progressTimer?.cancel();
+      setState(() {
+        _errorText = context.tr(
+          'translation.download_failed',
+          fallback: 'Download could not complete. Please check your connection.',
         );
-      }
+      });
     }
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _progressTimer?.cancel();
+    _closeTimer?.cancel();
     _progress.dispose();
     _isFinished.dispose();
     super.dispose();
@@ -128,243 +110,126 @@ class _TranslationDownloadSheetState extends State<TranslationDownloadSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final tokens = Theme.of(context).extension<AppColorTokens>()!;
-    final mediaQuery = MediaQuery.of(context);
-    final rawBottomInset = mediaQuery.viewPadding.bottom > 0
-        ? mediaQuery.viewPadding.bottom
-        : mediaQuery.padding.bottom;
-    final bottomInset = math.max(
-      0.0,
-      rawBottomInset - mediaQuery.viewInsets.bottom,
-    );
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final indigo = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final emerald = context.isDark ? AppColors.emerald400 : AppColors.emerald600;
 
-    return ListenableBuilder(
-      listenable: Listenable.merge([_progress, _isFinished]),
-      builder: (context, _) {
-        return Container(
-          width: double.infinity,
-          constraints: BoxConstraints(maxHeight: mediaQuery.size.height * 0.85),
-          padding: EdgeInsets.fromLTRB(
-            20.w,
-            16.h,
-            20.w,
-            math.max(16.0, 20.h) + bottomInset,
-          ),
-          decoration: BoxDecoration(
-            color: isMidnight
-                ? AppColors.midnightSurface
-                : (isDark ? AppColors.midnightNavy : Colors.white),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(40.r)),
-            border: Border(
-              top: BorderSide(
-                color: isMidnight
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : (isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : AppColors.slate200),
-                width: 1,
-              ),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.blueAccent.withValues(alpha: 0.15),
-                blurRadius: 40,
-                offset: const Offset(0, -10),
-              ),
-            ],
-          ),
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Grab handle
-                Container(
-                  width: 44.w,
-                  height: 4.5.h,
-                  decoration: BoxDecoration(
-                    color: isDark ? Colors.white24 : AppColors.slate300,
-                    borderRadius: BorderRadius.circular(3.r),
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.topRight,
-                  child: Semantics(
-                    button: true,
-                    label: context.tr('common.close', fallback: 'Close'),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {
-                          _timer?.cancel();
-                          Navigator.of(context).pop();
-                        },
-                        borderRadius: BorderRadius.circular(20.r),
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border(top: BorderSide(color: tokens.border)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _isFinished,
+            builder: (context, finished, _) {
+              final hasError = _errorText != null;
+              final statusColor = hasError ? tokens.error : (finished ? emerald : indigo);
+              final statusIcon = hasError
+                  ? Icons.error_outline_rounded
+                  : (finished ? Icons.check_circle_rounded : Icons.downloading_rounded);
+
+              return ValueListenableBuilder<double>(
+                valueListenable: _progress,
+                builder: (context, pct, _) {
+                  final percentInt = (pct.clamp(0.0, 1.0) * 100).round();
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
                         child: Container(
-                          padding: EdgeInsets.all(6.r),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.08)
-                                : AppColors.slate100,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.close_rounded,
-                            size: 18.r,
-                            color: isDark ? Colors.white60 : AppColors.slate600,
-                          ),
+                          width: 40,
+                          height: 4,
+                          decoration: BoxDecoration(color: tokens.border, borderRadius: BorderRadius.circular(999)),
                         ),
                       ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 8.h),
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: BoxDecoration(
-                    color: Colors.blueAccent.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: _isFinished.value
-                      ? Icon(
-                          LucideIcons.checkCircle2,
-                          color: tokens.gameCorrect,
-                          size: 40.r,
-                        ).animate().scale(curve: Curves.elasticOut)
-                      : Icon(
-                              Icons.cloud_download_rounded,
-                              color: Colors.blueAccent,
-                              size: 40.r,
-                            )
-                            .animate(onPlay: (c) => c.repeat(reverse: true))
-                            .scale(
-                              begin: const Offset(1, 1),
-                              end: const Offset(1.1, 1.1),
-                            ),
-                ),
-                SizedBox(height: 24.h),
-                Text(
-                  _isFinished.value
-                      ? context.tr(
-                          'translation.model_optimized',
-                          fallback: 'Model Optimized!',
-                        )
-                      : (_progress.value >= 0.95
-                            ? context.tr(
-                                'translation.finalizing_model',
-                                fallback: 'Finalizing offline pack...',
-                              )
-                            : context.tr(
-                                'translation.initializing_engine',
-                                fallback: 'Initializing AI Engine...',
-                              )),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : Colors.black87,
-                  ),
-                ).animate(target: _isFinished.value ? 1 : 0).fade().slideY(),
-                SizedBox(height: 12.h),
-                Text(
-                  _isFinished.value
-                      ? context.tr(
-                          'translation.ready_forever',
-                          fallback: 'On-device translation ready forever.',
-                        )
-                      : (_progress.value >= 0.95
-                            ? context.tr(
-                                'translation.installing_model_desc',
-                                fallback:
-                                    'Installing on-device neural translator. Almost ready...',
-                              )
-                            : context.tr(
-                                'translation.download_desc',
-                                fallback:
-                                    'Downloading offline AI language model. This happens only once!',
-                              )),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    color: isDark ? Colors.white60 : Colors.black54,
-                  ),
-                ),
-                SizedBox(height: 32.h),
-
-                // Progress Bar
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Container(
-                      height: 12.h,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: isDark ? Colors.white10 : Colors.black12,
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          return AnimatedContainer(
-                            duration: const Duration(milliseconds: 150),
-                            height: 12.h,
-                            width: constraints.maxWidth * _progress.value,
+                      const SizedBox(height: 18),
+                      Row(
+                        children: [
+                          Container(
+                            width: 42,
+                            height: 42,
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Colors.cyanAccent, Colors.blueAccent],
-                              ),
-                              borderRadius: BorderRadius.circular(10.r),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.cyanAccent.withValues(
-                                    alpha: 0.4,
-                                  ),
-                                  blurRadius: 10,
+                              color: statusColor.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(statusIcon, size: 22, color: statusColor),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  hasError
+                                      ? context.tr('common.error', fallback: 'Download Failed')
+                                      : (finished
+                                            ? context.tr('translation.pack_ready', fallback: 'Offline Pack Ready')
+                                            : context.tr('translation.downloading_pack', fallback: 'Downloading Offline Pack')),
+                                  softWrap: true,
+                                  style: textTheme.titleMedium?.copyWith(color: tokens.textPrimary, fontWeight: FontWeight.w800),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  _errorText ??
+                                      context.tr(
+                                        'translation.download_pack_desc',
+                                        fallback: 'Saving language pack for offline use.',
+                                      ),
+                                  softWrap: true,
+                                  style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary),
                                 ),
                               ],
                             ),
-                          );
-                        },
+                          ),
+                          if (!hasError) ...[
+                            const SizedBox(width: 8),
+                            Text(
+                              '$percentInt%',
+                              style: textTheme.labelLarge?.copyWith(
+                                color: statusColor,
+                                fontWeight: FontWeight.w900,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 16.h),
-                Text(
-                      '${(_progress.value * 100).toInt()}%',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.w900,
-                        foreground: Paint()
-                          ..shader = const LinearGradient(
-                            colors: [Colors.cyanAccent, Colors.blueAccent],
-                          ).createShader(const Rect.fromLTWH(0, 0, 100, 40)),
+                      const SizedBox(height: 16),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(999),
+                        child: LinearProgressIndicator(
+                          value: hasError ? 0.0 : pct.clamp(0.0, 1.0),
+                          minHeight: 6,
+                          backgroundColor: tokens.surfaceVariant,
+                          valueColor: AlwaysStoppedAnimation<Color>(statusColor),
+                        ),
                       ),
-                    )
-                    .animate(key: ValueKey(_progress.value))
-                    .scale(
-                      duration: 100.ms,
-                      begin: const Offset(1.05, 1.05),
-                      end: const Offset(1, 1),
-                    ),
-                SizedBox(height: 8.h),
-              ],
-            ),
+                      if (hasError) ...[
+                        const SizedBox(height: 14),
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: Text(
+                            context.tr('common.close', fallback: 'Close'),
+                            style: textTheme.labelLarge?.copyWith(color: tokens.textPrimary, fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                },
+              );
+            },
           ),
-        ).animate().slideY(
-          begin: 1,
-          end: 0,
-          curve: Curves.easeOutCubic,
-          duration: 500.ms,
-        );
-      },
+        ),
+      ),
     );
   }
 }
