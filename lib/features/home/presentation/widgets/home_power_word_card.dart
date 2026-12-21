@@ -162,7 +162,7 @@ class _HomePowerWordCardState extends State<HomePowerWordCard> {
   void _openPremium() => context.push(AppRouter.premiumRoute);
   void _speak(DailyWord? word, {bool slow = false}) {
     if (word == null) return;
-    final tr = !slow && _showingTranslated && _translation?.wordId == word.id ? _translation : null;
+    final tr = _showingTranslated && _translation?.wordId == word.id ? _translation : null;
     HomePowerWordLogic.speakWord(
       tr != null && tr.word.isNotEmpty ? tr.word : word.word,
       slow: slow,

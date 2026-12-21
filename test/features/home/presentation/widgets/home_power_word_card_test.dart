@@ -373,6 +373,8 @@ void main() {
       );
       await tester.tap(find.text('Listen'));
       verify(() => mockTts.speak('[HI] articulate', locale: 'hi-IN')).called(1);
+      await tester.tap(find.text('0.3×'));
+      verify(() => mockTts.speak('[HI] articulate', rate: 0.3, locale: 'hi-IN')).called(1);
       await tester.tap(find.text('EN'));
       await tester.pumpAndSettle();
       expect(
