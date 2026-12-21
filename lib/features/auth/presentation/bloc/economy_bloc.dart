@@ -609,12 +609,13 @@ class EconomyBloc extends Bloc<EconomyEvent, EconomyState> {
       final today = DateTime.now().toLocal();
       final dateStr =
           '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
-      await prefs.setString('last_daily_mystery_claimed_date', dateStr);
       if (currentUser != null && currentUser.id.isNotEmpty) {
         await prefs.setString(
           'last_daily_mystery_claimed_date_${currentUser.id}',
           dateStr,
         );
+      } else {
+        await prefs.setString('last_daily_mystery_claimed_date', dateStr);
       }
     } catch (_) {}
 
@@ -670,12 +671,13 @@ class EconomyBloc extends Bloc<EconomyEvent, EconomyState> {
     if (lastReward != null && _isSameCalendarDay(lastReward, today)) {
       try {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('last_daily_mystery_claimed_date', dateStr);
         if (user.id.isNotEmpty) {
           await prefs.setString(
             'last_daily_mystery_claimed_date_${user.id}',
             dateStr,
           );
+        } else {
+          await prefs.setString('last_daily_mystery_claimed_date', dateStr);
         }
       } catch (_) {}
       emit(state.copyWith(isDailyRewardAvailable: false));

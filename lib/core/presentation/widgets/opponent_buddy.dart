@@ -46,13 +46,14 @@ class OpponentBuddy extends StatefulWidget {
 
   static final Set<String> _precachedPaths = <String>{};
 
+  /// Clears tracked precached SVG paths after `svg.cache` is evicted.
+  static void clearPrecacheCache() => _precachedPaths.clear();
+
   static Future<void> _precachePath(String path) async {
     if (_precachedPaths.contains(path)) return;
     _precachedPaths.add(path);
-    try {
-      final loader = SvgAssetLoader(path);
-      await vg.loadPicture(loader, null);
-    } catch (_) {
+    final ok = await VowlAssets.prewarmSvg(path);
+    if (!ok) {
       _precachedPaths.remove(path);
     }
   }

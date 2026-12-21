@@ -83,12 +83,72 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  test('isCategorySupported enables only vocabulary for now', () {
+  test('isCategorySupported enables vocabulary and elite_mastery', () {
     expect(MasteryDuelRepository.isCategorySupported('vocabulary'), isTrue);
     expect(MasteryDuelRepository.isCategorySupported('Vocabulary'), isTrue);
+    expect(MasteryDuelRepository.isCategorySupported('elite_mastery'), isTrue);
+    expect(MasteryDuelRepository.isCategorySupported('eliteMastery'), isTrue);
+    expect(MasteryDuelRepository.isCategorySupported('elitemastery'), isTrue);
     expect(MasteryDuelRepository.isCategorySupported('grammar'), isFalse);
     expect(MasteryDuelRepository.isCategorySupported('reading'), isFalse);
     expect(MasteryDuelRepository.isCategorySupported('listening'), isFalse);
+  });
+
+  test('loadDuelQuestions loads elite_mastery batches from elite_mastery asset folder', () async {
+    const eliteUser = UserEntity(
+      id: 'uid_elite',
+      email: 'elite@vowl.app',
+      displayName: 'Elite',
+      completedLevels: {
+        'idiomMatch': [1],
+        'storyBuilder': [1],
+        'speedSpelling': [1],
+        'accentShadowing': [1],
+      },
+    );
+
+    final bundle = _FakeAssetBundle({
+      'assets/curriculum/elite_mastery/idiomMatch_mastery_1_10.json': jsonEncode({
+        'gameType': 'idiomMatch',
+        'phase': 'mastery',
+        'quests': [
+          {
+            'id': 'IM_1',
+            'level': 1,
+            'question': 'Feeling sick?',
+            'idiom': 'under the weather',
+            'correctAnswer': 'under the weather',
+            'explanation': 'Means mildly ill.',
+          },
+          {
+            'id': 'IM_2',
+            'level': 2,
+            'question': 'Very easy?',
+            'idiom': 'a piece of cake',
+            'correctAnswer': 'a piece of cake',
+            'explanation': 'Means easy.',
+          },
+        ],
+      }),
+    });
+    final repo = MasteryDuelRepositoryImpl(assetBundle: bundle);
+
+    final snap = await repo.getHubSnapshot(
+      user: eliteUser,
+      categoryId: 'elite_mastery',
+    );
+    expect(snap.games.length, 4);
+    expect(snap.mixUnlocked, isTrue);
+
+    final questions = await repo.loadDuelQuestions(
+      user: eliteUser,
+      categoryId: 'elite_mastery',
+      gameType: GameSubtype.idiomMatch,
+      random: Random(1),
+    );
+    expect(questions.length, 1);
+    expect(questions.first.correctOption, 'under the weather');
+    expect(questions.first.options.length, 2);
   });
 
   test('getHubSnapshot reads 0 JSONs and computes tiers & unlock status', () async {

@@ -332,6 +332,33 @@ void main() {
         expect(entry.box, 3);
       },
     );
+
+    test(
+      'wordsForReview excludes mastered Box 3 words and includes due Box 0/1 words',
+      () async {
+        await service.markWordLearned(sampleWord1, mastered: true);
+        expect(service.wordsForReview, isEmpty);
+
+        await service.markWordNeedsReview(sampleWord2);
+        expect(service.wordsForReview.length, 1);
+        expect(service.wordsForReview.first.wordId, sampleWord2.id);
+      },
+    );
+
+    test(
+      'recommendedStartDay places intermediate/advanced fresh users beyond Day 1',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final placed = DailyWordsService();
+        await placed.init(userId: 'u_adv', skillTier: 'advanced');
+        expect(placed.currentDay, 301);
+
+        SharedPreferences.setMockInitialValues({});
+        final intermediate = DailyWordsService();
+        await intermediate.init(userId: 'u_int', skillTier: 'intermediate');
+        expect(intermediate.currentDay, 101);
+      },
+    );
   });
 
   group('DailyWordsBloc State Transitions', () {
@@ -592,5 +619,50 @@ void main() {
         expect(find.byType(RawScrollbar), findsNothing);
       },
     );
+
+    test('DailyWordsService steps progressive ad unlock tiers 5 -> 7 -> 9 -> 10 per day', () async {
+      SharedPreferences.setMockInitialValues({});
+      final tierService = DailyWordsService();
+      await tierService.init();
+
+      expect(tierService.unlockedWordLimitToday, 5);
+      expect(await tierService.unlockNextAdTierToday(), 7);
+      expect(tierService.unlockedWordLimitToday, 7);
+      expect(await tierService.unlockNextAdTierToday(), 9);
+      expect(await tierService.unlockNextAdTierToday(), 10);
+
+      // Persists across fresh reload on the same calendar date.
+      final reloaded = DailyWordsService();
+      await reloaded.init();
+      expect(reloaded.unlockedWordLimitToday, 10);
+    });
+
+    test('strictly isolates completion, word bank, and ad tier across signed-in accounts', () async {
+      SharedPreferences.setMockInitialValues({});
+      final accountService = DailyWordsService();
+
+      await accountService.init(userId: 'user_A');
+      await accountService.markWordLearned(sampleWord1);
+      await accountService.unlockNextAdTierToday();
+      await accountService.completeDailySession();
+      expect(accountService.isTodayCompleted, isTrue);
+      expect(accountService.wordBankSize, 1);
+      expect(accountService.unlockedWordLimitToday, 10);
+
+      // Sign out Account A -> Sign in Account B (never leaks A's progress or unscoped cache).
+      accountService.resetInMemory();
+      await accountService.init(userId: 'user_B');
+      expect(accountService.isTodayCompleted, isFalse);
+      expect(accountService.wordBankSize, 0);
+      expect(accountService.wordsForReview, isEmpty);
+      expect(accountService.unlockedWordLimitToday, 5);
+      expect(accountService.currentDay, 1);
+
+      // Switching back to Account A still restores Account A's own scoped progress.
+      accountService.resetInMemory();
+      await accountService.init(userId: 'user_A');
+      expect(accountService.isTodayCompleted, isTrue);
+      expect(accountService.wordBankSize, 1);
+    });
   });
 }

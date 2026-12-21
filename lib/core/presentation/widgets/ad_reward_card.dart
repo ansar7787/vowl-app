@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
+import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/reward_limit_service.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
-import 'package:vowl/core/utils/custom_snack_bar.dart';
-import 'package:vowl/core/utils/reward_limit_service.dart';
-import 'package:vowl/core/theme/app_colors.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color4f46e5 = Color(0xFF4F46E5);
-}
 
 /// Card widget that awards 20 Vowl Coins in exchange for watching a
 /// rewarded video ad.
@@ -118,208 +114,161 @@ class _AdRewardCardState extends State<AdRewardCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
     final isPremium = context.watch<AuthBloc>().state.user?.isPremium ?? false;
     if (isPremium) return const SizedBox.shrink();
 
-    return Container(
-      margin:
-          widget.margin ??
-          EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-      child: ValueListenableBuilder<int>(
-        valueListenable: _stateHash,
-        builder: (context, _, child) {
-          return GlassTile(
-            borderRadius: BorderRadius.circular(24.r),
-            padding: EdgeInsets.all(20.r),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  isPremium
-                      ? context.tr(
-                          'games.claim_free_coins_title',
-                          fallback: 'CLAIM FREE COINS',
-                        )
-                      : context.tr(
-                          'games.watch_earn_coins_title',
-                          fallback: 'WATCH AND EARN COINS',
-                        ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 10.sp,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.indigo500,
-                    letterSpacing: 2.0,
-                  ),
+    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final stackAction =
+        MediaQuery.sizeOf(context).width < 325 || textScale >= 1.55;
+
+    return ValueListenableBuilder<int>(
+      valueListenable: _stateHash,
+      builder: (context, _, child) {
+        final coinLabelRow = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: EdgeInsets.all(7.r),
+              decoration: BoxDecoration(
+                color: AppColors.amber500.withValues(alpha: isDark ? 0.16 : 0.12),
+                shape: BoxShape.circle,
+              ),
+              child: VowlCoinIcon.stack(size: 18.r),
+            ),
+            SizedBox(width: 10.w),
+            Flexible(
+              child: Text(
+                context.tr(
+                  'games.vowl_coins_amount',
+                  args: ['$_coinReward'],
+                  fallback: '$_coinReward VOWL COINS',
                 ),
-                SizedBox(height: 16.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // ── Coin label ────────────────────────────────────
-                    Flexible(
-                      child: Row(
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w900,
+                  color: tokens.textPrimary,
+                ),
+              ),
+            ),
+          ],
+        );
+
+        final watchButton = ValueListenableBuilder<bool>(
+          valueListenable: _isLoading,
+          builder: (context, loading, child) {
+            final isDisabled = loading || _isLoadingLimits || _remainingClaims <= 0;
+            return Semantics(
+              button: true,
+              enabled: !loading && _remainingClaims > 0,
+              label: context.tr(
+                'games.coins_semantic_label',
+                args: ['$_coinReward'],
+                fallback: 'Watch ad to earn $_coinReward coins',
+              ),
+              child: VowlTactileButton(
+                onTap: isDisabled ? null : _showRewardAd,
+                backgroundColor: _remainingClaims <= 0
+                    ? AppColors.slate600
+                    : AppColors.indigo600,
+                lipColor: _remainingClaims <= 0
+                    ? AppColors.slate800
+                    : const Color(0xFF3730A3),
+                borderRadius: 12.r,
+                lipThickness: 2.5,
+                expandWidth: stackAction,
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
+                child: loading || _isLoadingLimits
+                    ? const VowlButtonSpinner(size: 18, color: Colors.white)
+                    : Row(
                         mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            padding: EdgeInsets.all(6.r),
-                            decoration: BoxDecoration(
-                              color: AppColors.goldSolid.withValues(
-                                alpha: 0.14,
-                              ),
-                              shape: BoxShape.circle,
-                            ),
-                            child: VowlCoinIcon.stack(size: 18.r),
+                          Icon(
+                            _remainingClaims <= 0
+                                ? Icons.lock_clock_rounded
+                                : Icons.play_arrow_rounded,
+                            color: Colors.white,
+                            size: 18.r,
                           ),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: 4.w),
                           Flexible(
                             child: Text(
-                              context.tr(
-                                'games.vowl_coins_amount',
-                                args: ['$_coinReward'],
-                                fallback: '$_coinReward VOWL COINS',
-                              ),
+                              _remainingClaims <= 0
+                                  ? 'LIMIT'
+                                  : context.tr(
+                                      'games.watch_button',
+                                      fallback: 'WATCH',
+                                    ),
+                              softWrap: true,
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: 'Outfit',
-                                fontSize: 14.sp,
+                                fontSize: 12.sp,
                                 fontWeight: FontWeight.w900,
-                                color: isDark
-                                    ? Colors.white
-                                    : AppColors.slate900,
+                                color: Colors.white,
                               ),
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
                       ),
-                    ),
+              ),
+            );
+          },
+        );
 
-                    SizedBox(width: 8.w),
-
-                    // ── Watch button ──────────────────────────────────
-                    ValueListenableBuilder<bool>(
-                      valueListenable: _isLoading,
-                      builder: (context, loading, child) {
-                        return Semantics(
-                          button: true,
-                          enabled: !loading,
-                          label: isPremium
-                              ? context.tr(
-                                  'games.coins_semantic_claim_label',
-                                  args: ['$_coinReward'],
-                                  fallback: 'Claim $_coinReward free coins',
-                                )
-                              : context.tr(
-                                  'games.coins_semantic_label',
-                                  args: ['$_coinReward'],
-                                  fallback:
-                                      'Watch ad to earn $_coinReward coins',
-                                ),
-                          child: ScaleButton(
-                            onTap: loading ? null : _showRewardAd,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 16.w,
-                                vertical: 8.h,
-                              ),
-                              constraints: BoxConstraints(minHeight: 48.h),
-                              decoration: BoxDecoration(
-                                gradient: loading
-                                    ? null
-                                    : const LinearGradient(
-                                        colors: [
-                                          AppColors.indigo500,
-                                          _LocalPalette.color4f46e5,
-                                        ],
-                                      ),
-                                color: loading
-                                    ? const Color(
-                                        0xFF6366F1,
-                                      ).withValues(alpha: 0.4)
-                                    : null,
-                                borderRadius: BorderRadius.circular(20.r),
-                                boxShadow: loading
-                                    ? null
-                                    : [
-                                        BoxShadow(
-                                          color: const Color(
-                                            0xFF6366F1,
-                                          ).withValues(alpha: 0.3),
-                                          blurRadius: 10,
-                                          offset: const Offset(0, 4),
-                                        ),
-                                      ],
-                              ),
-                              child: loading || _isLoadingLimits
-                                  ? const VowlButtonSpinner(
-                                      size: 18,
-                                      color: Colors.white,
-                                    )
-                                  : _remainingClaims <= 0
-                                  ? Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.lock_clock_rounded,
-                                          color: Colors.white,
-                                          size: 20.r,
-                                        ),
-                                        SizedBox(width: 4.w),
-                                        Text(
-                                          'LIMIT',
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w900,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  : Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          isPremium
-                                              ? Icons.redeem_rounded
-                                              : Icons.play_arrow_rounded,
-                                          color: Colors.white,
-                                          size: 20.r,
-                                        ),
-                                        SizedBox(width: 4.w),
-                                        Text(
-                                          isPremium
-                                              ? context.tr(
-                                                  'games.claim_button',
-                                                  fallback: 'CLAIM',
-                                                )
-                                              : context.tr(
-                                                  'games.watch_button',
-                                                  fallback: 'WATCH',
-                                                ),
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 12.sp,
-                                            fontWeight: FontWeight.w900,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+        return VowlTactileCard(
+          margin:
+              widget.margin ??
+              EdgeInsets.symmetric(
+                horizontal: AppSpacing.screen,
+                vertical: 12.h,
+              ),
+          borderRadius: 18.r,
+          lipThickness: 2.0,
+          backgroundColor: tokens.surface,
+          padding: EdgeInsets.all(16.r),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                context.tr(
+                  'games.watch_earn_coins_title',
+                  fallback: 'WATCH AND EARN COINS',
+                ),
+                softWrap: true,
+                style: TextStyle(
+                  fontFamily: 'Outfit',
+                  fontSize: 10.sp,
+                  fontWeight: FontWeight.w900,
+                  color: indigoInk,
+                  letterSpacing: 1.4,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              if (stackAction) ...[
+                coinLabelRow,
+                SizedBox(height: 12.h),
+                watchButton,
+              ] else
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(child: coinLabelRow),
+                    SizedBox(width: 10.w),
+                    watchButton,
                   ],
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

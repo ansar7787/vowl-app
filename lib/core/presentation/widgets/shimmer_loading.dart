@@ -485,194 +485,439 @@ class HomeShimmerLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
     final tokens = context.tokens;
-    final cardBg = tokens.surface;
-    final borderColor = tokens.border;
 
-    return SingleChildScrollView(
-      physics: const NeverScrollableScrollPhysics(),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: MediaQuery.of(context).padding.top + 16.h),
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
 
-            // 1. Hero Header (Avatar + Identity + Trio HUD) Shimmer
+            // 1. Swiss Command Header + Coins|Translate HUD Shimmer
             Row(
               children: [
-                ShimmerLoading.circular(width: 56.r, height: 56.r),
-                SizedBox(width: 11.w),
+                ShimmerLoading.rounded(width: 44, height: 44, borderRadius: 12),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ShimmerLoading.rounded(
-                        height: 11.h,
-                        width: 78.w,
-                        borderRadius: 5,
-                      ),
-                      SizedBox(height: 5.h),
-                      ShimmerLoading.rounded(
-                        height: 20.h,
-                        width: 118.w,
+                        height: 14,
+                        width: 108,
                         borderRadius: 6,
                       ),
-                      SizedBox(height: 5.h),
+                      const SizedBox(height: 5),
                       ShimmerLoading.rounded(
-                        height: 11.h,
-                        width: 132.w,
-                        borderRadius: 5,
+                        height: 12,
+                        width: 112,
+                        borderRadius: 4,
                       ),
                     ],
                   ),
                 ),
-                SizedBox(width: 8.w),
+                const SizedBox(width: 8),
                 ShimmerLoading.rounded(
-                  width: 124.w,
-                  height: 38.h,
-                  borderRadius: 20,
+                  width: 82,
+                  height: 36,
+                  borderRadius: 11,
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: 14),
 
-            // 2. Continue Learning Card Shimmer (shared 1:1 layout)
-            const ContinueLearningCardSkeleton(),
-            SizedBox(height: 14.h),
+            // 2. Swiss Bento Hero Lesson Stage Shimmer
+            const HomeHeroLessonSkeleton(),
+            const SizedBox(height: 16),
 
-            // 2.5 Daily Words Sprint Card Shimmer
-            ShimmerLoading.rounded(height: 70.h, borderRadius: 22),
-            SizedBox(height: 14.h),
-
-            // 3. 4-Card Unified Stats Row Shimmer (Streak | Coins | Buddy | Rank)
+            // 3. Today's 30 XP Goal & 7-Day Habit Cells Shimmer
             Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: cardBg,
-                borderRadius: BorderRadius.circular(22.r),
-                border: Border.all(
-                  color: isDark ? borderColor : AppColors.slate200,
-                ),
+                color: tokens.surface,
+                borderRadius: BorderRadius.circular(16),
               ),
-              child: Row(
+              foregroundDecoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: tokens.border, width: 1.0),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: _buildStatTileSkeleton(
-                      valueWidth: 26.w,
-                      labelWidth: 36.w,
-                      isDark: isDark,
-                      isMidnight: isMidnight,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: tokens.bentoCompartment,
+                      border: Border(
+                        bottom: BorderSide(color: tokens.border, width: 1.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ShimmerLoading.rounded(
+                          height: 14,
+                          width: 112,
+                          borderRadius: 6,
+                        ),
+                        ShimmerLoading.rounded(
+                          height: 12,
+                          width: 56,
+                          borderRadius: 5,
+                        ),
+                      ],
                     ),
                   ),
-                  SizedBox(width: 4.w),
-                  Expanded(
-                    child: _buildStatTileSkeleton(
-                      valueWidth: 34.w,
-                      labelWidth: 30.w,
-                      isDark: isDark,
-                      isMidnight: isMidnight,
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ShimmerLoading.rounded(
+                          height: 8,
+                          width: double.infinity,
+                          borderRadius: 4,
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            for (int i = 0; i < 7; i++) ...[
+                              if (i > 0) const SizedBox(width: 6),
+                              Expanded(
+                                child: ShimmerLoading.rounded(
+                                  height: 36,
+                                  borderRadius: 8,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  SizedBox(width: 4.w),
-                  Expanded(
-                    child: _buildStatTileSkeleton(
-                      valueWidth: 30.w,
-                      labelWidth: 32.w,
-                      isDark: isDark,
-                      isMidnight: isMidnight,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 9,
                     ),
-                  ),
-                  SizedBox(width: 4.w),
-                  Expanded(
-                    child: _buildStatTileSkeleton(
-                      valueWidth: 28.w,
-                      labelWidth: 26.w,
-                      isDark: isDark,
-                      isMidnight: isMidnight,
+                    decoration: BoxDecoration(
+                      color: tokens.bentoCompartment,
+                      border: Border(
+                        top: BorderSide(color: tokens.border, width: 1.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ShimmerLoading.rounded(
+                          height: 12,
+                          width: 96,
+                          borderRadius: 5,
+                        ),
+                        ShimmerLoading.rounded(
+                          height: 12,
+                          width: 88,
+                          borderRadius: 5,
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 28.h),
+            const SizedBox(height: 16),
 
-            // 4. Quest Arena Header & Bento Skeleton
+            // 4. Symmetric 2-Col KPI Strip Shimmer (matching tokens.surface cards)
+            Row(
+              children: [
+                for (int i = 0; i < 2; i++) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: Container(
+                      height: 112,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: tokens.surface,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      foregroundDecoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: tokens.border, width: 1.0),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: tokens.bentoCompartment,
+                              border: Border(
+                                bottom: BorderSide(
+                                  color: tokens.border,
+                                  width: 1.0,
+                                ),
+                              ),
+                            ),
+                            child: ShimmerLoading.rounded(
+                              height: 10,
+                              width: 74,
+                              borderRadius: 4,
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  ShimmerLoading.rounded(
+                                    height: 15,
+                                    width: 78,
+                                    borderRadius: 5,
+                                  ),
+                                  ShimmerLoading.rounded(
+                                    height: 4,
+                                    width: double.infinity,
+                                    borderRadius: 2,
+                                  ),
+                                  ShimmerLoading.rounded(
+                                    height: 10,
+                                    width: 84,
+                                    borderRadius: 4,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: tokens.bentoCompartment,
+                              border: Border(
+                                top: BorderSide(
+                                  color: tokens.border,
+                                  width: 1.0,
+                                ),
+                              ),
+                            ),
+                            child: ShimmerLoading.rounded(
+                              height: 10,
+                              width: 82,
+                              borderRadius: 4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            // 5. Full-Width Power Word Shimmer
+            Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: tokens.surface,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              foregroundDecoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: tokens.border, width: 1.0),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: tokens.bentoCompartment,
+                      border: Border(
+                        bottom: BorderSide(color: tokens.border, width: 1.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ShimmerLoading.rounded(
+                          height: 11,
+                          width: 126,
+                          borderRadius: 4,
+                        ),
+                        ShimmerLoading.rounded(
+                          height: 11,
+                          width: 36,
+                          borderRadius: 4,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ShimmerLoading.rounded(
+                          height: 4,
+                          width: double.infinity,
+                          borderRadius: 2,
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            ShimmerLoading.rounded(
+                              height: 20,
+                              width: 140,
+                              borderRadius: 6,
+                            ),
+                            ShimmerLoading.rounded(
+                              height: 32,
+                              width: 112,
+                              borderRadius: 9,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        ShimmerLoading.rounded(
+                          height: 13,
+                          width: double.infinity,
+                          borderRadius: 4,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            for (int i = 0; i < 3; i++) ...[
+                              if (i > 0) const SizedBox(width: 8),
+                              Expanded(
+                                child: ShimmerLoading.rounded(
+                                  height: 34,
+                                  borderRadius: 10,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+
+            // 6. Top Arena / Word Bank Pair + 2x2 Skill Practice Shimmer
+            Row(
+              children: [
+                for (int i = 0; i < 2; i++) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: Container(
+                      height: 104,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: tokens.surface,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: tokens.border, width: 1.0),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          ShimmerLoading.rounded(height: 10, width: 76, borderRadius: 4),
+                          ShimmerLoading.rounded(height: 16, width: 108, borderRadius: 5),
+                          ShimmerLoading.rounded(height: 18, width: 118, borderRadius: 6),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 ShimmerLoading.rounded(
-                  height: 18.h,
-                  width: 130.w,
+                  height: 16,
+                  width: 116,
                   borderRadius: 6,
                 ),
                 ShimmerLoading.rounded(
-                  height: 14.h,
-                  width: 56.w,
-                  borderRadius: 6,
+                  height: 22,
+                  width: 68,
+                  borderRadius: 8,
                 ),
               ],
             ),
-            SizedBox(height: 14.h),
-            ShimmerLoading.rounded(height: 130.h, borderRadius: 24),
-            SizedBox(height: 24.h),
-
-            // 5. Global Progress Card Shimmer
-            ShimmerLoading.rounded(height: 112.h, borderRadius: 22),
-            SizedBox(height: 40.h),
+            const SizedBox(height: 10),
+            for (int r = 0; r < 2; r++) ...[
+              if (r > 0) const SizedBox(height: 10),
+              Row(
+                children: [
+                  for (int i = 0; i < 2; i++) ...[
+                    if (i > 0) const SizedBox(width: 10),
+                    Expanded(
+                      child: Container(
+                        height: 92,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: tokens.surface,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: tokens.border, width: 1.0),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            ShimmerLoading.rounded(
+                              height: 10,
+                              width: 68,
+                              borderRadius: 4,
+                            ),
+                            ShimmerLoading.rounded(
+                              height: 16,
+                              width: 112,
+                              borderRadius: 5,
+                            ),
+                            ShimmerLoading.rounded(
+                              height: 10,
+                              width: 84,
+                              borderRadius: 4,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ],
+            const SizedBox(height: 32),
           ],
         ),
       ),
-    );
-  }
-
-  static Widget _buildStatTileSkeleton({
-    required double valueWidth,
-    required double labelWidth,
-    required bool isDark,
-    bool isMidnight = false,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 2.w),
-      decoration: BoxDecoration(
-        color: isMidnight
-            ? Colors.white.withValues(alpha: 0.04)
-            : (isDark
-                  ? Colors.white.withValues(alpha: 0.03)
-                  : AppColors.slate100),
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: isMidnight
-              ? Colors.white.withValues(alpha: 0.08)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.05)
-                    : AppTheme.borderLight),
-          width: 1.0,
-        ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ShimmerLoading.circular(width: 28.r, height: 28.r),
-          SizedBox(height: 7.h),
-          ShimmerLoading.rounded(
-            width: valueWidth,
-            height: 14.h,
-            borderRadius: 4.r,
-          ),
-          SizedBox(height: 5.h),
-          ShimmerLoading.rounded(
-            width: labelWidth,
-            height: 9.h,
-            borderRadius: 3.r,
-          ),
-        ],
       ),
     );
   }
@@ -788,21 +1033,16 @@ class ProfileShimmerLoading extends StatelessWidget {
   }
 }
 
-/// Shared skeleton matching `ContinueLearningCard` geometry and tokens 1:1.
+/// Shared skeleton matching `HomeHeroLessonCard` geometry and tokens 1:1.
 ///
-/// Used by both [HomeShimmerLoading] and `ContinueLearningCard.shimmer()` so
+/// Used by both [HomeShimmerLoading] and `HomeHeroLessonCard.shimmer()` so
 /// initial feed load and card-level loading never flash mismatched proportions.
-class ContinueLearningCardSkeleton extends StatelessWidget {
-  const ContinueLearningCardSkeleton({super.key});
+class HomeHeroLessonSkeleton extends StatelessWidget {
+  const HomeHeroLessonSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = context.isDark;
-    final isMidnight = context.isMidnight;
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : tokens.border);
 
     return RepaintBoundary(
       child: Container(
@@ -810,106 +1050,122 @@ class ContinueLearningCardSkeleton extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: tokens.surface,
-          gradient: isDark
-              ? LinearGradient(
-                  colors: isMidnight
-                      ? const [Color(0xFF10131A), Color(0xFF0A0C11)]
-                      : const [Color(0xFF1F232C), Color(0xFF181B22)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
-          borderRadius: BorderRadius.circular(22.r),
-          border: Border.all(color: borderColor, width: 1.0),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: tokens.border, width: 1.0),
         ),
-        child: Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(16.w, 14.h, 14.w, 14.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              decoration: BoxDecoration(
+                color: tokens.bentoCompartment,
+                border: Border(bottom: BorderSide(color: tokens.border, width: 1.0)),
+              ),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  ShimmerLoading.rounded(width: 112, height: 11, borderRadius: 4),
+                  ShimmerLoading.rounded(width: 84, height: 11, borderRadius: 4),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ShimmerLoading.rounded(width: 180, height: 22, borderRadius: 6),
+                  const SizedBox(height: 10),
                   ShimmerLoading.rounded(
-                    width: 96.w,
-                    height: 22.h,
-                    borderRadius: 100.r,
+                    width: double.infinity,
+                    height: 7,
+                    borderRadius: 3,
                   ),
-                  ShimmerLoading.rounded(
-                    width: 88.w,
-                    height: 22.h,
-                    borderRadius: 100.r,
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      ShimmerLoading.rounded(width: 140, height: 12, borderRadius: 4),
+                      ShimmerLoading.rounded(width: 34, height: 12, borderRadius: 4),
+                    ],
                   ),
                 ],
               ),
-              SizedBox(height: 10.h),
-              ShimmerLoading.rounded(
-                width: 164.w,
-                height: 20.h,
-                borderRadius: 6.r,
+            ),
+            Container(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: tokens.border, width: 1.0)),
               ),
-              SizedBox(height: 5.h),
-              ShimmerLoading.rounded(
-                width: 210.w,
-                height: 13.h,
-                borderRadius: 4.r,
-              ),
-              SizedBox(height: 12.h),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.035)
-                      : tokens.surfaceVariant,
-                  borderRadius: BorderRadius.circular(16.r),
-                  border: Border.all(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.06)
-                        : tokens.borderSubtle,
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                      child: Row(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              ShimmerLoading.rounded(
-                                width: 88.w,
-                                height: 12.h,
-                                borderRadius: 4.r,
-                              ),
-                              ShimmerLoading.rounded(
-                                width: 32.w,
-                                height: 12.h,
-                                borderRadius: 4.r,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 6.h),
-                          ShimmerLoading.rounded(
-                            width: double.infinity,
-                            height: 6.h,
-                            borderRadius: 100.r,
+                          ShimmerLoading.rounded(width: 36, height: 36, borderRadius: 10),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: ShimmerLoading.rounded(
+                              width: double.infinity,
+                              height: 24,
+                              borderRadius: 6,
+                            ),
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(width: 12.w),
-                    ShimmerLoading.rounded(
-                      width: 74.w,
-                      height: 32.h,
-                      borderRadius: 12.r,
+                  ),
+                  Container(width: 1.0, height: 58, color: tokens.border),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                      child: Row(
+                        children: [
+                          ShimmerLoading.rounded(width: 36, height: 36, borderRadius: 10),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: ShimmerLoading.rounded(
+                              width: double.infinity,
+                              height: 24,
+                              borderRadius: 6,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+              decoration: BoxDecoration(
+                color: tokens.bentoCompartment,
+                border: Border(top: BorderSide(color: tokens.border, width: 1.0)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: ShimmerLoading.rounded(
+                      width: double.infinity,
+                      height: 48,
+                      borderRadius: 10,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ShimmerLoading.rounded(
+                    width: 78,
+                    height: 48,
+                    borderRadius: 10,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

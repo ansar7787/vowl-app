@@ -183,15 +183,7 @@ class _SplashPageState extends State<SplashPage> {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-          statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-          systemNavigationBarColor: backgroundColor,
-          systemNavigationBarIconBrightness: isDark
-              ? Brightness.light
-              : Brightness.dark,
-        ),
+        value: AppTheme.systemUiOverlayStyle(isDark: isDark),
         child: Scaffold(
           backgroundColor: backgroundColor,
           // Branded fallback UI: if native splash is removed while routing completes,
@@ -200,44 +192,54 @@ class _SplashPageState extends State<SplashPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(
-                  splashLogoAsset,
-                  width: 280,
-                  height: 280,
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    width: 90,
-                    height: 90,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        colors: [AppColors.indigo500, AppColors.blue500],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.indigo500.withValues(
-                            alpha: isDark ? 0.40 : 0.25,
+                Builder(
+                  builder: (context) {
+                    final splashDecodePx =
+                        (280 * MediaQuery.devicePixelRatioOf(context))
+                            .round()
+                            .clamp(280, 960);
+                    return Image.asset(
+                      splashLogoAsset,
+                      width: 280,
+                      height: 280,
+                      cacheWidth: splashDecodePx,
+                      cacheHeight: splashDecodePx,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        width: 90,
+                        height: 90,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: const LinearGradient(
+                            colors: [AppColors.indigo500, AppColors.blue500],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
                           ),
-                          blurRadius: 20,
-                          offset: const Offset(0, 4),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.indigo500.withValues(
+                                alpha: isDark ? 0.40 : 0.25,
+                              ),
+                              blurRadius: 20,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'V',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 48,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: -1,
+                        child: const Center(
+                          child: Text(
+                            'V',
+                            style: TextStyle(
+                              fontFamily: 'Outfit',
+                              fontSize: 48,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                              letterSpacing: -1,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
                 SizedBox(

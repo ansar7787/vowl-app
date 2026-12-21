@@ -1,11 +1,9 @@
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
-
 import 'package:vowl/core/presentation/widgets/premium_upsell_content.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 
-/// Glassmorphic upsell card shown when free translation limits are reached.
+/// Clean Swiss Bento upsell card displayed when free quota is reached (`<= 32` lines).
 class PremiumLockCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onPremiumTap;
@@ -18,10 +16,10 @@ class PremiumLockCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassTile(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-      borderColor: AppColors.violet500.withValues(alpha: 0.3),
-      borderWidth: 2,
+    return VowlBentoCard(
+      borderRadius: 16,
+      backgroundColor: context.tokens.surface,
+      padding: const EdgeInsets.all(16),
       child: PremiumUpsellContent(
         titleKey: 'translation.limit_reached',
         titleFallback: 'Translation Limit Reached',

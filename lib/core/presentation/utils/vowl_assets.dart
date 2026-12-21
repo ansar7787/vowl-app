@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:flutter/material.dart';
@@ -432,4 +433,15 @@ class VowlAssets {
   /// Layered SVG component path (`vex_body`, `vex_eyes_happy`, etc.) for [OpponentBuddy].
   static String opponentLayerSvg(String layerName) =>
       'assets/images/mascot/opponent/layers/$layerName.svg';
+
+  /// Pre-warms compiled SVG bytes in `svg.cache` without allocating or leaking
+  /// an unowned native `ui.Picture` handle.
+  static Future<bool> prewarmSvg(String path) async {
+    try {
+      await SvgAssetLoader(path).loadBytes(null);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 }

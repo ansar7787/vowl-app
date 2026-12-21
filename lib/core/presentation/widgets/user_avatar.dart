@@ -22,6 +22,10 @@ class UserAvatar extends StatelessWidget {
   /// Optional border surrounding the avatar (e.g., golden tier ring).
   final BoxBorder? border;
 
+  /// Optional corner radius for rounded-square Swiss Bento avatars.
+  /// When `null`, renders a standard circular avatar.
+  final double? borderRadius;
+
   /// Background color shown behind the avatar or during loading.
   final Color? backgroundColor;
 
@@ -42,6 +46,7 @@ class UserAvatar extends StatelessWidget {
     required this.photoUrl,
     required this.size,
     this.border,
+    this.borderRadius,
     this.backgroundColor,
     this.fallbackIcon = Icons.person_rounded,
     this.iconSize,
@@ -59,27 +64,34 @@ class UserAvatar extends StatelessWidget {
         iconColor ?? (isDark ? Colors.white38 : AppColors.slate400);
     final resolvedIconSize = iconSize ?? (size * 0.52);
 
+    final imageContent = SizedBox(
+      width: size,
+      height: size,
+      child: _buildImageContent(
+        context,
+        isDark,
+        resolvedBg,
+        resolvedIconColor,
+        resolvedIconSize,
+      ),
+    );
+
     final widgetChild = Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
+        shape: borderRadius != null ? BoxShape.rectangle : BoxShape.circle,
+        borderRadius:
+            borderRadius != null ? BorderRadius.circular(borderRadius!) : null,
         color: resolvedBg,
         border: border,
       ),
-      child: ClipOval(
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: _buildImageContent(
-            context,
-            isDark,
-            resolvedBg,
-            resolvedIconColor,
-            resolvedIconSize,
-          ),
-        ),
-      ),
+      child: borderRadius != null
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(borderRadius!),
+              child: imageContent,
+            )
+          : ClipOval(child: imageContent),
     );
 
     if (heroTag != null && heroTag!.isNotEmpty) {
@@ -126,7 +138,6 @@ class UserAvatar extends StatelessWidget {
         fit: BoxFit.cover,
         alignment: Alignment.center,
         memCacheWidth: cacheSize,
-        memCacheHeight: cacheSize,
         placeholder: (context, _) => Shimmer.fromColors(
           baseColor: shimmerBase,
           highlightColor: shimmerHighlight,
@@ -147,11 +158,13 @@ class UserAvatar extends StatelessWidget {
         ? url.replaceFirst('file://', '')
         : url;
     final file = File(filePath);
+    final cacheSize = (size * 2.5).round().clamp(80, 800);
 
     return Image.file(
       file,
       width: size,
       height: size,
+      cacheWidth: cacheSize,
       fit: BoxFit.cover,
       alignment: Alignment.center,
       errorBuilder: (context, error, stackTrace) => Center(

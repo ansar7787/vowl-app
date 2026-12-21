@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
 
-/// Unified, modern language picker bottom sheet for the Settings screen.
-///
-/// Displays all supported app UI languages in a clean, scrollable sheet with real-time
-/// search, emoji flags, native names, and active-language highlight.
+/// Clean-White Swiss Bento modal sheet for choosing app display language (`<= 220` lines).
 class LanguagePickerSheet extends StatefulWidget {
   const LanguagePickerSheet({super.key});
 
   static Future<void> show(BuildContext context) {
-    return showModalBottomSheet(
+    return showModalBottomSheet<void>(
       context: context,
-      isScrollControlled: true,
       useRootNavigator: true,
       useSafeArea: true,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => const LanguagePickerSheet(),
     );
@@ -29,6 +26,7 @@ class LanguagePickerSheet extends StatefulWidget {
 
 class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
   final TextEditingController _searchController = TextEditingController();
+  String _query = '';
 
   @override
   void dispose() {
@@ -36,405 +34,185 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
     super.dispose();
   }
 
+  List<LocaleInfo> _filteredLocales() {
+    final trimmed = _query.trim().toLowerCase();
+    if (trimmed.isEmpty) return LocaleService.supportedLocales;
+    return LocaleService.supportedLocales.where((item) {
+      return item.name.toLowerCase().contains(trimmed) ||
+          item.nativeName.toLowerCase().contains(trimmed) ||
+          item.locale.languageCode.toLowerCase().contains(trimmed);
+    }).toList();
+  }
+
+  Future<void> _selectLocale(LocaleInfo info) async {
+    try {
+      if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
+    } catch (_) {}
+    final localeService = di.sl.isRegistered<LocaleService>() ? di.sl<LocaleService>() : LocaleService();
+    await localeService.setLocale(info.locale);
+    if (mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final sheetBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? const Color(0xFF131A29) : Colors.white);
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-    final localeService = di.sl<LocaleService>();
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final indigo = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final localeService = di.sl.isRegistered<LocaleService>() ? di.sl<LocaleService>() : LocaleService();
     final currentCode = localeService.currentLocale.languageCode;
+    final locales = _filteredLocales();
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final safeBottom = MediaQuery.viewPaddingOf(context).bottom;
 
-    return ValueListenableBuilder<TextEditingValue>(
-      valueListenable: _searchController,
-      builder: (context, searchVal, child) {
-        final query = searchVal.text.trim().toLowerCase();
-        List<LocaleInfo> filteredLocales;
-        if (query.isEmpty) {
-          filteredLocales = LocaleService.supportedLocales;
-        } else {
-          filteredLocales = LocaleService.supportedLocales.where((l) {
-            return l.name.toLowerCase().contains(query) ||
-                l.nativeName.toLowerCase().contains(query);
-          }).toList();
-        }
-
-        return Container(
-          height: MediaQuery.sizeOf(context).height * 0.82,
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
+    return Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border.all(color: tokens.border),
+      ),
+      padding: EdgeInsets.fromLTRB(16, 12, 16, (safeBottom > 0 ? safeBottom : 16) + bottomInset + 8),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(color: tokens.border, borderRadius: BorderRadius.circular(2)),
+            ),
           ),
-          decoration: BoxDecoration(
-            color: sheetBg,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
-            border: Border.all(color: borderColor, width: 1.0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.12),
-                blurRadius: 28,
-                offset: const Offset(0, -8),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: tokens.bentoCompartment,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: tokens.border),
+                ),
+                child: Icon(Icons.language_outlined, size: 19, color: tokens.textPrimary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  context.tr('settings.app_language', fallback: 'App Language'),
+                  softWrap: true,
+                  style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary),
+                ),
+              ),
+              Material(
+                color: tokens.bentoCompartment,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  onTap: () => Navigator.of(context).pop(),
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: tokens.border),
+                    ),
+                    child: Icon(Icons.close_rounded, size: 18, color: tokens.textSecondary),
+                  ),
+                ),
               ),
             ],
           ),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              children: [
-                SizedBox(height: 12.h),
-                // Grab handle
-                Center(
-                  child: Container(
-                    width: 44.w,
-                    height: 4.5.h,
-                    decoration: BoxDecoration(
-                      color: isDark ? Colors.white24 : AppColors.slate300,
-                      borderRadius: BorderRadius.circular(3.r),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 16.h),
-
-                // Header title row with close button
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              context.tr(
-                                'language_picker.title',
-                                fallback: 'Choose Language',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 18.5.sp,
-                                fontWeight: FontWeight.w700,
-                                color: Theme.of(context).colorScheme.onSurface,
-                                letterSpacing: -0.2,
-                              ),
-                            ),
-                            SizedBox(height: 2.h),
-                            Text(
-                              context.tr(
-                                'language_picker.subtitle',
-                                fallback:
-                                    'Select the language for the app interface. Game content will remain in English.',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 12.5.sp,
-                                fontWeight: FontWeight.w500,
-                                color: isDark
-                                    ? Colors.white54
-                                    : AppColors.slate500,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Semantics(
-                        button: true,
-                        label: context.tr('common.close', fallback: 'Close'),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                              if (di.sl.isRegistered<HapticService>()) {
-                                di.sl<HapticService>().light();
-                              }
-                              Navigator.pop(context);
-                            },
-                            borderRadius: BorderRadius.circular(20.r),
-                            child: Container(
-                              padding: EdgeInsets.all(8.r),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? Colors.white.withValues(alpha: 0.08)
-                                    : AppColors.slate100,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                Icons.close_rounded,
-                                size: 18.r,
-                                color: isDark
-                                    ? Colors.white60
-                                    : AppColors.slate600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 16.h),
-
-                // Unified Single-Surface Search Field
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: TextField(
-                    controller: _searchController,
-                    onTapOutside: (_) =>
-                        FocusManager.instance.primaryFocus?.unfocus(),
-                    cursorColor: AppColors.indigo500,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 14.5.sp,
-                      fontWeight: FontWeight.w500,
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                    decoration: InputDecoration(
-                      isDense: true,
-                      filled: true,
-                      fillColor: isDark
-                          ? Colors.white.withValues(alpha: 0.07)
-                          : AppColors.slate100,
-                      hintText: context.tr(
-                        'language_picker.search_hint',
-                        fallback: 'Search languages...',
-                      ),
-                      hintStyle: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 13.5.sp,
-                        fontWeight: FontWeight.w400,
-                        color: isDark ? Colors.white38 : AppColors.slate400,
-                      ),
-                      prefixIcon: Icon(
-                        Icons.search_rounded,
-                        color: isDark ? Colors.white54 : AppColors.slate500,
-                        size: 20.r,
-                      ),
-                      prefixIconConstraints: BoxConstraints(
-                        minWidth: 44.w,
-                        minHeight: 44.h,
-                      ),
-                      suffixIcon: query.isNotEmpty
-                          ? IconButton(
-                              tooltip: context.tr(
-                                'common.clear',
-                                fallback: 'Clear',
-                              ),
-                              icon: Icon(
-                                Icons.cancel_rounded,
-                                color: isDark
-                                    ? Colors.white38
-                                    : AppColors.slate400,
-                                size: 18.r,
-                              ),
-                              onPressed: () {
-                                _searchController.clear();
-                              },
-                            )
-                          : null,
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 12.h,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16.r),
-                        borderSide: BorderSide(
-                          color: isDark ? Colors.white12 : AppColors.slate200,
-                          width: 1.0,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16.r),
-                        borderSide: BorderSide(
-                          color: isDark ? Colors.white12 : AppColors.slate200,
-                          width: 1.0,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16.r),
-                        borderSide: const BorderSide(
-                          color: AppColors.indigo500,
-                          width: 1.8,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: 12.h),
-
-                // Language list
-                Expanded(
-                  child: filteredLocales.isEmpty
-                      ? Center(
-                          child: Text(
-                            context.tr(
-                              'language_picker.no_results',
-                              fallback: 'No results found',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              color: isDark
-                                  ? Colors.white38
-                                  : AppColors.slate400,
-                            ),
-                          ),
-                        )
-                      : ListView.builder(
-                          physics: const BouncingScrollPhysics(
-                            parent: AlwaysScrollableScrollPhysics(),
-                          ),
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 24.h),
-                          itemCount: filteredLocales.length,
-                          itemBuilder: (context, index) {
-                            final localeInfo = filteredLocales[index];
-                            final isActive =
-                                localeInfo.locale.languageCode == currentCode;
-
-                            return _LanguageTile(
-                              localeInfo: localeInfo,
-                              isActive: isActive,
-                              isDark: isDark,
-                              onTap: () async {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                                if (di.sl.isRegistered<HapticService>()) {
-                                  di.sl<HapticService>().selection();
-                                }
-                                if (context.mounted) {
-                                  Navigator.pop(context);
-                                }
-                                // Allow bottom sheet close animation to finish
-                                // before triggering app-wide locale rebuild.
-                                await Future.delayed(
-                                  const Duration(milliseconds: 300),
-                                );
-                                await localeService.setLocale(
-                                  localeInfo.locale,
-                                );
-                              },
-                            );
-                          },
-                        ),
-                ),
-              ],
+          const SizedBox(height: 12),
+          TextField(
+            controller: _searchController,
+            onChanged: (v) => setState(() => _query = v),
+            decoration: InputDecoration(
+              hintText: context.tr('settings.search_languages', fallback: 'Search languages...'),
+              prefixIcon: Icon(Icons.search_rounded, size: 18, color: tokens.textTertiary),
+              suffixIcon: _query.isNotEmpty
+                  ? IconButton(
+                      icon: Icon(Icons.close_rounded, size: 18, color: tokens.textTertiary),
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() => _query = '');
+                      },
+                    )
+                  : null,
+              filled: true,
+              fillColor: tokens.bentoCompartment,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: tokens.border)),
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: tokens.border)),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: indigo, width: 1.5)),
             ),
           ),
-        );
-      },
-    );
-  }
-}
-
-class _LanguageTile extends StatelessWidget {
-  final LocaleInfo localeInfo;
-  final bool isActive;
-  final bool isDark;
-  final VoidCallback onTap;
-
-  const _LanguageTile({
-    required this.localeInfo,
-    required this.isActive,
-    required this.isDark,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final rowBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
-      child: Semantics(
-        label:
-            '${localeInfo.name} — ${localeInfo.nativeName}${isActive ? " — currently selected" : ""}',
-        button: true,
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(16.r),
-            splashColor: AppColors.indigo500.withValues(alpha: 0.1),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
-              decoration: BoxDecoration(
-                color: isActive
-                    ? AppColors.indigo500.withValues(
-                        alpha: isDark ? 0.15 : 0.08,
-                      )
-                    : (isMidnight
-                          ? const Color(0xFF0F1523)
-                          : (isDark
-                                ? const Color(0xFF161F33)
-                                : AppColors.slate50)),
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: isActive ? AppColors.indigo500 : rowBorder,
-                  width: 1.0,
-                ),
-              ),
-              child: Row(
-                children: [
-                  ExcludeSemantics(
+          const SizedBox(height: 12),
+          Flexible(
+            child: locales.isEmpty
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 28),
                     child: Text(
-                      localeInfo.flag,
-                      style: TextStyle(fontSize: 24.sp),
+                      context.tr('settings.no_languages_found', fallback: 'No matching languages found.'),
+                      textAlign: TextAlign.center,
+                      softWrap: true,
+                      style: textTheme.bodyMedium?.copyWith(color: tokens.textSecondary),
                     ),
-                  ),
-                  SizedBox(width: 14.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          localeInfo.name,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 15.sp,
-                            fontWeight: isActive
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: isActive
-                                ? AppColors.indigo500
-                                : (isDark ? Colors.white : AppColors.slate800),
-                          ),
-                        ),
-                        if (localeInfo.name != localeInfo.nativeName) ...[
-                          SizedBox(height: 1.h),
-                          Text(
-                            localeInfo.nativeName,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w400,
-                              color: isDark
-                                  ? Colors.white38
-                                  : AppColors.slate400,
+                  )
+                : ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: locales.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
+                    itemBuilder: (_, index) {
+                      final info = locales[index];
+                      final isSelected = info.locale.languageCode == currentCode;
+                      return Material(
+                        color: isSelected ? indigo.withValues(alpha: 0.08) : tokens.bentoCompartment,
+                        borderRadius: BorderRadius.circular(12),
+                        child: InkWell(
+                          onTap: () => _selectLocale(info),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: isSelected ? indigo : tokens.border, width: isSelected ? 1.5 : 1),
+                            ),
+                            child: Row(
+                              children: [
+                                Text(info.flag, style: const TextStyle(fontSize: 20)),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        info.nativeName,
+                                        softWrap: true,
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                                          color: tokens.textPrimary,
+                                        ),
+                                      ),
+                                      if (info.nativeName != info.name)
+                                        Text(
+                                          info.name,
+                                          softWrap: true,
+                                          style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                if (isSelected) Icon(Icons.check_circle_rounded, size: 18, color: indigo),
+                              ],
                             ),
                           ),
-                        ],
-                      ],
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  if (isActive)
-                    Icon(
-                      Icons.check_circle_rounded,
-                      color: AppColors.indigo500,
-                      size: 20.r,
-                    ),
-                ],
-              ),
-            ),
           ),
-        ),
+        ],
       ),
     );
   }

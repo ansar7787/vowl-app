@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/vowl_micro_loader.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
@@ -9,6 +7,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
 import 'package:vowl/features/arena/domain/repositories/arena_repository.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_ledger_match_card.dart';
+import 'package:vowl/features/arena/presentation/widgets/arena_match_history_filters.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_match_history_tile.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -22,8 +21,8 @@ class _MatchHistoryPayload {
   });
 }
 
-/// Displays the player's last 50 completed 1v1 Arena duels with
-/// opponent rank badges, scores, per-round breakdowns, and coin-ledger fallbacks.
+/// Clean Swiss Bento Match History screen with outcome filter pills
+/// (`All | Wins | Losses | Draws`), round reviews, and pull-to-refresh.
 class ArenaMatchHistoryScreen extends StatefulWidget {
   final UserEntity user;
   final int? initialHighlightIndex;
@@ -57,6 +56,7 @@ class ArenaMatchHistoryScreen extends StatefulWidget {
 
 class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
   late Future<_MatchHistoryPayload> _historyFuture;
+  ArenaHistoryFilter _filter = ArenaHistoryFilter.all;
 
   @override
   void initState() {
@@ -82,221 +82,188 @@ class _ArenaMatchHistoryScreenState extends State<ArenaMatchHistoryScreen> {
 
   Future<void> _refresh() async {
     final next = _loadHistory();
-    setState(() {
-      _historyFuture = next;
-    });
+    setState(() => _historyFuture = next);
     await next;
   }
 
+  bool _matchesRichFilter(ArenaMatchRecord r) => switch (_filter) {
+    ArenaHistoryFilter.all => true,
+    ArenaHistoryFilter.wins => r.isWin,
+    ArenaHistoryFilter.losses => !r.isWin && !r.isDraw,
+    ArenaHistoryFilter.draws => r.isDraw,
+  };
+
+  bool _matchesLedgerFilter(ArenaLedgerMatchEntry e) => switch (_filter) {
+    ArenaHistoryFilter.all => true,
+    ArenaHistoryFilter.wins => e.outcome == ArenaLedgerMatchOutcome.win,
+    ArenaHistoryFilter.losses =>
+      e.outcome == ArenaLedgerMatchOutcome.loss ||
+          e.outcome == ArenaLedgerMatchOutcome.stake,
+    ArenaHistoryFilter.draws => e.outcome == ArenaLedgerMatchOutcome.draw,
+  };
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
     final isMidnight = AppTheme.isMidnight(context);
-    final bgColor = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.ultraDeep : AppColors.slate50);
-    final textPrimary = isDark ? Colors.white : AppColors.slate900;
-    final textSecondary = isDark ? AppColors.slate400 : AppColors.slate600;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final brandAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     return Scaffold(
-      backgroundColor: bgColor,
-      appBar: AppBar(
-        backgroundColor: isMidnight
-            ? Colors.black
-            : (isDark ? AppColors.slate900 : Colors.white),
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        title: Text(
-          context.tr('arena.match_history', fallback: 'Match History'),
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 17.sp,
-            fontWeight: FontWeight.w900,
-            color: textPrimary,
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: FutureBuilder<_MatchHistoryPayload>(
-        future: _historyFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: VowlMicroLoader(color: AppColors.indigo500, size: 28),
-            );
-          }
-
-          final payload = snapshot.data ?? const _MatchHistoryPayload();
-          final richRecords = payload.records;
-          final allLedger = ArenaLedgerHistoryHelper.extractFromUser(
-            widget.user,
-            limit: 50,
-          );
-          final ledgerRecords = ArenaLedgerHistoryHelper.filterUnrecorded(
-            allLedger,
-            richRecords,
-          );
-
-          if (richRecords.isEmpty && ledgerRecords.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: EdgeInsets.all(24.r),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      payload.loadError
-                          ? LucideIcons.wifiOff
-                          : LucideIcons.swords,
-                      size: 36.r,
-                      color: AppColors.indigo500,
-                    ),
-                    SizedBox(height: 12.h),
-                    Text(
-                      payload.loadError
-                          ? 'Could Not Load Match History'
-                          : context.tr(
-                              'arena.match_history_empty',
-                              fallback: 'No Match History Yet',
-                            ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w900,
-                        color: textPrimary,
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      payload.loadError
-                          ? 'Check your connection and try again.'
-                          : 'Complete a 7-round match to see detailed round-by-round results here.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 12.5.sp,
-                        color: textSecondary,
-                      ),
-                    ),
-                    if (payload.loadError) ...[
-                      SizedBox(height: 14.h),
-                      TextButton.icon(
-                        onPressed: _refresh,
-                        icon: Icon(LucideIcons.refreshCw, size: 15.r),
-                        label: const Text('Retry'),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            );
-          }
-
-          final items = <Widget>[];
-          for (final record in richRecords) {
-            final isHighlighted = widget.initialRecordId == record.id;
-            items.add(
-              Container(
-                decoration: isHighlighted
-                    ? BoxDecoration(
-                        borderRadius: BorderRadius.circular(19.r),
-                        border: Border.all(
-                          color: AppColors.indigo500,
-                          width: 1.5,
-                        ),
-                      )
-                    : null,
-                child: ArenaMatchHistoryTile(
-                  record: record,
-                  isDark: isDark,
-                  isMidnight: isMidnight,
-                ),
-              ),
-            );
-          }
-
-          if (ledgerRecords.isNotEmpty) {
-            if (richRecords.isEmpty) {
-              items.add(
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 10.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.indigo500.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: AppColors.indigo500.withValues(alpha: 0.22),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        LucideIcons.info,
-                        size: 15.r,
-                        color: AppColors.indigo500,
-                      ),
-                      SizedBox(width: 8.w),
-                      Expanded(
-                        child: Text(
-                          'Showing summary from your coin ledger. Tap any match for payout details.',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w600,
-                            color: textSecondary,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+              child: Row(
+                children: [
+                  Semantics(
+                    button: true,
+                    label: context.tr('common.back', fallback: 'Back'),
+                    child: Material(
+                      color: tokens.bentoCompartment,
+                      borderRadius: BorderRadius.circular(10),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () => Navigator.of(context).maybePop(),
+                        child: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: tokens.border),
+                          ),
+                          child: Icon(
+                            isRtl
+                                ? Icons.arrow_forward_ios_rounded
+                                : Icons.arrow_back_ios_new_rounded,
+                            size: 16,
+                            color: tokens.textPrimary,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              );
-            } else {
-              items.add(
-                Padding(
-                  padding: EdgeInsets.only(top: 6.h, bottom: 2.h),
-                  child: Text(
-                    'Earlier Coin-Ledger Matches',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w800,
-                      color: textSecondary,
                     ),
                   ),
-                ),
-              );
-            }
-
-            for (int i = 0; i < ledgerRecords.length; i++) {
-              items.add(
-                ArenaLedgerMatchCard(
-                  entry: ledgerRecords[i],
-                  isDark: isDark,
-                  isMidnight: isMidnight,
-                  expandable: true,
-                  initiallyExpanded:
-                      richRecords.isEmpty && widget.initialHighlightIndex == i,
-                ),
-              );
-            }
-          }
-
-          return RefreshIndicator(
-            onRefresh: _refresh,
-            child: ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      context.tr('arena.match_history', fallback: 'Match History'),
+                      softWrap: true,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textPrimary,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: tokens.bentoCompartment,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: tokens.borderSubtle),
+                    ),
+                    child: Text(
+                      '${widget.user.duelWins}W · ${widget.user.duelLosses}L',
+                      style: textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textSecondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              padding: EdgeInsets.all(16.r),
-              itemCount: items.length,
-              separatorBuilder: (_, _) => SizedBox(height: 10.h),
-              itemBuilder: (_, index) => items[index],
             ),
-          );
-        },
+            ArenaHistoryFilterStrip(
+              selected: _filter,
+              onChanged: (next) => setState(() => _filter = next),
+            ),
+            Expanded(
+              child: FutureBuilder<_MatchHistoryPayload>(
+                future: _historyFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Center(child: VowlMicroLoader(color: brandAccent, size: 28));
+                  }
+
+                  final payload = snapshot.data ?? const _MatchHistoryPayload();
+                  final richAll = payload.records;
+                  final allLedger = ArenaLedgerHistoryHelper.extractFromUser(widget.user, limit: 50);
+                  final ledgerUnrecorded = ArenaLedgerHistoryHelper.filterUnrecorded(allLedger, richAll);
+
+                  if (richAll.isEmpty && ledgerUnrecorded.isEmpty) {
+                    return ArenaHistoryEmptyCard(loadError: payload.loadError, onRetry: _refresh);
+                  }
+
+                  final richFiltered = richAll.where(_matchesRichFilter).toList();
+                  final ledgerFiltered = ledgerUnrecorded.where(_matchesLedgerFilter).toList();
+
+                  if (richFiltered.isEmpty && ledgerFiltered.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          'No matches in this filter.',
+                          style: textTheme.bodyMedium?.copyWith(color: tokens.textSecondary),
+                        ),
+                      ),
+                    );
+                  }
+
+                  final items = <Widget>[
+                    for (final record in richFiltered)
+                      Container(
+                        decoration: widget.initialRecordId == record.id
+                            ? BoxDecoration(
+                                borderRadius: BorderRadius.circular(17),
+                                border: Border.all(color: brandAccent, width: 1.5),
+                              )
+                            : null,
+                        child: ArenaMatchHistoryTile(record: record, isDark: isDark, isMidnight: isMidnight),
+                      ),
+                    if (ledgerFiltered.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          richFiltered.isEmpty
+                              ? 'Coin-Ledger Matches (tap for payout details)'
+                              : 'Earlier Coin-Ledger Matches',
+                          style: textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: tokens.textSecondary,
+                          ),
+                        ),
+                      ),
+                    for (int i = 0; i < ledgerFiltered.length; i++)
+                      ArenaLedgerMatchCard(
+                        entry: ledgerFiltered[i],
+                        isDark: isDark,
+                        isMidnight: isMidnight,
+                        expandable: true,
+                        initiallyExpanded: richAll.isEmpty && widget.initialHighlightIndex == i,
+                      ),
+                  ];
+
+                  return RefreshIndicator(
+                    color: AppColors.indigo500,
+                    onRefresh: _refresh,
+                    child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                      itemCount: items.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (_, idx) => items[idx],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,12 +1,13 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/presentation/widgets/user_avatar.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/leaderboard/domain/utils/leaderboard_ranking_helper.dart';
+import 'package:vowl/features/leaderboard/presentation/widgets/rival_compare_widgets.dart';
 
+/// Clean Swiss Bento Head-to-Head Rival comparison modal sheet (`<= 175` lines).
 class RivalChallengeSheet extends StatelessWidget {
   final UserEntity rival;
   final int rivalRank;
@@ -41,10 +42,10 @@ class RivalChallengeSheet extends StatelessWidget {
     VoidCallback? onShareChallenge,
     VoidCallback? onShareRoomCode,
   }) {
-    return showModalBottomSheet(
+    return showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
-      useSafeArea: false,
+      useSafeArea: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => RivalChallengeSheet(
@@ -62,503 +63,110 @@ class RivalChallengeSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppColorTokens>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-
-    final surfaceColor = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.canvasDark
-              : (tokens?.surface ?? Colors.white));
-    final cardBgColor = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : const Color(0xFFF8FAFC));
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-    final textPrimary = isDark
-        ? Colors.white
-        : (tokens?.textPrimary ?? const Color(0xFF0F172A));
-    final textSecondary = isDark
-        ? AppColors.slate400
-        : (tokens?.textSecondary ?? const Color(0xFF64748B));
-
-    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
-    final verifiedInk =
-        isDark ? AppColors.goldLight : AppColors.goldSolid;
-    final emeraldInk = isDark
-        ? AppColors.emerald400
-        : const Color(0xFF047857);
-
-    // Resilient safe-area clearance for older 3-button navigation, gesture bars & keyboards
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final systemBottomPadding = math.max(
-      MediaQuery.paddingOf(context).bottom,
-      MediaQuery.viewPaddingOf(context).bottom,
-    );
-    // Guarantees at least 20dp cushion above ANY system navigation bar or gesture pill
-    final safeBottom =
-        (systemBottomPadding > 0 ? systemBottomPadding : 16.h) +
-        20.h +
-        bottomInset;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
     final myXp = isWeekly ? currentUser.currentWeeklyExp : currentUser.totalExp;
     final rivalXp = isWeekly ? rival.currentWeeklyExp : rival.totalExp;
-    final xpDiff = (rivalXp - myXp).abs();
-
-    final totalXpCombined = math.max(myXp + rivalXp, 1);
-    final myRatio = (myXp == 0 && rivalXp == 0)
-        ? 0.50
-        : (myXp / totalXpCombined).clamp(0.10, 0.90);
+    final isAhead = myXp > rivalXp;
+    final gap = LeaderboardRankingHelper.computeXpToPass(
+      rivalScore: rivalXp,
+      myScore: myXp,
+    );
+    final gapLabel = isAhead
+        ? context.tr(
+            'leaderboard.you_lead_by',
+            args: ['${myXp - rivalXp}'],
+            fallback: 'You lead by +${myXp - rivalXp} XP',
+          )
+        : context.tr(
+            'leaderboard.xp_needed_to_pass',
+            args: ['$gap', '$rivalRank'],
+            fallback: '+$gap XP needed to pass #$rivalRank',
+          );
 
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, safeBottom),
       decoration: BoxDecoration(
-        color: surfaceColor,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-        border: Border.all(color: borderColor, width: 1.w),
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        border: Border(top: BorderSide(color: tokens.border, width: 1.0)),
       ),
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Drag handle
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.slate700
-                        : const Color(0xFFCBD5E1),
-                    borderRadius: BorderRadius.circular(2.r),
-                  ),
-                ),
-              ),
-              SizedBox(height: 16.h),
-
-              // Authentic Head-to-Head Confrontation & Stats Card
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
-                decoration: BoxDecoration(
-                  color: cardBgColor,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(color: borderColor),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Title and XP gap badge (Safe with Expanded)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Head-to-Head Comparison',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w800,
-                              color: textPrimary,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 8.w),
-                        Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 8.w,
-                                vertical: 3.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: indigoInk.withValues(
-                                  alpha: isDark ? 0.2 : 0.1,
-                                ),
-                                borderRadius: BorderRadius.circular(8.r),
-                              ),
-                              child: Text(
-                                rivalXp == myXp
-                                    ? 'Tied XP'
-                                    : (rivalXp > myXp
-                                          ? '+$xpDiff XP Gap'
-                                          : '$xpDiff XP Ahead'),
-                                maxLines: 1,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 10.5.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: indigoInk,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    SizedBox(height: 14.h),
-
-                    // Side-by-side Player confrontation banner (YOU vs RIVAL)
-                    Row(
-                      children: [
-                        // Left Player: Current User (YOU)
-                        Expanded(
-                          child: Row(
-                            children: [
-                              UserAvatar(
-                                photoUrl: currentUser.photoUrl,
-                                size: 36.r,
-                              ),
-                              SizedBox(width: 8.w),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Flexible(
-                                          child: Text(
-                                            currentUser.safeDisplayName,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.w800,
-                                              color: textPrimary,
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 4.w),
-                                        Container(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 5.w,
-                                            vertical: 1.5.h,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: indigoInk
-                                                .withValues(alpha: 0.15),
-                                            borderRadius: BorderRadius.circular(
-                                              4.r,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            'YOU',
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 10.5.sp,
-                                              fontWeight: FontWeight.w900,
-                                              color: indigoInk,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 2.h),
-                                    Text(
-                                      currentUserRank != null
-                                          ? 'Rank #$currentUserRank'
-                                          : 'Contender',
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 10.5.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Center: VS Pill (Solid brand primary, zero AI gradients)
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 6.w),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 3.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.indigo600,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              'VS',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.5.sp,
-                                fontWeight: FontWeight.w900,
-                                color: Colors.white,
-                                letterSpacing: 0.8,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        // Right Player: Rival
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        if (rival.isPremium) ...[
-                                          Icon(
-                                            Icons.verified_rounded,
-                                            size: 13.sp,
-                                            color: verifiedInk,
-                                          ),
-                                          SizedBox(width: 3.w),
-                                        ],
-                                        Flexible(
-                                          child: Text(
-                                            rival.safeDisplayName,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.w800,
-                                              color: textPrimary,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(height: 2.h),
-                                    Text(
-                                      'Rank #$rivalRank',
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 10.5.sp,
-                                        fontWeight: FontWeight.w700,
-                                        color: textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(width: 8.w),
-                              UserAvatar(photoUrl: rival.photoUrl, size: 36.r),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    SizedBox(height: 14.h),
-                    Container(height: 1, color: borderColor),
-                    SizedBox(height: 12.h),
-
-                    // Metrics Comparison Rows
-                    _buildCompareRow(
-                      label: isWeekly ? 'Weekly XP' : 'Lifetime XP',
-                      myValue: '$myXp',
-                      rivalValue: '$rivalXp',
-                      isWinner: myXp >= rivalXp,
-                      winnerColor: emeraldInk,
-                      rivalInk: indigoInk,
-                      textPrimary: textPrimary,
-                      textSecondary: textSecondary,
-                    ),
-                    SizedBox(height: 9.h),
-                    _buildCompareRow(
-                      label: 'Day Streak',
-                      myValue: '${currentUser.currentStreak}d',
-                      rivalValue: '${rival.currentStreak}d',
-                      isWinner:
-                          currentUser.currentStreak >= rival.currentStreak,
-                      winnerColor: emeraldInk,
-                      rivalInk: indigoInk,
-                      textPrimary: textPrimary,
-                      textSecondary: textSecondary,
-                    ),
-                    SizedBox(height: 9.h),
-                    _buildCompareRow(
-                      label: 'Quests Completed',
-                      myValue: '${currentUser.totalLevelsCompleted}',
-                      rivalValue: '${rival.totalLevelsCompleted}',
-                      isWinner:
-                          currentUser.totalLevelsCompleted >=
-                          rival.totalLevelsCompleted,
-                      winnerColor: emeraldInk,
-                      rivalInk: indigoInk,
-                      textPrimary: textPrimary,
-                      textSecondary: textSecondary,
-                    ),
-
-                    SizedBox(height: 14.h),
-
-                    // Visual XP Duel Progress Bar
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(2.r),
-                      child: SizedBox(
-                        height: 4.h,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              flex: (myRatio * 100).toInt(),
-                              child: Container(color: AppColors.indigo500),
-                            ),
-                            Container(width: 1.5.w, color: surfaceColor),
-                            Expanded(
-                              flex: ((1.0 - myRatio) * 100).toInt(),
-                              child: Container(color: AppColors.goldSolid),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 18.h),
-
-              // Action Button 1: Sprint Quests to Overtake (Single vector zap icon, zero duplicate thunder emoji)
-              ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onStartDuel();
-                },
-                icon: Icon(LucideIcons.zap, size: 18.sp),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'Sprint Quests to Overtake',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.indigo600,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                  elevation: 0,
-                ),
-              ),
-
-              SizedBox(height: 8.h),
-
-              // Action Button 2: Share Challenge Card (Uses our official Share Card modal, zero match codes)
-              OutlinedButton.icon(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onShareChallenge();
-                },
-                icon: Icon(LucideIcons.share2, size: 16.sp, color: textPrimary),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'Share Challenge Card',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
-                      color: textPrimary,
-                    ),
-                  ),
-                ),
-                style: OutlinedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                  side: BorderSide(color: borderColor),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        12,
+        16,
+        MediaQuery.paddingOf(context).bottom + 20,
       ),
-    );
-  }
-
-  Widget _buildCompareRow({
-    required String label,
-    required String myValue,
-    required String rivalValue,
-    required bool isWinner,
-    required Color winnerColor,
-    required Color rivalInk,
-    required Color textPrimary,
-    required Color textSecondary,
-  }) {
-    return Row(
-      children: [
-        // Current User Value (Start Column)
-        Expanded(
-          child: Text(
-            myValue,
-            textAlign: TextAlign.start,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w800,
-              color: isWinner ? winnerColor : textPrimary,
-            ),
-          ),
-        ),
-        // Metric Label (Center Column)
-        Expanded(
-          flex: 2,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 4.w),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w700,
-                color: textSecondary,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: tokens.divider,
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
           ),
-        ),
-        // Rival Value (End Column)
-        Expanded(
-          child: Text(
-            rivalValue,
-            textAlign: TextAlign.end,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w800,
-              color: !isWinner ? rivalInk : textPrimary,
+          const SizedBox(height: 14),
+          Text(
+            context.tr('leaderboard.rival_matchup', fallback: 'Rival Matchup'),
+            style: textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w900,
+              color: tokens.textPrimary,
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 4),
+          Text(
+            gapLabel,
+            softWrap: true,
+            style: textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: isAhead ? emeraldAccent : indigoAccent,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          const SizedBox(height: 14),
+          RivalCompareHeader(
+            currentUser: currentUser,
+            rival: rival,
+            currentUserRank: currentUserRank,
+            rivalRank: rivalRank,
+            myXp: myXp,
+            rivalXp: rivalXp,
+          ),
+          const SizedBox(height: 16),
+          VowlBentoButton(
+            label: context.tr(
+              'leaderboard.challenge_duel',
+              fallback: 'Challenge in 1v1 Arena',
+            ),
+            backgroundColor: indigoAccent,
+            leadingIcon: Icons.bolt_rounded,
+            onTap: () {
+              Navigator.pop(context);
+              onStartDuel();
+            },
+          ),
+          const SizedBox(height: 8),
+          VowlBentoButton(
+            label: context.tr('leaderboard.share_rank', fallback: 'Share Standing'),
+            backgroundColor: tokens.bentoCompartment,
+            foregroundColor: tokens.textPrimary,
+            borderColor: tokens.border,
+            onTap: () {
+              Navigator.pop(context);
+              onShareChallenge();
+            },
+          ),
+        ],
+      ),
     );
   }
 }

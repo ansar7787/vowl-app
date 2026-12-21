@@ -50,36 +50,95 @@ abstract class NetworkInfo {
 }
 
 /// Concrete high-performance implementation of the [NetworkInfo] contract.
+///
+/// Debounces transient startup/blip disconnections with an active probe before
+/// declaring [AppNetworkStatus.offline], preventing false offline banner flashes
+/// on app cold restart when the device is actually online.
 class NetworkInfoImpl implements NetworkInfo {
   final InternetConnection _connectionChecker;
+  final Duration _offlineGracePeriod;
+  final StreamController<AppNetworkStatus> _statusController =
+      StreamController<AppNetworkStatus>.broadcast();
+
   bool _isPremiumOverride = false;
+  bool _isDisposed = false;
+  int _generation = 0;
   AppNetworkStatus _currentStatus = AppNetworkStatus.online;
   StreamSubscription<InternetStatus>? _statusSubscription;
+  Timer? _offlineConfirmTimer;
 
-  NetworkInfoImpl(this._connectionChecker) {
-    // Keep _currentStatus continuously synchronized without blocking network ping delays
-    _statusSubscription = _connectionChecker.onStatusChange.listen((status) {
-      _currentStatus = (status == InternetStatus.connected)
-          ? AppNetworkStatus.online
-          : AppNetworkStatus.offline;
-    });
+  NetworkInfoImpl(
+    this._connectionChecker, {
+    Duration offlineGracePeriod = const Duration(milliseconds: 1800),
+  }) : _offlineGracePeriod = offlineGracePeriod {
+    _statusSubscription = _connectionChecker.onStatusChange.listen(
+      _handleRawStatus,
+    );
 
-    // Seed initial interface state immediately
+    // Seed initial interface state without immediately flashing offline on
+    // cold-start socket warmup.
     _connectionChecker.internetStatus
-        .then((status) {
-          _currentStatus = (status == InternetStatus.connected)
-              ? AppNetworkStatus.online
-              : AppNetworkStatus.offline;
-        })
-        .catchError((_) {
-          _currentStatus = AppNetworkStatus.offline;
-        });
+        .then(_handleRawStatus)
+        .catchError((_) => _scheduleOfflineConfirmation());
   }
 
-  /// Cancels background status subscription upon teardown.
+  void _handleRawStatus(InternetStatus status) {
+    if (_isDisposed) return;
+    if (status == InternetStatus.connected) {
+      _generation++;
+      _offlineConfirmTimer?.cancel();
+      _offlineConfirmTimer = null;
+      _setStatus(AppNetworkStatus.online);
+    } else {
+      _scheduleOfflineConfirmation();
+    }
+  }
+
+  void _scheduleOfflineConfirmation() {
+    if (_isDisposed || (_offlineConfirmTimer?.isActive ?? false)) return;
+    final scheduledGen = _generation;
+    _offlineConfirmTimer = Timer(_offlineGracePeriod, () async {
+      _offlineConfirmTimer = null;
+      if (_isDisposed || scheduledGen != _generation) return;
+
+      var confirmedOnline = false;
+      try {
+        confirmedOnline = await _connectionChecker.hasInternetAccess.timeout(
+          const Duration(seconds: 3),
+          onTimeout: () => false,
+        );
+      } catch (_) {
+        confirmedOnline = false;
+      }
+
+      if (_isDisposed || scheduledGen != _generation) return;
+      _setStatus(
+        confirmedOnline ? AppNetworkStatus.online : AppNetworkStatus.offline,
+      );
+    });
+  }
+
+  void _setStatus(AppNetworkStatus next) {
+    if (_isDisposed) return;
+    final changed = _currentStatus != next;
+    _currentStatus = next;
+    if (changed && !_statusController.isClosed) {
+      _statusController.add(
+        _isPremiumOverride ? AppNetworkStatus.online : next,
+      );
+    }
+  }
+
+  /// Cancels background status subscription and timers upon teardown.
   void dispose() {
+    _isDisposed = true;
+    _offlineConfirmTimer?.cancel();
+    _offlineConfirmTimer = null;
     _statusSubscription?.cancel();
     _statusSubscription = null;
+    if (!_statusController.isClosed) {
+      _statusController.close();
+    }
   }
 
   @override
@@ -93,6 +152,9 @@ class NetworkInfoImpl implements NetworkInfo {
   @override
   void setPremiumOverride(bool isPremium) {
     _isPremiumOverride = isPremium;
+    if (!_statusController.isClosed) {
+      _statusController.add(currentStatus);
+    }
   }
 
   @override
@@ -130,18 +192,22 @@ class NetworkInfoImpl implements NetworkInfo {
 
   @override
   Stream<AppNetworkStatus> get onStatusChange {
-    // Dynamic mapping: converts third-party InternetStatus into application-specific AppNetworkStatus.
-    return _connectionChecker.onStatusChange.map(
-      (status) {
-        if (_isPremiumOverride) return AppNetworkStatus.online;
-
-        switch (status) {
-          case InternetStatus.connected:
-            return AppNetworkStatus.online;
-          case InternetStatus.disconnected:
-            return AppNetworkStatus.offline;
-        }
-      },
-    ).distinct(); // DSA Optimization: distinct() ignores redundant duplicate status changes to save widget rebuilds.
+    return Stream<AppNetworkStatus>.multi((controller) {
+      if (_isDisposed) {
+        controller.close();
+        return;
+      }
+      if (currentStatus == AppNetworkStatus.offline) {
+        controller.add(AppNetworkStatus.offline);
+      }
+      final sub = _statusController.stream.listen(
+        (status) => controller.add(
+          _isPremiumOverride ? AppNetworkStatus.online : status,
+        ),
+        onError: controller.addError,
+        onDone: controller.close,
+      );
+      controller.onCancel = sub.cancel;
+    }).distinct();
   }
 }

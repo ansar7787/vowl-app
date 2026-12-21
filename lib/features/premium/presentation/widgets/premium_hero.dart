@@ -1,217 +1,81 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/utils/locale_service.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
-/// Animated hero banner featuring the athletic Star Shield, glowing typography,
-/// social proof ratings, and value proposition (Zero Crowns Policy compliant).
+/// Compact left-aligned Clean Swiss Bento Pro Hero (`<= 85` lines) keeping plans above the fold.
 class PremiumHero extends StatelessWidget {
   const PremiumHero({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final reduceMotion = VowlMotion.shouldReduceMotion(context);
-    final shieldCard = Container(
-      width: 76.r,
-      height: 76.r,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.r),
-        gradient: const LinearGradient(
-          colors: [AppColors.indigo500, AppColors.violet500],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.25),
-          width: 1.5,
-        ),
-      ),
-      child: Builder(
-        builder: (context) {
-          Widget shieldIcon = Icon(
-            LucideIcons.shieldCheck,
-            color: Colors.white,
-            size: 38.r,
-          );
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
-          if (!reduceMotion) {
-            shieldIcon = shieldIcon
-                .animate(onPlay: (c) => c.repeat(reverse: true))
-                .scale(
-                  begin: const Offset(0.94, 0.94),
-                  end: const Offset(1.06, 1.06),
-                  duration: 1.8.seconds,
-                  curve: Curves.easeInOut,
-                );
-          }
+    var title = context.tr('premium.hero_title', fallback: 'Master English Faster');
+    if (title == 'Unlimited Growth' ||
+        title == 'Unlimited Growth.' ||
+        title == 'Learn English Without Limits') {
+      title = 'Master English Faster';
+    }
 
-          return shieldIcon;
-        },
-      ),
-    );
-    final headline = Builder(
-      builder: (context) {
-        String title = context.tr(
-          'premium.hero_title',
-          fallback: 'Master English Faster',
-        );
-        if (title.endsWith('.') ||
-            title.endsWith('।') ||
-            title.endsWith('。')) {
-          title = title.substring(0, title.length - 1);
-        }
-        if (title == 'Unlimited Growth' ||
-            title == 'Unlimited Growth.' ||
-            title == 'Learn English Without Limits') {
-          title = 'Master English Faster';
-        }
-
-        return FittedBox(
-          fit: BoxFit.scaleDown,
-          child: ShaderMask(
-            shaderCallback: (bounds) => const LinearGradient(
-              colors: [AppColors.indigo500, AppColors.violet500],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ).createShader(bounds),
-            child: Text(
-              title,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                color: Colors.white, // Required for ShaderMask to work
-                fontSize: 28.sp,
-                fontWeight: FontWeight.w900,
-                letterSpacing: -0.5,
-                height: 1.15,
+    return VowlBentoCard(
+      borderRadius: 16,
+      backgroundColor: tokens.bentoCompartment,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: indigoAccent,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(LucideIcons.shieldCheck, color: Colors.white, size: 20),
               ),
-            ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      softWrap: true,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        color: tokens.textPrimary,
+                        letterSpacing: -0.3,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      context.tr(
+                        'premium.hero_badge',
+                        fallback: '100% Ad-Free · 20,000+ Levels · Offline',
+                      ),
+                      softWrap: true,
+                      style: textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: emeraldAccent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        );
-      },
-    );
-    final subtitleWidget = Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Builder(
-        builder: (context) {
-          String subtitle = context.tr(
-            'premium.hero_subtitle',
-            fallback:
-                '20,000 ad-free levels with Pro Voice Studio controls\nEverything you need to speak with confidence',
-          );
-          if (subtitle.endsWith('.') ||
-              subtitle.endsWith('।') ||
-              subtitle.endsWith('。')) {
-            subtitle = subtitle.substring(0, subtitle.length - 1);
-          }
-          return Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              color: isDark ? const Color(0x99FFFFFF) : AppColors.slate600,
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0.2,
-              height: 1.35,
-            ),
-          );
-        },
+        ],
       ),
-    );
-    final badgeWidget = Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.emerald500.withValues(alpha: 0.12)
-            : AppColors.emerald500.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(
-          color: AppColors.emerald500.withValues(
-            alpha: isDark ? 0.35 : 0.25,
-          ),
-          width: 1,
-        ),
-      ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              LucideIcons.sparkles,
-              color: isDark ? AppColors.emerald400 : AppColors.emerald600,
-              size: 13.sp,
-            ),
-            SizedBox(width: 6.w),
-            Text(
-              context.tr(
-                'premium.hero_badge',
-                fallback: '100% AD-FREE • 20,000+ LEVELS',
-              ),
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
-                color: isDark
-                    ? AppColors.emerald400
-                    : const Color(0xFF047857),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-    return Column(
-      children: [
-        // Athletic Star Shield Hero Icon with solid Indigo-to-Violet gradient
-        reduceMotion
-            ? shieldCard
-            : shieldCard
-                  .animate()
-                  .slideY(
-                    begin: 0.2,
-                    end: 0,
-                    curve: Curves.easeOutCubic,
-                    duration: 800.ms,
-                  )
-                  .fadeIn(),
-
-        SizedBox(height: 20.h),
-
-        // Gradient Shader Text for a 2026 athletic ultra-premium feel (1-Line Punchy Hero)
-        reduceMotion
-            ? headline
-            : headline
-                  .animate()
-                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 100.ms)
-                  .fadeIn(),
-
-        SizedBox(height: 8.h),
-
-        reduceMotion
-            ? subtitleWidget
-            : subtitleWidget
-                  .animate()
-                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 150.ms)
-                  .fadeIn(),
-
-        SizedBox(height: 12.h),
-
-        // Authentic Vowl Capability Badge (100% Real - Zero Ads & 20,000+ Levels across 100 Games)
-        reduceMotion
-            ? badgeWidget
-            : badgeWidget
-                  .animate()
-                  .slideY(begin: 0.2, end: 0, duration: 600.ms, delay: 200.ms)
-                  .fadeIn(),
-      ],
     );
   }
 }

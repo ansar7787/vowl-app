@@ -731,8 +731,11 @@ void main() {
               matching: find.byType(Image),
             ),
           );
+          final logoProvider = logoImage.image is ResizeImage
+              ? (logoImage.image as ResizeImage).imageProvider
+              : logoImage.image;
           expect(
-            (logoImage.image as AssetImage).assetName,
+            (logoProvider as AssetImage).assetName,
             'assets/images/vowl_logo.webp',
           );
 

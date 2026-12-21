@@ -552,6 +552,23 @@ void main() {
     });
 
     test('redirects non-phased /learn and /practice routes to /game', () {
+      when(() => mockAuthBloc.state).thenReturn(
+        AuthState.authenticated(
+          const UserEntity(
+            id: 'test_user_unlocked',
+            email: 'test@vowl.app',
+            displayName: 'Tester',
+            unlockedLevels: {
+              'grammarQuest': 4,
+              'readAndAnswer': 2,
+              'flashcards': 5,
+              'synonymSearch': 5,
+              'storyBuilder': 5,
+              'accentShadowing': 5,
+            },
+          ),
+        ),
+      );
       final learnRoute = findRoute(GameRoutes.learnRoute);
       final practiceRoute = findRoute(GameRoutes.practiceRoute);
 
@@ -596,6 +613,37 @@ void main() {
           createMockState('/practice?category=elite_mastery&gameType=accentShadowing&level=2'),
         ),
         isNull,
+      );
+    });
+
+    test('blocks direct /learn and /practice Toll Gate bypass for free users', () {
+      final learnRoute = findRoute(GameRoutes.learnRoute);
+      final practiceRoute = findRoute(GameRoutes.practiceRoute);
+
+      when(() => mockAuthBloc.state).thenReturn(
+        AuthState.authenticated(
+          const UserEntity(
+            id: 'free_user',
+            email: 'free@vowl.app',
+            isPremium: false,
+            unlockedLevels: {'flashcards': 2, 'storyBuilder': 1},
+          ),
+        ),
+      );
+
+      expect(
+        learnRoute.redirect!(
+          mockContext,
+          createMockState('/learn?category=vocabulary&gameType=flashcards&level=4'),
+        ),
+        equals('/levels?category=vocabulary&gameType=flashcards'),
+      );
+      expect(
+        practiceRoute.redirect!(
+          mockContext,
+          createMockState('/practice?category=elite_mastery&gameType=storyBuilder&level=3'),
+        ),
+        equals('/levels?category=elite_mastery&gameType=storyBuilder'),
       );
     });
 

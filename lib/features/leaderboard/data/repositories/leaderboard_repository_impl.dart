@@ -21,7 +21,7 @@ class LeaderboardRepositoryImpl implements LeaderboardRepository {
 
   @override
   Future<Either<Failure, LeaderboardResult>> getTopUsers({
-    int limit = 50,
+    int limit = 100,
   }) async {
     try {
       final cacheDocRef = firestore

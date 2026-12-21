@@ -241,5 +241,55 @@ void main() {
         expect(modern[1].subtype, equals(legacy[1].subtype));
       },
     );
+
+    test(
+      'prioritizes played low-star category over unplayed zero-progress category',
+      () {
+        const userWithWeakStars = UserEntity(
+          id: 'weak_star_user',
+          email: 'weak@vowl.app',
+          completedLevels: {
+            'flashcards': [1, 2, 3, 4],
+            'tenseMastery': [1, 2],
+          },
+          starRatings: {
+            'flashcards': {'1': 3, '2': 3, '3': 3, '4': 3},
+            'tenseMastery': {'1': 1, '2': 1},
+          },
+        );
+
+        final quests = DiscoveryHelper.getQuestsForSequence(
+          'smart_focus',
+          userWithWeakStars,
+        );
+        expect(quests.first.type, equals(QuestType.grammar));
+        expect(quests.first.subtype, equals(GameSubtype.tenseMastery));
+      },
+    );
+
+    test(
+      'prioritizes incomplete phaseProgress category first for Smart Focus',
+      () {
+        const userWithPartialPhase = UserEntity(
+          id: 'partial_phase_user',
+          email: 'phase@vowl.app',
+          completedLevels: {
+            'tenseMastery': [1, 2],
+          },
+          phaseProgress: {
+            'synonymSearch': {
+              '1': {'learn', 'practice'},
+            },
+          },
+        );
+
+        final quests = DiscoveryHelper.getQuestsForSequence(
+          'smart_focus',
+          userWithPartialPhase,
+        );
+        expect(quests.first.type, equals(QuestType.vocabulary));
+        expect(quests.first.subtype, equals(GameSubtype.synonymSearch));
+      },
+    );
   });
 }

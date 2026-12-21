@@ -17,6 +17,8 @@ void main() {
         final tokens = light.extension<AppColorTokens>();
         expect(tokens, isNotNull);
         expect(tokens!.surface, Colors.white);
+        expect(tokens.bentoCompartment, AppColors.slate50);
+        expect(tokens.brandTint, AppColors.indigo50);
         expect(tokens.textPrimary, AppColors.slate900);
         expect(tokens.border, AppTheme.borderLight);
       },
@@ -31,6 +33,8 @@ void main() {
         final tokens = dark.extension<AppColorTokens>();
         expect(tokens, isNotNull);
         expect(tokens!.surface, AppColors.midnightNavy);
+        expect(tokens.bentoCompartment, const Color(0xFF161B24));
+        expect(tokens.brandTint, const Color(0xFF1D2342));
         expect(tokens.textPrimary, AppColors.slate50);
       },
     );
@@ -44,6 +48,8 @@ void main() {
         final tokens = midnight.extension<AppColorTokens>();
         expect(tokens, isNotNull);
         expect(tokens!.surface, AppColors.midnightSurface);
+        expect(tokens.bentoCompartment, const Color(0xFF131720));
+        expect(tokens.brandTint, const Color(0xFF171C36));
         expect(tokens.textPrimary, Colors.white);
       },
     );
@@ -222,5 +228,67 @@ void main() {
       expect(isMidnightVal, isTrue);
       expect(tokensVal.surface, AppColors.midnightSurface);
     });
+
+    test('CategoryColors.onColor returns white for all categories including Elite Mastery', () {
+      const categories = [
+        'speaking',
+        'listening',
+        'reading',
+        'writing',
+        'grammar',
+        'vocabulary',
+        'accent',
+        'roleplay',
+        'eliteMastery',
+        'elite_mastery',
+        'elitemastery',
+      ];
+      for (final category in categories) {
+        expect(
+          CategoryColors.onColor(category),
+          const Color(0xFFFFFFFF),
+          reason: '$category onColor should be white',
+        );
+      }
+      expect(CategoryColors.onEliteMastery, Colors.white);
+      expect(CategoryColors.eliteMastery, isNot(AppColors.gold));
+      expect(CategoryColors.eliteMastery, isNot(CategoryColors.speaking));
+      expect(CategoryColors.writing, isNot(CategoryColors.vocabulary));
+    });
+
+    test(
+      'AppBar and helper SystemUiOverlayStyle omit deprecated bar colors for Android 15+ edge-to-edge',
+      () {
+        for (final isDark in [false, true]) {
+          final style = AppTheme.systemUiOverlayStyle(isDark: isDark);
+          expect(style.statusBarColor, isNull);
+          expect(style.systemNavigationBarColor, isNull);
+          expect(style.systemNavigationBarDividerColor, isNull);
+          expect(style.systemStatusBarContrastEnforced, isFalse);
+          expect(style.systemNavigationBarContrastEnforced, isFalse);
+          expect(
+            style.statusBarIconBrightness,
+            isDark ? Brightness.light : Brightness.dark,
+          );
+          expect(
+            style.systemNavigationBarIconBrightness,
+            isDark ? Brightness.light : Brightness.dark,
+          );
+        }
+
+        for (final theme in [
+          AppTheme.lightTheme,
+          AppTheme.darkTheme,
+          AppTheme.midnightTheme,
+        ]) {
+          final overlay = theme.appBarTheme.systemOverlayStyle;
+          expect(overlay, isNotNull);
+          expect(overlay!.statusBarColor, isNull);
+          expect(overlay.systemNavigationBarColor, isNull);
+          expect(overlay.systemNavigationBarDividerColor, isNull);
+          expect(overlay.systemNavigationBarContrastEnforced, isFalse);
+        }
+      },
+    );
   });
 }

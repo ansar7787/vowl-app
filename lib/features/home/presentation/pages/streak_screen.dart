@@ -1,33 +1,28 @@
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
-import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
-import 'package:vowl/core/utils/navigation_helpers.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/utils/navigation_helpers.dart';
+import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
+import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
+import 'package:vowl/features/home/presentation/widgets/home_load_error_view.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_bento_header.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_bento_shimmer.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_booster_confirm_sheet.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_milestones_card.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_protection_pair.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_pulse_card.dart';
+import 'package:vowl/features/home/presentation/widgets/streak_repair_alert.dart';
 
-import 'package:vowl/features/home/presentation/widgets/streak_hero.dart';
-import 'package:vowl/features/home/presentation/widgets/streak_calendar.dart';
-import 'package:vowl/features/home/presentation/widgets/streak_milestones.dart';
-import 'package:vowl/features/home/presentation/widgets/streak_boosters_shop.dart';
-import 'package:vowl/core/presentation/widgets/shimmer_loading.dart';
-
-class _LocalPalette {
-  _LocalPalette._();
-  static const Color color38bdf8 = Color(0xFF38BDF8);
-}
-
-/// Streak hub screen tracking continuous learning habits, freezes, and milestone rewards.
+/// Clean-Slate 2027 Swiss Bento Daily Streak & Habit Protection Hub (`/streak`) (`<= 195` lines).
 class StreakScreen extends StatefulWidget {
-  /// Creates a [StreakScreen].
   const StreakScreen({super.key});
 
   @override
@@ -36,6 +31,7 @@ class StreakScreen extends StatefulWidget {
 
 class _StreakScreenState extends State<StreakScreen> {
   final ScrollController _scrollController = ScrollController();
+  bool _isProcessing = false;
 
   @override
   void dispose() {
@@ -43,284 +39,148 @@ class _StreakScreenState extends State<StreakScreen> {
     super.dispose();
   }
 
+  void _haptic({bool success = false, bool error = false}) {
+    try {
+      if (!di.sl.isRegistered<HapticService>()) return;
+      final h = di.sl<HapticService>();
+      if (success) {
+        h.success();
+      } else if (error) {
+        h.error();
+      } else {
+        h.selection();
+      }
+    } catch (_) {}
+  }
+
+  void _onProgressionMessage(BuildContext context, ProgressionState state) {
+    final msg = state.message;
+    if (msg == null || msg.isEmpty) return;
+    if (mounted) setState(() => _isProcessing = false);
+
+    if (msg == 'progression.milestone_claimed') {
+      _haptic(success: true);
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr('streak.milestone_claimed_success', fallback: 'Milestone Claimed!'),
+        type: CustomSnackBarType.success,
+      );
+    } else if (msg == 'progression.streak_repaired' ||
+        msg == 'progression.streak_shield_purchased' ||
+        msg == 'progression.double_xp_activated') {
+      _haptic(success: true);
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr('streak.item_activated', fallback: 'Streak Booster Activated!'),
+        type: CustomSnackBarType.success,
+      );
+    } else if (msg.contains('insufficient') || msg.contains('error')) {
+      _haptic(error: true);
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr('streak.purchase_failed', fallback: 'Action failed. Please try again.'),
+        type: CustomSnackBarType.error,
+      );
+    }
+    context.read<ProgressionBloc>().add(const ProgressionClearMessageRequested());
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = Theme.of(context).scaffoldBackgroundColor;
-    final contentColor = Theme.of(context).colorScheme.onSurface;
+    final tokens = context.tokens;
+    final indigoAccent = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     return PopScope(
       canPop: NavigationHelpers.canPopInRouterOrTest(context),
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) {
-          context.go(AppRouter.homeRoute);
-        }
+        if (!didPop) context.go(AppRouter.homeRoute);
       },
       child: Scaffold(
-      backgroundColor: bgColor,
-      body: BlocBuilder<AuthBloc, AuthState>(
-        builder: (context, state) {
-          final user = state.user;
-          if (user == null) {
-            return const SafeArea(child: HomeShimmerLoading());
-          }
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        body: BlocListener<ProgressionBloc, ProgressionState>(
+          listenWhen: (prev, curr) => prev.message != curr.message,
+          listener: _onProgressionMessage,
+          child: BlocBuilder<AuthBloc, AuthState>(
+            builder: (context, state) {
+              if (state.status == AuthStatus.unknown && state.user == null) {
+                return const StreakBentoShimmer();
+              }
+              final user = state.user;
+              if (user == null) return const HomeLoadErrorView();
 
-          return Stack(
-            children: [
-              // 1. Immersive Background
-              const MeshGradientBackground(showLetters: false),
+              final bottomClearance = MediaQuery.paddingOf(context).bottom + 24.0;
 
-              // 2. Dynamic Scrollable Body
-              CustomScrollView(
-                controller: _scrollController,
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                slivers: [
-                  // Safe area space matching the floating app bar
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: MediaQuery.of(context).padding.top + 95.h,
-                    ),
-                  ),
-
-                  // 3. Main Streak Metrics/Contents
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      AppSpacing.screen,
-                      24.h,
-                      AppSpacing.screen,
-                      100.h,
-                    ),
-                    sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                        RepaintBoundary(child: StreakHero(user: user)),
-                        SizedBox(height: 24.h),
-                        RepaintBoundary(child: StreakCalendar(user: user)),
-                        SizedBox(height: 24.h),
-                        RepaintBoundary(child: StreakMilestones(user: user)),
-                        SizedBox(height: 24.h),
-                        RepaintBoundary(child: StreakBoostersShop(user: user)),
-                        if (!user.isPremium) ...[
-                          SizedBox(height: 24.h),
-                          // Earn More Coins section — contextualizes the ad card
-                          // within the streak/booster economy
-                          Text(
-                            context.tr(
-                              'streak.earn_more_coins_title',
-                              fallback: 'EARN MORE COINS',
-                            ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 20.sp,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: -0.5,
-                              color: contentColor,
-                            ),
+              return SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    StreakBentoHeader(user: user, onHaptic: _haptic),
+                    Expanded(
+                      child: RefreshIndicator(
+                        color: indigoAccent,
+                        backgroundColor: tokens.surface,
+                        onRefresh: () async {
+                          _haptic();
+                          context.read<AuthBloc>().add(const AuthReloadUser());
+                          await Future<void>.delayed(const Duration(milliseconds: 350));
+                        },
+                        child: CustomScrollView(
+                          controller: _scrollController,
+                          physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
                           ),
-                          SizedBox(height: 4.h),
-                          Text(
-                            context.tr(
-                              'streak.earn_more_coins_subtitle',
-                              fallback:
-                                  'Fuel your boosters and protect your streak.',
+                          slivers: [
+                            SliverPadding(
+                              padding: EdgeInsets.fromLTRB(16, 12, 16, bottomClearance),
+                              sliver: SliverList.list(
+                                children: [
+                                  StreakRepairAlert(
+                                    user: user,
+                                    isBusy: _isProcessing,
+                                    onRepair: () {
+                                      _haptic();
+                                      showStreakBoosterConfirmSheet(
+                                        context,
+                                        name: context.tr('adventure.streak_repair', fallback: 'Streak Repair'),
+                                        description: context.tr(
+                                          'streak.repair_restore_prev',
+                                          args: ['${user.previousStreak}'],
+                                          fallback: 'Restore your ${user.previousStreak}-day streak flame right now.',
+                                        ),
+                                        cost: UserGameConstants.kStreakRepairCost,
+                                        currentCoins: user.coins,
+                                        onConfirmBuy: () {
+                                          setState(() => _isProcessing = true);
+                                          context.read<ProgressionBloc>().add(
+                                            const ProgressionRepairStreakRequested(
+                                              UserGameConstants.kStreakRepairCost,
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
+                                  StreakPulseCard(user: user, onHaptic: _haptic),
+                                  const SizedBox(height: 10),
+                                  StreakMilestonesCard(user: user, onHaptic: _haptic),
+                                  const SizedBox(height: 10),
+                                  StreakProtectionPair(
+                                    user: user,
+                                    isBusy: _isProcessing,
+                                    onPurchaseStarted: () => setState(() => _isProcessing = true),
+                                    onHaptic: _haptic,
+                                  ),
+                                ],
+                              ),
                             ),
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w500,
-                              color: isDark
-                                  ? Colors.white54
-                                  : AppColors.slate500,
-                            ),
-                          ),
-                          SizedBox(height: 16.h),
-                          const RepaintBoundary(
-                            child: AdRewardCard(margin: EdgeInsets.zero),
-                          ),
-                        ],
-                      ]),
-                    ),
-                  ),
-                ],
-              ),
-
-              // 4. Floating Glass Island AppBar
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: RepaintBoundary(
-                  child: _buildFloatingGlassAppBar(
-                    context,
-                    isDark,
-                    contentColor,
-                    user,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
-      ),
-      ),
-    );
-  }
-
-  Widget _buildFloatingGlassAppBar(
-    BuildContext context,
-    bool isDark,
-    Color contentColor,
-    UserEntity user,
-  ) {
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-
-    return Container(
-      padding: EdgeInsets.only(
-        top: MediaQuery.of(context).padding.top + 12.h,
-        bottom: 16.h,
-        left: AppSpacing.screen,
-        right: AppSpacing.screen,
-      ),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor.withValues(alpha: 0.94),
-        border: Border(
-          bottom: BorderSide(
-            color: (isDark ? Colors.white : Colors.black).withValues(
-              alpha: 0.08,
-            ),
-          ),
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Semantics(
-            button: true,
-            label: context.tr('common.back', fallback: 'Back'),
-            child: ScaleButton(
-              onTap: () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go(AppRouter.homeRoute);
-                }
-              },
-              child: Container(
-                constraints: BoxConstraints(minWidth: 48.r, minHeight: 48.r),
-                alignment: Alignment.center,
-                child: ExcludeSemantics(
-                  child: Container(
-                    padding: EdgeInsets.all(10.r),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.black.withValues(alpha: 0.03),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: (isDark ? Colors.white : Colors.black)
-                            .withValues(alpha: 0.1),
+                          ],
+                        ),
                       ),
                     ),
-                    child: Icon(
-                      isRtl
-                          ? Icons.arrow_forward_ios_rounded
-                          : Icons.arrow_back_ios_new_rounded,
-                      color: contentColor,
-                      size: 20.r,
-                    ),
-                  ),
+                  ],
                 ),
-              ),
-            ),
-          ),
-          // Centered Title Pill
-          Flexible(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-              decoration: BoxDecoration(
-                color: IllustrationColors.warmOrange.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(24.r),
-                border: Border.all(
-                  color: IllustrationColors.warmOrange.withValues(alpha: 0.2),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.local_fire_department_rounded,
-                    color: isDark
-                        ? const Color(0xFFFB923C)
-                        : const Color(0xFFEA580C),
-                    size: 16.r,
-                  ),
-                  SizedBox(width: 8.w),
-                  Flexible(
-                    child: Text(
-                      context.tr(
-                        'streak.daily_streak_title',
-                        fallback: 'DAILY STREAK',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w900,
-                        color: contentColor,
-                        letterSpacing: 1.5,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Streak Freeze Inventory Pill
-          _buildStreakFreezeChip(context, user),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStreakFreezeChip(BuildContext context, UserEntity user) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final freezeCount = user.streakFreezes;
-    final color = freezeCount > 0
-        ? (isDark ? _LocalPalette.color38bdf8 : const Color(0xFF0369A1))
-        : (isDark ? AppColors.slate400 : AppColors.slate600);
-
-    return Semantics(
-      label: context.tr(
-        'streak.freeze_count_label',
-        args: [freezeCount.toString()],
-        fallback: '$freezeCount streak shields',
-      ),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: color.withValues(alpha: 0.2)),
-        ),
-        child: ExcludeSemantics(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.shield_rounded, color: color, size: 16.r),
-              SizedBox(width: 6.w),
-              Text(
-                'x$freezeCount',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w800,
-                  color: color,
-                ),
-                maxLines: 1,
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),

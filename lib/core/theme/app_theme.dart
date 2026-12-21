@@ -74,6 +74,20 @@ class AppTheme {
     'Segoe UI Emoji',
   ];
 
+  /// Returns an edge-to-edge [SystemUiOverlayStyle] that updates system bar
+  /// icon brightness and disables contrast scrims without calling Android 15's
+  /// deprecated `setStatusBarColor`/`setNavigationBarColor` setters.
+  static SystemUiOverlayStyle systemUiOverlayStyle({required bool isDark}) {
+    final iconBrightness = isDark ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarIconBrightness: iconBrightness,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarIconBrightness: iconBrightness,
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // Light Theme
   // ---------------------------------------------------------------------------
@@ -104,11 +118,11 @@ class AppTheme {
     ),
     appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.dark,
+        systemStatusBarContrastEnforced: false,
+        systemNavigationBarContrastEnforced: false,
       ),
       backgroundColor: primaryIndigo,
       foregroundColor: Colors.white,
@@ -217,11 +231,11 @@ class AppTheme {
     ),
     appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
+        systemStatusBarContrastEnforced: false,
+        systemNavigationBarContrastEnforced: false,
       ),
       backgroundColor: Colors.transparent,
       foregroundColor: Colors.white,
@@ -332,11 +346,11 @@ class AppTheme {
     ),
     appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
-        systemNavigationBarColor: Colors.transparent,
         systemNavigationBarIconBrightness: Brightness.light,
+        systemStatusBarContrastEnforced: false,
+        systemNavigationBarContrastEnforced: false,
       ),
       backgroundColor: Colors.transparent,
       foregroundColor: Colors.white,

@@ -1,229 +1,262 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
-/// Bar chart widget visualizing daily experience point gains over the active week.
-class AdventureDailyXpChart extends StatelessWidget {
-  /// Map of ISO date strings (`yyyy-MM-dd`) to experience points earned on that date.
+/// Interactive weekly XP velocity Bento chart (`Mon–Sun`, tap any day bar to inspect).
+class AdventureDailyXpChart extends StatefulWidget {
   final Map<String, int> history;
-
-  /// Creates an [AdventureDailyXpChart] with [history].
   const AdventureDailyXpChart({super.key, required this.history});
+
+  @override
+  State<AdventureDailyXpChart> createState() => _AdventureDailyXpChartState();
+}
+
+class _AdventureDailyXpChartState extends State<AdventureDailyXpChart> {
+  int? _selectedDayIndex;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardSurface = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final trackSurface = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.slate100);
-    final todayColor = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final locale = Localizations.localeOf(context).toString();
+    final nf = NumberFormat.decimalPattern();
 
     final now = DateTime.now();
-    final startOfWeek = DateTime(
-      now.year,
-      now.month,
-      now.day - (now.weekday - 1),
-    );
+    final todayIndex = (now.weekday - 1).clamp(0, 6);
+    final selectedIndex = (_selectedDayIndex ?? todayIndex).clamp(0, 6);
+    final startOfWeek = DateTime(now.year, now.month, now.day - todayIndex);
 
-    int maxXP = 100;
-    final last7DaysXP = List.generate(7, (index) {
-      final date = DateTime(
-        startOfWeek.year,
-        startOfWeek.month,
-        startOfWeek.day + index,
-      );
-      final dateKey = DateFormat('yyyy-MM-dd').format(date);
-      final xp = history[dateKey] ?? 0;
-      if (xp > maxXP) maxXP = xp;
-      return xp;
-    });
+    int maxXp = 100;
+    int activeDays = 0;
+    int weeklyTotal = 0;
+    final days = <({String label, int xp, bool isToday})>[];
 
-    final weeklyTotal = last7DaysXP.fold(0, (total, xp) => total + xp);
+    for (int i = 0; i < 7; i++) {
+      final date = DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day + i);
+      final xp = widget.history[DateFormat('yyyy-MM-dd').format(date)] ?? 0;
+      if (xp > maxXp) maxXp = xp;
+      if (xp > 0) activeDays++;
+      weeklyTotal += xp;
+      days.add((label: DateFormat.E(locale).format(date), xp: xp, isToday: i == todayIndex));
+    }
+
+    final avgPerDay = (weeklyTotal / 7).round();
+    final selectedDay = days[selectedIndex];
+    final selectedLabel = selectedDay.isToday ? context.tr('adventure.today', fallback: 'Today') : selectedDay.label;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ── Section header with weekly total ──
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                context.tr(
-                  'adventure.daily_xp_history',
-                  fallback: 'DAILY XP HISTORY',
-                ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w900,
-                  color: tokens.textSecondary,
-                  letterSpacing: 1.5,
+              Expanded(
+                child: Text(
+                  context.tr('adventure.daily_xp_history', fallback: 'WEEKLY VELOCITY (MON–SUN)'),
+                  softWrap: true,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textSecondary,
+                    letterSpacing: 1.1,
+                  ),
                 ),
               ),
-              if (weeklyTotal > 0)
-                Text(
-                  '${NumberFormat('#,###').format(weeklyTotal)} XP',
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w800,
-                    color: todayColor,
+              Text(
+                '${nf.format(weeklyTotal)} XP',
+                style: textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: indigoAccent,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        VowlBentoCard(
+          padding: EdgeInsets.zero,
+          borderRadius: 18,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                color: tokens.bentoCompartment,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      '$activeDays/7 active · ~$avgPerDay/day',
+                      softWrap: true,
+                      style: textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: tokens.textSecondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: tokens.surface,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: tokens.border),
+                      ),
+                      child: Text(
+                        '$selectedLabel · ${nf.format(selectedDay.xp)} XP',
+                        style: textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: indigoAccent,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(height: 1, thickness: 1, color: tokens.border),
+              if (weeklyTotal == 0)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    context.tr(
+                      'adventure.chart_empty',
+                      fallback: 'Complete a quest or daily drill to start tracking weekly XP.',
+                    ),
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500, color: tokens.textSecondary),
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (int i = 0; i < days.length; i++)
+                        Expanded(
+                          child: _VelocityBar(
+                            label: days[i].label,
+                            xp: days[i].xp,
+                            maxXp: maxXp,
+                            isToday: days[i].isToday,
+                            isSelected: i == selectedIndex,
+                            indigoAccent: indigoAccent,
+                            onTap: () => setState(() => _selectedDayIndex = i),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
             ],
           ),
         ),
-        SizedBox(height: 14.h),
+      ],
+    );
+  }
+}
 
-        // ── Chart or empty state ──
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Container(
-            padding: EdgeInsets.all(20.r),
-            decoration: BoxDecoration(
-              color: cardSurface,
-              borderRadius: BorderRadius.circular(24.r),
-              border: Border.all(
-                color: isMidnight
-                    ? Colors.white.withValues(alpha: 0.12)
-                    : tokens.borderSubtle,
-              ),
-            ),
-            child: weeklyTotal == 0
-                ? Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16.r),
-                      child: Text(
-                        context.tr(
-                          'adventure.chart_empty',
-                          fallback: 'Complete a quest to start tracking!',
-                        ),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w600,
-                          color: tokens.textSecondary,
-                        ),
-                      ),
+class _VelocityBar extends StatelessWidget {
+  final String label;
+  final int xp;
+  final int maxXp;
+  final bool isToday;
+  final bool isSelected;
+  final Color indigoAccent;
+  final VoidCallback onTap;
+
+  const _VelocityBar({
+    required this.label,
+    required this.xp,
+    required this.maxXp,
+    required this.isToday,
+    required this.isSelected,
+    required this.indigoAccent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final factor = xp > 0 ? (xp / maxXp).clamp(0.10, 1.0) : 0.0;
+    final barFill = isSelected
+        ? indigoAccent
+        : (isToday
+              ? indigoAccent.withValues(alpha: 0.72)
+              : AppColors.indigo500.withValues(alpha: context.isDark ? 0.42 : 0.35));
+
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: '$label: $xp XP',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: 16,
+                child: Center(
+                  child: Text(
+                    xp > 0 ? '$xp' : '',
+                    style: textTheme.labelSmall?.copyWith(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: isSelected ? indigoAccent : tokens.textSecondary,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
-                  )
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(7, (index) {
-                      final xp = last7DaysXP[index];
-                      final heightFactor = (xp / maxXP).clamp(0.08, 1.0);
-                      final barDate = DateTime(
-                        startOfWeek.year,
-                        startOfWeek.month,
-                        startOfWeek.day + index,
-                      );
-                      final isToday =
-                          barDate.year == now.year &&
-                          barDate.month == now.month &&
-                          barDate.day == now.day;
-                      final dayLabel = DateFormat.E(
-                        Localizations.localeOf(context).toString(),
-                      ).format(barDate);
-
-                      return Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 3.w),
-                          child: Semantics(
-                            label:
-                                '$dayLabel: $xp XP${isToday ? ', ${context.tr('adventure.today', fallback: 'today')}' : ''}',
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: 16.r,
-                                  child: xp > 0
-                                      ? FittedBox(
-                                          child: Text(
-                                            '$xp',
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 9.5.sp,
-                                              fontWeight: FontWeight.w800,
-                                              color: isToday
-                                                  ? todayColor
-                                                  : tokens.textSecondary,
-                                            ),
-                                          ),
-                                        )
-                                      : const SizedBox.shrink(),
-                                ),
-                                SizedBox(height: 4.r),
-                                Container(
-                                  height: 82.r,
-                                  width: double.infinity,
-                                  constraints: BoxConstraints(maxWidth: 34.r),
-                                  decoration: BoxDecoration(
-                                    color: trackSurface,
-                                    borderRadius: BorderRadius.circular(10.r),
-                                  ),
-                                  alignment: Alignment.bottomCenter,
-                                  child: xp > 0
-                                      ? FractionallySizedBox(
-                                          heightFactor: heightFactor,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: isToday
-                                                  ? (isDark
-                                                        ? AppColors.indigo500
-                                                        : AppColors.indigo600)
-                                                  : AppColors.indigo500
-                                                        .withValues(
-                                                          alpha: isDark
-                                                              ? 0.55
-                                                              : 0.45,
-                                                        ),
-                                              borderRadius:
-                                                  BorderRadius.circular(10.r),
-                                            ),
-                                          ),
-                                        )
-                                      : null,
-                                ),
-                                SizedBox(height: 8.r),
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    dayLabel,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 10.sp,
-                                      fontWeight: isToday
-                                          ? FontWeight.w900
-                                          : FontWeight.w700,
-                                      color: isToday
-                                          ? todayColor
-                                          : tokens.textSecondary,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
                   ),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Container(
+                height: 78,
+                constraints: const BoxConstraints(maxWidth: 30),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: tokens.bentoCompartment,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: isSelected ? indigoAccent.withValues(alpha: 0.55) : tokens.border),
+                ),
+                alignment: Alignment.bottomCenter,
+                child: xp > 0
+                    ? FractionallySizedBox(
+                        heightFactor: factor,
+                        widthFactor: 1.0,
+                        child: Container(
+                          decoration: BoxDecoration(color: barFill, borderRadius: BorderRadius.circular(7)),
+                        ),
+                      )
+                    : null,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                softWrap: true,
+                textAlign: TextAlign.center,
+                style: textTheme.labelSmall?.copyWith(
+                  fontSize: 10.5,
+                  fontWeight: (isToday || isSelected) ? FontWeight.w800 : FontWeight.w600,
+                  color: isSelected ? indigoAccent : (isToday ? tokens.textPrimary : tokens.textSecondary),
+                ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

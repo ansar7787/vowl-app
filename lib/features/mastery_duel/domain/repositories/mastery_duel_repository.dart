@@ -11,7 +11,7 @@ import 'package:vowl/features/mastery_duel/domain/entities/mastery_duel_result.d
 abstract class MasteryDuelRepository {
   /// Categories currently enabled for Mastery Duel.
   /// Future categories can be unlocked here without refactoring routes or keys.
-  static const Set<String> kEnabledCategories = {'vocabulary'};
+  static const Set<String> kEnabledCategories = {'vocabulary', 'elitemastery'};
 
   /// Shared identifier used for cross-game Category Mix duels.
   static const String mixGameKey = 'mix';

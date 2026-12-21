@@ -28,7 +28,13 @@ class SocialShareRasterizer {
 
       // High quality 3.0 pixel ratio for crisp rendering on retina/Instagram/WhatsApp
       final image = await boundary.toImage(pixelRatio: 3.0);
-      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      final byteData = await () async {
+        try {
+          return await image.toByteData(format: ui.ImageByteFormat.png);
+        } finally {
+          image.dispose();
+        }
+      }();
 
       if (byteData == null) return;
 

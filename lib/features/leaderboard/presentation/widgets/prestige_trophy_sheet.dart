@@ -1,13 +1,12 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
-import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/presentation/widgets/user_avatar.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-import 'package:vowl/features/leaderboard/presentation/widgets/leaderboard_podium.dart';
 
+/// Clean Swiss Bento personal standing modal sheet on `LeaderboardScreen`.
 class PrestigeTrophySheet extends StatelessWidget {
   final UserEntity user;
   final int rank;
@@ -29,10 +28,10 @@ class PrestigeTrophySheet extends StatelessWidget {
     bool isWeekly = true,
     required VoidCallback onShareRank,
   }) {
-    return showModalBottomSheet(
+    return showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
-      useSafeArea: false,
+      useSafeArea: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => PrestigeTrophySheet(
@@ -46,284 +45,158 @@ class PrestigeTrophySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppColorTokens>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-
-    final surfaceColor = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.canvasDark
-              : (tokens?.surface ?? Colors.white));
-    final borderColor = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate100);
-    final textPrimary = isDark
-        ? Colors.white
-        : (tokens?.textPrimary ?? const Color(0xFF0F172A));
-    final textSecondary = isDark
-        ? AppColors.slate400
-        : (tokens?.textSecondary ?? const Color(0xFF64748B));
-
-    // Resilient safe-area clearance for older 3-button navigation, gesture bars & keyboards
-    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    final systemBottomPadding = math.max(
-      MediaQuery.paddingOf(context).bottom,
-      MediaQuery.viewPaddingOf(context).bottom,
-    );
-    final safeBottom =
-        (systemBottomPadding > 0 ? systemBottomPadding : 16.h) +
-        20.h +
-        bottomInset;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final amberAccent = isDark ? AppColors.amber400 : AppColors.amber600;
+    final xp = isWeekly ? user.currentWeeklyExp : user.totalExp;
 
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, safeBottom),
       decoration: BoxDecoration(
-        color: surfaceColor,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-        border: Border.all(color: borderColor, width: 1.w),
+        color: tokens.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        border: Border(top: BorderSide(color: tokens.border, width: 1.0)),
       ),
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Drag handle
-              Center(
-                child: Container(
-                  width: 36.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.slate700
-                        : const Color(0xFFCBD5E1),
-                    borderRadius: BorderRadius.circular(2.r),
-                  ),
-                ),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        12,
+        16,
+        MediaQuery.paddingOf(context).bottom + 20,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: tokens.divider,
+                borderRadius: BorderRadius.circular(2),
               ),
-              SizedBox(height: 18.h),
-
-              // Trophy & Rank Header
-              Center(
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              UserAvatar(photoUrl: user.photoUrl, size: 48),
+              const SizedBox(width: 12),
+              Expanded(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Container(
-                          width: 72.w,
-                          height: 72.w,
-                          decoration: BoxDecoration(
-                            color: LeaderboardPodium.medalGradientForRank(rank)
-                                .last
-                                .withValues(alpha: 0.20),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        UserAvatar(photoUrl: user.photoUrl, size: 60.r),
-                        PositionedDirectional(
-                          bottom: 0,
-                          end: 0,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 6.w,
-                              vertical: 2.h,
-                            ),
-                            decoration: BoxDecoration(
-                              gradient: rank >= 1 && rank <= 3
-                                  ? LinearGradient(
-                                      colors:
-                                          LeaderboardPodium.medalGradientForRank(
-                                            rank,
-                                          ),
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : null,
-                              color: rank >= 1 && rank <= 3
-                                  ? null
-                                  : AppColors.indigo600,
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
-                            child: Text(
-                              '#$rank',
-                              style: TextStyle(
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w900,
-                                color: LeaderboardPodium.medalForegroundForRank(
-                                  rank,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 12.h),
                     Text(
-                      user.safeDisplayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
+                      user.getSafeDisplayName(fallback: 'Learner'),
+                      softWrap: true,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w900,
+                        color: tokens.textPrimary,
                       ),
                     ),
-                    SizedBox(height: 4.h),
                     Text(
                       isWeekly
-                          ? 'Weekly League Standing'
-                          : 'Hall of Fame All-Time Standing',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w600,
-                        color: textSecondary,
+                          ? context.tr(
+                              'leaderboard.weekly_league_tab',
+                              fallback: 'Weekly League',
+                            )
+                          : context.tr(
+                              'leaderboard.all_time_tab',
+                              fallback: 'All-Time',
+                            ),
+                      style: textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: tokens.textSecondary,
                       ),
                     ),
                   ],
                 ),
               ),
-
-              SizedBox(height: 20.h),
-
-              // Stats Bento Grid
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildStatItem(
-                      isWeekly ? 'Weekly XP' : 'Lifetime XP',
-                      '${isWeekly ? user.currentWeeklyExp : user.totalExp}',
-                      LucideIcons.zap,
-                      isDark ? AppColors.indigo400 : AppColors.indigo600,
-                      isDark,
-                      borderColor,
-                      textPrimary,
-                      textSecondary,
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: _buildStatItem(
-                      'Streak',
-                      '${user.currentStreak} Days',
-                      LucideIcons.flame,
-                      isDark
-                          ? const Color(0xFFFB923C)
-                          : const Color(0xFFEA580C),
-                      isDark,
-                      borderColor,
-                      textPrimary,
-                      textSecondary,
-                    ),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: _buildStatItem(
-                      isWeekly ? 'Lifetime XP' : 'Quests',
-                      '${isWeekly ? user.totalExp : user.totalLevelsCompleted}',
-                      LucideIcons.award,
-                      isDark
-                          ? AppColors.emerald400
-                          : const Color(0xFF047857),
-                      isDark,
-                      borderColor,
-                      textPrimary,
-                      textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 22.h),
-
-              // Share Rank Button
-              ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onShareRank();
-                },
-                icon: Icon(LucideIcons.share2, size: 18.sp),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    'Share My Rank',
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
                 ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.indigo600,
-                  foregroundColor: Colors.white,
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14.r),
+                decoration: BoxDecoration(
+                  color: rank <= 3 ? amberAccent : indigoAccent,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '#$rank',
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                  elevation: 0,
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 14),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _StatCell(label: 'XP', value: '$xp'),
+                const SizedBox(width: 8),
+                _StatCell(label: 'Streak', value: '${user.currentStreak}d'),
+                const SizedBox(width: 8),
+                _StatCell(label: 'Level', value: 'Lv.${user.level}'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          VowlBentoButton(
+            label: context.tr('leaderboard.share_rank', fallback: 'Share Rank'),
+            backgroundColor: indigoAccent,
+            leadingIcon: Icons.ios_share_rounded,
+            onTap: () {
+              Navigator.pop(context);
+              onShareRank();
+            },
+          ),
+        ],
       ),
     );
   }
+}
 
-  Widget _buildStatItem(
-    String label,
-    String value,
-    IconData icon,
-    Color color,
-    bool isDark,
-    Color borderColor,
-    Color textPrimary,
-    Color textSecondary,
-  ) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF070A12) : const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: borderColor),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, size: 16.sp, color: color),
-          SizedBox(height: 6.h),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
+class _StatCell extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _StatCell({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    return Expanded(
+      child: VowlBentoCard(
+        borderRadius: 12,
+        backgroundColor: tokens.bentoCompartment,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        child: Column(
+          children: [
+            Text(
               value,
-              maxLines: 1,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w800,
-                color: textPrimary,
+              style: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+                color: tokens.textPrimary,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
-          ),
-          SizedBox(height: 2.h),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
+            const SizedBox(height: 2),
+            Text(
               label,
-              style: TextStyle(
-                fontFamily: 'Outfit',
-                fontSize: 10.5.sp,
-                color: textSecondary,
+              style: textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: tokens.textSecondary,
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

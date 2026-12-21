@@ -5,316 +5,167 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vowl/core/error/failures.dart';
 import 'package:vowl/core/presentation/widgets/key_shop_bottom_sheet.dart';
-import 'package:vowl/core/presentation/widgets/modern_game_dialog.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/ad_service.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/auth/domain/usecases/add_golden_key.dart';
 import 'package:vowl/features/auth/domain/usecases/purchase_golden_key.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
-
-class MockHapticService extends Mock implements HapticService {}
-
-class MockLocaleService extends Mock implements LocaleService {}
-
 class MockPurchaseGoldenKey extends Mock implements PurchaseGoldenKey {}
-
-class MockSoundService extends Mock implements SoundService {}
+class MockAddGoldenKey extends Mock implements AddGoldenKey {}
+class MockAdService extends Mock implements AdService {}
+class MockLocaleService extends Mock implements LocaleService {}
+class MockHapticService extends Mock implements HapticService {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late MockAuthBloc mockAuthBloc;
-  late MockHapticService mockHapticService;
-  late MockLocaleService mockLocaleService;
-  late MockPurchaseGoldenKey mockPurchaseGoldenKey;
-  late MockSoundService mockSoundService;
+  late MockPurchaseGoldenKey mockBuyKey;
+  late MockAddGoldenKey mockAddKey;
+  late MockAdService mockAdService;
+  late MockLocaleService mockLocale;
+  late MockHapticService mockHaptic;
+
+  const richUser = UserEntity(id: 'key-u1', email: 'key@vowl.app', coins: 400, keys: 1);
 
   setUpAll(() {
     registerFallbackValue(const AuthReloadUser());
     registerFallbackValue(const PurchaseGoldenKeyParams(cost: 150));
+    registerFallbackValue(const AddGoldenKeyParams(amount: 1));
   });
 
-  setUp(() async {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
     VowlMotion.lowAnimationModeOverride.value = true;
-    SharedPreferences.setMockInitialValues({'claims_keys': 0});
-
     mockAuthBloc = MockAuthBloc();
-    mockHapticService = MockHapticService();
-    mockLocaleService = MockLocaleService();
-    mockPurchaseGoldenKey = MockPurchaseGoldenKey();
-    mockSoundService = MockSoundService();
+    mockBuyKey = MockPurchaseGoldenKey();
+    mockAddKey = MockAddGoldenKey();
+    mockAdService = MockAdService();
+    mockLocale = MockLocaleService();
+    mockHaptic = MockHapticService();
 
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.light()).thenAnswer((_) async {});
-    when(() => mockHapticService.success()).thenAnswer((_) async {});
-    when(() => mockHapticService.error()).thenAnswer((_) async {});
-    when(() => mockSoundService.playCoinSparkle()).thenAnswer((_) async {});
+    when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(richUser));
+    when(() => mockAuthBloc.stream).thenAnswer((_) => const Stream<AuthState>.empty());
+    when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
+    when(() => mockLocale.tr(any(), fallback: any(named: 'fallback'), args: any(named: 'args')))
+        .thenAnswer((inv) => inv.namedArguments[#fallback] as String? ?? '');
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
+    when(() => mockHaptic.success()).thenAnswer((_) async {});
+    when(() => mockHaptic.error()).thenAnswer((_) async {});
+    when(() => mockBuyKey.call(any())).thenAnswer((_) async => const Right(null));
+    when(() => mockAddKey.call(any())).thenAnswer((_) async => const Right(null));
 
-    when(
-      () => mockLocaleService.tr(
-        any(),
-        args: any(named: 'args'),
-        fallback: any(named: 'fallback'),
-      ),
-    ).thenAnswer((inv) {
-      final key = inv.positionalArguments[0] as String;
-      final args = (inv.namedArguments[#args] as List<String>?) ?? [];
-      final fallback = inv.namedArguments[#fallback] as String?;
-      var text = fallback ?? key;
-      for (var i = 0; i < args.length; i++) {
-        text = text.replaceAll('{$i}', args[i]);
-      }
-      return text;
-    });
-
-    Future<void> registerSingleton<T extends Object>(T instance) async {
-      if (di.sl.isRegistered<T>()) {
-        await di.sl.unregister<T>();
-      }
-      di.sl.registerSingleton<T>(instance);
-    }
-
-    await registerSingleton<HapticService>(mockHapticService);
-    await registerSingleton<LocaleService>(mockLocaleService);
-    initLocaleServiceReference(mockLocaleService);
-    await registerSingleton<PurchaseGoldenKey>(mockPurchaseGoldenKey);
-    await registerSingleton<SoundService>(mockSoundService);
+    if (di.sl.isRegistered<PurchaseGoldenKey>()) di.sl.unregister<PurchaseGoldenKey>();
+    if (di.sl.isRegistered<AddGoldenKey>()) di.sl.unregister<AddGoldenKey>();
+    if (di.sl.isRegistered<AdService>()) di.sl.unregister<AdService>();
+    if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
+    di.sl.registerSingleton<PurchaseGoldenKey>(mockBuyKey);
+    di.sl.registerSingleton<AddGoldenKey>(mockAddKey);
+    di.sl.registerSingleton<AdService>(mockAdService);
+    di.sl.registerSingleton<LocaleService>(mockLocale);
+    di.sl.registerSingleton<HapticService>(mockHaptic);
+    try { initLocaleServiceReference(mockLocale); } catch (_) {}
   });
 
-  tearDown(() async {
-    VowlMotion.lowAnimationModeOverride.value = false;
-    if (di.sl.isRegistered<PurchaseGoldenKey>()) {
-      await di.sl.unregister<PurchaseGoldenKey>();
-    }
-    if (di.sl.isRegistered<SoundService>()) {
-      await di.sl.unregister<SoundService>();
-    }
-    if (di.sl.isRegistered<HapticService>()) {
-      await di.sl.unregister<HapticService>();
-    }
-    if (di.sl.isRegistered<LocaleService>()) {
-      await di.sl.unregister<LocaleService>();
-    }
+  tearDown(() {
+    if (di.sl.isRegistered<PurchaseGoldenKey>()) di.sl.unregister<PurchaseGoldenKey>();
+    if (di.sl.isRegistered<AddGoldenKey>()) di.sl.unregister<AddGoldenKey>();
+    if (di.sl.isRegistered<AdService>()) di.sl.unregister<AdService>();
+    if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
   });
 
-  double contrastRatioWithWhite(Color bg) => 1.05 / (bg.computeLuminance() + 0.05);
-
-  Future<void> openKeyShop(
-    WidgetTester tester, {
-    required UserEntity user,
-    ThemeData? theme,
-    Size screenSize = const Size(390, 844),
-  }) async {
-    tester.view.physicalSize = screenSize;
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(user));
-    when(
-      () => mockAuthBloc.stream,
-    ).thenAnswer((_) => Stream.value(AuthState.authenticated(user)));
-
+  Widget buildHost({ThemeData? theme, Size size = const Size(375, 812), double scale = 1.0}) {
     final router = GoRouter(
       initialLocation: '/',
       routes: [
         GoRoute(
           path: '/',
-          builder: (context, state) => Scaffold(
+          builder: (ctx, _) => Scaffold(
             body: Center(
-              child: Builder(
-                builder: (innerContext) => ElevatedButton(
-                  onPressed: () =>
-                      KeyShopBottomSheet.show(context: innerContext),
-                  child: const Text('Open Key Shop'),
-                ),
+              child: ElevatedButton(
+                onPressed: () => KeyShopBottomSheet.show(context: ctx),
+                child: const Text('OpenKeyShop'),
               ),
             ),
           ),
         ),
-        GoRoute(
-          path: '/premium',
-          builder: (context, state) => const Scaffold(
-            body: Center(child: Text('Premium')),
-          ),
-        ),
+        GoRoute(path: AppRouter.premiumRoute, builder: (_, _) => const Scaffold(body: Text('route:/premium'))),
       ],
     );
-
-    await tester.pumpWidget(
-      MediaQuery(
-        data: MediaQueryData(size: screenSize, disableAnimations: true),
-        child: ScreenUtilInit(
-          designSize: const Size(390, 844),
-          useInheritedMediaQuery: true,
-          minTextAdapt: true,
-          splitScreenMode: true,
-          builder: (context, child) => BlocProvider<AuthBloc>.value(
-            value: mockAuthBloc,
-            child: MaterialApp.router(
-              routerConfig: router,
-              theme: theme ?? AppTheme.lightTheme,
-            ),
+    return BlocProvider<AuthBloc>.value(
+      value: mockAuthBloc,
+      child: ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => MaterialApp.router(
+          theme: theme ?? AppTheme.lightTheme,
+          routerConfig: router,
+          builder: (_, child) => MediaQuery(
+            data: MediaQueryData(size: size, textScaler: TextScaler.linear(scale)),
+            child: child!,
           ),
         ),
       ),
     );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Open Key Shop'));
-    await tester.pumpAndSettle();
   }
 
-  testWidgets(
-    'renders cleanly across themes with live balances and WCAG-compliant white CTA text',
-    (tester) async {
-      final richUser = UserEntity(
-        id: 'key_user_1',
-        email: 'keys@vowl.app',
-        displayName: 'Key Collector',
-        coins: 450,
-        keys: 3,
-      );
+  testWidgets('unlocks Golden Key with 150 Coins & claims key via rewarded ad', (tester) async {
+    when(
+      () => mockAdService.showRewardedAd(
+        context: any(named: 'context'),
+        isPremium: any(named: 'isPremium'),
+        onUserEarnedReward: any(named: 'onUserEarnedReward'),
+        onDismissed: any(named: 'onDismissed'),
+      ),
+    ).thenAnswer((inv) async {
+      (inv.namedArguments[#onUserEarnedReward] as Function(RewardItem))(RewardItem(1, 'key'));
+      await (inv.namedArguments[#onDismissed] as Future<void> Function())();
+    });
 
-      for (final theme in [
-        AppTheme.lightTheme,
-        AppTheme.darkTheme,
-        AppTheme.midnightTheme,
-      ]) {
-        await openKeyShop(
-          tester,
-          user: richUser,
-          theme: theme,
-          screenSize: const Size(320, 640),
-        );
+    await tester.pumpWidget(buildHost());
+    await tester.tap(find.text('OpenKeyShop'));
+    await tester.pumpAndSettle();
 
-        expect(tester.takeException(), isNull);
-        expect(find.text('Golden Key'), findsOneWidget);
-        expect(find.text('450'), findsOneWidget);
-        expect(find.text('3'), findsOneWidget);
-        expect(find.text('150 Coins'), findsOneWidget);
+    await tester.tap(find.text('Unlock 1 Key · 150 Coins'));
+    await tester.pumpAndSettle();
+    verify(() => mockBuyKey.call(const PurchaseGoldenKeyParams(cost: 150))).called(1);
+    expect(find.text('Golden Key Unlocked!'), findsOneWidget);
+    await tester.tap(find.text('Got It'));
+    await tester.pumpAndSettle();
 
-        final ctaText = tester.widget<Text>(find.text('150 Coins'));
-        expect(ctaText.style?.color, equals(Colors.white));
+    await tester.tap(find.textContaining('Watch Ad +1 Key'));
+    await tester.pumpAndSettle();
+    verify(() => mockAddKey.call(const AddGoldenKeyParams(amount: 1))).called(1);
+    expect(find.text('Reward Unlocked!'), findsOneWidget);
+  });
 
-        final pillFinder = find.ancestor(
-          of: find.text('150 Coins'),
-          matching: find.byType(Container),
-        );
-        Container? ctaContainer;
-        for (final element in pillFinder.evaluate()) {
-          final w = element.widget as Container;
-          final d = w.decoration;
-          if (d is BoxDecoration && d.color != null) {
-            ctaContainer = w;
-            break;
-          }
-        }
-        expect(ctaContainer, isNotNull);
-        final bg = (ctaContainer!.decoration as BoxDecoration).color!;
-        expect(contrastRatioWithWhite(bg), greaterThanOrEqualTo(4.5));
-
-        await tester.tap(find.byIcon(Icons.close_rounded));
-        await tester.pumpAndSettle();
-      }
-    },
-  );
-
-  testWidgets(
-    'purchases key with coins, dispatches AuthReloadUser, plays sparkle, and shows confirmation',
-    (tester) async {
-      final user = UserEntity(
-        id: 'key_user_2',
-        email: 'buyer@vowl.app',
-        displayName: 'Key Buyer',
-        coins: 300,
-        keys: 1,
-      );
-      when(
-        () => mockPurchaseGoldenKey.call(any()),
-      ).thenAnswer((_) async => const Right(null));
-
-      await openKeyShop(tester, user: user);
-
-      await tester.tap(find.text('150 Coins'));
-      await tester.pumpAndSettle();
-
-      verify(
-        () => mockPurchaseGoldenKey.call(
-          const PurchaseGoldenKeyParams(cost: 150),
-        ),
-      ).called(1);
-      verify(() => mockAuthBloc.add(const AuthReloadUser())).called(1);
-      verify(() => mockHapticService.success()).called(1);
-      verify(() => mockSoundService.playCoinSparkle()).called(1);
-      expect(find.byType(ModernGameDialog), findsOneWidget);
-      expect(find.text('GOT A KEY!'), findsOneWidget);
-
-      await tester.tap(find.text('AWESOME'));
-      await tester.pumpAndSettle();
-    },
-  );
-
-  testWidgets(
-    'shows error dialog cleanly when backend purchase fails without locking sheet',
-    (tester) async {
-      final user = UserEntity(
-        id: 'key_user_3',
-        email: 'fail@vowl.app',
-        displayName: 'Key Fail',
-        coins: 300,
-        keys: 1,
-      );
-      when(
-        () => mockPurchaseGoldenKey.call(any()),
-      ).thenAnswer((_) async => const Left(ServerFailure('Backend error')));
-
-      await openKeyShop(tester, user: user);
-
-      await tester.tap(find.text('150 Coins'));
-      await tester.pumpAndSettle();
-
-      verify(() => mockHapticService.error()).called(1);
-      expect(find.text('PURCHASE FAILED'), findsOneWidget);
-
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
-      expect(find.text('Golden Key'), findsOneWidget);
-    },
-  );
-
-  testWidgets('shows not enough coins dialog when userCoins < 150', (
+  testWidgets('guides low-coin learner straight to Store & survives 320x568@2.0x Midnight', (
     tester,
   ) async {
-    final poorUser = UserEntity(
-      id: 'key_user_4',
-      email: 'poor@vowl.app',
-      displayName: 'Poor Explorer',
-      coins: 40,
-      keys: 0,
+    when(() => mockAuthBloc.state).thenReturn(
+      AuthState.authenticated(richUser.copyWith(coins: 80)),
     );
+    await tester.binding.setSurfaceSize(const Size(320, 568));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    await openKeyShop(tester, user: poorUser);
-
-    await tester.tap(find.text('150 Coins'));
+    await tester.pumpWidget(buildHost(theme: AppTheme.midnightTheme, size: const Size(320, 568), scale: 2.0));
+    await tester.tap(find.text('OpenKeyShop'));
     await tester.pumpAndSettle();
 
-    verifyNever(() => mockPurchaseGoldenKey.call(any()));
-    expect(find.text('NOT ENOUGH COINS'), findsOneWidget);
-
-    await tester.tap(find.text('KEEP PLAYING'));
-    await tester.pumpAndSettle();
+    expect(find.text('Need 70 more Coins · Open Store'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

@@ -9,7 +9,7 @@ class _Palette {
   _Palette._();
 
   // Seamless top-to-bottom subtle neutral charcoal gradient for Dark mode
-  static const Color darkTopWash = Color(0xFF151820);
+  static const Color darkTopWash = Color(0xFF13161D);
   static const Color darkBottomBase = Color(0xFF101217);
 }
 
@@ -111,7 +111,7 @@ class MeshGradientBackground extends StatelessWidget {
               ),
             ] else ...[
               // Default palette path:
-              // - Light mode stays pure, crisp #FFFFFF with zero haze or colored clouds.
+              // - Light mode uses solid pure white (#FFFFFF) with zero haze or clouds.
               // - Dark mode uses a clean full-height vertical micro-gradient in the
               //   exact same slate-navy family (no uneven top spot) so cards at every
               //   scroll position stay 100% synced with the background.

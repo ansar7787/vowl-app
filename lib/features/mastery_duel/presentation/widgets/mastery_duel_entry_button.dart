@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
@@ -21,10 +19,8 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/mastery_duel/domain/repositories/mastery_duel_repository.dart';
 import 'package:vowl/features/mastery_duel/presentation/widgets/duel_buddy_stage.dart';
 
-/// Conditional CTA launching the category-scoped offline Mastery Duel Hub.
-///
-/// Renders [SizedBox.shrink] automatically for categories not yet enabled in
-/// [MasteryDuelRepository.isCategorySupported].
+/// Clean Swiss Bento CTA launching the category-scoped offline Mastery Duel Hub.
+/// Returns [SizedBox.shrink] for categories not supported by [MasteryDuelRepository].
 class MasteryDuelEntryButton extends StatelessWidget {
   final String categoryId;
   final bool compact;
@@ -38,9 +34,11 @@ class MasteryDuelEntryButton extends StatelessWidget {
   });
 
   void _openHub(BuildContext context) {
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl<HapticService>().selection();
-    }
+    try {
+      if (di.sl.isRegistered<HapticService>()) {
+        di.sl<HapticService>().selection();
+      }
+    } catch (_) {}
     final normalized = CategoryGamesLogic.normalizeCategoryKey(categoryId);
     context.push(
       '${AppRouter.masteryDuelRoute}?categoryId=${Uri.encodeComponent(normalized)}',
@@ -56,35 +54,22 @@ class MasteryDuelEntryButton extends StatelessWidget {
     final user = context.select((AuthBloc bloc) => bloc.state.user);
     if (user == null) return const SizedBox.shrink();
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final tokens = context.tokens;
-    final catTheme = LevelThemeHelper.getCategoryTheme(
-      categoryId,
-      isDark: isDark,
-    );
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final catTheme = LevelThemeHelper.getCategoryTheme(categoryId, isDark: isDark);
     final baseColor = CategoryColors.forCategory(categoryId);
-    final accentColor = CategoryColors.accessibleAccent(
-      baseColor,
-      isDark: isDark,
-    );
+    final accentColor = CategoryColors.accessibleAccent(baseColor, isDark: isDark);
+    final goldAccent = isDark ? AppColors.amber400 : AppColors.amber600;
 
     final games = CategoryGamesLogic.getGamesForCategory(categoryId);
     int unlockedGames = 0;
     for (final g in games) {
-      if ((user.completedLevels[g.name]?.isNotEmpty ?? false)) {
+      if (user.completedLevels[g.name]?.isNotEmpty ?? false) {
         unlockedGames++;
       }
     }
-
-    final isGoldTone = catTheme.category == GameCategory.eliteMastery;
-    final iconShadows = [
-      Shadow(
-        color: isGoldTone || isDark ? AppColors.goldShadow : Colors.black26,
-        offset: const Offset(0, 1),
-        blurRadius: 2.5,
-      ),
-    ];
 
     if (compact) {
       final compactLabel = context.tr(
@@ -94,36 +79,29 @@ class MasteryDuelEntryButton extends StatelessWidget {
       return Semantics(
         button: true,
         label: compactLabel,
-        child: ScaleButton(
-          onTap: () => _openHub(context),
-          child: Container(
-            constraints: BoxConstraints(minHeight: 38.h),
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
-            decoration: BoxDecoration(
-              color: accentColor,
-              borderRadius: BorderRadius.circular(14.r),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  LucideIcons.swords,
-                  size: 14.r,
-                  color: Colors.white,
-                  shadows: iconShadows,
-                ),
-                SizedBox(width: 6.w),
-                Text(
-                  compactLabel,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.5.sp,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    shadows: iconShadows,
+        child: Material(
+          color: accentColor,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => _openHub(context),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 38),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(LucideIcons.swords, size: 14, color: Colors.white),
+                  const SizedBox(width: 6),
+                  Text(
+                    compactLabel,
+                    style: textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -143,7 +121,7 @@ class MasteryDuelEntryButton extends StatelessWidget {
     final coinWinLabel = context.tr(
       'mastery_duel.coin_win_short',
       args: ['${MasteryDuelRepository.winCoinReward}'],
-      fallback: '${MasteryDuelRepository.winCoinReward} coin win',
+      fallback: '+${MasteryDuelRepository.winCoinReward} coins',
     );
 
     final userBuddyKey = VowlAssets.resolveMascotKey(user.vowlMascot);
@@ -161,7 +139,6 @@ class MasteryDuelEntryButton extends StatelessWidget {
     final innerRows = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Row 1: Full-Width Symmetrical Buddy vs Revo Stage (no side icons/arrows offsetting either buddy)
         DuelBuddyStage(
           userBuddyKey: userBuddyKey,
           userBuddyName: userBuddyName,
@@ -170,34 +147,29 @@ class MasteryDuelEntryButton extends StatelessWidget {
           opponentMood: opponentMood,
           accentColor: accentColor,
           vsTextColor: CategoryColors.onColor(categoryId),
-          avatarSize: embedded ? 30.r : 32.r,
-          vsBadgeSize: embedded ? 22.r : 24.r,
+          avatarSize: embedded ? 30 : 32,
+          vsBadgeSize: embedded ? 22 : 24,
           isLocked: unlockedGames == 0,
-          showGradientTint: !embedded,
+          showGradientTint: false,
           showContainerBox: !embedded,
           compactInline: true,
         ),
-        SizedBox(height: embedded ? 6.h : 7.h),
-
-        // Row 2: Status + Coin Win Pill + Trailing Chevron
+        const SizedBox(height: 8),
         Row(
           children: [
             Icon(
               unlockedGames > 0
                   ? (embedded ? LucideIcons.swords : catTheme.icon)
                   : Icons.lock_outline_rounded,
-              size: 13.r,
+              size: 14,
               color: unlockedGames > 0 ? accentColor : tokens.textSecondary,
             ),
-            SizedBox(width: 5.w),
+            const SizedBox(width: 6),
             Expanded(
               child: Text(
                 subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 11.sp,
+                softWrap: true,
+                style: textTheme.labelMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: unlockedGames > 0
                       ? tokens.textPrimary
@@ -205,42 +177,36 @@ class MasteryDuelEntryButton extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 6.w),
+            const SizedBox(width: 6),
             Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 7.w,
-                vertical: 2.5.h,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
               decoration: BoxDecoration(
-                color: (isDark ? AppColors.goldLight : AppColors.goldSolid)
-                    .withValues(alpha: isDark ? 0.18 : 0.11),
-                borderRadius: BorderRadius.circular(8.r),
+                color: tokens.rewardContainer,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: goldAccent.withValues(alpha: 0.30)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  VowlCoinIcon(size: 12.r),
-                  SizedBox(width: 3.w),
+                  const VowlCoinIcon(size: 12),
+                  const SizedBox(width: 4),
                   Text(
                     coinWinLabel,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.5.sp,
+                    style: textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: isDark
-                          ? AppColors.goldLight
-                          : AppColors.goldInk,
+                      color: goldAccent,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(width: 5.w),
+            const SizedBox(width: 5),
             Icon(
               isRtl
                   ? Icons.arrow_back_ios_new_rounded
                   : Icons.arrow_forward_ios_rounded,
-              size: 12.r,
+              size: 12,
               color: accentColor,
             ),
           ],
@@ -249,59 +215,28 @@ class MasteryDuelEntryButton extends StatelessWidget {
     );
 
     if (embedded) {
-      return Semantics(
-        button: true,
-        label: '$userBuddyName vs $opponentName. $subtitle. $coinWinLabel.',
-        child: ScaleButton(
-          onTap: () => _openHub(context),
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-            decoration: BoxDecoration(
-              color: accentColor.withValues(alpha: isDark ? 0.12 : 0.06),
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(
-                color: accentColor.withValues(alpha: isDark ? 0.28 : 0.20),
-              ),
-            ),
-            child: innerRows,
-          ),
-        ),
+      return VowlBentoCard(
+        onTap: () => _openHub(context),
+        borderRadius: 14,
+        backgroundColor: tokens.bentoCompartment,
+        borderColor: accentColor.withValues(alpha: 0.32),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+        semanticsLabel:
+            '$userBuddyName vs $opponentName. $subtitle. $coinWinLabel.',
+        child: innerRows,
       );
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.screen,
-        8.h,
-        AppSpacing.screen,
-        2.h,
-      ),
-      child: Semantics(
-        button: true,
-        label:
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+      child: VowlBentoCard(
+        onTap: () => _openHub(context),
+        borderRadius: 16,
+        borderColor: accentColor.withValues(alpha: isDark ? 0.48 : 0.38),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        semanticsLabel:
             '$userBuddyName vs $opponentName. $subtitle. $coinWinLabel.',
-        child: ScaleButton(
-          onTap: () => _openHub(context),
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 9.h),
-            decoration: BoxDecoration(
-              color: tokens.surface,
-              borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(
-                color: accentColor.withValues(alpha: isDark ? 0.50 : 0.40),
-                width: 1.3,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: accentColor.withValues(alpha: isDark ? 0.10 : 0.06),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: innerRows,
-          ),
-        ),
+        child: innerRows,
       ),
     );
   }

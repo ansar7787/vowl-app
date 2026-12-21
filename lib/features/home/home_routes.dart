@@ -16,7 +16,6 @@ import 'package:vowl/features/settings/presentation/pages/about_screen.dart';
 import 'package:vowl/features/home/presentation/pages/vowl_mascot_screen.dart';
 import 'package:vowl/features/premium/presentation/pages/premium_screen.dart';
 import 'package:vowl/features/home/presentation/pages/streak_screen.dart';
-import 'package:vowl/features/home/presentation/pages/quest_library_page.dart';
 import 'package:vowl/features/profile/presentation/pages/trophy_room_screen.dart';
 import 'package:vowl/features/profile/presentation/pages/progress_dashboard_screen.dart';
 import 'package:vowl/features/referral/presentation/pages/referral_hub_screen.dart';
@@ -187,6 +186,14 @@ class HomeRoutes {
       ],
     ),
     GoRoute(
+      path: AppRouter.allGamesRoute,
+      parentNavigatorKey: AppRouter.rootNavigatorKey,
+      pageBuilder: (context, state) => fadeTransitionPage(
+        child: const GamesScreen(showBackButton: true),
+        state: state,
+      ),
+    ),
+    GoRoute(
       path: settingsRoute,
       pageBuilder: (context, state) =>
           fadeTransitionPage(child: const SettingsScreen(), state: state),
@@ -203,8 +210,13 @@ class HomeRoutes {
     ),
     GoRoute(
       path: libraryRoute,
-      pageBuilder: (context, state) =>
-          fadeTransitionPage(child: const QuestLibraryPage(), state: state),
+      pageBuilder: (context, state) => fadeTransitionPage(
+        child: const GamesScreen(
+          showBackButton: true,
+          initialCatalogMode: true,
+        ),
+        state: state,
+      ),
     ),
     GoRoute(
       path: premiumRoute,

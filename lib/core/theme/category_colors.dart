@@ -1,123 +1,109 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:vowl/core/theme/app_colors.dart';
 
 class _LocalPalette {
   _LocalPalette._();
-  static const Color colord84315 = Color(0xFFD84315);
-  static const Color colorfbe9e7 = Color(0xFFFBE9E7);
-  static const Color colorbf360c = Color(0xFFBF360C);
-  static const Color colorffffff = Color(0xFFFFFFFF);
-  static const Color colorad1457 = Color(0xFFAD1457);
-  static const Color colorfce4ec = Color(0xFFFCE4EC);
-  static const Color color880e4f = Color(0xFF880E4F);
-  static const Color color2e7d32 = Color(0xFF2E7D32);
-  static const Color colore8f5e9 = Color(0xFFE8F5E9);
-  static const Color color1b5e20 = Color(0xFF1B5E20);
-  static const Color color5e35b1 = Color(0xFF5E35B1);
-  static const Color colorede7f6 = Color(0xFFEDE7F6);
-  static const Color color4527a0 = Color(0xFF4527A0);
-  static const Color color1565c0 = Color(0xFF1565C0);
-  static const Color colore3f2fd = Color(0xFFE3F2FD);
-  static const Color color0d47a1 = Color(0xFF0D47A1);
-  static const Color color6a1b9a = Color(0xFF6A1B9A);
-  static const Color colorf3e5f5 = Color(0xFFF3E5F5);
-  static const Color color4a148c = Color(0xFF4A148C);
-  static const Color color00838f = Color(0xFF00838F);
-  static const Color colore0f7fa = Color(0xFFE0F7FA);
-  static const Color color006064 = Color(0xFF006064);
-  static const Color colorb71c1c = Color(0xFFB71C1C);
-  static const Color colorffebee = Color(0xFFFFEBEE);
-  static const Color color8b0000 = Color(0xFF8B0000);
-  static const Color colorf57f17 = Color(0xFFF57F17);
-  static const Color colorfff8e1 = Color(0xFFFFF8E1);
-  static const Color color9b7a1c = Color(0xFF9B7A1C);
-  static const Color color3e2723 = Color(0xFF3E2723);
+  static const Color orange600 = Color(0xFFEA580C);
+  static const Color orange50 = Color(0xFFFFF7ED);
+  static const Color orange700 = Color(0xFFC2410C);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color pink600 = Color(0xFFDB2777);
+  static const Color pink50 = Color(0xFFFDF2F8);
+  static const Color pink800 = Color(0xFF9D174D);
+  static const Color emerald600 = Color(0xFF059669);
+  static const Color emerald50 = Color(0xFFECFDF5);
+  static const Color emerald700 = Color(0xFF047857);
+  static const Color indigo600 = Color(0xFF4F46E5);
+  static const Color indigo50 = Color(0xFFEEF2FF);
+  static const Color indigo800 = Color(0xFF3730A3);
+  static const Color blue600 = Color(0xFF2563EB);
+  static const Color blue50 = Color(0xFFEFF6FF);
+  static const Color blue700 = Color(0xFF1D4ED8);
+  static const Color purple600 = Color(0xFF9333EA);
+  static const Color purple50 = Color(0xFFFAF5FF);
+  static const Color purple700 = Color(0xFF7E22CE);
+  static const Color cyan600 = Color(0xFF0891B2);
+  static const Color cyan50 = Color(0xFFECFEFF);
+  static const Color cyan700 = Color(0xFF0E7490);
+  static const Color red600 = Color(0xFFDC2626);
+  static const Color red50 = Color(0xFFFEF2F2);
+  static const Color red700 = Color(0xFFB91C1C);
+  static const Color amber600 = Color(0xFFD97706);
+  static const Color amber50 = Color(0xFFFFFBEB);
+  static const Color amber800 = Color(0xFFB45309);
 }
 
 /// Production category color token system for Vowl.
 ///
-/// Audited 2026-09 for LCD robustness, color-blindness safety, AA contrast
-/// compliance, and inter-category distinction.
-///
-/// Each category provides:
-/// - [base]: Primary brand color (icons, badges, progress fills, accents).
-/// - [light]: Soft tint for light-mode card/container backgrounds.
-/// - [dark]: Darker variant for text-on-light surfaces or dark-mode emphasis.
-/// - [onBase]: Text/icon color to use **on top** of [base] (white or dark).
-///
-/// Usage:
-/// ```dart
-/// final color = CategoryColors.forCategory('speaking');
-/// final tint  = CategoryColors.lightTint('speaking');
-/// ```
+/// Audited 2026-12 for cross-app consistency, clean 360-degree hue separation,
+/// WCAG contrast with pure white foregrounds on every filled surface, and
+/// identical category identity across Light, Dark, and Midnight modes.
 class CategoryColors {
   CategoryColors._(); // Non-instantiable.
 
   // ─── Speaking ─────────────────────────────────────────────────────
-  /// Burnt orange — vocal energy, warmth, expression.
-  static const Color speaking = _LocalPalette.colord84315;
-  static const Color speakingLight = _LocalPalette.colorfbe9e7;
-  static const Color speakingDark = _LocalPalette.colorbf360c;
-  static const Color onSpeaking = _LocalPalette.colorffffff;
+  /// Vibrant tangerine — vocal energy, warmth, expression.
+  static const Color speaking = _LocalPalette.orange600;
+  static const Color speakingLight = _LocalPalette.orange50;
+  static const Color speakingDark = _LocalPalette.orange700;
+  static const Color onSpeaking = _LocalPalette.white;
 
   // ─── Listening ────────────────────────────────────────────────────
   /// Deep rose — emotional receptivity, immersion, deep attention.
-  static const Color listening = _LocalPalette.colorad1457;
-  static const Color listeningLight = _LocalPalette.colorfce4ec;
-  static const Color listeningDark = _LocalPalette.color880e4f;
-  static const Color onListening = _LocalPalette.colorffffff;
+  static const Color listening = _LocalPalette.pink600;
+  static const Color listeningLight = _LocalPalette.pink50;
+  static const Color listeningDark = _LocalPalette.pink800;
+  static const Color onListening = _LocalPalette.white;
 
   // ─── Reading ──────────────────────────────────────────────────────
   /// Forest green — growth, comprehension, steady progress.
-  static const Color reading = _LocalPalette.color2e7d32;
-  static const Color readingLight = _LocalPalette.colore8f5e9;
-  static const Color readingDark = _LocalPalette.color1b5e20;
-  static const Color onReading = _LocalPalette.colorffffff;
+  static const Color reading = _LocalPalette.emerald600;
+  static const Color readingLight = _LocalPalette.emerald50;
+  static const Color readingDark = _LocalPalette.emerald700;
+  static const Color onReading = _LocalPalette.white;
 
   // ─── Writing ──────────────────────────────────────────────────────
-  /// Deep violet — creativity, expression, literary imagination.
-  static const Color writing = _LocalPalette.color5e35b1;
-  static const Color writingLight = _LocalPalette.colorede7f6;
-  static const Color writingDark = _LocalPalette.color4527a0;
-  static const Color onWriting = _LocalPalette.colorffffff;
+  /// Fountain indigo — clarity, composition, cleanly separated from Vocabulary purple.
+  static const Color writing = _LocalPalette.indigo600;
+  static const Color writingLight = _LocalPalette.indigo50;
+  static const Color writingDark = _LocalPalette.indigo800;
+  static const Color onWriting = _LocalPalette.white;
 
   // ─── Grammar ──────────────────────────────────────────────────────
   /// True blue — structure, rules, precision, clarity.
-  static const Color grammar = _LocalPalette.color1565c0;
-  static const Color grammarLight = _LocalPalette.colore3f2fd;
-  static const Color grammarDark = _LocalPalette.color0d47a1;
-  static const Color onGrammar = _LocalPalette.colorffffff;
+  static const Color grammar = _LocalPalette.blue600;
+  static const Color grammarLight = _LocalPalette.blue50;
+  static const Color grammarDark = _LocalPalette.blue700;
+  static const Color onGrammar = _LocalPalette.white;
 
   // ─── Vocabulary ───────────────────────────────────────────────────
-  /// Deep purple — wisdom, discovery, intellectual depth.
-  static const Color vocabulary = _LocalPalette.color6a1b9a;
-  static const Color vocabularyLight = _LocalPalette.colorf3e5f5;
-  static const Color vocabularyDark = _LocalPalette.color4a148c;
-  static const Color onVocabulary = _LocalPalette.colorffffff;
+  /// Royal violet — wisdom, discovery, intellectual depth.
+  static const Color vocabulary = _LocalPalette.purple600;
+  static const Color vocabularyLight = _LocalPalette.purple50;
+  static const Color vocabularyDark = _LocalPalette.purple700;
+  static const Color onVocabulary = _LocalPalette.white;
 
   // ─── Accent ───────────────────────────────────────────────────────
   /// Cyan-teal — sound clarity, precision, audio focus.
-  static const Color accent = _LocalPalette.color00838f;
-  static const Color accentLight = _LocalPalette.colore0f7fa;
-  static const Color accentDark = _LocalPalette.color006064;
-  static const Color onAccent = _LocalPalette.colorffffff;
+  static const Color accent = _LocalPalette.cyan600;
+  static const Color accentLight = _LocalPalette.cyan50;
+  static const Color accentDark = _LocalPalette.cyan700;
+  static const Color onAccent = _LocalPalette.white;
 
   // ─── Roleplay ─────────────────────────────────────────────────────
   /// Theatre red — drama, performance, social scenarios.
-  static const Color roleplay = _LocalPalette.colorb71c1c;
-  static const Color roleplayLight = _LocalPalette.colorffebee;
-  static const Color roleplayDark = _LocalPalette.color8b0000;
-  static const Color onRoleplay = _LocalPalette.colorffffff;
+  static const Color roleplay = _LocalPalette.red600;
+  static const Color roleplayLight = _LocalPalette.red50;
+  static const Color roleplayDark = _LocalPalette.red700;
+  static const Color onRoleplay = _LocalPalette.white;
 
   // ─── Elite Mastery ────────────────────────────────────────────────
-  /// Deep amber-gold — prestige, achievement, ultimate mastery.
-  /// NOTE: Use [onEliteMastery] (dark brown) for text on gold backgrounds.
-  /// Use [eliteMasteryDark] when white text on a gold surface is needed.
-  static const Color eliteMastery = _LocalPalette.colorf57f17;
-  static const Color eliteMasteryLight = _LocalPalette.colorfff8e1;
-  static const Color eliteMasteryDark = _LocalPalette.color9b7a1c;
-  static const Color onEliteMastery =
-      _LocalPalette.color3e2723; // Dark brown text
+  /// Warm saffron amber-orange — distinct premium category identity (separate from 24k Gold).
+  static const Color eliteMastery = _LocalPalette.amber600;
+  static const Color eliteMasteryLight = _LocalPalette.amber50;
+  static const Color eliteMasteryDark = _LocalPalette.amber800;
+  static const Color onEliteMastery = _LocalPalette.white;
 
   // ─── Utility Methods ──────────────────────────────────────────────
 
@@ -211,19 +197,17 @@ class CategoryColors {
     }
   }
 
+  /// Returns the canonical solid fill color for [category] (paired with [onColor] white).
+  static Color fill(String category) => forCategory(category);
+
+  /// Returns the canonical surface-readable text/border ink for [category].
+  static Color ink(String category, {required bool isDark}) =>
+      accessibleAccent(forCategory(category), isDark: isDark);
+
   /// Returns the appropriate text/icon color to place **on** the primary
-  /// category surface (white for most, dark brown for Elite Mastery gold).
+  /// category surface (white across all categories, including Elite Mastery).
   static Color onColor(String category) {
-    switch (category
-        .trim()
-        .toLowerCase()
-        .replaceAll(' ', '')
-        .replaceAll('_', '')) {
-      case 'elitemastery':
-        return onEliteMastery;
-      default:
-        return _LocalPalette.colorffffff;
-    }
+    return _LocalPalette.white;
   }
 
   /// Returns a crisp, WCAG-AA readable jewel-tone accent for card borders,
@@ -233,24 +217,29 @@ class CategoryColors {
   static Color accessibleAccent(Color base, {required bool isDark}) {
     if (isDark) {
       switch (base.toARGB32()) {
-        case 0xFFD84315: // speaking
-          return const Color(0xFFFF521B);
-        case 0xFFAD1457: // listening
-          return const Color(0xFFFF3B7F);
-        case 0xFF2E7D32: // reading
-          return const Color(0xFF1ED760);
-        case 0xFF5E35B1: // writing
-          return const Color(0xFF8352FF);
-        case 0xFF1565C0: // grammar
-          return const Color(0xFF3B8BFF);
-        case 0xFF6A1B9A: // vocabulary
-          return const Color(0xFFC64CFF);
-        case 0xFF00838F: // accent
-          return const Color(0xFF00D8F0);
-        case 0xFFB71C1C: // roleplay
-          return const Color(0xFFFF3D3D);
-        case 0xFFF57F17: // eliteMastery
-          return const Color(0xFFFFB300);
+        case 0xFFEA580C: // speaking
+          return const Color(0xFFFF7D33);
+        case 0xFFDB2777: // listening
+          return const Color(0xFFF24E93);
+        case 0xFF059669: // reading
+          return const Color(0xFF1ED495);
+        case 0xFF4F46E5: // writing
+        case 0xFF7C3AED: // legacy writing
+          return const Color(0xFF7B74FF);
+        case 0xFF2563EB: // grammar
+          return const Color(0xFF4D8FFF);
+        case 0xFF9333EA: // vocabulary
+          return const Color(0xFFB35CFF);
+        case 0xFF0891B2: // accent
+          return const Color(0xFF1CCBE0);
+        case 0xFFDC2626: // roleplay
+          return const Color(0xFFF04E4E);
+        case 0xFFD97706: // eliteMastery (Premium Amber-Orange)
+        case 0xFFF59E0B:
+          return const Color(0xFFFFAE1F);
+        case 0xFFF0AD00: // luminous 24k gold
+        case 0xFFC89304:
+          return AppColors.goldLight;
       }
       final hsl = HSLColor.fromColor(base);
       final targetLightness = math.max(hsl.lightness, 0.64).clamp(0.60, 0.72);
@@ -263,6 +252,9 @@ class CategoryColors {
           .toColor();
     }
 
+    if (base.toARGB32() == AppColors.gold.toARGB32()) {
+      return AppColors.goldInk;
+    }
     return base;
   }
 }

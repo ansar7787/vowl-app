@@ -528,6 +528,8 @@ class _ArenaScoreHudState extends State<ArenaScoreHud>
                           child: ClipOval(
                             child: Image.asset(
                               'assets/images/vowl_logo.webp',
+                              cacheWidth: 128,
+                              cacheHeight: 128,
                               fit: BoxFit.cover,
                             ),
                           ),

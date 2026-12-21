@@ -113,6 +113,8 @@ class MilestoneShareCardWidget extends StatelessWidget {
                       'assets/images/playstore/play_store.png',
                       width: 22.r,
                       height: 22.r,
+                      cacheWidth: 96,
+                      cacheHeight: 96,
                       fit: BoxFit.cover,
                       errorBuilder: (ctx, err, stack) => Container(
                         width: 22.r,

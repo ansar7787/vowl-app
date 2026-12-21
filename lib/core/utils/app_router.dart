@@ -41,6 +41,7 @@ class AppRouter {
   static const String onboardingRoute = AuthRoutes.onboardingRoute;
   static const String homeRoute = '/home';
   static const String gamesRoute = '/games';
+  static const String allGamesRoute = '/all-games';
   static const String loginRoute = '/login';
   static const String signupRoute = '/signup';
   static const String premiumRoute = '/premium';

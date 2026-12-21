@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_router.dart';
 
-/// Clean, production-grade modal displayed when a player has insufficient coins
-/// to enter a 1v1 Arena Duel. Features structured balance breakdown, human copy,
-/// and design consistency across light, dark, and OLED midnight themes.
+/// Clean Swiss Bento modal displayed when a player needs 30 coins for an Arena
+/// match (strict zero gradients, zero shadows, instant dismiss/retry safety).
 class ArenaRefuelDialog extends StatelessWidget {
   final int currentCoins;
   final int requiredCoins;
@@ -63,18 +61,11 @@ class ArenaRefuelDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightSurface : Colors.white);
-    final textPrimary = isDark ? Colors.white : AppColors.slate900;
-    final textSecondary = isDark ? AppColors.slate400 : AppColors.slate600;
-    final borderColor = isDark
-        ? AppColors.indigo500.withValues(alpha: 0.22)
-        : AppColors.slate200;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final brandAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final goldAccent = isDark ? AppColors.amber400 : AppColors.amber600;
 
     return PopScope(
       canPop: false,
@@ -82,203 +73,144 @@ class ArenaRefuelDialog extends StatelessWidget {
         if (!didPop) onCancel();
       },
       child: Dialog(
-        backgroundColor: cardBg,
-        insetPadding: EdgeInsets.symmetric(horizontal: 28.w, vertical: 24.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-          side: BorderSide(color: borderColor, width: 1.2.r),
-        ),
-        elevation: 16,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+        backgroundColor: tokens.surface,
+        surfaceTintColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: tokens.border)),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Coin Icon Badge
               Center(
                 child: Container(
-                  width: 48.r,
-                  height: 48.r,
+                  width: 40,
+                  height: 40,
                   decoration: BoxDecoration(
-                    color: AppColors.goldSolid.withValues(
-                      alpha: isDark ? 0.16 : 0.12,
-                    ),
-                    borderRadius: BorderRadius.circular(14.r),
+                    color: tokens.rewardContainer,
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: AppColors.goldSolid.withValues(alpha: 0.35),
-                      width: 1.0,
+                      color: goldAccent.withValues(alpha: 0.35),
                     ),
                   ),
-                  child: Center(
-                    child: VowlCoinIcon.stack(size: 26.r),
-                  ),
+                  child: const Center(child: VowlCoinIcon.stack(size: 20)),
                 ),
               ),
-              SizedBox(height: 12.h),
-
-              // 2. Direct Title & Concise Explanation
+              const SizedBox(height: 10),
               Text(
                 'Not Enough Coins',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 18.sp,
+                softWrap: true,
+                style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: textPrimary,
+                  color: tokens.textPrimary,
                 ),
               ),
-              SizedBox(height: 5.h),
+              const SizedBox(height: 4),
               Text(
                 isPremium
-                    ? 'Add 30 coins right away to enter a 1v1 match.'
-                    : 'Watch a short video ad to get 30 coins and play.',
+                    ? 'Add $requiredCoins coins right away to enter a 1v1 match.'
+                    : 'Watch a short video ad to get $requiredCoins coins and play.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 12.5.sp,
-                  fontWeight: FontWeight.w500,
-                  color: textSecondary,
+                softWrap: true,
+                style: textTheme.bodySmall?.copyWith(
+                  color: tokens.textSecondary,
                   height: 1.35,
                 ),
               ),
-              SizedBox(height: 14.h),
-
-              // 3. Structured Balance vs Entry Fee Card
+              const SizedBox(height: 12),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.slate900 : AppColors.slate50,
-                  borderRadius: BorderRadius.circular(14.r),
-                  border: Border.all(color: borderColor),
+                  color: tokens.bentoCompartment,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: tokens.borderSubtle),
                 ),
-                child: Row(
-                  children: [
-                    // User Balance
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            'Your Balance',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w600,
-                              color: textSecondary,
-                            ),
-                          ),
-                          SizedBox(height: 3.h),
-                          Text(
-                            '$currentCoins coins',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? AppColors.goldLight
-                                  : AppColors.goldInk,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Divider
-                    Container(width: 1.w, height: 28.h, color: borderColor),
-
-                    // Required Stake
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            'Match Entry',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w600,
-                              color: textSecondary,
-                            ),
-                          ),
-                          SizedBox(height: 3.h),
-                          Text(
-                            '$requiredCoins coins',
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w800,
-                              color: textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 16.h),
-
-              // 4. Primary Action Button (Solid Indigo, Modern Play Icon, Reward Chip)
-              ScaleButton(
-                onTap: onWatchAd,
-                child: Container(
-                  constraints: BoxConstraints(minHeight: 48.h),
-                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-                  decoration: BoxDecoration(
-                    color: AppColors.indigo500,
-                    borderRadius: BorderRadius.circular(14.r),
-                  ),
+                child: IntrinsicHeight(
                   child: Row(
                     children: [
-                      Icon(
-                        isPremium
-                            ? LucideIcons.zap
-                            : Icons.play_circle_filled_rounded,
-                        size: 20.sp,
-                        color: Colors.white,
+                      _MetricCell(
+                        label: 'Your Balance',
+                        value: '$currentCoins coins',
+                        valueColor: goldAccent,
+                        textTheme: textTheme,
+                        labelColor: tokens.textSecondary,
                       ),
-                      SizedBox(width: 10.w),
-                      Expanded(
-                        child: Text(
-                          isPremium ? 'Instant Coin Refill' : 'Watch Video Ad',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 8.w),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 9.w,
-                          vertical: 4.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(8.r),
-                        ),
-                        child: Text(
-                          '+30 coins',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                          ),
-                        ),
+                      VerticalDivider(width: 1, color: tokens.divider),
+                      _MetricCell(
+                        label: 'Match Entry',
+                        value: '$requiredCoins coins',
+                        valueColor: tokens.textPrimary,
+                        textTheme: textTheme,
+                        labelColor: tokens.textSecondary,
                       ),
                     ],
                   ),
                 ),
               ),
-
+              const SizedBox(height: 14),
+              ElevatedButton(
+                onPressed: onWatchAd,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 46),
+                  elevation: 0,
+                  backgroundColor: AppColors.indigo600,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      isPremium
+                          ? LucideIcons.zap
+                          : Icons.play_circle_filled_rounded,
+                      size: 18,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        isPremium ? 'Instant Coin Refill' : 'Watch Video Ad',
+                        softWrap: true,
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '+$requiredCoins',
+                        style: textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               if (!isPremium) ...[
-                SizedBox(height: 8.h),
-                ScaleButton(
-                  onTap: () {
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () {
                     if (onGoVip != null) {
                       onGoVip!();
                     } else {
@@ -287,84 +219,38 @@ class ArenaRefuelDialog extends StatelessWidget {
                       router?.push(AppRouter.premiumRoute);
                     }
                   },
-                  child: Container(
-                    constraints: BoxConstraints(minHeight: 44.h),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 10.h,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 42),
+                    backgroundColor: tokens.bentoCompartment,
+                    foregroundColor: brandAccent,
+                    side: BorderSide(color: tokens.border),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.slate900 : AppColors.slate50,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white.withValues(alpha: 0.10)
-                            : AppColors.slate200,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(LucideIcons.sparkles, size: 15, color: brandAccent),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text('Remove Ads with VIP', softWrap: true, textAlign: TextAlign.center, style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: brandAccent)),
                       ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          LucideIcons.sparkles,
-                          size: 16.sp,
-                          color: isDark
-                              ? AppColors.indigo400
-                              : AppColors.indigo500,
-                        ),
-                        SizedBox(width: 9.w),
-                        Expanded(
-                          child: Text(
-                            'Remove Ads with VIP',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 12.5.sp,
-                              fontWeight: FontWeight.w700,
-                              color: textPrimary,
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 8.w),
-                        Text(
-                          'Instant refills',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w700,
-                            color: isDark
-                                ? AppColors.indigo400
-                                : AppColors.indigo500,
-                          ),
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
                 ),
               ],
-
-              SizedBox(height: 10.h),
-
-              // 5. Secondary Dismiss Action
-              ScaleButton(
-                onTap: onCancel,
-                child: Container(
-                  height: 40.h,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.slate800.withValues(alpha: 0.65)
-                        : AppColors.slate100,
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Text(
-                    'Not Now',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
-                      color: textSecondary,
-                    ),
+              const SizedBox(height: 6),
+              TextButton(
+                onPressed: onCancel,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 38),
+                ),
+                child: Text(
+                  'Not Now',
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: tokens.textSecondary,
                   ),
                 ),
               ),
@@ -374,4 +260,40 @@ class ArenaRefuelDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+class _MetricCell extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color valueColor;
+  final TextTheme textTheme;
+  final Color labelColor;
+
+  const _MetricCell({
+    required this.label,
+    required this.value,
+    required this.valueColor,
+    required this.textTheme,
+    required this.labelColor,
+  });
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(label, textAlign: TextAlign.center, style: textTheme.labelSmall?.copyWith(color: labelColor)),
+        const SizedBox(height: 3),
+        Text(
+          value,
+          textAlign: TextAlign.center,
+          style: textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+            color: valueColor,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+      ],
+    ),
+  );
 }

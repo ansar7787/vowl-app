@@ -450,6 +450,8 @@ class _DuelScene extends StatelessWidget {
       color: const Color(0xFFEEF2FF),
       child: Image.asset(
         kVowlLogo,
+        cacheWidth: 192,
+        cacheHeight: 192,
         fit: BoxFit.cover,
         errorBuilder: (_, _, _) => fallbackAvatar,
       ),
@@ -475,6 +477,8 @@ class _DuelScene extends StatelessWidget {
                   child: ClipOval(
                     child: Image.asset(
                       kVowlLogo,
+                      cacheWidth: 192,
+                      cacheHeight: 192,
                       fit: BoxFit.cover,
                       errorBuilder: (_, _, _) => const SizedBox.shrink(),
                     ),

@@ -7,9 +7,9 @@ import 'package:vowl/features/daily_words/domain/entities/daily_word.dart';
 import 'package:vowl/features/daily_words/domain/entities/word_progress.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/notification_service.dart';
+import 'package:vowl/core/utils/daily_completion_bus.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/domain/usecases/update_user_rewards.dart';
-import 'package:vowl/features/home/presentation/widgets/discovery_deck.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // EVENTS
@@ -25,9 +25,22 @@ abstract class DailyWordsEvent extends Equatable {
 /// Initialises the service and loads today's words.
 class DailyWordsLoadRequested extends DailyWordsEvent {
   final bool isPremium;
-  const DailyWordsLoadRequested({this.isPremium = false});
+  final String? userId;
+  final String? skillTier;
+  final int totalLevelsCompleted;
+  const DailyWordsLoadRequested({
+    this.isPremium = false,
+    this.userId,
+    this.skillTier,
+    this.totalLevelsCompleted = 0,
+  });
   @override
-  List<Object?> get props => [isPremium];
+  List<Object?> get props => [
+    isPremium,
+    userId,
+    skillTier,
+    totalLevelsCompleted,
+  ];
 }
 
 /// User taps "I know this word" or swipes to mark a word as learned.
@@ -85,9 +98,24 @@ class DailyWordReviewed extends DailyWordsEvent {
 class WordBankLoadRequested extends DailyWordsEvent {
   final String query;
   final bool isPremium;
-  const WordBankLoadRequested({this.query = '', this.isPremium = false});
+  final String? userId;
+  final String? skillTier;
+  final int totalLevelsCompleted;
+  const WordBankLoadRequested({
+    this.query = '',
+    this.isPremium = false,
+    this.userId,
+    this.skillTier,
+    this.totalLevelsCompleted = 0,
+  });
   @override
-  List<Object?> get props => [query, isPremium];
+  List<Object?> get props => [
+    query,
+    isPremium,
+    userId,
+    skillTier,
+    totalLevelsCompleted,
+  ];
 }
 
 /// Resets all progress (e.g. on account deletion).
@@ -254,7 +282,11 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     emit(state.copyWith(status: DailyWordsStatus.loading));
 
     try {
-      await _service.init();
+      await _service.init(
+        userId: event.userId,
+        skillTier: event.skillTier,
+        totalLevelsCompleted: event.totalLevelsCompleted,
+      );
       final wordSet = await _service.loadTodaysWords(
         isPremium: event.isPremium,
       );
@@ -404,7 +436,7 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     if (nextIndex >= state.totalWords) {
       // Session complete: persist progress immediately
       await _service.completeDailySession();
-      DiscoveryDeck.notifySequenceCompleted();
+      DailyCompletionBus.notifyCompleted();
 
       final completedDay = _service.completedDay > 0
           ? _service.completedDay
@@ -437,6 +469,16 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
             level: completedDay,
           ),
         );
+        if (di.sl.isRegistered<AuthBloc>()) {
+          di.sl<AuthBloc>().add(
+            AuthLevelCompletedOptimistic(
+              gameType: 'daily_words',
+              level: completedDay,
+              xp: 5,
+              coins: 10,
+            ),
+          );
+        }
       } catch (e) {
         if (kDebugMode) {
           debugPrint('DailyWordsBloc: failed to update rewards: $e');
@@ -472,7 +514,7 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     Emitter<DailyWordsState> emit,
   ) async {
     await _service.completeDailySession();
-    DiscoveryDeck.notifySequenceCompleted();
+    DailyCompletionBus.notifyCompleted();
     if (di.sl.isRegistered<UpdateUserRewards>()) {
       try {
         await di.sl<UpdateUserRewards>().call(
@@ -544,6 +586,7 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
         masteryStats: _service.masteryStats,
       ),
     );
+    DailyCompletionBus.notifyCompleted();
   }
 
   Future<void> _onWordBankLoadRequested(
@@ -551,7 +594,11 @@ class DailyWordsBloc extends Bloc<DailyWordsEvent, DailyWordsState> {
     Emitter<DailyWordsState> emit,
   ) async {
     // Ensure service is initialized if opened directly from WordBank route
-    await _service.init();
+    await _service.init(
+      userId: event.userId,
+      skillTier: event.skillTier,
+      totalLevelsCompleted: event.totalLevelsCompleted,
+    );
     if (_service.todaysWords == null) {
       await _service.loadTodaysWords(isPremium: event.isPremium);
     }

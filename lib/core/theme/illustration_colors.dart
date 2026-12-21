@@ -9,10 +9,8 @@ class IllustrationColors {
   // Prevent instantiation
   IllustrationColors._();
 
-  /// Premium Gold for badges and rewards (replaces pure #FFD700 which looks muddy on cheap LCDs)
-  static const Color premiumGold = Color(
-    0xFFFBBF24,
-  ); // Amber 400 - warm and vibrant
+  /// Warm championship Gold for badges and rewards (replaces pure #FFD700 which looks yellow on LCDs)
+  static const Color premiumGold = Color(0xFFF2C34E);
 
   /// Vibrant Pink for confetti and highlights (replaces #EC4899 with better LCD contrast)
   static const Color vibrantPink = Color(0xFFF43F5E); // Rose 500

@@ -1,246 +1,252 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/profile/domain/utils/profile_rank_helper.dart';
 
-/// Highlight card displaying cumulative experience points and progress toward the next level.
+/// Pure XP engine telemetry card showing cumulative XP, stacked multipliers, and today/week/level split.
 class AdventureTotalXpCard extends StatelessWidget {
-  /// Current authenticated [user] entity.
   final UserEntity user;
-
-  /// Creates an [AdventureTotalXpCard] for [user].
   const AdventureTotalXpCard({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardSurface = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final trackBg = isMidnight
-        ? Colors.black
-        : (isDark ? AppColors.slate900 : AppColors.slate100);
-    final indigoInk = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
+    final goldAccent = isDark ? AppColors.amber400 : AppColors.amber600;
 
-    final totalXP = user.totalExp;
-    final currentLevel = user.level;
-    final xpPerLevel = UserGameConstants.kXpPerLevel;
-    final xpInCurrentLevel = xpPerLevel > 0
-        ? (totalXP - ((currentLevel - 1) * xpPerLevel)).clamp(0, xpPerLevel)
-        : 0;
-    final progressToNext = xpPerLevel > 0
-        ? (xpInCurrentLevel / xpPerLevel).clamp(0.0, 1.0)
-        : 0.0;
+    final now = DateTime.now();
+    final todayXp = user.dailyXpHistory[DateFormat('yyyy-MM-dd').format(now)] ?? 0;
+    final startOfWeek = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+    int weekXp = 0;
+    for (int i = 0; i < 7; i++) {
+      final d = DateTime(startOfWeek.year, startOfWeek.month, startOfWeek.day + i);
+      weekXp += user.dailyXpHistory[DateFormat('yyyy-MM-dd').format(d)] ?? 0;
+    }
 
-    return Container(
-      padding: EdgeInsets.all(AppSpacing.cardSpacious),
-      decoration: BoxDecoration(
-        color: cardSurface,
-        borderRadius: BorderRadius.circular(28.r),
-        border: Border.all(
-          color: isMidnight
-              ? Colors.white.withValues(alpha: 0.12)
-              : tokens.borderSubtle,
-        ),
-      ),
+    final multLabel = _resolveMultiplierLabel(user);
+    final multColor = (user.hasPermanentXPBoost && user.isDoubleXPActive)
+        ? emeraldAccent
+        : (user.isDoubleXPActive
+              ? indigoAccent
+              : (user.hasPermanentXPBoost ? goldAccent : tokens.textSecondary));
+    final hasBoost = user.isDoubleXPActive || user.hasPermanentXPBoost;
+    final multBg = hasBoost ? multColor.withValues(alpha: isDark ? 0.18 : 0.10) : tokens.bentoCompartment;
+    final nf = NumberFormat.decimalPattern();
+
+    return VowlBentoCard(
+      padding: EdgeInsets.zero,
+      borderRadius: 18,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(16.r),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.2),
-                      Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.05),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Container(
+                  width: 50,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: indigoAccent.withValues(alpha: isDark ? 0.16 : 0.10),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: indigoAccent.withValues(alpha: 0.28)),
                   ),
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.2),
-                  ),
+                  child: Icon(LucideIcons.zap, color: indigoAccent, size: 24),
                 ),
-                child: Icon(
-                  Icons.auto_fix_high_rounded,
-                  color: isDark ? AppColors.indigo400 : AppColors.indigo500,
-                  size: 32.r,
-                ),
-              ),
-              SizedBox(width: 18.r),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.tr(
-                        'adventure.total_experience',
-                        fallback: 'TOTAL EXPERIENCE',
-                      ),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w900,
-                        color: isDark
-                            ? AppColors.indigo400
-                            : AppColors.indigo600,
-                        letterSpacing: 2,
-                      ),
-                    ),
-                    SizedBox(height: 2.r),
-                    Text(
-                      '${NumberFormat('#,###').format(totalXP)} XP',
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 26.sp,
-                        fontWeight: FontWeight.w900,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        height: 1.1,
-                      ),
-                    ),
-                    SizedBox(height: 4.r),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            _getMotivationalText(context, user),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.w700,
-                              color: isDark
-                                  ? AppColors.slate400
-                                  : AppColors.slate600,
-                              letterSpacing: 0.5,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            context.tr('adventure.total_experience', fallback: 'EXPERIENCE ENGINE'),
+                            softWrap: true,
+                            style: textTheme.labelSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: tokens.textSecondary,
+                              letterSpacing: 1.1,
                             ),
                           ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: multBg,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(
+                                color: hasBoost ? multColor.withValues(alpha: 0.30) : tokens.border,
+                              ),
+                            ),
+                            child: Text(
+                              multLabel,
+                              softWrap: true,
+                              style: textTheme.labelSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: multColor,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${nf.format(user.totalExp)} XP',
+                        softWrap: true,
+                        style: textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: tokens.textPrimary,
+                          letterSpacing: -0.4,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
-                        const Spacer(),
-                        Icon(
-                          Icons.insights_rounded,
-                          size: 10.r,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withValues(alpha: 0.5),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 20.r),
-          // ── Level progress bar ──
-          Row(
-            children: [
-              Text(
-                context.tr(
-                  'adventure.level_label',
-                  args: ['$currentLevel'],
-                  fallback: 'LVL $currentLevel',
-                ),
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w900,
-                  color: isDark ? AppColors.indigo400 : AppColors.indigo600,
-                ),
-              ),
-              SizedBox(width: 12.r),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(6.r),
-                  child: LinearProgressIndicator(
-                    value: progressToNext,
-                    backgroundColor: trackBg,
-                    valueColor: AlwaysStoppedAnimation<Color>(indigoInk),
-                    minHeight: 8.r,
+                      ),
+                    ],
                   ),
                 ),
+              ],
+            ),
+          ),
+          Divider(height: 1, thickness: 1, color: tokens.border),
+          Container(
+            color: tokens.bentoCompartment,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _MetricCell(
+                      label: context.tr('adventure.today_upper', fallback: 'TODAY'),
+                      value: '+${nf.format(todayXp)}',
+                      valueColor: todayXp > 0 ? emeraldAccent : tokens.textPrimary,
+                    ),
+                  ),
+                  VerticalDivider(width: 1, thickness: 1, color: tokens.border),
+                  Expanded(
+                    child: _MetricCell(
+                      label: context.tr('adventure.week_upper', fallback: 'THIS WEEK'),
+                      value: '+${nf.format(weekXp)}',
+                    ),
+                  ),
+                  VerticalDivider(width: 1, thickness: 1, color: tokens.border),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () => GoRouter.maybeOf(context)?.push(AppRouter.levelRoute),
+                      child: _MetricCell(
+                        label: context.tr('adventure.level_upper', fallback: 'LEVEL'),
+                        value: 'Lvl ${user.level}',
+                        sub: ProfileRankHelper.resolveRankTitle(context, user.level),
+                        trailingIcon: isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                        accent: indigoAccent,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(width: 12.r),
-              Text(
-                '$xpInCurrentLevel/$xpPerLevel',
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? AppColors.slate400 : AppColors.slate600,
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  /// Dynamic motivational text based on real user data — avoids
-  /// habituation from static encouragement (variable reward psychology).
-  String _getMotivationalText(BuildContext context, UserEntity user) {
-    final todayKey = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    final todayXp = user.dailyXpHistory[todayKey] ?? 0;
+  String _resolveMultiplierLabel(UserEntity user) {
+    final rem = _remainingLabel(user.doubleXPExpiry);
+    if (user.hasPermanentXPBoost && user.isDoubleXPActive) {
+      return rem != null ? '2.2x Stacked · $rem' : '2.2x Stacked';
+    }
+    if (user.isDoubleXPActive) return rem != null ? '2.0x Active · $rem' : '2.0x Active';
+    if (user.hasPermanentXPBoost) return '${UserGameConstants.kPermanentXpBoostMultiplier}x Scroll';
+    return '1.0x Base';
+  }
 
-    if (user.isDoubleXPActive) {
-      return context.tr(
-        'adventure.motivation_double_xp',
-        fallback: '2X XP ACTIVE',
-      );
-    }
-    if (todayXp > 0) {
-      return context.tr(
-        'adventure.motivation_today_xp',
-        args: ['$todayXp'],
-        fallback: '+$todayXp XP TODAY',
-      );
-    }
-    if (user.currentStreak >= 7) {
-      return context.tr(
-        'adventure.motivation_streak',
-        args: ['${user.currentStreak}'],
-        fallback: '${user.currentStreak}-DAY STREAK',
-      );
-    }
-    if (user.totalExp >= 10000) {
-      return context.tr(
-        'adventure.motivation_legendary',
-        fallback: 'LEGENDARY EXPLORER',
-      );
-    }
-    if (user.totalExp >= 5000) {
-      return context.tr(
-        'adventure.motivation_rising',
-        fallback: 'RISING ADVENTURER',
-      );
-    }
-    if (user.totalExp >= 1000) {
-      return context.tr(
-        'adventure.motivation_momentum',
-        fallback: 'BUILDING MOMENTUM',
-      );
-    }
-    return context.tr(
-      'adventure.motivation_begin',
-      fallback: 'YOUR JOURNEY BEGINS',
+  String? _remainingLabel(DateTime? expiry) {
+    if (expiry == null) return null;
+    final diff = expiry.difference(DateTime.now());
+    if (diff.isNegative) return null;
+    if (diff.inHours >= 1) return '${diff.inHours}h left';
+    return '${diff.inMinutes.clamp(1, 59)}m left';
+  }
+}
+
+class _MetricCell extends StatelessWidget {
+  final String label;
+  final String value;
+  final String? sub;
+  final Color? valueColor;
+  final IconData? trailingIcon;
+  final Color? accent;
+
+  const _MetricCell({
+    required this.label,
+    required this.value,
+    this.sub,
+    this.valueColor,
+    this.trailingIcon,
+    this.accent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 11),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  softWrap: true,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: accent ?? tokens.textSecondary,
+                    letterSpacing: 0.7,
+                  ),
+                ),
+              ),
+              if (trailingIcon != null) Icon(trailingIcon, size: 15, color: accent),
+            ],
+          ),
+          const SizedBox(height: 3),
+          Text(
+            value,
+            softWrap: true,
+            style: textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: valueColor ?? tokens.textPrimary,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          if (sub != null) ...[
+            const SizedBox(height: 1),
+            Text(
+              sub!,
+              softWrap: true,
+              style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: accent ?? tokens.textSecondary),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

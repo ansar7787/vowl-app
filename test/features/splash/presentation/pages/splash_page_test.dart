@@ -336,8 +336,11 @@ void main() {
         expect(scaffold.backgroundColor, equals(Colors.white));
 
         final imageWidget = tester.widget<Image>(find.byType(Image));
+        final lightProvider = imageWidget.image is ResizeImage
+            ? (imageWidget.image as ResizeImage).imageProvider
+            : imageWidget.image;
         expect(
-          (imageWidget.image as AssetImage).assetName,
+          (lightProvider as AssetImage).assetName,
           equals('assets/images/vowl_splash_logo.png'),
         );
 
@@ -345,9 +348,11 @@ void main() {
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
               find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
             );
+        expect(annotatedRegion.value.statusBarColor, isNull);
+        expect(annotatedRegion.value.systemNavigationBarColor, isNull);
         expect(
-          annotatedRegion.value.systemNavigationBarColor,
-          equals(Colors.white),
+          annotatedRegion.value.systemNavigationBarContrastEnforced,
+          isFalse,
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
@@ -378,8 +383,11 @@ void main() {
         expect(scaffold.backgroundColor, equals(AppColors.slate900));
 
         final imageWidget = tester.widget<Image>(find.byType(Image));
+        final darkProvider = imageWidget.image is ResizeImage
+            ? (imageWidget.image as ResizeImage).imageProvider
+            : imageWidget.image;
         expect(
-          (imageWidget.image as AssetImage).assetName,
+          (darkProvider as AssetImage).assetName,
           equals('assets/images/vowl_splash_logo_dark.png'),
         );
 
@@ -387,9 +395,11 @@ void main() {
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
               find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
             );
+        expect(annotatedRegion.value.statusBarColor, isNull);
+        expect(annotatedRegion.value.systemNavigationBarColor, isNull);
         expect(
-          annotatedRegion.value.systemNavigationBarColor,
-          equals(AppColors.slate900),
+          annotatedRegion.value.systemNavigationBarContrastEnforced,
+          isFalse,
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
@@ -423,8 +433,11 @@ void main() {
         expect(scaffold.backgroundColor, equals(AppColors.midnightBase));
 
         final imageWidget = tester.widget<Image>(find.byType(Image));
+        final midnightProvider = imageWidget.image is ResizeImage
+            ? (imageWidget.image as ResizeImage).imageProvider
+            : imageWidget.image;
         expect(
-          (imageWidget.image as AssetImage).assetName,
+          (midnightProvider as AssetImage).assetName,
           equals('assets/images/vowl_splash_logo_dark.png'),
         );
 
@@ -432,9 +445,11 @@ void main() {
             .widget<AnnotatedRegion<SystemUiOverlayStyle>>(
               find.byType(AnnotatedRegion<SystemUiOverlayStyle>),
             );
+        expect(annotatedRegion.value.statusBarColor, isNull);
+        expect(annotatedRegion.value.systemNavigationBarColor, isNull);
         expect(
-          annotatedRegion.value.systemNavigationBarColor,
-          equals(AppColors.midnightBase),
+          annotatedRegion.value.systemNavigationBarContrastEnforced,
+          isFalse,
         );
         expect(
           annotatedRegion.value.statusBarIconBrightness,
@@ -509,8 +524,11 @@ void main() {
         final imageFinder = find.byType(Image);
         expect(imageFinder, findsOneWidget);
         final imageWidget = tester.widget<Image>(imageFinder);
+        final provider = imageWidget.image is ResizeImage
+            ? (imageWidget.image as ResizeImage).imageProvider
+            : imageWidget.image;
         expect(
-          (imageWidget.image as AssetImage).assetName,
+          (provider as AssetImage).assetName,
           equals('assets/images/vowl_splash_logo.png'),
         );
 

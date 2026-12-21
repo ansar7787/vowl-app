@@ -165,7 +165,7 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      final playButton = find.text('Play Arena Duel');
+      final playButton = find.text('Play Duel · 30');
       expect(playButton, findsOneWidget);
 
       await tester.tap(playButton);

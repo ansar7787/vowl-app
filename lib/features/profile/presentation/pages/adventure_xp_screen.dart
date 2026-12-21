@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vowl/core/presentation/widgets/ad_reward_card.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:intl/intl.dart' show NumberFormat;
+import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/app_logger.dart';
@@ -12,265 +11,237 @@ import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/features/profile/presentation/widgets/adventure_daily_xp_chart.dart';
-import 'package:vowl/features/profile/presentation/widgets/adventure_mastery_grid.dart';
 import 'package:vowl/features/profile/presentation/widgets/adventure_recent_activities.dart';
 import 'package:vowl/features/profile/presentation/widgets/adventure_store_section.dart';
 import 'package:vowl/features/profile/presentation/widgets/adventure_total_xp_card.dart';
 
-/// Screen presenting experience points breakdown, daily charts, and mastery grid.
+/// Clean-White Swiss Bento Adventure XP hub (`/xp-details`).
 class AdventureXPScreen extends StatelessWidget {
-  /// Creates an [AdventureXPScreen].
   const AdventureXPScreen({super.key});
+
+  void _onProgressionMessage(BuildContext context, ProgressionState state) {
+    final raw = state.message;
+    if (raw == null || raw.isEmpty) return;
+
+    final lower = raw.toLowerCase();
+    final isCoinError =
+        lower.contains('not enough') || lower.contains('insufficient') || lower.contains('lacking');
+    final isMaxShields = lower.contains('max-streak-shields') || lower.contains('max shields');
+    final isError = state.lastPurchaseSuccess == false ||
+        isCoinError ||
+        isMaxShields ||
+        lower.contains('failed');
+
+    final String display;
+    if (isCoinError) {
+      display = context.tr('adventure.insufficient_coins', fallback: 'Insufficient Vowl Coins!');
+    } else if (isMaxShields) {
+      display = context.tr('streak.max_shields_reached', fallback: 'Maximum Streak Shields already active!');
+    } else if (raw == 'progression.double_xp_activated') {
+      display = context.tr(raw, fallback: '2x XP activated for 24 hours!');
+    } else if (raw == 'progression.permanent_xp_boost_activated') {
+      display = context.tr(raw, fallback: 'Golden Scroll (1.1x XP) unlocked!');
+    } else if (raw == 'progression.streak_shield_purchased') {
+      display = context.tr(raw, fallback: 'Streak Shield added!');
+    } else if (raw.startsWith('Exception: ') || raw.startsWith('ServerFailure: ') || isError) {
+      if ((raw.startsWith('Exception: ') || raw.startsWith('ServerFailure: ')) &&
+          di.sl.isRegistered<AppLogger>()) {
+        di.sl<AppLogger>().error('Unhandled ProgressionBloc error', error: raw);
+      }
+      display = context.tr('adventure.generic_error', fallback: 'Something went wrong. Please try again.');
+    } else {
+      display = raw.startsWith('progression.')
+          ? context.tr('adventure.action_complete', fallback: 'Boost updated!')
+          : raw;
+    }
+
+    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().light();
+    CustomSnackBar.show(
+      context: context,
+      message: display,
+      type: isError ? CustomSnackBarType.error : CustomSnackBarType.success,
+    );
+    context.read<ProgressionBloc>().add(const ProgressionClearMessageRequested());
+  }
+
+  void _navigateBack(BuildContext context) {
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.canPop() ? context.pop() : context.go(AppRouter.profileRoute);
+      return;
+    }
+    Navigator.of(context).maybePop();
+  }
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final pillSurface = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final textTheme = Theme.of(context).textTheme;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final indigoAccent = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     return BlocListener<ProgressionBloc, ProgressionState>(
-      listenWhen: (previous, current) =>
-          current.message != null && current.message != previous.message,
-      listener: (context, state) {
-        if (state.message != null) {
-          final rawMessage = state.message!;
-          final lowerMsg = rawMessage.toLowerCase();
-          final isCoinError =
-              lowerMsg.contains('not enough') ||
-              lowerMsg.contains('insufficient') ||
-              lowerMsg.contains('lacking');
-          final isMaxShieldsError =
-              lowerMsg.contains('max-streak-shields') ||
-              lowerMsg.contains('max shields');
-          final isError =
-              state.lastPurchaseSuccess == false ||
-              isCoinError ||
-              isMaxShieldsError ||
-              lowerMsg.contains('failed');
-
-          String displayMessage;
-          if (isCoinError) {
-            displayMessage = context.tr(
-              'adventure.insufficient_coins',
-              fallback: 'Insufficient Vowl Coins!',
-            );
-          } else if (isMaxShieldsError) {
-            displayMessage = context.tr(
-              'streak.max_shields_reached',
-              fallback: 'You already hold the maximum Streak Shields!',
-            );
-          } else if (rawMessage.startsWith('Exception: ') ||
-              rawMessage.startsWith('ServerFailure: ') ||
-              isError) {
-            if (rawMessage.startsWith('Exception: ') ||
-                rawMessage.startsWith('ServerFailure: ')) {
-              if (di.sl.isRegistered<AppLogger>()) {
-                di.sl<AppLogger>().error(
-                  'Unhandled ProgressionBloc message shown as generic error',
-                  error: rawMessage,
-                );
-              }
-            }
-            displayMessage = context.tr(
-              'adventure.generic_error',
-              fallback: 'Something went wrong. Please try again.',
-            );
-          } else {
-            displayMessage = rawMessage;
-          }
-
-          if (di.sl.isRegistered<HapticService>()) {
-            di.sl<HapticService>().light();
-          }
-
-          CustomSnackBar.show(
-            context: context,
-            message: displayMessage,
-            type: isError
-                ? CustomSnackBarType.error
-                : CustomSnackBarType.success,
-          );
-
-          context.read<ProgressionBloc>().add(
-            const ProgressionClearMessageRequested(),
-          );
-        }
-      },
-      child: Builder(
-        builder: (context) {
-          final bgColor = Theme.of(context).scaffoldBackgroundColor;
-          return Scaffold(
-            backgroundColor: bgColor,
-            body: BlocBuilder<AuthBloc, AuthState>(
-              builder: (context, state) {
-                final user = state.user;
-                if (user == null) return const SizedBox.shrink();
-
-                return Stack(
-                  children: [
-                    const MeshGradientBackground(),
-                    SafeArea(
-                      child: RefreshIndicator(
-                        color: AppColors.indigo500,
-                        onRefresh: () async {
-                          context.read<AuthBloc>().add(const AuthRefreshUser());
-                          await Future<void>.delayed(
-                            const Duration(milliseconds: 350),
-                          );
-                        },
-                        child: CustomScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(
-                            parent: BouncingScrollPhysics(),
-                          ),
-                          slivers: [
-                            // ── App Bar ──────────────────────────────────
-                            SliverAppBar(
-                              pinned: true,
-                              floating: true,
-                              snap: true,
-                              automaticallyImplyLeading: false,
-                              backgroundColor: Colors.transparent,
-                              surfaceTintColor: Colors.transparent,
-                              elevation: 0,
-                              toolbarHeight: 64.h,
-                              titleSpacing: 16.r,
-                              centerTitle: false,
-                              title: Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 10.r,
-                                  vertical: 6.r,
+      listenWhen: (prev, curr) => curr.message != null && curr.message != prev.message,
+      listener: _onProgressionMessage,
+      child: Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        body: BlocBuilder<AuthBloc, AuthState>(
+          builder: (context, state) {
+            final user = state.user;
+            return SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  _XpHeaderBar(
+                    isRtl: isRtl,
+                    user: user,
+                    onBack: () => _navigateBack(context),
+                  ),
+                  Expanded(
+                    child: user == null
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(
+                                context.tr(
+                                  'adventure.xp_sign_in_prompt',
+                                  fallback: 'Sign in to view your XP velocity and power-ups.',
                                 ),
-                                decoration: BoxDecoration(
-                                  color: pillSurface,
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  border: Border.all(
-                                    color: isMidnight
-                                        ? Colors.white.withValues(alpha: 0.12)
-                                        : tokens.borderSubtle,
+                                textAlign: TextAlign.center,
+                                softWrap: true,
+                                style: textTheme.bodyMedium?.copyWith(color: tokens.textSecondary),
+                              ),
+                            ),
+                          )
+                        : RefreshIndicator(
+                            color: indigoAccent,
+                            onRefresh: () async {
+                              context.read<AuthBloc>().add(const AuthRefreshUser());
+                              await Future<void>.delayed(const Duration(milliseconds: 300));
+                            },
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 680),
+                                child: ListView(
+                                  physics: const AlwaysScrollableScrollPhysics(
+                                    parent: BouncingScrollPhysics(),
                                   ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
+                                  padding: EdgeInsets.fromLTRB(
+                                    16,
+                                    8,
+                                    16,
+                                    MediaQuery.paddingOf(context).bottom + 32,
+                                  ),
                                   children: [
-                                    Semantics(
-                                      label: context.tr(
-                                        'adventure.back_label',
-                                        fallback: 'Go back',
-                                      ),
-                                      child: SizedBox(
-                                        width: 32.r,
-                                        height: 32.r,
-                                        child: IconButton(
-                                          padding: EdgeInsets.zero,
-                                          iconSize: 18.r,
-                                          color: tokens.textPrimary,
-                                          onPressed: () => context.canPop()
-                                              ? context.pop()
-                                              : context.go(
-                                                  AppRouter.profileRoute,
-                                                ),
-                                          icon: const Icon(
-                                            Icons.arrow_back_ios_new_rounded,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: 6.r),
-                                    Flexible(
-                                      child: Text(
-                                        context.tr(
-                                          'adventure.screen_title',
-                                          fallback: 'Adventure XP',
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w800,
-                                          color: tokens.textPrimary,
-                                        ),
-                                      ),
-                                    ),
+                                    AdventureTotalXpCard(user: user),
+                                    const SizedBox(height: 14),
+                                    AdventureDailyXpChart(history: user.dailyXpHistory),
+                                    const SizedBox(height: 14),
+                                    AdventureStoreSection(user: user),
+                                    const SizedBox(height: 14),
+                                    AdventureRecentActivities(user: user),
                                   ],
                                 ),
                               ),
                             ),
+                          ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
 
-                            // ── Body Content ────────────────────────────
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.fromLTRB(
-                                  20.w,
-                                  20.h,
-                                  20.w,
-                                  0,
-                                ),
-                                child: AdventureTotalXpCard(user: user),
-                              ),
-                            ),
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 22.h),
-                                child: AdventureDailyXpChart(
-                                  history: user.dailyXpHistory,
-                                ),
-                              ),
-                            ),
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                                child: AdventureMasteryGrid(user: user),
-                              ),
-                            ),
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 22.h),
-                                child: AdventureStoreSection(user: user),
-                              ),
-                            ),
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: EdgeInsets.fromLTRB(
-                                  20.w,
-                                  0,
-                                  20.w,
-                                  user.isPremium ? 40.h : 0,
-                                ),
-                                child: AdventureRecentActivities(user: user),
-                              ),
-                            ),
-                            if (!user.isPremium)
-                              SliverToBoxAdapter(
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    20.w,
-                                    24.h,
-                                    20.w,
-                                    48.h,
-                                  ),
-                                  child: const AdRewardCard(
-                                    margin: EdgeInsets.zero,
-                                  ),
-                                ),
-                              ),
-                          ],
+class _XpHeaderBar extends StatelessWidget {
+  final bool isRtl;
+  final UserEntity? user;
+  final VoidCallback onBack;
+
+  const _XpHeaderBar({required this.isRtl, required this.user, required this.onBack});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final goldAccent = context.isDark ? AppColors.amber400 : AppColors.amber600;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+      child: Row(
+        children: [
+          Semantics(
+            button: true,
+            label: context.tr('common.back', fallback: 'Back'),
+            child: Material(
+              color: tokens.bentoCompartment,
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: onBack,
+                child: Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: tokens.border),
+                  ),
+                  child: Icon(
+                    isRtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
+                    size: 16,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              context.tr('adventure.screen_title', fallback: 'Adventure XP'),
+              softWrap: true,
+              style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary),
+            ),
+          ),
+          if (user != null)
+            Material(
+              color: tokens.rewardContainer,
+              borderRadius: BorderRadius.circular(999),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => GoRouter.maybeOf(context)?.push(AppRouter.questCoinsRoute),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: goldAccent.withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const VowlCoinIcon(size: 14),
+                      const SizedBox(width: 5),
+                      Text(
+                        NumberFormat.decimalPattern().format(user!.coins),
+                        style: textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: tokens.textPrimary,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  ),
+                ),
+              ),
             ),
-          );
-        },
+        ],
       ),
     );
   }

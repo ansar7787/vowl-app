@@ -38,6 +38,7 @@ mixin GameScreenMixin<T extends StatefulWidget> on State<T> {
   int? lastLives;
   GlobalKey<SpeedChallengeTimerState>? timerKey;
   AppLifecycleListener? _gameLifecycleListener;
+  Timer? _praiseTimer;
 
   /// Tracks question progression within the active 3-question level (1, 2, 3) for pitch scaling.
   int _levelQuestionIndex = 0;
@@ -126,6 +127,8 @@ mixin GameScreenMixin<T extends StatefulWidget> on State<T> {
   }
 
   void disposeGame() {
+    _praiseTimer?.cancel();
+    _praiseTimer = null;
     _gameLifecycleListener?.dispose();
     try {
       soundService.stopTts();
@@ -251,7 +254,9 @@ mixin GameScreenMixin<T extends StatefulWidget> on State<T> {
 
     if (_sessionHotStreak == 5) {
       if (di.sl.isRegistered<PraiseService>()) {
-        Timer(const Duration(milliseconds: 400), () {
+        _praiseTimer?.cancel();
+        _praiseTimer = Timer(const Duration(milliseconds: 400), () {
+          if (!mounted) return;
           try {
             di.sl<PraiseService>().givePraise(
               context: PraiseContext.hotStreak5,
@@ -261,7 +266,9 @@ mixin GameScreenMixin<T extends StatefulWidget> on State<T> {
       }
     } else if (_sessionHotStreak == 10) {
       if (di.sl.isRegistered<PraiseService>()) {
-        Timer(const Duration(milliseconds: 400), () {
+        _praiseTimer?.cancel();
+        _praiseTimer = Timer(const Duration(milliseconds: 400), () {
+          if (!mounted) return;
           try {
             di.sl<PraiseService>().givePraise(
               context: PraiseContext.hotStreak10,

@@ -121,6 +121,8 @@ class _LoadingOverlayState extends State<LoadingOverlay> {
       ),
       child: Image.asset(
         'assets/images/vowl_logo.webp',
+        cacheWidth: 192,
+        cacheHeight: 192,
         fit: BoxFit.contain,
         semanticLabel: 'Vowl Logo',
       ),

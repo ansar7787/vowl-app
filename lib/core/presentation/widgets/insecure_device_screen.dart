@@ -1,6 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_color_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 
 /// Static security alert screen shown when the app detects a rooted or
 /// jailbroken device. Intentionally wraps its own [MaterialApp] because it
@@ -18,7 +20,18 @@ class InsecureDeviceScreen extends StatelessWidget {
         Theme.of(context).extension<AppColorTokens>() ?? AppColorTokens.dark;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(extensions: const [AppColorTokens.dark]),
+      theme: ThemeData.dark().copyWith(
+        extensions: const [AppColorTokens.dark],
+        appBarTheme: AppBarTheme(
+          systemOverlayStyle: AppTheme.systemUiOverlayStyle(isDark: true),
+        ),
+      ),
+      builder: (context, child) {
+        SystemChrome.setSystemUIOverlayStyle(
+          AppTheme.systemUiOverlayStyle(isDark: true),
+        );
+        return child ?? const SizedBox.shrink();
+      },
       home: Scaffold(
         backgroundColor: AppColors.slate900,
         body: Semantics(

@@ -1,24 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:haptic_feedback/haptic_feedback.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/core/utils/app_router.dart';
+import 'package:vowl/core/utils/haptic_service.dart';
+import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/profile/domain/models/trophy_metadata.dart';
 
-/// Goal accelerator banner surfacing the nearest unearned achievement
-/// with live percentage proximity, glowing jewel splash pod, and 1-tap practice routing.
+/// Compact Swiss Bento goal-accelerator card for the closest unearned trophy (`<= 125` lines).
 class NextInReachRadar extends StatelessWidget {
-  /// Badge ID of the closest locked achievement.
   final String badgeId;
-
-  /// Calculated progress ratio (0.0 to 1.0).
   final double progress;
-
-  /// Authenticated user entity.
   final UserEntity? user;
 
   const NextInReachRadar({
@@ -28,9 +24,9 @@ class NextInReachRadar extends StatelessWidget {
     this.user,
   });
 
-  void _handleNavigate(BuildContext context, TrophyMetadata metadata) {
+  void _practice(BuildContext context, TrophyMetadata meta) {
     try {
-      Haptics.vibrate(HapticsType.medium).catchError((_) {});
+      if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
     } catch (_) {}
     const validCategories = {
       'speaking',
@@ -43,7 +39,7 @@ class NextInReachRadar extends StatelessWidget {
       'roleplay',
       'elitemastery',
     };
-    final cat = metadata.category.toLowerCase().trim();
+    final cat = meta.category.toLowerCase().trim();
     if (validCategories.contains(cat)) {
       context.push('${AppRouter.categoryGamesRoute}?category=$cat');
     } else {
@@ -53,191 +49,98 @@ class NextInReachRadar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = TrophyMetadata.forId(badgeId);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final catColor = CategoryColors.forCategory(metadata.category);
-    final accentColor = CategoryColors.accessibleAccent(
-      catColor,
-      isDark: isDark,
-    );
-    final darkVariant = CategoryColors.darkVariant(metadata.category);
-    final percentage = (progress.clamp(0.0, 1.0) * 100).toInt();
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final meta = TrophyMetadata.forId(badgeId);
+    final raw = CategoryColors.forCategory(meta.category);
+    final catAccent = CategoryColors.accessibleAccent(raw, isDark: isDark);
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final pct = (progress.clamp(0.0, 1.0) * 100).round();
+    final ratioText = meta.getProgressLabel(user, user?.badges ?? const []);
 
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-
-    final borderColor = isDark
-        ? accentColor.withValues(alpha: 0.35)
-        : accentColor.withValues(alpha: 0.25);
-
-    return ScaleButton(
-      onTap: () => _handleNavigate(context, metadata),
-      child: Container(
-        decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: borderColor, width: 1.2),
-        ),
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-        child: Row(
-          children: [
-            // 1. Glowing Category Jewel Splash Pod (Full bleed, big feel!)
-            Container(
-              width: 42.r,
-              height: 42.r,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  center: const Alignment(-0.2, -0.3),
-                  radius: 0.85,
-                  colors: [
-                    catColor.withValues(alpha: isDark ? 0.85 : 0.95),
-                    darkVariant.withValues(alpha: isDark ? 0.98 : 1.0),
+    return VowlBentoCard(
+      borderRadius: 16,
+      borderColor: catAccent,
+      padding: const EdgeInsets.all(12),
+      onTap: () => _practice(context, meta),
+      child: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: catAccent.withValues(alpha: isDark ? 0.16 : 0.10),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: catAccent),
+            ),
+            child: Icon(meta.icon, size: 19, color: catAccent),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      context.tr('profile.next_in_reach', fallback: 'CLOSEST TROPHY'),
+                      style: textTheme.labelSmall?.copyWith(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        color: catAccent,
+                      ),
+                    ),
+                    Text(
+                      '$pct% · $ratioText',
+                      style: textTheme.labelSmall?.copyWith(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textSecondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ],
                 ),
-                border: Border.all(
-                  color:
-                      catColor, // SAME COLOR as background: gives the circle a large, full bleed feel!
-                  width: 2.2.r,
+                const SizedBox(height: 2),
+                Text(
+                  meta.name,
+                  softWrap: true,
+                  style: textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: tokens.textPrimary,
+                  ),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: catColor.withValues(alpha: isDark ? 0.45 : 0.30),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Icon(metadata.icon, size: 19.r, color: Colors.white),
+                const SizedBox(height: 5),
+                VowlProgressBar(
+                  progress: progress.clamp(0.05, 1.0),
+                  height: 4,
+                  activeColor: catAccent,
+                  trackColor: tokens.divider,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+            decoration: BoxDecoration(
+              color: indigoAccent,
+              borderRadius: BorderRadius.circular(9),
+            ),
+            child: Text(
+              context.tr('common.play_short', fallback: 'Play'),
+              style: textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
               ),
             ),
-            SizedBox(width: 12.w),
-
-            // 2. Info & Sleek Progress Bar
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Flexible(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 6.r,
-                              height: 6.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: catColor,
-                              ),
-                            ),
-                            SizedBox(width: 5.w),
-                            Flexible(
-                              child: Text(
-                                'NEXT TROPHY',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontFamily: 'Outfit',
-                                  fontSize: 8.5.sp,
-                                  fontWeight: FontWeight.w900,
-                                  color: isDark
-                                      ? Colors.white
-                                      : AppColors.slate900,
-                                  letterSpacing: 1.0,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        '$percentage%',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 11.sp,
-                          fontWeight: FontWeight.w900,
-                          color: isDark ? Colors.white : AppColors.slate900,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 3.h),
-                  Text(
-                    metadata.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white : AppColors.slate900,
-                    ),
-                  ),
-                  SizedBox(height: 6.h),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6.r),
-                    child: LinearProgressIndicator(
-                      value: progress > 0 ? progress.clamp(0.04, 1.0) : 0.0,
-                      minHeight: 5.h,
-                      backgroundColor: isDark
-                          ? Colors.white.withValues(alpha: 0.08)
-                          : AppColors.slate100,
-                      valueColor: AlwaysStoppedAnimation<Color>(accentColor),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            SizedBox(width: 12.w),
-
-            // 3. Tactile Brand Action Button with Play Icon (Not an Arrow!)
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-              decoration: BoxDecoration(
-                color: AppColors.indigo500,
-                borderRadius: BorderRadius.circular(12.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.indigo500.withValues(alpha: 0.35),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.play_arrow_rounded,
-                    size: 16.r,
-                    color: Colors.white,
-                  ),
-                  SizedBox(width: 3.w),
-                  Text(
-                    'PLAY',
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

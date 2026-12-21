@@ -1,106 +1,92 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/features/premium/domain/entities/subscription_plan.dart';
 import 'package:vowl/features/premium/presentation/widgets/premium_plan_card.dart';
 
 void main() {
-  setUp(() {
-    VowlMotion.lowAnimationModeOverride.value = true;
-  });
-
-  Widget wrap(SubscriptionPlan plan, {bool isSelected = false}) {
-    return ScreenUtilInit(
-      designSize: const Size(393, 852),
-      builder: (context, _) => MaterialApp(
-        theme: ThemeData.light(),
-        home: Scaffold(
-          body: Padding(
-            padding: const EdgeInsets.all(24),
-            child: PremiumPlanCard(
-              plan: plan,
-              isSelected: isSelected,
-              onTap: () {},
-            ),
+  Widget wrap(SubscriptionPlan plan, {bool isSelected = false, String? googlePlayPrice, ThemeData? theme}) {
+    return MaterialApp(
+      theme: theme ?? AppTheme.lightTheme,
+      home: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: PremiumPlanCard(
+            plan: plan,
+            isSelected: isSelected,
+            googlePlayPrice: googlePlayPrice,
+            onTap: () {},
           ),
         ),
       ),
     );
   }
 
-  testWidgets(
-    'renders crisp white label text inside MOST POPULAR, BEST VALUE, and FESTIVE OFFER badges with accessible pill contrast',
-    (tester) async {
-      const festivePlan = SubscriptionPlan(
-        id: 'festive',
-        name: 'Festive Special',
-        price: 799,
-        oldPrice: 1799,
-        days: 365,
-        tag: 'FESTIVE OFFER',
-        color: '#F59E0B',
-        displayOrder: 0,
-      );
-      await tester.pumpWidget(wrap(festivePlan, isSelected: true));
-      await tester.pumpAndSettle();
+  testWidgets('renders white label text inside MOST POPULAR, BEST VALUE & FESTIVE OFFER tags with WCAG AA bg', (
+    tester,
+  ) async {
+    const festive = SubscriptionPlan(
+      id: 'festive',
+      name: 'Festive Special',
+      price: 799,
+      oldPrice: 1799,
+      days: 365,
+      tag: 'FESTIVE OFFER',
+      color: '#F59E0B',
+      displayOrder: 0,
+    );
+    await tester.pumpWidget(wrap(festive, isSelected: true));
+    await tester.pump();
 
-      final festiveText = tester.widget<Text>(find.text('FESTIVE OFFER'));
-      expect(festiveText.style?.color, Colors.white);
+    final festiveText = tester.widget<Text>(find.text('FESTIVE OFFER'));
+    expect(festiveText.style?.color, Colors.white);
+    final pill = tester.widget<Container>(
+      find.ancestor(of: find.text('FESTIVE OFFER'), matching: find.byType(Container)).first,
+    );
+    final bg = (pill.decoration as BoxDecoration).color!;
+    expect((1.05 / (bg.computeLuminance() + 0.05)), greaterThanOrEqualTo(4.5));
 
-      final pillContainer = tester.widget<Container>(
-        find
-            .ancestor(
-              of: find.text('FESTIVE OFFER'),
-              matching: find.byType(Container),
-            )
-            .first,
-      );
-      final decoration = pillContainer.decoration as BoxDecoration;
-      expect(decoration.color!.computeLuminance(), lessThanOrEqualTo(0.24));
+    const popular = SubscriptionPlan(
+      id: 'monthly',
+      name: 'Monthly',
+      price: 129,
+      oldPrice: 199,
+      days: 30,
+      tag: 'MOST POPULAR',
+      color: '#6366F1',
+      displayOrder: 1,
+    );
+    await tester.pumpWidget(wrap(popular, theme: AppTheme.darkTheme));
+    await tester.pump();
+    expect(tester.widget<Text>(find.text('MOST POPULAR')).style?.color, Colors.white);
+  });
 
-      const popularPlan = SubscriptionPlan(
-        id: 'monthly',
-        name: 'Monthly',
-        price: 129,
-        oldPrice: 199,
-        days: 30,
-        tag: 'MOST POPULAR',
-        color: '#6366F1',
-        displayOrder: 1,
-      );
-      await tester.pumpWidget(wrap(popularPlan));
-      await tester.pumpAndSettle();
+  testWidgets('renders accurate monthly/daily breakdown without chai copy & supports Google Play price', (
+    tester,
+  ) async {
+    const yearly = SubscriptionPlan(
+      id: 'yearly',
+      name: 'Yearly',
+      price: 999,
+      oldPrice: 1799,
+      days: 365,
+      tag: 'BEST VALUE',
+      color: '#10B981',
+      displayOrder: 2,
+    );
 
-      final popularText = tester.widget<Text>(find.text('MOST POPULAR'));
-      expect(popularText.style?.color, Colors.white);
-    },
-  );
+    await tester.pumpWidget(wrap(yearly, isSelected: true));
+    await tester.pump();
 
-  testWidgets(
-    'renders accurate daily and monthly pricing breakdown on yearly plan without chai copy',
-    (tester) async {
-      const yearlyPlan = SubscriptionPlan(
-        id: 'yearly',
-        name: 'Yearly',
-        price: 999,
-        oldPrice: 1799,
-        days: 365,
-        tag: 'BEST VALUE',
-        color: '#10B981',
-        displayOrder: 2,
-      );
+    expect(tester.widget<Text>(find.text('BEST VALUE')).style?.color, Colors.white);
+    expect(find.textContaining('/day'), findsOneWidget);
+    expect(find.textContaining('/month'), findsOneWidget);
+    expect(find.textContaining('82'), findsOneWidget); // 999 / (365/30) ~ 82
+    expect(find.textContaining('-44%'), findsOneWidget);
+    expect(find.textContaining('chai'), findsNothing);
 
-      await tester.pumpWidget(wrap(yearlyPlan, isSelected: true));
-      await tester.pumpAndSettle();
-
-      final bestValueText = tester.widget<Text>(find.text('BEST VALUE'));
-      expect(bestValueText.style?.color, Colors.white);
-
-      expect(find.textContaining('/day'), findsOneWidget);
-      expect(find.textContaining('/month'), findsOneWidget);
-      expect(find.textContaining('83'), findsOneWidget);
-      expect(find.textContaining('chai'), findsNothing);
-    },
-  );
+    await tester.pumpWidget(wrap(yearly, googlePlayPrice: '\$19.99', theme: AppTheme.midnightTheme));
+    await tester.pump();
+    expect(find.text('\$19.99'), findsOneWidget);
+  });
 }

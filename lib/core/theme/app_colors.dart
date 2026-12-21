@@ -89,26 +89,60 @@ class AppColors {
   /// Amber 900 — reward container (dark mode).
   static const Color amber900 = Color(0xFF78350F);
 
-  /// Gold — achievement stars, victory, 24k shimmer highlight.
-  static const Color gold = Color(0xFFFFD700);
+  /// Gold — luminous 24k bullion gold (zero black/brown mud, zero neon yellow).
+  static const Color gold = Color(0xFFF0AD00);
 
-  /// Gold Gradient — real-world 24k gold sheen matching the #1 avatar border.
-  static const List<Color> goldGradient = [gold, amber500];
+  /// Gold Fill — canonical solid badge/button fill paired with crisp `Colors.white`.
+  static const Color goldFill = gold;
 
-  /// Gold Solid — warm gold body color paired with [gold] for bars, borders & Light icons.
-  static const Color goldSolid = amber500;
+  /// Gold Lip — gleaming warm golden edge for tactile 3D Gold cards/buttons.
+  static const Color goldLip = Color(0xFFD48800);
 
-  /// Gold Light — warm 24k gold highlight for Dark & Midnight mode text/icons.
-  static const Color goldLight = amber400;
+  /// Gold Gradient — radiant 24k metallic gold sheen for medals and rings.
+  static const List<Color> goldGradient = [
+    Color(0xFFFFD028),
+    Color(0xFFE59D00),
+  ];
 
-  /// Gold Ink — high-contrast warm gold text on Light card surfaces (~3.85:1 bold UI).
-  static const Color goldInk = Color(0xFFB47800);
+  /// Gold Solid — canonical warm championship gold body color matching [gold].
+  static const Color goldSolid = gold;
 
-  /// Gold Shadow — warm deep-gold shadow behind crisp white ink on [goldGradient].
-  static const Color goldShadow = Color(0x737C4A00);
+  /// Gold Light — bright 24k gold highlight ink for Dark & Midnight surfaces.
+  static const Color goldLight = Color(0xFFFFD644);
 
-  /// Orange 500 — gradient pair for gold CTA.
+  /// Gold Ink — crisp vibrant Gold ink on Light card surfaces (zero black mud).
+  static const Color goldInk = Color(0xFFD48B00);
+
+  /// Gold Shadow — tight warm-gold rim tint keeping `Colors.white` legible on radiant gold.
+  static const Color goldShadow = Color(0x80A36200);
+
+  /// Orange 500 — warm ember highlight accent.
   static const Color orange500 = Color(0xFFFFA500);
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Silver & Bronze — Unified Metallic Tier System (White-Text Safe)
+  // ─────────────────────────────────────────────────────────────────────────
+
+  /// Brushed sterling silver fill (bright true metallic silver, crisp with `Colors.white`).
+  static const Color silverFill = Color(0xFF94A1B2);
+
+  /// Tactile bottom lip for Silver pills/badges.
+  static const Color silverLip = Color(0xFF707D8F);
+
+  /// High-contrast Silver ink/border on Light surfaces.
+  static const Color silverInk = Color(0xFF647185);
+
+  /// High-contrast Silver ink/ring on Dark & Midnight surfaces.
+  static const Color silverLight = Color(0xFFD8E0EC);
+
+  /// Silver Shadow — tight cool-steel rim tint keeping `Colors.white` razor crisp on sterling silver.
+  static const Color silverShadow = Color(0x80475569);
+
+  /// Silver Gradient — luminous two-tone brushed platinum-silver sheen for #2 medals.
+  static const List<Color> silverGradient = [
+    Color(0xFFC2CCD9),
+    Color(0xFF8B97A8),
+  ];
 
   // ─────────────────────────────────────────────────────────────────────────
   // Red / Rose — Error / Incorrect / Fail
@@ -200,7 +234,7 @@ class AppColors {
   // ─────────────────────────────────────────────────────────────────────────
 
   /// Pure crisp white canvas for Light mode (#FFFFFF), matching standard
-  /// real-world apps while crisp borders & soft shadows lift cards cleanly.
+  /// real-world apps while tactile borders, keycap lips & soft shadows lift cards cleanly.
   static const Color canvasLight = Color(0xFFFFFFFF);
 
   /// Neutral Gen-Z graphite-charcoal canvas for Dark mode (#111318) — pairs
@@ -269,9 +303,27 @@ class AppColors {
   static const Color cyan400 = Color(0xFF22D3EE);
 
   // ─────────────────────────────────────────────────────────────────────────
-  // Bronze — Badge system
+  // Bronze — Unified Burnished Copper-Bronze (White-Text Safe)
   // ─────────────────────────────────────────────────────────────────────────
 
-  /// Bronze — badge tier color.
+  /// Bronze — gleaming `#CD7F32` copper-bronze (zero muddy brown, crisp with `Colors.white`).
   static const Color bronze = Color(0xFFCD7F32);
+
+  /// Bronze Fill — canonical solid badge/button fill paired with `Colors.white`.
+  static const Color bronzeFill = bronze;
+
+  /// Bronze Lip — tactile copper-bronze bottom lip for Bronze cards/buttons.
+  static const Color bronzeLip = Color(0xFFAD6320);
+
+  /// Bronze Ink — vibrant burnished Bronze ink on Light card surfaces.
+  static const Color bronzeInk = Color(0xFFB86B24);
+
+  /// Bronze Light — authentic burnished bronze highlight on Dark & Midnight surfaces.
+  static const Color bronzeLight = Color(0xFFE6A566);
+
+  /// Bronze Gradient — gleaming `#CD7F32` copper-bronze sheen for #3 medals.
+  static const List<Color> bronzeGradient = [
+    Color(0xFFDC8F42),
+    Color(0xFFBE6E23),
+  ];
 }

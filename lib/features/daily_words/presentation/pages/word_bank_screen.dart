@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'package:intl/intl.dart';
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vowl/core/utils/app_router.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
@@ -20,6 +20,8 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/daily_words/data/services/daily_words_service.dart';
 import 'package:vowl/features/daily_words/domain/entities/word_progress.dart';
 import 'package:vowl/features/daily_words/presentation/bloc/daily_words_bloc.dart';
+import 'package:vowl/features/daily_words/presentation/widgets/word_bank_shimmer.dart';
+import 'package:vowl/features/home/presentation/utils/home_ritual_service.dart';
 
 /// Filter categories for the user's personal vocabulary word bank.
 enum WordBankFilter { all, today, practice, mastered }
@@ -48,7 +50,8 @@ class _WordBankScreenState extends State<WordBankScreen> {
   @override
   void initState() {
     super.initState();
-    _isPremium = context.read<AuthBloc>().state.user?.isPremium ?? false;
+    final authUser = context.read<AuthBloc>().state.user;
+    _isPremium = authUser?.isPremium ?? false;
 
     if (widget.initialFilter == 'today') {
       _currentFilter = WordBankFilter.today;
@@ -62,16 +65,39 @@ class _WordBankScreenState extends State<WordBankScreen> {
       _currentFilter = WordBankFilter.all;
     }
 
-    // Initial load of the word bank
+    DailyWordsService.changeNotifier.addListener(_onServiceUpdated);
+
+    // Initial load of the word bank scoped to user & placement
     context.read<DailyWordsBloc>().add(
-      WordBankLoadRequested(query: '', isPremium: _isPremium),
+      WordBankLoadRequested(
+        query: '',
+        isPremium: _isPremium,
+        userId: authUser?.id,
+        skillTier: authUser?.skillTier,
+        totalLevelsCompleted: authUser?.totalLevelsCompleted ?? 0,
+      ),
     );
 
     _searchController.addListener(_onSearchChanged);
   }
 
+  void _onServiceUpdated() {
+    if (!mounted) return;
+    final authUser = context.read<AuthBloc>().state.user;
+    context.read<DailyWordsBloc>().add(
+      WordBankLoadRequested(
+        query: _searchController.text.trim(),
+        isPremium: _isPremium,
+        userId: authUser?.id,
+        skillTier: authUser?.skillTier,
+        totalLevelsCompleted: authUser?.totalLevelsCompleted ?? 0,
+      ),
+    );
+  }
+
   @override
   void dispose() {
+    DailyWordsService.changeNotifier.removeListener(_onServiceUpdated);
     _debounceTimer?.cancel();
     _searchController.removeListener(_onSearchChanged);
     _searchController.dispose();
@@ -82,10 +108,14 @@ class _WordBankScreenState extends State<WordBankScreen> {
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 300), () {
       if (!mounted) return;
+      final authUser = context.read<AuthBloc>().state.user;
       context.read<DailyWordsBloc>().add(
         WordBankLoadRequested(
           query: _searchController.text.trim(),
           isPremium: _isPremium,
+          userId: authUser?.id,
+          skillTier: authUser?.skillTier,
+          totalLevelsCompleted: authUser?.totalLevelsCompleted ?? 0,
         ),
       );
     });
@@ -104,28 +134,23 @@ class _WordBankScreenState extends State<WordBankScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = context.isDark;
     return Scaffold(
-      backgroundColor: isDark ? AppColors.slate900 : Colors.white,
-      body: Stack(
-        children: [
-          const MeshGradientBackground(showLetters: false),
-          SafeArea(
-            child: BlocBuilder<DailyWordsBloc, DailyWordsState>(
-              builder: (context, state) {
-                if (state.status == DailyWordsStatus.loading ||
-                    state.status == DailyWordsStatus.initial) {
-                  return const Center(child: CircularProgressIndicator());
-                }
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(
+        child: BlocBuilder<DailyWordsBloc, DailyWordsState>(
+          builder: (context, state) {
+            if (state.status == DailyWordsStatus.loading ||
+                state.status == DailyWordsStatus.initial) {
+              return const WordBankShimmerLoading();
+            }
 
-                return _buildSliverContent(
-                  allWords: state.wordBankEntries,
-                  isDark: isDark,
-                );
-              },
-            ),
-          ),
-        ],
+            return _buildSliverContent(
+              allWords: state.wordBankEntries,
+              isDark: isDark,
+            );
+          },
+        ),
       ),
     );
   }
@@ -185,8 +210,10 @@ class _WordBankScreenState extends State<WordBankScreen> {
   }
 
   Widget _buildSliverAppBar(BuildContext context, bool isDark) {
+    final tokens = context.tokens;
     return SliverAppBar(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
       pinned: true,
       centerTitle: true,
@@ -194,15 +221,14 @@ class _WordBankScreenState extends State<WordBankScreen> {
         icon: Container(
           padding: EdgeInsets.all(8.r),
           decoration: BoxDecoration(
-            color: isDark
-                ? Colors.white.withValues(alpha: 0.1)
-                : Colors.black.withValues(alpha: 0.05),
-            shape: BoxShape.circle,
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: tokens.border, width: 1.0),
           ),
           child: Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 18.r,
-            color: Theme.of(context).colorScheme.onSurface,
+            color: tokens.textPrimary,
           ),
         ),
         onPressed: () {
@@ -214,28 +240,21 @@ class _WordBankScreenState extends State<WordBankScreen> {
           }
         },
       ),
-      title: AutoSizeText(
+      title: Text(
         context.tr('word_bank.title', fallback: 'Word Bank'),
+        softWrap: true,
         style: TextStyle(
           fontFamily: 'Outfit',
-          fontSize: 22.sp,
-          fontWeight: FontWeight.w700,
+          fontSize: 21,
+          fontWeight: FontWeight.w800,
           color: Theme.of(context).colorScheme.onSurface,
         ),
-        maxLines: 1,
       ),
     );
   }
 
   Widget _buildSearchBar(BuildContext context, bool isDark) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.slate800 : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
+    final tokens = context.tokens;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -244,9 +263,9 @@ class _WordBankScreenState extends State<WordBankScreen> {
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: cardBorder, width: 1),
+          color: tokens.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: tokens.border, width: 1),
         ),
         child: TextField(
           controller: _searchController,
@@ -306,13 +325,7 @@ class _WordBankScreenState extends State<WordBankScreen> {
     required int masteredCount,
     required bool isDark,
   }) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final containerBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark
-              ? AppColors.slate800.withValues(alpha: 0.6)
-              : AppColors.slate100);
+    final tokens = context.tokens;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -322,16 +335,9 @@ class _WordBankScreenState extends State<WordBankScreen> {
       child: Container(
         padding: EdgeInsets.all(4.r),
         decoration: BoxDecoration(
-          color: containerBg,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: isMidnight
-                ? Colors.white.withValues(alpha: 0.1)
-                : (isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : AppColors.slate200),
-            width: 1,
-          ),
+          color: tokens.bentoCompartment,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: tokens.border, width: 1.0),
         ),
         child: Row(
           children: [
@@ -439,17 +445,17 @@ class _WordBankScreenState extends State<WordBankScreen> {
           children: [
             Text(
               label,
+              softWrap: true,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 12.5.sp,
+                fontSize: 12.5,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                 color: isSelected
                     ? (isDark ? Colors.white : activeColor)
                     : (isDark ? Colors.white54 : AppColors.slate500),
-                height: 1.1,
+                height: 1.15,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
             SizedBox(height: 3.h),
             Container(
@@ -621,21 +627,64 @@ class _WordBankScreenState extends State<WordBankScreen> {
             child: _buildEmptyState(
               context,
               isDark,
-              customMessage: 'No words currently in practice. All caught up!',
+              customMessage: context.tr(
+                'word_bank.practice_empty',
+                fallback: 'No words currently in practice. All caught up!',
+              ),
               icon: Icons.school_rounded,
             ),
           ),
         ];
       }
+      final dueIds = di.sl<DailyWordsService>()
+          .wordsForReview
+          .map((w) => w.wordId)
+          .toSet();
+      final dueNowWords = practiceWords
+          .where((w) => dueIds.contains(w.wordId))
+          .toList();
+      final upcomingLearning = learningWords
+          .where((w) => !dueIds.contains(w.wordId))
+          .toList();
+      final upcomingReviewing = reviewingWords
+          .where((w) => !dueIds.contains(w.wordId))
+          .toList();
       final slivers = <Widget>[];
-      if (learningWords.isNotEmpty) {
+      if (dueNowWords.isNotEmpty) {
         slivers.add(
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
               child: _buildSectionHeader(
-                title: 'Learning',
-                count: learningWords.length,
+                title: context.tr('word_bank.due_now', fallback: 'Due Now'),
+                count: dueNowWords.length,
+                color: isDark ? AppColors.amber400 : AppColors.amber600,
+                icon: Icons.schedule_rounded,
+                isDark: isDark,
+              ),
+            ),
+          ),
+        );
+        slivers.add(
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) => _buildWordCard(dueNowWords[index], isDark),
+                childCount: dueNowWords.length,
+              ),
+            ),
+          ),
+        );
+      }
+      if (upcomingLearning.isNotEmpty) {
+        slivers.add(
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+              child: _buildSectionHeader(
+                title: context.tr('word_bank.learning', fallback: 'Learning'),
+                count: upcomingLearning.length,
                 color: AppColors.blue500,
                 icon: Icons.school_rounded,
                 isDark: isDark,
@@ -648,21 +697,22 @@ class _WordBankScreenState extends State<WordBankScreen> {
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
-                (context, index) => _buildWordCard(learningWords[index], isDark),
-                childCount: learningWords.length,
+                (context, index) =>
+                    _buildWordCard(upcomingLearning[index], isDark),
+                childCount: upcomingLearning.length,
               ),
             ),
           ),
         );
       }
-      if (reviewingWords.isNotEmpty) {
+      if (upcomingReviewing.isNotEmpty) {
         slivers.add(
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
               child: _buildSectionHeader(
-                title: 'Reviewing',
-                count: reviewingWords.length,
+                title: context.tr('word_bank.reviewing', fallback: 'Reviewing'),
+                count: upcomingReviewing.length,
                 color: AppColors.amber500,
                 icon: Icons.loop_rounded,
                 isDark: isDark,
@@ -675,8 +725,9 @@ class _WordBankScreenState extends State<WordBankScreen> {
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
-                (context, index) => _buildWordCard(reviewingWords[index], isDark),
-                childCount: reviewingWords.length,
+                (context, index) =>
+                    _buildWordCard(upcomingReviewing[index], isDark),
+                childCount: upcomingReviewing.length,
               ),
             ),
           ),
@@ -723,98 +774,97 @@ class _WordBankScreenState extends State<WordBankScreen> {
       ];
     }
 
-    // Default: WordBankFilter.all -> Sections for Learning, Reviewing, Mastered (no duplicate Today section)!
+    // Default: WordBankFilter.all -> Due Now first, then Learning, Reviewing, Mastered.
     if (allWords.isEmpty) {
       return [SliverToBoxAdapter(child: _buildEmptyState(context, isDark))];
     }
 
+    final dueIds = di.sl<DailyWordsService>()
+        .wordsForReview
+        .map((w) => w.wordId)
+        .toSet();
+    final activePractice = [...learningWords, ...reviewingWords];
+    final dueNowAll = activePractice
+        .where((w) => dueIds.contains(w.wordId))
+        .toList();
+    final nonDueLearning = learningWords
+        .where((w) => !dueIds.contains(w.wordId))
+        .toList();
+    final nonDueReviewing = reviewingWords
+        .where((w) => !dueIds.contains(w.wordId))
+        .toList();
+
     final slivers = <Widget>[];
-
-    if (learningWords.isNotEmpty) {
-      slivers.add(
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            child: _buildSectionHeader(
-              title: 'Learning',
-              count: learningWords.length,
-              color: AppColors.blue500,
-              icon: Icons.school_rounded,
-              isDark: isDark,
-            ),
-          ),
-        ),
-      );
-      slivers.add(
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildWordCard(learningWords[index], isDark),
-              childCount: learningWords.length,
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (reviewingWords.isNotEmpty) {
-      slivers.add(
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            child: _buildSectionHeader(
-              title: 'Reviewing',
-              count: reviewingWords.length,
-              color: AppColors.amber500,
-              icon: Icons.loop_rounded,
-              isDark: isDark,
-            ),
-          ),
-        ),
-      );
-      slivers.add(
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildWordCard(reviewingWords[index], isDark),
-              childCount: reviewingWords.length,
-            ),
-          ),
-        ),
-      );
-    }
-
-    if (masteredWords.isNotEmpty) {
-      slivers.add(
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-            child: _buildSectionHeader(
-              title: 'Mastered',
-              count: masteredWords.length,
-              color: AppColors.emerald500,
-              icon: Icons.workspace_premium_rounded,
-              isDark: isDark,
-            ),
-          ),
-        ),
-      );
-      slivers.add(
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildWordCard(masteredWords[index], isDark),
-              childCount: masteredWords.length,
-            ),
-          ),
-        ),
-      );
-    }
+    _appendWordSection(
+      slivers: slivers,
+      title: context.tr('word_bank.due_now', fallback: 'Due Now'),
+      words: dueNowAll,
+      color: isDark ? AppColors.amber400 : AppColors.amber600,
+      icon: Icons.schedule_rounded,
+      isDark: isDark,
+    );
+    _appendWordSection(
+      slivers: slivers,
+      title: 'Learning',
+      words: nonDueLearning,
+      color: AppColors.blue500,
+      icon: Icons.school_rounded,
+      isDark: isDark,
+    );
+    _appendWordSection(
+      slivers: slivers,
+      title: 'Reviewing',
+      words: nonDueReviewing,
+      color: AppColors.amber500,
+      icon: Icons.loop_rounded,
+      isDark: isDark,
+    );
+    _appendWordSection(
+      slivers: slivers,
+      title: 'Mastered',
+      words: masteredWords,
+      color: AppColors.emerald500,
+      icon: Icons.workspace_premium_rounded,
+      isDark: isDark,
+    );
 
     return slivers;
+  }
+
+  void _appendWordSection({
+    required List<Widget> slivers,
+    required String title,
+    required List<WordProgress> words,
+    required Color color,
+    required IconData icon,
+    required bool isDark,
+  }) {
+    if (words.isEmpty) return;
+    slivers.add(
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+          child: _buildSectionHeader(
+            title: title,
+            count: words.length,
+            color: color,
+            icon: icon,
+            isDark: isDark,
+          ),
+        ),
+      ),
+    );
+    slivers.add(
+      SliverPadding(
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+        sliver: SliverList(
+          delegate: SliverChildBuilderDelegate(
+            (context, index) => _buildWordCard(words[index], isDark),
+            childCount: words.length,
+          ),
+        ),
+      ),
+    );
   }
 
   String _formatLearnedDate(String rawDate, int box) {
@@ -864,11 +914,10 @@ class _WordBankScreenState extends State<WordBankScreen> {
                 Flexible(
                   child: Text(
                     title.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: TextStyle(
                       fontFamily: 'Outfit',
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.0,
                       color: color,
@@ -905,62 +954,55 @@ class _WordBankScreenState extends State<WordBankScreen> {
   }
 
   Widget _buildWordCard(WordProgress word, bool isDark) {
+    final tokens = context.tokens;
     return Padding(
       padding: EdgeInsets.only(bottom: 10.h),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18.r),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18.r),
-          onTap: () => _showWordDetailSheet(context, word, isDark),
-          child: GlassTile(
-            padding: EdgeInsets.all(16.r),
-            usePremiumStyle: false,
-            blur: 0,
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AutoSizeText(
-                        word.word,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w700,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                        maxLines: 1,
-                      ),
-                      SizedBox(height: 4.h),
-                      AutoSizeText(
-                        _formatLearnedDate(word.learnedDate, word.box),
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w400,
-                          color: isDark ? Colors.white54 : AppColors.slate500,
-                        ),
-                        maxLines: 1,
-                      ),
-                    ],
+      child: VowlBentoCard(
+        borderRadius: 16,
+        padding: const EdgeInsets.all(14),
+        onTap: () => _showWordDetailSheet(context, word, isDark),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    word.word,
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                      color: tokens.textPrimary,
+                    ),
                   ),
-                ),
-                IconButton(
-                  onPressed: () => _playTts(word.word),
-                  icon: Icon(
-                    Icons.volume_up_rounded,
-                    size: 20.r,
-                    color: AppColors.indigo500,
+                  const SizedBox(height: 3),
+                  Text(
+                    _formatLearnedDate(word.learnedDate, word.box),
+                    softWrap: true,
+                    style: TextStyle(
+                      fontFamily: 'Outfit',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: tokens.textSecondary,
+                    ),
                   ),
-                  tooltip: 'Listen to ${word.word}',
-                ),
-                SizedBox(width: 4.w),
-                _buildMasteryBadge(word.box, isDark),
-              ],
+                ],
+              ),
             ),
-          ),
+            IconButton(
+              onPressed: () => _playTts(word.word),
+              icon: Icon(
+                Icons.volume_up_rounded,
+                size: 20,
+                color: isDark ? AppColors.indigo400 : AppColors.indigo600,
+              ),
+              tooltip: 'Listen to ${word.word}',
+            ),
+            const SizedBox(width: 4),
+            _buildMasteryBadge(word.box, isDark),
+          ],
         ),
       ),
     );
@@ -991,30 +1033,19 @@ class _WordBankScreenState extends State<WordBankScreen> {
         isDismissible: true,
         backgroundColor: Colors.transparent,
         builder: (sheetContext) {
-          final isMidnight = isDark &&
-              Theme.of(sheetContext).scaffoldBackgroundColor == Colors.black;
+          final sheetTokens =
+              Theme.of(sheetContext).extension<AppColorTokens>() ??
+              (isDark ? AppColorTokens.dark : AppColorTokens.light);
           return Container(
             constraints: BoxConstraints(
               maxHeight: MediaQuery.of(sheetContext).size.height * 0.8,
             ),
             decoration: BoxDecoration(
-              color: isMidnight
-                  ? AppColors.midnightSurface
-                  : (isDark ? AppColors.slate900 : Colors.white),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-              border: isMidnight
-                  ? Border.all(
-                      color: Colors.white.withValues(alpha: 0.12),
-                      width: 1,
-                    )
-                  : null,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.25),
-                  blurRadius: 24,
-                  offset: const Offset(0, -4),
-                ),
-              ],
+              color: sheetTokens.surface,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+              border: Border(
+                top: BorderSide(color: sheetTokens.border, width: 1),
+              ),
             ),
             child: SafeArea(
               top: false,
@@ -1220,9 +1251,7 @@ class _WordBankScreenState extends State<WordBankScreen> {
                         vertical: 10.h,
                       ),
                       decoration: BoxDecoration(
-                        color: isMidnight
-                            ? AppColors.midnightNavy
-                            : (isDark ? AppColors.slate800 : AppColors.slate100),
+                        color: sheetTokens.bentoCompartment,
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Row(
@@ -1363,23 +1392,19 @@ class _WordBankScreenState extends State<WordBankScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (modalContext) {
-        final isMidnight = isDark &&
-            Theme.of(modalContext).scaffoldBackgroundColor == Colors.black;
+        final modalTokens =
+            Theme.of(modalContext).extension<AppColorTokens>() ??
+            (isDark ? AppColorTokens.dark : AppColorTokens.light);
         final bottomInset = MediaQuery.of(modalContext).viewInsets.bottom;
         return Padding(
           padding: EdgeInsets.only(bottom: bottomInset),
           child: Container(
             decoration: BoxDecoration(
-              color: isMidnight
-                  ? AppColors.midnightSurface
-                  : (isDark ? AppColors.slate900 : Colors.white),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-              border: isMidnight
-                  ? Border.all(
-                      color: Colors.white.withValues(alpha: 0.12),
-                      width: 1,
-                    )
-                  : null,
+              color: modalTokens.surface,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+              border: Border(
+                top: BorderSide(color: modalTokens.border, width: 1),
+              ),
             ),
             child: SafeArea(
               top: false,
@@ -1415,17 +1440,21 @@ class _WordBankScreenState extends State<WordBankScreen> {
                         ),
                         SizedBox(width: 8.w),
                         Expanded(
-                          child: AutoSizeText(
-                            'Test for Mastery · ${progress.word}',
+                          child: Text(
+                            context.tr(
+                              'word_bank.test_mastery_header',
+                              args: [progress.word],
+                              fallback: 'Test for Mastery · ${progress.word}',
+                            ),
+                            softWrap: true,
                             style: TextStyle(
                               fontFamily: 'Outfit',
-                              fontSize: 18.sp,
+                              fontSize: 18,
                               fontWeight: FontWeight.w700,
                               color: Theme.of(
                                 modalContext,
                               ).colorScheme.onSurface,
                             ),
-                            maxLines: 1,
                           ),
                         ),
                       ],
@@ -1463,6 +1492,12 @@ class _WordBankScreenState extends State<WordBankScreen> {
                         Navigator.of(modalContext).pop();
                         _haptics.success();
                         sound.playCorrect();
+                        final uid = context.read<AuthBloc>().state.user?.id;
+                        if (uid != null && uid.isNotEmpty) {
+                          unawaited(
+                            HomeRitualService.markWordReviewCompletedToday(uid),
+                          );
+                        }
                         context.read<DailyWordsBloc>().add(
                           DailyWordReviewed(
                             wordId: progress.wordId,
@@ -1554,16 +1589,16 @@ class _WordBankScreenState extends State<WordBankScreen> {
               color: isDark ? Colors.white24 : AppColors.slate300,
             ),
             SizedBox(height: 16.h),
-            AutoSizeText(
+            Text(
               message,
+              softWrap: true,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Outfit',
-                fontSize: 15.sp,
+                fontSize: 15,
                 fontWeight: FontWeight.w500,
                 color: isDark ? Colors.white54 : AppColors.slate500,
               ),
-              maxLines: 2,
             ),
           ],
         ),

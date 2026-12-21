@@ -20,5 +20,5 @@ class LeaderboardResult {
 /// Returning [Either<Failure, LeaderboardResult>] keeps error handling
 /// explicit and prevents uncaught exceptions from reaching the BLoC layer.
 abstract class LeaderboardRepository {
-  Future<Either<Failure, LeaderboardResult>> getTopUsers({int limit = 50});
+  Future<Either<Failure, LeaderboardResult>> getTopUsers({int limit = 100});
 }

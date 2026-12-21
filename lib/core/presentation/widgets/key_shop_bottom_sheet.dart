@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:vowl/core/presentation/widgets/game_confetti.dart';
+import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/presentation/widgets/modern_game_dialog.dart';
 import 'package:vowl/core/presentation/widgets/premium_store_bottom_sheet.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/widgets/shakeable_wrapper.dart';
-import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
-import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/ad_service.dart';
@@ -23,41 +19,27 @@ import 'package:vowl/core/utils/sound_service.dart';
 import 'package:vowl/features/auth/domain/usecases/add_golden_key.dart';
 import 'package:vowl/features/auth/domain/usecases/purchase_golden_key.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:vowl/features/premium/presentation/utils/premium_checkout_helper.dart';
 
-/// Modal bottom sheet allowing users to purchase Golden Keys with coins,
-/// watch rewarded ads within daily limits, or jump to the Store / Pro upgrade.
+/// Clean-Slate 2027 Swiss Bento Golden Key unlock sheet (`<= 265` lines).
 class KeyShopBottomSheet {
   const KeyShopBottomSheet._();
 
-  static void show({
-    required BuildContext context,
-    Color primaryColor = Colors.amber,
-  }) {
+  static void show({required BuildContext context, Color primaryColor = Colors.amber}) {
     final user = _tryReadAuthBloc(context)?.state.user;
     if (user?.isPremium == true) return;
-
-    showModalBottomSheet(
+    showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       useSafeArea: true,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
-      builder: (sheetContext) {
-        return _KeyShopContent(
-          parentContext: context,
-          primaryColor: primaryColor,
-        );
-      },
+      builder: (_) => _KeyShopContent(parentContext: context, primaryColor: primaryColor),
     );
   }
 
   static AuthBloc? _tryReadAuthBloc(BuildContext context) {
-    try {
-      return context.read<AuthBloc>();
-    } on ProviderNotFoundException {
-      return null;
-    }
+    try { return context.read<AuthBloc>(); } on ProviderNotFoundException { return null; }
   }
 }
 
@@ -65,10 +47,7 @@ class _KeyShopContent extends StatefulWidget {
   final BuildContext parentContext;
   final Color primaryColor;
 
-  const _KeyShopContent({
-    required this.parentContext,
-    required this.primaryColor,
-  });
+  const _KeyShopContent({required this.parentContext, required this.primaryColor});
 
   @override
   State<_KeyShopContent> createState() => _KeyShopContentState();
@@ -76,11 +55,11 @@ class _KeyShopContent extends StatefulWidget {
 
 class _KeyShopContentState extends State<_KeyShopContent> {
   static const int _keyCost = 150;
+  int _remainingAds = RewardLimitService.maxClaimsPerDay;
+  bool _loadingLimits = true;
+  bool _busy = false;
 
-  int _remainingClaims = RewardLimitService.maxClaimsPerDay;
-  bool _isLoadingLimits = true;
-  int _outOfAdsShake = 0;
-  bool _isProcessing = false;
+  HapticService? get _haptic => di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : null;
 
   @override
   void initState() {
@@ -90,795 +69,222 @@ class _KeyShopContentState extends State<_KeyShopContent> {
 
   Future<void> _loadLimits() async {
     try {
-      final remaining = await RewardLimitService.getRemainingClaims('keys');
-      if (!mounted) return;
-      setState(() {
-        _remainingClaims = remaining;
-        _isLoadingLimits = false;
-      });
+      final rem = await RewardLimitService.getRemainingClaims('keys');
+      if (mounted) setState(() { _remainingAds = rem; _loadingLimits = false; });
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _isLoadingLimits = false;
-      });
+      if (mounted) setState(() => _loadingLimits = false);
     }
   }
 
-  HapticService? get _haptic =>
-      di.sl.isRegistered<HapticService>() ? di.sl<HapticService>() : null;
-
-  AuthBloc? _tryReadAuthBloc(BuildContext context) {
-    if (di.sl.isRegistered<AuthBloc>()) {
-      return di.sl<AuthBloc>();
-    }
-    try {
-      return context.read<AuthBloc>();
-    } on ProviderNotFoundException {
-      try {
-        return widget.parentContext.read<AuthBloc>();
-      } on ProviderNotFoundException {
-        return null;
-      }
+  AuthBloc? _authBloc(BuildContext context) {
+    if (di.sl.isRegistered<AuthBloc>()) return di.sl<AuthBloc>();
+    try { return context.read<AuthBloc>(); } on ProviderNotFoundException {
+      try { return widget.parentContext.read<AuthBloc>(); } on ProviderNotFoundException { return null; }
     }
   }
 
-  AuthBloc? _tryWatchAuthBloc(BuildContext context) {
-    try {
-      return context.watch<AuthBloc>();
-    } on ProviderNotFoundException {
-      return null;
-    }
+  void _showResultDialog({required String title, required String desc, required bool success}) {
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => ModernGameDialog(
+        title: title,
+        description: desc,
+        buttonText: context.tr('store.got_it', fallback: 'Got It'),
+        isSuccess: success,
+        onButtonPressed: () => Navigator.of(ctx).pop(),
+      ),
+    );
   }
 
-  void _reloadUserProfile() {
-    _tryReadAuthBloc(context)?.add(const AuthReloadUser());
-  }
-
-  static Color _resolvePillBackground(Color accent) {
-    final hsl = HSLColor.fromColor(accent);
-    var current = accent;
-    var lightness = hsl.lightness;
-    while (_contrastWithWhite(current) < 4.5 && lightness > 0.14) {
-      lightness = (lightness - 0.05).clamp(0.14, 1.0);
-      current = hsl
-          .withSaturation((hsl.saturation + 0.06).clamp(0.0, 1.0))
-          .withLightness(lightness)
-          .toColor();
-    }
-    return current;
-  }
-
-  static double _contrastWithWhite(Color bg) =>
-      1.05 / (bg.computeLuminance() + 0.05);
-
-  Color _resolveReadableAccent(Color accent, {required bool isDark}) {
-    if (accent.computeLuminance() > 0.45) {
-      return isDark ? AppColors.amber400 : const Color(0xFFB45309);
-    }
-    return accent;
-  }
-
-  Future<void> _onBuyWithCoins(int userCoins) async {
-    if (_isProcessing) return;
-
+  Future<void> _buyWithCoins(int userCoins) async {
+    if (_busy) return;
     if (userCoins < _keyCost) {
-      _haptic?.light();
-      if (!mounted) return;
-      showDialog(
-        context: context,
-        builder: (ctx) => ModernGameDialog(
-          title: context.tr(
-            'store.not_enough_coins_title',
-            fallback: 'NOT ENOUGH COINS',
-          ),
-          description: context.tr(
-            'store.not_enough_currency_desc',
-            args: [
-              '$_keyCost',
-              context.tr('store.coins_lower', fallback: 'coins'),
-            ],
-            fallback: 'You need $_keyCost coins to get a key!',
-          ),
-          buttonText: context.tr(
-            'games.keep_playing',
-            fallback: 'KEEP PLAYING',
-          ),
-          isSuccess: false,
-          onButtonPressed: () => Navigator.of(ctx).pop(),
-        ),
-      );
+      _haptic?.selection();
+      Navigator.pop(context);
+      PremiumStoreBottomSheet.show(context: widget.parentContext);
       return;
     }
-
     if (!di.sl.isRegistered<PurchaseGoldenKey>()) {
-      _showPurchaseFailedDialog();
+      _showResultDialog(title: context.tr('store.purchase_failed_title', fallback: 'Purchase Failed'), desc: context.tr('store.purchase_failed_desc', fallback: 'Please try again.'), success: false);
       return;
     }
-
     _haptic?.selection();
-    setState(() => _isProcessing = true);
-
+    setState(() => _busy = true);
     try {
-      final result = await di.sl<PurchaseGoldenKey>().call(
-        const PurchaseGoldenKeyParams(cost: _keyCost),
-      );
+      final res = await di.sl<PurchaseGoldenKey>().call(const PurchaseGoldenKeyParams(cost: _keyCost));
       if (!mounted) return;
-      setState(() => _isProcessing = false);
-
-      result.fold(
-        (_) => _showPurchaseFailedDialog(),
+      setState(() => _busy = false);
+      res.fold(
+        (_) => _showResultDialog(title: context.tr('store.purchase_failed_title', fallback: 'Purchase Failed'), desc: context.tr('store.purchase_failed_desc', fallback: 'Could not unlock key.'), success: false),
         (_) {
-          _reloadUserProfile();
+          _authBloc(context)?.add(const AuthReloadUser());
           _haptic?.success();
-          if (di.sl.isRegistered<SoundService>()) {
-            di.sl<SoundService>().playCoinSparkle();
-          }
-          _showKeyGrantedDialog(
-            title: context.tr('store.got_key_title', fallback: 'GOT A KEY!'),
-          );
+          if (di.sl.isRegistered<SoundService>()) di.sl<SoundService>().playCoinSparkle();
+          _showResultDialog(title: context.tr('store.got_key_title', fallback: 'Golden Key Unlocked!'), desc: context.tr('store.key_added_desc', fallback: '+1 Golden Key added to your inventory.'), success: true);
         },
       );
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _isProcessing = false);
-      _showPurchaseFailedDialog();
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  void _onWatchAdTap(bool isPremium) {
-    if (_isProcessing) return;
-
-    if (_remainingClaims <= 0) {
-      _haptic?.light();
-      setState(() => _outOfAdsShake++);
-      showDialog(
-        context: context,
-        builder: (ctx) => ModernGameDialog(
-          title: context.tr(
-            'store.limit_reached_title',
-            fallback: 'DAILY LIMIT REACHED',
-          ),
-          description: context.tr(
-            'store.limit_reached_desc',
-            fallback:
-                'You have claimed all your free keys for today! Come back tomorrow or visit the Premium Store for unlimited access.',
-          ),
-          buttonText: context.tr('store.got_it', fallback: 'GOT IT'),
-          isSuccess: false,
-          onButtonPressed: () => Navigator.of(ctx).pop(),
-          customIcon: Icon(
-            Icons.lock_clock_rounded,
-            color: AppColors.amber600,
-            size: 48.sp,
-          ),
-        ),
+  void _watchAd(bool isPremium) {
+    if (_busy) return;
+    if (_remainingAds <= 0) {
+      _haptic?.error();
+      _showResultDialog(
+        title: context.tr('store.limit_reached_title', fallback: 'Daily Limit Reached'),
+        desc: context.tr('store.limit_reached_desc', fallback: 'All free ad keys claimed for today. Use Coins or go Pro!'),
+        success: false,
       );
       return;
     }
-
-    if (!di.sl.isRegistered<AdService>() || !di.sl.isRegistered<AddGoldenKey>()) {
-      _showRewardFailedDialog();
-      return;
-    }
-
+    if (!di.sl.isRegistered<AdService>() || !di.sl.isRegistered<AddGoldenKey>()) return;
     _haptic?.selection();
-    setState(() => _isProcessing = true);
-    var rewardEarned = false;
-
-    try {
-      di.sl<AdService>().showRewardedAd(
-        context: context,
-        isPremium: isPremium,
-        onUserEarnedReward: (_) {
-          rewardEarned = true;
-        },
-        onDismissed: () async {
-          if (!mounted) return;
-          if (!rewardEarned) {
-            setState(() => _isProcessing = false);
-            return;
-          }
-
-          try {
-            final result = await di.sl<AddGoldenKey>().call(
-              const AddGoldenKeyParams(amount: 1),
-            );
-
-            if (result.isRight()) {
-              await RewardLimitService.incrementClaimCount('keys');
-              final nextRemaining = await RewardLimitService.getRemainingClaims(
-                'keys',
-              );
-              if (mounted) {
-                _remainingClaims = nextRemaining;
-              }
-            }
-
-            if (!mounted) return;
-            setState(() => _isProcessing = false);
-
-            result.fold(
-              (_) => _showRewardFailedDialog(),
-              (_) {
-                _reloadUserProfile();
-                _haptic?.success();
-                if (di.sl.isRegistered<SoundService>()) {
-                  di.sl<SoundService>().playCoinSparkle();
-                }
-                _showKeyGrantedDialog(
-                  title: context.tr(
-                    'store.reward_unlocked_title',
-                    fallback: 'REWARD UNLOCKED!',
-                  ),
-                );
-              },
-            );
-          } catch (_) {
-            if (!mounted) return;
-            setState(() => _isProcessing = false);
-            _showRewardFailedDialog();
-          }
-        },
-      );
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _isProcessing = false);
-      _showRewardFailedDialog();
-    }
-  }
-
-  void _showPurchaseFailedDialog() {
-    _haptic?.error();
-    showDialog(
+    setState(() => _busy = true);
+    var earned = false;
+    di.sl<AdService>().showRewardedAd(
       context: context,
-      builder: (ctx) => ModernGameDialog(
-        title: context.tr(
-          'store.purchase_failed_title',
-          fallback: 'PURCHASE FAILED',
-        ),
-        description: context.tr(
-          'store.purchase_failed_desc',
-          fallback:
-              'Something went wrong and your coins were not spent. Please try again.',
-        ),
-        buttonText: context.tr('common.ok', fallback: 'OK').toUpperCase(),
-        isSuccess: false,
-        onButtonPressed: () => Navigator.of(ctx).pop(),
-      ),
-    );
-  }
-
-  void _showRewardFailedDialog() {
-    _haptic?.error();
-    showDialog(
-      context: context,
-      builder: (ctx) => ModernGameDialog(
-        title: context.tr(
-          'store.reward_failed_title',
-          fallback: 'REWARD FAILED',
-        ),
-        description: context.tr(
-          'store.reward_failed_desc',
-          fallback:
-              "We couldn't grant your reward. Please contact support if this keeps happening.",
-        ),
-        buttonText: context.tr('common.ok', fallback: 'OK').toUpperCase(),
-        isSuccess: false,
-        onButtonPressed: () => Navigator.of(ctx).pop(),
-      ),
-    );
-  }
-
-  void _showKeyGrantedDialog({required String title}) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => Material(
-        type: MaterialType.transparency,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            ModernGameDialog(
-              title: title,
-              description: context.tr(
-                'store.got_key_desc',
-                fallback: 'You got a Golden Key!',
-              ),
-              buttonText: context.tr('store.awesome', fallback: 'AWESOME'),
-              isSuccess: true,
-              onButtonPressed: () {
-                Navigator.of(ctx).pop();
-                if (mounted && context.mounted) {
-                  Navigator.of(context).pop();
-                }
-              },
-            ),
-            const Positioned.fill(
-              child: IgnorePointer(child: GameConfetti()),
-            ),
-          ],
-        ),
-      ),
+      isPremium: isPremium,
+      onUserEarnedReward: (_) => earned = true,
+      onDismissed: () async {
+        if (!mounted) return;
+        if (!earned) { setState(() => _busy = false); return; }
+        final res = await di.sl<AddGoldenKey>().call(const AddGoldenKeyParams(amount: 1));
+        if (res.isRight()) {
+          await RewardLimitService.incrementClaimCount('keys');
+          _remainingAds = await RewardLimitService.getRemainingClaims('keys');
+        }
+        if (!mounted) return;
+        setState(() => _busy = false);
+        res.fold(
+          (_) => _showResultDialog(title: context.tr('store.reward_failed_title', fallback: 'Reward Unavailable'), desc: context.tr('store.reward_failed_desc', fallback: 'Try again shortly.'), success: false),
+          (_) {
+            _authBloc(context)?.add(const AuthReloadUser());
+            _haptic?.success();
+            if (di.sl.isRegistered<SoundService>()) di.sl<SoundService>().playCoinSparkle();
+            _showResultDialog(title: context.tr('store.reward_unlocked_title', fallback: 'Reward Unlocked!'), desc: context.tr('store.key_added_desc', fallback: '+1 Golden Key added!'), success: true);
+          },
+        );
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-
-    final user =
-        _tryWatchAuthBloc(context)?.state.user ??
-        _tryReadAuthBloc(context)?.state.user;
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final amberAccent = isDark ? AppColors.amber400 : AppColors.amber600;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final ctaBg = PremiumCheckoutHelper.resolvePillBackground(widget.primaryColor);
+    final user = _authBloc(context)?.state.user;
+    final coins = user?.coins ?? 0;
+    final keys = user?.keys ?? 0;
     final isPremium = user?.isPremium ?? false;
-    final userCoins = user?.coins ?? 0;
-    final userKeys = user?.keys ?? 0;
+    final canAfford = coins >= _keyCost;
+    final stackCols = MediaQuery.sizeOf(context).width < 340 || (MediaQuery.textScalerOf(context).scale(14) / 14) >= 1.5;
 
-    final sheetBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final readableAccent = _resolveReadableAccent(
-      widget.primaryColor,
-      isDark: isDark,
+    final adButton = VowlBentoButton(
+      label: _loadingLimits
+          ? context.tr('store.loading_ad', fallback: 'Checking Ads...')
+          : (_remainingAds <= 0 ? context.tr('store.out_of_ads_today', fallback: 'Out of Ads Today') : '${context.tr('store.watch_ad_key', fallback: 'Watch Ad +1 Key')} ($_remainingAds)'),
+      leadingIcon: _remainingAds <= 0 ? Icons.lock_clock_rounded : Icons.play_circle_fill_rounded,
+      backgroundColor: tokens.bentoCompartment,
+      foregroundColor: _remainingAds <= 0 ? tokens.textDisabled : tokens.textPrimary,
+      borderColor: tokens.border,
+      minHeight: 44,
+      onTap: _busy ? null : () => _watchAd(isPremium),
     );
-    final ctaBg = _resolvePillBackground(widget.primaryColor);
-    final canAfford = userCoins >= _keyCost;
-    final bottomPadding = 24.h + MediaQuery.paddingOf(context).bottom;
+    final storeButton = VowlBentoButton(
+      label: context.tr('store.get_more_coins_keys', fallback: 'Coin Store'),
+      leadingIcon: Icons.storefront_rounded,
+      backgroundColor: tokens.bentoCompartment,
+      foregroundColor: tokens.textPrimary,
+      borderColor: tokens.border,
+      minHeight: 44,
+      onTap: _busy ? null : () { Navigator.pop(context); PremiumStoreBottomSheet.show(context: widget.parentContext); },
+    );
 
     return PopScope(
-      canPop: !_isProcessing,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          if (!_isProcessing) Navigator.pop(context);
-        },
-        child: GestureDetector(
-          onTap: () {},
-          child: Container(
-            padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, bottomPadding),
-            decoration: BoxDecoration(
-              color: sheetBg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-              border: Border(
-                top: BorderSide(
-                  color: isMidnight
-                      ? Colors.white.withValues(alpha: 0.14)
-                      : tokens.borderSubtle,
-                  width: 1.0,
-                ),
-              ),
-            ),
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+      canPop: !_busy,
+      child: Container(
+        decoration: BoxDecoration(color: tokens.surface, borderRadius: const BorderRadius.vertical(top: Radius.circular(20)), border: Border(top: BorderSide(color: tokens.border))),
+        padding: EdgeInsets.fromLTRB(16, 10, 16, 20 + MediaQuery.paddingOf(context).bottom),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(child: Container(width: 36, height: 4, decoration: BoxDecoration(color: tokens.divider, borderRadius: BorderRadius.circular(2)))),
+              const SizedBox(height: 12),
+              Row(
                 children: [
-                  // Drag handle + close header
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        width: 40.w,
-                        height: 4.h,
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? AppColors.slate700
-                              : AppColors.slate300,
-                          borderRadius: BorderRadius.circular(2.r),
-                        ),
-                      ),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: ScaleButton(
-                          onTap: _isProcessing
-                              ? null
-                              : () => Navigator.pop(context),
-                          child: Container(
-                            width: 34.r,
-                            height: 34.r,
-                            decoration: BoxDecoration(
-                              color: isMidnight
-                                  ? AppColors.midnightSurface
-                                  : tokens.surfaceVariant,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: tokens.borderSubtle),
-                            ),
-                            child: Icon(
-                              Icons.close_rounded,
-                              color: tokens.textSecondary,
-                              size: 18.r,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8.h),
-
-                  // Key emblem badge
-                  Container(
-                    width: 82.r,
-                    height: 82.r,
-                    decoration: BoxDecoration(
-                      color: readableAccent.withValues(
-                        alpha: isDark ? 0.16 : 0.10,
-                      ),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: readableAccent.withValues(
-                          alpha: isDark ? 0.35 : 0.25,
-                        ),
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.key_rounded,
-                        size: 44.r,
-                        color: readableAccent,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 14.h),
-
-                  Text(
-                    context.tr(
-                      'store.golden_key_title_short',
-                      fallback: 'Golden Key',
-                    ),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.w900,
-                      color: tokens.textPrimary,
-                      letterSpacing: 0.4,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    context.tr(
-                      'store.golden_key_desc_short',
-                      fallback: 'Unlocks map gates.',
-                    ),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 13.5.sp,
-                      color: tokens.textSecondary,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 14.h),
-
-                  // Compact live balances strip
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 10.w,
-                    runSpacing: 6.h,
-                    children: [
-                      _BalancePill(
-                        tokens: tokens,
-                        isMidnight: isMidnight,
-                        leading: VowlCoinIcon(size: 14.r),
-                        label: NumberFormat.decimalPattern().format(userCoins),
-                      ),
-                      _BalancePill(
-                        tokens: tokens,
-                        isMidnight: isMidnight,
-                        leading: Icon(
-                          Icons.key_rounded,
-                          size: 14.r,
-                          color: readableAccent,
-                        ),
-                        label: '$userKeys',
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20.h),
-
-                  // Primary CTA: Buy Key with Coins (accessible fill + pure Colors.white foreground)
-                  ScaleButton(
-                    onTap: _isProcessing
-                        ? null
-                        : () => _onBuyWithCoins(userCoins),
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(vertical: 14.h),
-                      decoration: BoxDecoration(
-                        color: canAfford ? ctaBg : AppColors.slate500,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      alignment: Alignment.center,
-                      child: _isProcessing
-                          ? VowlButtonSpinner(color: Colors.white, size: 22.r)
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                VowlCoinIcon(color: Colors.white, size: 19.r),
-                                SizedBox(width: 8.w),
-                                Text(
-                                  context.tr(
-                                    'store.buy_for_coins',
-                                    args: ['$_keyCost'],
-                                    fallback: '$_keyCost Coins',
-                                  ),
-                                  style: TextStyle(
-                                    fontFamily: 'Outfit',
-                                    fontSize: 15.5.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                    letterSpacing: 0.4,
-                                  ),
-                                ),
-                              ],
-                            ),
-                    ),
-                  ),
-
-                  if (!isPremium) ...[
-                    SizedBox(height: 12.h),
-
-                    // Secondary Actions Row: Watch Ad + Store
-                    Row(
+                  Container(width: 36, height: 36, decoration: BoxDecoration(color: tokens.bentoCompartment, borderRadius: BorderRadius.circular(10), border: Border.all(color: tokens.border)), child: Icon(Icons.key_rounded, size: 19, color: amberAccent)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: ScaleButton(
-                            onTap: _isProcessing
-                                ? null
-                                : () => _onWatchAdTap(isPremium),
-                            child: ShakeableWrapper(
-                              shakeCount: _outOfAdsShake,
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 12.h,
-                                  horizontal: 10.w,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: tokens.surfaceVariant,
-                                  borderRadius: BorderRadius.circular(14.r),
-                                  border: Border.all(
-                                    color: tokens.borderSubtle,
-                                  ),
-                                ),
-                                alignment: Alignment.center,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      _isLoadingLimits
-                                          ? Icons.hourglass_empty_rounded
-                                          : _remainingClaims <= 0
-                                          ? Icons.lock_clock_rounded
-                                          : Icons.play_circle_fill_rounded,
-                                      color: _remainingClaims <= 0
-                                          ? tokens.textTertiary
-                                          : tokens.textPrimary,
-                                      size: 18.r,
-                                    ),
-                                    SizedBox(width: 6.w),
-                                    Flexible(
-                                      child: FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          _isLoadingLimits
-                                              ? context.tr(
-                                                  'store.loading_ad',
-                                                  fallback: 'Loading Ad...',
-                                                )
-                                              : _remainingClaims <= 0
-                                              ? context.tr(
-                                                  'store.out_of_ads_today',
-                                                  fallback: 'Out of Ads Today',
-                                                )
-                                              : context.tr(
-                                                  'store.watch_ad_key',
-                                                  fallback: 'Watch Ad for Key',
-                                                ),
-                                          style: TextStyle(
-                                            fontFamily: 'Outfit',
-                                            fontSize: 13.5.sp,
-                                            fontWeight: FontWeight.w700,
-                                            color: _remainingClaims <= 0
-                                                ? tokens.textTertiary
-                                                : tokens.textPrimary,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 10.w),
-                        Expanded(
-                          child: ScaleButton(
-                            onTap: _isProcessing
-                                ? null
-                                : () {
-                                    Navigator.pop(context);
-                                    PremiumStoreBottomSheet.show(
-                                      context: widget.parentContext,
-                                    );
-                                  },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                vertical: 12.h,
-                                horizontal: 10.w,
-                              ),
-                              decoration: BoxDecoration(
-                                color: tokens.surfaceVariant,
-                                borderRadius: BorderRadius.circular(14.r),
-                                border: Border.all(color: tokens.borderSubtle),
-                              ),
-                              alignment: Alignment.center,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.storefront_rounded,
-                                    color: tokens.textPrimary,
-                                    size: 18.r,
-                                  ),
-                                  SizedBox(width: 6.w),
-                                  Flexible(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                        context.tr(
-                                          'store.get_more_coins_keys',
-                                          fallback: 'Store',
-                                        ),
-                                        style: TextStyle(
-                                          fontFamily: 'Outfit',
-                                          fontSize: 13.5.sp,
-                                          fontWeight: FontWeight.w700,
-                                          color: tokens.textPrimary,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                        Text(context.tr('store.golden_key_title_short', fallback: 'Golden Key'), softWrap: true, style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, color: tokens.textPrimary)),
+                        Text(context.tr('store.golden_key_desc_short', fallback: 'Unlocks map toll gates'), softWrap: true, style: textTheme.labelSmall?.copyWith(color: tokens.textSecondary, fontWeight: FontWeight.w600)),
                       ],
                     ),
-
-                    SizedBox(height: 16.h),
-
-                    // Premium bypass card
-                    ScaleButton(
-                      onTap: _isProcessing
-                          ? null
-                          : () {
-                              Navigator.pop(context);
-                              widget.parentContext.push(AppRouter.premiumRoute);
-                            },
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(14.r),
-                        decoration: BoxDecoration(
-                          color: readableAccent.withValues(
-                            alpha: isDark ? 0.12 : 0.08,
-                          ),
-                          borderRadius: BorderRadius.circular(18.r),
-                          border: Border.all(
-                            color: readableAccent.withValues(
-                              alpha: isDark ? 0.30 : 0.25,
-                            ),
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.all(8.r),
-                              decoration: BoxDecoration(
-                                color: readableAccent.withValues(alpha: 0.16),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                Icons.workspace_premium_rounded,
-                                color: readableAccent,
-                                size: 22.r,
-                              ),
-                            ),
-                            SizedBox(width: 12.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    context.tr(
-                                      'store.tired_of_keys',
-                                      fallback: 'Tired of Keys?',
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 15.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: readableAccent,
-                                    ),
-                                  ),
-                                  SizedBox(height: 2.h),
-                                  Text(
-                                    context.tr(
-                                      'store.premium_bypass_gates',
-                                      fallback:
-                                          'Premium users bypass all gates!',
-                                    ),
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w500,
-                                      color: tokens.textSecondary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Icon(
-                              Icons.chevron_right_rounded,
-                              color: readableAccent,
-                              size: 22.r,
-                            ),
-                          ],
-                        ),
-                      ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: BoxDecoration(color: tokens.bentoCompartment, borderRadius: BorderRadius.circular(9), border: Border.all(color: tokens.border)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const VowlCoinIcon(size: 12),
+                        const SizedBox(width: 3),
+                        Text(NumberFormat.compact().format(coins), style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w900, color: tokens.textPrimary, fontFeatures: const [FontFeature.tabularFigures()])),
+                        const SizedBox(width: 6),
+                        Icon(Icons.key_rounded, size: 12, color: amberAccent),
+                        const SizedBox(width: 2),
+                        Text('$keys', style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w900, color: amberAccent, fontFeatures: const [FontFeature.tabularFigures()])),
+                      ],
                     ),
-                  ],
+                  ),
+                  IconButton(onPressed: _busy ? null : () => Navigator.pop(context), icon: Icon(Icons.close_rounded, size: 20, color: tokens.textSecondary)),
                 ],
               ),
-            ),
+              const SizedBox(height: 14),
+              VowlBentoButton(
+                label: _busy
+                    ? '...'
+                    : (canAfford
+                          ? context.tr('store.buy_for_coins', args: ['$_keyCost'], fallback: 'Unlock 1 Key · $_keyCost Coins')
+                          : 'Need ${_keyCost - coins} more Coins · Open Store'),
+                leadingIcon: canAfford ? Icons.key_rounded : Icons.storefront_rounded,
+                backgroundColor: canAfford ? ctaBg : indigoAccent,
+                onTap: _busy ? null : () => _buyWithCoins(coins),
+              ),
+              if (!isPremium) ...[
+                const SizedBox(height: 10),
+                if (stackCols) ...[adButton, const SizedBox(height: 8), storeButton] else Row(children: [Expanded(child: adButton), const SizedBox(width: 8), Expanded(child: storeButton)]),
+                const SizedBox(height: 10),
+                VowlBentoCard(
+                  borderRadius: 12,
+                  backgroundColor: tokens.brandTint,
+                  borderColor: indigoAccent,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  onTap: _busy ? null : () { Navigator.pop(context); widget.parentContext.push(AppRouter.premiumRoute); },
+                  child: Row(
+                    children: [
+                      Icon(LucideIcons.shieldCheck, size: 16, color: indigoAccent),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(context.tr('store.go_pro_keys_bypass', fallback: 'Vowl Pro · Unlimited Keys & Ad-Free'), softWrap: true, style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary))),
+                      Icon(Icons.chevron_right_rounded, size: 18, color: indigoAccent),
+                    ],
+                  ),
+                ),
+              ],
+            ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _BalancePill extends StatelessWidget {
-  final AppColorTokens tokens;
-  final bool isMidnight;
-  final Widget leading;
-  final String label;
-
-  const _BalancePill({
-    required this.tokens,
-    required this.isMidnight,
-    required this.leading,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: isMidnight ? Colors.black : tokens.surfaceVariant,
-        borderRadius: BorderRadius.circular(999.r),
-        border: Border.all(color: tokens.borderSubtle),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          leading,
-          SizedBox(width: 5.w),
-          Text(
-            label,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w800,
-              color: tokens.textPrimary,
-            ),
-          ),
-        ],
       ),
     );
   }

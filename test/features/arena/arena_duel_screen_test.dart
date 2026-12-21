@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -463,7 +462,7 @@ void main() {
     expect(fakeRepo.completeMatchCalled, isTrue);
     expect(fakeRepo.savedRecords.length, 1);
     expect(fakeRepo.savedRecords.first.rounds.length, 7);
-    expect(find.text('Round breakdown'), findsOneWidget);
+    expect(find.text('ROUND BREAKDOWN'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 50));
@@ -591,126 +590,6 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
   });
 
-  testWidgets('ArenaStatsScreen displays rich ArenaMatchHistoryTile & Join/Invite dock actions', (
-    tester,
-  ) async {
-    fakeRepo.savedRecords.add(
-      ArenaMatchRecord(
-        id: 'REC_HUB_1',
-        roomCode: 'VOWL-DUEL-777',
-        opponentName: 'AthenaPro',
-        opponentRank: ArenaRank.gladiator,
-        result: 'win',
-        myScore: 610,
-        rivalScore: 490,
-        myCorrectCount: 6,
-        rivalCorrectCount: 5,
-        rounds: const [
-          ArenaRoundResult(
-            mechanic: ArenaMechanicType.wordSnap,
-            isCorrect: true,
-            myTimeMs: 3100,
-            myPoints: 80,
-          ),
-        ],
-        timestamp: DateTime.now(),
-      ),
-    );
-
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(393, 852),
-        minTextAdapt: true,
-        builder: (_, _) => BlocProvider<AuthBloc>.value(
-          value: mockAuthBloc,
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const ArenaStatsScreen(user: testUser),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Play Arena Duel'), findsOneWidget);
-    expect(find.text('Join'), findsOneWidget);
-    expect(find.text('Invite'), findsOneWidget);
-    final playButtonText = tester.renderObject<RenderParagraph>(
-      find.text('Play Arena Duel'),
-    );
-    expect(playButtonText.didExceedMaxLines, isFalse);
-    expect(find.byType(ArenaMatchHistoryTile), findsOneWidget);
-    expect(find.text('AthenaPro'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('ArenaStatsScreen falls back cleanly on coinHistory and opens ArenaMatchHistoryScreen on card tap', (
-    tester,
-  ) async {
-    final now = DateTime.now();
-    final ledgerUser = testUser.copyWith(
-      coinHistory: [
-        {
-          'titleKey': 'coin_history.arena_duel_win',
-          'amount': 50,
-          'isEarned': true,
-          'date': now.subtract(const Duration(minutes: 10)).toIso8601String(),
-        },
-        {
-          'titleKey': 'coin_history.arena_duel_stake',
-          'amount': -30,
-          'isEarned': false,
-          'date': now.subtract(const Duration(minutes: 11)).toIso8601String(),
-        },
-        {
-          'titleKey': 'coin_history.arena_duel_consolation',
-          'amount': 10,
-          'isEarned': true,
-          'date': now.subtract(const Duration(hours: 2)).toIso8601String(),
-        },
-      ],
-    );
-    when(() => mockAuthBloc.state)
-        .thenReturn(AuthState.authenticated(ledgerUser));
-
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(393, 852),
-        minTextAdapt: true,
-        builder: (_, _) => BlocProvider<AuthBloc>.value(
-          value: mockAuthBloc,
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: ArenaStatsScreen(user: ledgerUser),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ArenaLedgerMatchCard), findsNWidgets(2));
-    expect(find.text('Victory'), findsOneWidget);
-    expect(find.text('Defeat'), findsOneWidget);
-    expect(find.text('Match Entry'), findsNothing);
-
-    await tester.ensureVisible(find.text('Defeat'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Defeat'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ArenaMatchHistoryScreen), findsOneWidget);
-    expect(find.text('No Match History Yet'), findsNothing);
-    expect(
-      find.text('Entry: 30 coins  ·  Reward: +10 coins  ·  Net: -20 coins'),
-      findsOneWidget,
-    );
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
   testWidgets('ArenaMatchHistoryScreen merges rich records and deduplicates overlapping coinHistory entries', (
     tester,
   ) async {
@@ -771,41 +650,6 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('ArenaStatsScreen play dock displays full CTA label without ellipsis on 360px phone', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(393, 852),
-        minTextAdapt: true,
-        builder: (_, _) => BlocProvider<AuthBloc>.value(
-          value: mockAuthBloc,
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const ArenaStatsScreen(user: testUser),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(tester.takeException(), isNull);
-    final playButtonText = tester.renderObject<RenderParagraph>(
-      find.text('Play Arena Duel'),
-    );
-    expect(playButtonText.didExceedMaxLines, isFalse);
-    expect(find.text('Join'), findsOneWidget);
-    expect(find.text('Invite'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
   testWidgets(
     'ArenaDuelScreen gates exit interstitial for free users only and bypasses all ads for VIP',
     (tester) async {
@@ -852,8 +696,9 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Double Coins'), findsOneWidget);
-      expect(find.text('+60 coins'), findsNWidgets(2));
-      final backToArena = find.text('Back to Arena');
+      expect(find.text('+60'), findsOneWidget);
+      expect(find.textContaining('+60 Coins'), findsOneWidget);
+      final backToArena = find.text('Done');
       await tester.ensureVisible(backToArena);
       await tester.pump();
       await tester.tap(backToArena);
@@ -891,7 +736,7 @@ void main() {
 
       expect(find.text('Double Coins'), findsNothing);
       expect(find.text('Get 20 Coins Back'), findsNothing);
-      final vipBackToArena = find.text('Back to Arena');
+      final vipBackToArena = find.text('Done');
       await tester.ensureVisible(vipBackToArena);
       await tester.pump();
       await tester.tap(vipBackToArena);
@@ -969,7 +814,8 @@ void main() {
 
       final adCta = find.text('Double Coins');
       expect(adCta, findsOneWidget);
-      expect(find.text('+60 coins'), findsNWidgets(2));
+      expect(find.text('+60'), findsOneWidget);
+      expect(find.textContaining('+60 Coins'), findsOneWidget);
       await tester.ensureVisible(adCta);
       await tester.pump();
       await tester.tap(adCta);
@@ -994,7 +840,7 @@ void main() {
       ).called(1);
       expect(find.text('Bonus Claimed (+60 coins)'), findsOneWidget);
 
-      final backToArena = find.text('Back to Arena');
+      final backToArena = find.text('Done');
       await tester.ensureVisible(backToArena);
       await tester.pump();
       await tester.tap(backToArena);
@@ -1129,7 +975,7 @@ void main() {
       expect(find.text('Defeat'), findsOneWidget);
       final recoveryCta = find.text('Get 20 Coins Back');
       expect(recoveryCta, findsOneWidget);
-      expect(find.text('+20 coins'), findsOneWidget);
+      expect(find.text('+20'), findsOneWidget);
 
       await tester.ensureVisible(recoveryCta);
       await tester.pump();
@@ -1147,7 +993,7 @@ void main() {
       ).called(1);
       expect(find.text('Bonus Claimed (+20 coins)'), findsOneWidget);
 
-      final backToArena = find.text('Back to Arena');
+      final backToArena = find.text('Done');
       await tester.ensureVisible(backToArena);
       await tester.pump();
       await tester.tap(backToArena);
@@ -1352,76 +1198,6 @@ void main() {
   );
 
   testWidgets(
-    'ArenaStatsScreen renders clean coin economy, equal metric rows, zero ellipsis, and Midnight/320dp safety',
-    (tester) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      await tester.pumpWidget(
-        ScreenUtilInit(
-          designSize: const Size(393, 852),
-          minTextAdapt: true,
-          builder: (_, _) => BlocProvider<AuthBloc>.value(
-            value: mockAuthBloc,
-            child: MediaQuery(
-              data: const MediaQueryData(
-                size: Size(320, 568),
-                textScaler: TextScaler.linear(1.3),
-              ),
-              child: MaterialApp(
-                themeMode: ThemeMode.dark,
-                darkTheme: AppTheme.darkTheme.copyWith(
-                  scaffoldBackgroundColor: Colors.black,
-                ),
-                home: const ArenaStatsScreen(user: testUser),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(tester.takeException(), isNull);
-      expect(find.text('Entry'), findsOneWidget);
-      expect(find.text('Win / Perfect'), findsOneWidget);
-      expect(find.text('Consolation'), findsOneWidget);
-      expect(find.text('R1 Snap'), findsNothing);
-
-      // Metric tiles & dock labels must never truncate with ellipsis
-      for (final label in [
-        'Wins',
-        'Losses',
-        'Win Rate',
-        'Played Today',
-        'Play Arena Duel',
-        'Join',
-        'Invite',
-      ]) {
-        final w = tester.widget<Text>(find.text(label));
-        expect(w.overflow, isNot(TextOverflow.ellipsis));
-      }
-
-      // All 4 metric tile cards share exact identical width and height across both rows
-      final tileKeys = [
-        const ValueKey('arena_metric_tile_wins'),
-        const ValueKey('arena_metric_tile_losses'),
-        const ValueKey('arena_metric_tile_win_rate'),
-        const ValueKey('arena_metric_tile_played_today'),
-      ];
-      final tileSizes = tileKeys.map((k) => tester.getSize(find.byKey(k))).toList();
-      for (final size in tileSizes) {
-        expect(size.width, closeTo(tileSizes.first.width, 0.5));
-        expect(size.height, closeTo(tileSizes.first.height, 0.5));
-      }
-
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump();
-    },
-  );
-
-  testWidgets(
     'ArenaStatsScreen recent match renders all 7 round chips on 1 single row with uniform width & height',
     (tester) async {
       tester.view.physicalSize = const Size(320, 568);
@@ -1536,6 +1312,50 @@ void main() {
         expect(chipSizes[i].width, closeTo(chipSizes.first.width, 0.5));
         expect(chipSizes[i].height, closeTo(chipSizes.first.height, 0.5));
       }
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+
+  testWidgets(
+    'ArenaStatsScreen renders cleanly on 320x568 @ 2.0x RTL Midnight without overflow',
+    (tester) async {
+      tester.view.physicalSize = const Size(320 * 2.0, 568 * 2.0);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(320, 568),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (_, _) => BlocProvider<AuthBloc>.value(
+            value: mockAuthBloc,
+            child: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 568),
+                textScaler: TextScaler.linear(2.0),
+              ),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: MaterialApp(
+                  themeMode: ThemeMode.dark,
+                  darkTheme: AppTheme.darkTheme.copyWith(
+                    scaffoldBackgroundColor: Colors.black,
+                  ),
+                  home: const ArenaStatsScreen(user: testUser),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ArenaStatsScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();

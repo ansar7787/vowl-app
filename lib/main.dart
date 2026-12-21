@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -10,10 +12,13 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vowl/core/data/services/asset_quest_service.dart';
 import 'package:vowl/core/network/network_info.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/presentation/widgets/buddy_avatar.dart';
+import 'package:vowl/core/presentation/widgets/opponent_buddy.dart';
 import 'package:vowl/core/presentation/widgets/connectivity_wrapper.dart';
 import 'package:vowl/core/presentation/widgets/global_audio_feedback_listener.dart';
 import 'package:vowl/core/presentation/widgets/global_error_boundary.dart';
@@ -31,6 +36,7 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/core/utils/notification_service.dart';
 import 'package:vowl/core/utils/remote_config_service.dart';
 import 'package:vowl/core/utils/security_service.dart';
+import 'package:vowl/core/utils/translation_service.dart';
 import 'package:vowl/core/utils/production_guard.dart';
 import 'package:vowl/core/utils/offline_play_gate_service.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
@@ -45,7 +51,6 @@ import 'package:vowl/features/auth/presentation/bloc/economy_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/profile_bloc.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
 import 'package:vowl/features/daily_words/data/services/daily_words_service.dart';
-import 'package:vowl/features/home/presentation/widgets/inline_notification_card.dart';
 
 import 'firebase_options.dart';
 
@@ -61,19 +66,15 @@ void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-  // Edge-to-edge system UI with platform-appropriate brightness
+  // Cap decoded raster cache (default is 100 MB) to stay comfortably within Android P90 bitmap/RSS thresholds.
+  PaintingBinding.instance.imageCache
+    ..maximumSize = 120
+    ..maximumSizeBytes = 40 << 20;
+
+  // Edge-to-edge system UI with platform-appropriate brightness (native MainActivity sets transparent bars)
   final brightness = PlatformDispatcher.instance.platformBrightness;
   SystemChrome.setSystemUIOverlayStyle(
-    SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: brightness == Brightness.dark
-          ? Brightness.light
-          : Brightness.dark,
-      systemNavigationBarColor: Colors.transparent,
-      systemNavigationBarIconBrightness: brightness == Brightness.dark
-          ? Brightness.light
-          : Brightness.dark,
-    ),
+    AppTheme.systemUiOverlayStyle(isDark: brightness == Brightness.dark),
   );
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -252,7 +253,6 @@ void main() async {
     final prefs = await SharedPreferences.getInstance();
     VowlMotion.lowAnimationModeOverride.value =
         prefs.getBool('low_animation_mode') ?? false;
-    InlineNotificationCard.prewarm(prefs);
   } catch (e) {
     if (kDebugMode) {
       debugPrint('Warning: Failed to load low_animation_mode pref: $e');
@@ -358,19 +358,58 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
+  AppLifecycleListener? _lifecycleListener;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _lifecycleListener = AppLifecycleListener(
+      onHide: _freeUnusedBitmaps,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      // Pre-cache brand badge & starter buddy SVG to avoid jank on first display.
+      // Pre-cache downsampled brand badge & starter buddy SVG bytes to avoid jank without inflating bitmap memory.
       precacheImage(
-        const AssetImage('assets/images/vowl_logo.webp'),
+        ResizeImage(
+          const AssetImage('assets/images/vowl_logo.webp'),
+          width: 192,
+          height: 192,
+        ),
         context,
       ).catchError((_) {});
       BuddyAvatar.precache('vowl_prime', emotion: 'happy').catchError((_) {});
     });
+  }
+
+  void _freeUnusedBitmaps() {
+    PaintingBinding.instance.imageCache.clear();
+    if (di.sl.isRegistered<TranslationService>()) {
+      unawaited(di.sl<TranslationService>().releaseTranslator());
+    }
+  }
+
+  @override
+  void didHaveMemoryPressure() {
+    super.didHaveMemoryPressure();
+    PaintingBinding.instance.imageCache.clear();
+    svg.cache.clear();
+    BuddyAvatar.clearPrecacheCache();
+    OpponentBuddy.clearPrecacheCache();
+    if (di.sl.isRegistered<AssetQuestService>()) {
+      di.sl<AssetQuestService>().clearCache();
+    }
+    if (di.sl.isRegistered<TranslationService>()) {
+      unawaited(di.sl<TranslationService>().releaseTranslator());
+    }
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener?.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
@@ -396,16 +435,7 @@ class _MyAppState extends State<MyApp> {
                 : themeState.isDark;
 
             return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle(
-                statusBarColor: Colors.transparent,
-                statusBarIconBrightness: isActuallyDark
-                    ? Brightness.light
-                    : Brightness.dark,
-                systemNavigationBarColor: Colors.transparent,
-                systemNavigationBarIconBrightness: isActuallyDark
-                    ? Brightness.light
-                    : Brightness.dark,
-              ),
+              value: AppTheme.systemUiOverlayStyle(isDark: isActuallyDark),
               child: ListenableBuilder(
                 listenable: di.sl<LocaleService>(),
                 builder: (context, _) {
@@ -428,24 +458,31 @@ class _MyAppState extends State<MyApp> {
                       GlobalCupertinoLocalizations.delegate,
                     ],
                     routerConfig: AppRouter.router,
-                    builder: (context, child) => ValueListenableBuilder<bool>(
-                      valueListenable: VowlMotion.lowAnimationModeOverride,
-                      builder: (context, lowAnim, shellChild) {
-                        return MediaQuery(
-                          data: MediaQuery.of(context).copyWith(
-                            disableAnimations:
-                                lowAnim ||
-                                MediaQuery.disableAnimationsOf(context),
-                          ),
-                          child: _AppShell(
-                            isActuallyDark: isActuallyDark,
-                            isMidnight: themeState.isMidnight,
-                            child: shellChild,
-                          ),
-                        );
-                      },
-                      child: child,
-                    ),
+                    builder: (context, child) {
+                      // Override MaterialApp._themeBuilder's SystemUiOverlayStyle.light/.dark
+                      // synchronously before its queued microtask sends deprecated bar colors.
+                      SystemChrome.setSystemUIOverlayStyle(
+                        AppTheme.systemUiOverlayStyle(isDark: isActuallyDark),
+                      );
+                      return ValueListenableBuilder<bool>(
+                        valueListenable: VowlMotion.lowAnimationModeOverride,
+                        builder: (context, lowAnim, shellChild) {
+                          return MediaQuery(
+                            data: MediaQuery.of(context).copyWith(
+                              disableAnimations:
+                                  lowAnim ||
+                                  MediaQuery.disableAnimationsOf(context),
+                            ),
+                            child: _AppShell(
+                              isActuallyDark: isActuallyDark,
+                              isMidnight: themeState.isMidnight,
+                              child: shellChild,
+                            ),
+                          );
+                        },
+                        child: child,
+                      );
+                    },
                   );
                 },
               ),

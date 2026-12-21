@@ -1,117 +1,141 @@
-import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/presentation/widgets/user_avatar.dart';
+import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
+import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/referral/domain/entities/referral_info.dart';
 import 'package:vowl/features/referral/domain/repositories/referral_repository.dart';
+import 'package:vowl/features/referral/presentation/bloc/referral_cubit.dart';
 import 'package:vowl/features/referral/presentation/pages/referral_hub_screen.dart';
-import 'package:vowl/features/referral/presentation/widgets/monthly_cup_leaderboard.dart';
-import 'package:vowl/features/referral/presentation/widgets/referral_stats_card.dart';
 
 class MockReferralRepository extends Mock implements ReferralRepository {}
 
 class MockHapticService extends Mock implements HapticService {}
 
-class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
+class MockAuthBloc extends Mock implements AuthBloc {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late MockReferralRepository mockReferralRepo;
-  late MockHapticService mockHapticService;
+  late MockReferralRepository mockRepo;
+  late MockHapticService mockHaptics;
   late MockAuthBloc mockAuthBloc;
-
-  const testUser = UserEntity(
-    id: 'user_ambassador',
-    email: 'ambassador@vowl.app',
-    displayName: 'Ambassador Lex',
-    coins: 400,
-    totalReferralsCount: 2,
-    monthlyReferralsCount: 0,
-    referralCode: 'VOWL-AMBASSADOR',
-  );
 
   final nowUtc = DateTime.now().toUtc();
   final currentMonthKey =
       '${nowUtc.year}-${nowUtc.month.toString().padLeft(2, '0')}';
+  final prevYear = nowUtc.month == 1 ? nowUtc.year - 1 : nowUtc.year;
+  final prevMonth = nowUtc.month == 1 ? 12 : nowUtc.month - 1;
+  final prevMonthKey = '$prevYear-${prevMonth.toString().padLeft(2, '0')}';
 
-  final testUserQualified = UserEntity(
-    id: 'user_ambassador_qualified',
-    email: 'qualified@vowl.app',
-    displayName: 'Champion Lex',
-    coins: 800,
+  final baseUser = UserEntity(
+    id: 'user_me',
+    email: 'me@vowl.app',
+    displayName: 'Lex Ambassador',
+    coins: 500,
     totalReferralsCount: 5,
     monthlyReferralsCount: 2,
     currentReferralMonthKey: currentMonthKey,
-    referralCode: 'VOWL-CHAMP',
+    referralCode: 'VOWL-AMBASSADOR',
   );
 
+  final sampleLeaderboard = [
+    const AmbassadorLeaderboardItem(
+      userId: 'u1',
+      displayName: 'Elena',
+      referralCount: 14,
+      rank: 1,
+    ),
+    const AmbassadorLeaderboardItem(
+      userId: 'user_me',
+      displayName: 'Lex Ambassador',
+      referralCount: 2,
+      rank: 2,
+    ),
+    const AmbassadorLeaderboardItem(
+      userId: 'u3',
+      displayName: 'Tariq',
+      referralCount: 2,
+      rank: 3,
+    ),
+    const AmbassadorLeaderboardItem(
+      userId: 'u4',
+      displayName: 'Yuki',
+      referralCount: 1,
+      rank: 4,
+    ),
+  ];
+
   setUpAll(() {
-    registerFallbackValue(testUser);
+    registerFallbackValue(baseUser);
   });
 
   setUp(() {
     VowlMotion.lowAnimationModeOverride.value = true;
-    mockReferralRepo = MockReferralRepository();
-    mockHapticService = MockHapticService();
+    mockRepo = MockReferralRepository();
+    mockHaptics = MockHapticService();
     mockAuthBloc = MockAuthBloc();
 
     when(
-      () => mockReferralRepo.getOrCreateReferralCode(any()),
+      () => mockRepo.getOrCreateReferralCode(any()),
     ).thenAnswer((_) async => 'VOWL-AMBASSADOR');
+    when(() => mockRepo.syncAmbassadorRewards(any())).thenAnswer((_) async => 0);
     when(
-      () => mockReferralRepo.syncAmbassadorRewards(any()),
-    ).thenAnswer((_) async => 0);
-    when(
-      () => mockReferralRepo.getMonthlyAmbassadorLeaderboard(
+      () => mockRepo.getMonthlyAmbassadorLeaderboard(
         monthKey: any(named: 'monthKey'),
       ),
+    ).thenAnswer((_) async => sampleLeaderboard);
+    when(
+      () => mockRepo.claimReferralCode(
+        code: any(named: 'code'),
+        user: any(named: 'user'),
+      ),
     ).thenAnswer(
-      (_) async => [
-        const AmbassadorLeaderboardItem(
-          rank: 1,
-          userId: 'user_1',
-          displayName: 'Alpha Reader',
-          photoUrl: null,
-          referralCount: 6,
-        ),
-        const AmbassadorLeaderboardItem(
-          rank: 2,
-          userId: 'user_2',
-          displayName: 'Beta Speaker',
-          photoUrl: null,
-          referralCount: 3,
-        ),
-      ],
+      (_) async => ReferralClaimResult.success(
+        coinsAwarded: 100,
+        vipDaysAwarded: 1,
+        referrerName: 'Elena',
+      ),
+    );
+    when(
+      () => mockRepo.claimMonthlyAmbassadorReward(user: any(named: 'user')),
+    ).thenAnswer(
+      (_) async => AmbassadorRewardClaimResult.success(
+        rank: 2,
+        coinsAwarded: 0,
+        vipDaysAwarded: 7,
+        monthKey: prevMonthKey,
+      ),
     );
 
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.light()).thenAnswer((_) async {});
-
-    if (di.sl.isRegistered<ReferralRepository>()) {
-      di.sl.unregister<ReferralRepository>();
+    if (di.sl.isRegistered<ReferralCubit>()) {
+      di.sl.unregister<ReferralCubit>();
     }
-    di.sl.registerSingleton<ReferralRepository>(mockReferralRepo);
-
     if (di.sl.isRegistered<HapticService>()) {
       di.sl.unregister<HapticService>();
     }
-    di.sl.registerSingleton<HapticService>(mockHapticService);
+    di.sl.registerFactory<ReferralCubit>(
+      () => ReferralCubit(repository: mockRepo),
+    );
+    di.sl.registerSingleton<HapticService>(mockHaptics);
+
+    when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(baseUser));
+    when(() => mockAuthBloc.stream).thenAnswer((_) => const Stream.empty());
   });
 
   tearDown(() {
+    CustomSnackBar.resetDebounce();
     VowlMotion.lowAnimationModeOverride.value = false;
-    if (di.sl.isRegistered<ReferralRepository>()) {
-      di.sl.unregister<ReferralRepository>();
+    if (di.sl.isRegistered<ReferralCubit>()) {
+      di.sl.unregister<ReferralCubit>();
     }
     if (di.sl.isRegistered<HapticService>()) {
       di.sl.unregister<HapticService>();
@@ -119,221 +143,206 @@ void main() {
   });
 
   Widget buildSubject({
-    required UserEntity user,
-    int initialTab = 0,
     ThemeData? theme,
+    Size size = const Size(412, 915),
+    TextDirection textDirection = TextDirection.ltr,
+    double textScale = 1.0,
+    String? initialInviteCode,
+    int initialTab = 0,
   }) {
-    when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(user));
-
+    // ScreenUtilInit wraps only so shared legacy CustomSnackBar (queued in
+    // Section 20) can mount overlay toasts during test; Section 10 uses dp.
     return ScreenUtilInit(
-      designSize: const Size(393, 852),
-      builder: (context, _) => BlocProvider<AuthBloc>.value(
-        value: mockAuthBloc,
-        child: MaterialApp(
-          theme: theme,
-          home: ReferralHubScreen(initialTab: initialTab),
+      designSize: const Size(390, 844),
+      builder: (_, child) => child!,
+      child: MediaQuery(
+        data: MediaQueryData(
+          size: size,
+          textScaler: TextScaler.linear(textScale),
+        ),
+        child: Directionality(
+          textDirection: textDirection,
+          child: MaterialApp(
+            theme: theme ?? AppTheme.lightTheme,
+            home: BlocProvider<AuthBloc>.value(
+              value: mockAuthBloc,
+              child: ReferralHubScreen(
+                initialInviteCode: initialInviteCode,
+                initialTab: initialTab,
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
 
-  group('ReferralHubScreen Segmented Switcher & Layout Tests', () {
-    testWidgets(
-      'renders segmented switcher and starts on Invite & Earn tab by default',
-      (tester) async {
-        await tester.pumpWidget(buildSubject(user: testUser));
-        await tester.pumpAndSettle();
+  group('Clean-Slate ReferralHubScreen', () {
+    testWidgets('renders hero code, real earned metrics, and zero anti-patterns', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
 
-        expect(find.text('Ambassador Hub'), findsOneWidget); // AppBar title
-        expect(find.text('Invite & Earn'), findsOneWidget); // switcher tab
-        expect(find.text('Monthly Cup'), findsWidgets); // switcher tab + bento
+      expect(find.text('Ambassador Hub'), findsOneWidget);
+      expect(find.text('+100 Coins · +1 Day VIP'), findsOneWidget);
+      expect(find.text('VOWL-AMBASSADOR'), findsOneWidget);
+      expect(find.text('https://vowl.in/invite/VOWL-AMBASSADOR'), findsOneWidget);
+      expect(find.text('VOWL-XXXX'), findsNothing);
+      expect(find.text('+500 Coins · +5d VIP'), findsOneWidget);
+      expect(find.text('Ranked #2 · View Cup'), findsOneWidget);
 
-        // Verifies Tab 0 components are active
-        expect(find.byType(ReferralStatsCard), findsOneWidget);
-        expect(find.text('How Rewards Work'), findsOneWidget);
+      expect(find.byType(VowlTactileCard), findsNothing);
+      expect(find.byType(FittedBox), findsNothing);
+    });
 
-        // Verifies Tab 1 (Leaderboard) is not shown on Tab 0
-        expect(find.byType(MonthlyCupLeaderboard), findsNothing);
-      },
-    );
+    testWidgets('renders neutral generating state when referral code is missing', (
+      tester,
+    ) async {
+      final newUser = UserEntity(
+        id: 'user_new',
+        email: 'new@vowl.app',
+        displayName: 'New User',
+        referralCode: null,
+      );
+      when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(newUser));
+      when(() => mockRepo.getOrCreateReferralCode(any())).thenAnswer((_) async => '');
 
-    testWidgets(
-      'tapping Monthly Cup tab switches view and displays leaderboard with zero crown icons',
-      (tester) async {
-        await tester.pumpWidget(buildSubject(user: testUser));
-        await tester.pumpAndSettle();
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
 
-        // Tap Monthly Cup tab button via trophy icon
-        await tester.tap(find.byIcon(LucideIcons.trophy));
-        await tester.pumpAndSettle();
+      expect(find.text('Generating your code...'), findsOneWidget);
+      expect(find.text('VOWL-XXXX'), findsNothing);
+    });
 
-        // Verifies Tab 1 is now displayed
-        expect(find.byType(MonthlyCupLeaderboard), findsOneWidget);
-        expect(find.text('TOP 50 LEADERBOARD'), findsOneWidget);
+    testWidgets('friend pass renders pending and claimed states accurately', (
+      tester,
+    ) async {
+      final pendingUser = UserEntity(
+        id: 'u_p',
+        email: 'p@vowl.app',
+        displayName: 'Pending',
+        pendingReferralCode: 'vowl-pal12',
+        referralCode: 'VOWL-OWN1',
+      );
+      when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(pendingUser));
 
-        // Verifies zero crown icons exist anywhere in the view
-        expect(find.byIcon(LucideIcons.crown), findsNothing);
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
 
-        // Verifies trophy icon is used instead
-        expect(find.byIcon(LucideIcons.trophy), findsWidgets);
-      },
-    );
+      expect(find.text('Pass saved: VOWL-PAL12'), findsOneWidget);
+      expect(find.text('Play Level 1'), findsOneWidget);
 
-    testWidgets(
-      'shows milestone qualification requirement for 0 monthly referrals',
-      (tester) async {
-        await tester.pumpWidget(buildSubject(user: testUser, initialTab: 1));
-        await tester.pumpAndSettle();
+      final claimedUser = UserEntity(
+        id: 'u_c',
+        email: 'c@vowl.app',
+        displayName: 'Claimed',
+        hasClaimedReferral: true,
+        referredBy: 'VOWL-ELENA1',
+        referralCode: 'VOWL-OWN2',
+      );
+      when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(claimedUser));
 
-        expect(
-          find.text('1 Referral Needed to Enter Prize Pool'),
-          findsOneWidget,
-        );
-        expect(find.text('0 / 1 INVITED'), findsOneWidget);
-      },
-    );
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
 
-    testWidgets(
-      'shows qualified milestone banner when user has referrals this month',
-      (tester) async {
-        await tester.pumpWidget(
-          buildSubject(user: testUserQualified, initialTab: 1),
-        );
-        await tester.pumpAndSettle();
+      expect(
+        find.text('Invited via VOWL-ELENA1 · +100 Coins & VIP unlocked'),
+        findsOneWidget,
+      );
+    });
 
-        expect(
-          find.text('You are Qualified for Monthly Prizes!'),
-          findsOneWidget,
-        );
-        expect(find.text('QUALIFIED'), findsWidgets);
-      },
-    );
+    testWidgets('auto-opens prefilled claim dialog from deep link and submits', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildSubject(initialInviteCode: 'VOWL-DEEP9'));
+      await tester.pumpAndSettle();
 
-    testWidgets(
-      'renders cached UserAvatar in podium and pinned user standing card',
-      (tester) async {
-        const userWithPhoto = UserEntity(
-          id: 'user_with_avatar',
-          email: 'avatar@vowl.app',
-          displayName: 'Avatar User',
-          photoUrl: 'https://images.example.com/avatar123.jpg',
-          coins: 500,
-          totalReferralsCount: 4,
-          monthlyReferralsCount: 2,
-          referralCode: 'VOWL-AVATAR',
-        );
+      expect(find.text('Enter Invite Code'), findsOneWidget);
+      expect(find.text('VOWL-DEEP9'), findsOneWidget);
 
-        await tester.pumpWidget(
-          buildSubject(user: userWithPhoto, initialTab: 1),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Apply Code'));
+      await tester.pumpAndSettle();
 
-        // Verifies UserAvatar widgets exist on screen
-        final avatarFinder = find.byType(UserAvatar);
-        expect(avatarFinder, findsWidgets);
+      verify(
+        () => mockRepo.claimReferralCode(code: 'VOWL-DEEP9', user: baseUser),
+      ).called(1);
+    });
 
-        // Verifies the user's avatar is specifically passed to UserAvatar
-        final userAvatars = tester.widgetList<UserAvatar>(avatarFinder);
-        final hasUserPhoto = userAvatars.any(
-          (avatar) =>
-              avatar.photoUrl == 'https://images.example.com/avatar123.jpg',
-        );
-        expect(hasUserPhoto, isTrue);
+    testWidgets('switches to Monthly Cup, docks standing at top, and handles claim', (
+      tester,
+    ) async {
+      final winnerUser = UserEntity(
+        id: 'user_me',
+        email: 'me@vowl.app',
+        displayName: 'Lex Ambassador',
+        totalReferralsCount: 5,
+        monthlyReferralsCount: 2,
+        currentReferralMonthKey: prevMonthKey,
+        referralCode: 'VOWL-AMBASSADOR',
+      );
+      when(() => mockAuthBloc.state).thenReturn(AuthState.authenticated(winnerUser));
 
-        // Verifies pinned standing card text
-        expect(find.text('Your Monthly Standing'), findsOneWidget);
-      },
-    );
+      await tester.pumpWidget(buildSubject());
+      await tester.pumpAndSettle();
 
-    testWidgets(
-      'shows inline validation error when submitting empty invite code',
-      (tester) async {
-        await tester.pumpWidget(buildSubject(user: testUser));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text('Ranked #2 · View Cup'));
+      await tester.pumpAndSettle();
 
-        final enterCodePrompt = find.text(
-          'Were you invited by a friend? Tap to enter code',
-        );
-        await tester.ensureVisible(enterCodePrompt);
-        await tester.tap(enterCodePrompt);
-        await tester.pumpAndSettle();
+      expect(find.text('Last Month\'s Prize Ready'), findsOneWidget);
+      expect(find.text('#2'), findsAtLeastNWidgets(1));
+      expect(find.text('Yuki'), findsOneWidget);
+      expect(find.text('200 Coins'), findsOneWidget);
 
-        expect(find.text('Claim Reward'), findsOneWidget);
-        await tester.tap(find.text('Claim Reward'));
-        await tester.pump();
+      await tester.tap(find.text('Claim Prize'));
+      await tester.pumpAndSettle();
 
-        expect(find.text('Please enter an invite code.'), findsOneWidget);
-      },
-    );
+      verify(() => mockRepo.claimMonthlyAmbassadorReward(user: winnerUser)).called(1);
+    });
 
-    testWidgets(
-      'uses pure shadowless white text on Claim button and #1 podium badge',
-      (tester) async {
-        final prevYear = nowUtc.month == 1 ? nowUtc.year - 1 : nowUtc.year;
-        final prevMonth = nowUtc.month == 1 ? 12 : nowUtc.month - 1;
-        final prevMonthKey =
-            '$prevYear-${prevMonth.toString().padLeft(2, '0')}';
+    testWidgets('renders empty Monthly Cup prompt and jumps back to Invite tab', (
+      tester,
+    ) async {
+      when(
+        () => mockRepo.getMonthlyAmbassadorLeaderboard(
+          monthKey: any(named: 'monthKey'),
+        ),
+      ).thenAnswer((_) async => []);
 
-        final unclaimedPastMonthUser = UserEntity(
-          id: 'user_past_winner',
-          email: 'winner@vowl.app',
-          displayName: 'Winner Lex',
-          coins: 500,
-          totalReferralsCount: 3,
-          monthlyReferralsCount: 3,
-          currentReferralMonthKey: prevMonthKey,
-          referralCode: 'VOWL-WIN',
-        );
+      await tester.pumpWidget(buildSubject(initialTab: 1));
+      await tester.pumpAndSettle();
 
-        await tester.pumpWidget(
-          buildSubject(user: unclaimedPastMonthUser, initialTab: 1),
-        );
-        await tester.pumpAndSettle();
+      expect(find.text('Lead This Month\'s Cup'), findsOneWidget);
+      await tester.tap(find.text('Invite First Friend'));
+      await tester.pumpAndSettle();
 
-        final claimText = tester.widget<Text>(find.text('Claim'));
-        expect(claimText.style?.color, Colors.white);
-        expect(claimText.style?.shadows ?? const <Shadow>[], isEmpty);
+      expect(find.text('VOWL-AMBASSADOR'), findsOneWidget);
+    });
 
-        final rankOneText = tester.widget<Text>(find.text('#1'));
-        expect(rankOneText.style?.color, Colors.white);
-        expect(rankOneText.style?.shadows ?? const <Shadow>[], isEmpty);
-      },
-    );
+    testWidgets('adapts to Dark, Midnight, 320px RTL scaled, and Tablet layouts', (
+      tester,
+    ) async {
+      await tester.pumpWidget(buildSubject(theme: AppTheme.darkTheme));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
 
-    testWidgets(
-      'renders both tabs without overflow on 320dp Dark and Midnight themes',
-      (tester) async {
-        tester.view.physicalSize = const Size(320, 568);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(buildSubject(theme: AppTheme.midnightTheme));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
 
-        final midnightTheme = ThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: Colors.black,
-        );
-        final darkTheme = ThemeData(
-          brightness: Brightness.dark,
-          scaffoldBackgroundColor: const Color(0xFF0F172A),
-        );
+      await tester.pumpWidget(
+        buildSubject(
+          size: const Size(320, 568),
+          textDirection: TextDirection.rtl,
+          textScale: 1.4,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
 
-        await tester.pumpWidget(
-          buildSubject(user: testUser, initialTab: 0, theme: darkTheme),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-
-        await tester.pumpWidget(
-          buildSubject(
-            user: testUserQualified,
-            initialTab: 1,
-            theme: midnightTheme,
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      },
-    );
+      await tester.pumpWidget(buildSubject(size: const Size(800, 1280)));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   });
 }

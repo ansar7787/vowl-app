@@ -1,170 +1,78 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/category_colors.dart';
 import 'package:vowl/features/profile/domain/models/trophy_metadata.dart';
 
-/// 3D metallic vector medallion artwork for Trophy Room achievements.
-///
-/// Features authentic metallic bezel framing (Bronze, Silver, Gold, Flame, Amethyst, Crown),
-/// radiant jewel-tone filled depth splash with glowing ambient aura, crisp heraldry,
-/// and zero distracting specular bars.
+/// Flat 120 FPS Swiss Bento concentric geometric medallion artwork (`<= 85` lines).
 class TrophyMedallionArtwork extends StatelessWidget {
-  /// Achievement metadata definition.
   final TrophyMetadata metadata;
-
-  /// Whether the badge is unlocked by the user.
   final bool isEarned;
-
-  /// Size of the medallion bounding box.
   final double size;
 
-  /// Creates a [TrophyMedallionArtwork].
   const TrophyMedallionArtwork({
     super.key,
     required this.metadata,
     required this.isEarned,
-    this.size = 64.0,
+    this.size = 48.0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final rSize = size.r;
+    final tokens = context.tokens;
+    final isDark = context.isDark;
 
     if (!isEarned) {
-      return _buildLockedMedallion(rSize, isDark);
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: tokens.bentoCompartment,
+          border: Border.all(color: tokens.border, width: 1.5),
+        ),
+        child: Center(
+          child: Icon(metadata.icon, size: size * 0.44, color: tokens.textDisabled),
+        ),
+      );
     }
+
+    final visuals = TierVisuals.forTier(metadata.tier, isDark);
+    final Color ringColor;
+    final Color fillColor;
+    final Color iconColor;
 
     if (metadata.isLegendary) {
-      return _buildLegendaryMedallion(rSize, isDark);
+      ringColor = isDark ? AppColors.amber400 : AppColors.amber600;
+      fillColor = isDark ? const Color(0xFF2E1A05) : const Color(0xFFFEF3C7);
+      iconColor = isDark ? AppColors.amber400 : const Color(0xFF92400E);
+    } else if (metadata.category == 'streak' || metadata.category == 'milestones') {
+      ringColor = visuals.ringColor;
+      fillColor = visuals.fillColor;
+      iconColor = visuals.iconColor;
+    } else {
+      final cat = CategoryColors.forCategory(metadata.category);
+      ringColor = CategoryColors.accessibleAccent(cat, isDark: isDark);
+      fillColor = ringColor.withValues(alpha: isDark ? 0.16 : 0.10);
+      iconColor = ringColor;
     }
 
-    return _buildStandardMedallion(rSize, isDark);
-  }
-
-  Widget _buildStandardMedallion(double rSize, bool isDark) {
-    final catColor = CategoryColors.forCategory(metadata.category);
-    final darkVariant = CategoryColors.darkVariant(metadata.category);
-
-    return SizedBox(
-      width: rSize,
-      height: rSize,
+    return Container(
+      width: size,
+      height: size,
+      padding: EdgeInsets.all(size * 0.08),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: fillColor,
+        border: Border.all(color: ringColor, width: 1.8),
+      ),
       child: Container(
-        width: rSize,
-        height: rSize,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: RadialGradient(
-            center: const Alignment(-0.2, -0.3),
-            radius: 0.85,
-            colors: [
-              catColor.withValues(alpha: isDark ? 0.85 : 0.95),
-              darkVariant.withValues(alpha: isDark ? 0.98 : 1.0),
-            ],
-          ),
-          border: Border.all(
-            color:
-                catColor, // SAME COLOR as background: gives the circle a large, full bleed feel!
-            width: 2.2.r,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: catColor.withValues(alpha: isDark ? 0.50 : 0.35),
-              blurRadius: 14,
-              spreadRadius: 1.5,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          border: Border.all(color: ringColor.withValues(alpha: 0.4), width: 1.0),
         ),
         child: Center(
-          child: Icon(metadata.icon, size: rSize * 0.48, color: Colors.white),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLegendaryMedallion(double rSize, bool isDark) {
-    return SizedBox(
-      width: rSize,
-      height: rSize,
-      child: Container(
-        width: rSize,
-        height: rSize,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const RadialGradient(
-            center: Alignment(-0.2, -0.3),
-            radius: 0.85,
-            colors: [
-              Color(0xFFFEF08A), // Bright Crown Highlight
-              AppColors.goldLight, // Radiant 24k Gold
-              AppColors.goldSolid, // Deep Championship Gold Rim
-            ],
-          ),
-          border: Border.all(
-            color: AppColors
-                .gold, // SAME COLOR as background: big full bleed feel!
-            width: 2.5.r,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.gold.withValues(alpha: 0.50),
-              blurRadius: 16,
-              spreadRadius: 2,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              '👑',
-              style: TextStyle(
-                fontSize: (rSize * 0.46).sp,
-                shadows: const [
-                  Shadow(
-                    color: Colors.black45,
-                    blurRadius: 4,
-                    offset: Offset(0, 2),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLockedMedallion(double rSize, bool isDark) {
-    final lockedColor = isDark
-        ? Colors.white.withValues(alpha: 0.05)
-        : Colors.black.withValues(alpha: 0.04);
-    final lockedBorder = isDark
-        ? Colors.white.withValues(alpha: 0.08)
-        : Colors.black.withValues(alpha: 0.06);
-
-    return SizedBox(
-      width: rSize,
-      height: rSize,
-      child: Center(
-        child: Container(
-          width: rSize * 0.88,
-          height: rSize * 0.88,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: lockedColor,
-            border: Border.all(color: lockedBorder, width: 1.5.r),
-          ),
-          child: Center(
-            child: Icon(
-              Icons.lock_rounded,
-              size: rSize * 0.44,
-              color: isDark ? Colors.white30 : Colors.black26,
-            ),
-          ),
+          child: Icon(metadata.icon, size: size * 0.44, color: iconColor),
         ),
       ),
     );

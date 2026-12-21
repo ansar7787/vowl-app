@@ -1,12 +1,14 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
-/// SUSPENSE WAITING VIEW (Round 5 Complete)
+/// Clean Swiss Bento suspense view displayed after finishing all rounds while
+/// the rival completes theirs. Preserves [ArenaDuelScreen] integration.
 class ArenaWaitingView extends StatelessWidget {
   final ArenaDuelState state;
   final UserEntity user;
@@ -33,347 +35,146 @@ class ArenaWaitingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final brandAccent = context.isDark
+        ? AppColors.indigo400
+        : AppColors.indigo600;
+    final goldAccent = context.isDark
+        ? AppColors.amber400
+        : AppColors.amber600;
+    final isGhost = state.session?.isGhostRival == true;
+
     return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.compact,
-          vertical: 16.h,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           Center(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(
-                color: AppColors.indigo500.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(
-                  color: AppColors.indigo500.withValues(alpha: 0.35),
-                  width: 1,
-                ),
+                color: tokens.brandTint,
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: brandAccent.withValues(alpha: 0.30)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    LucideIcons.swords,
-                    size: 13.sp,
-                    color: AppColors.indigo500,
-                  ),
-                  SizedBox(width: 6.w),
+                  Icon(LucideIcons.swords, size: 13, color: brandAccent),
+                  const SizedBox(width: 6),
                   Text(
                     'Match Complete',
-                    softWrap: true,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.indigo500,
+                    style: textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: brandAccent,
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          SizedBox(height: 16.h),
-
+          const SizedBox(height: 14),
           Text(
             'Waiting for opponent',
             textAlign: TextAlign.center,
             softWrap: true,
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontSize: 19.sp,
+            style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w800,
-              color: textPrimary,
+              color: tokens.textPrimary,
             ),
           ),
-          SizedBox(height: 6.h),
+          const SizedBox(height: 4),
           Text(
             'All ${state.session?.challenges.length ?? 7} rounds submitted. Waiting for opponent to finish.',
             textAlign: TextAlign.center,
             softWrap: true,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w500,
-              color: textSecondary,
-            ),
+            style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary),
           ),
-
-          SizedBox(height: 24.h),
-
-          Container(
-            padding: EdgeInsets.all(18.r),
-            decoration: BoxDecoration(
-              color: isMidnight
-                  ? AppColors.midnightSurface
-                  : (isDark ? AppColors.slate800 : Colors.white),
-              borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(color: borderColor),
-            ),
+          const SizedBox(height: 20),
+          VowlBentoCard(
+            borderRadius: 18,
+            padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    // Player Score Side
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 50.r,
-                            height: 50.r,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: AppColors.indigo500,
-                                width: 2,
-                              ),
-                              image: user.photoUrl != null
-                                  ? DecorationImage(
-                                      image: NetworkImage(user.photoUrl!),
-                                      fit: BoxFit.cover,
-                                    )
-                                  : null,
-                              color: AppColors.indigo500.withValues(
-                                alpha: 0.15,
-                              ),
-                            ),
-                            alignment: Alignment.center,
-                            child: user.photoUrl == null
-                                ? Text(
-                                    user.safeDisplayName.isNotEmpty
-                                        ? user.safeDisplayName[0].toUpperCase()
-                                        : 'Y',
-                                    style: TextStyle(
-                                      fontFamily: 'Outfit',
-                                      fontSize: 18.sp,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.indigo500,
-                                    ),
-                                  )
-                                : null,
-                          ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            user.safeDisplayName,
-                            softWrap: true,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 13.5.sp,
-                              fontWeight: FontWeight.w700,
-                              color: textPrimary,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 3.h,
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _WaitingPlayerColumn(
+                          name: user.safeDisplayName,
+                          photoUrl: user.photoUrl,
+                          isGhost: false,
+                          scoreLabel: '${state.myScore} pts',
+                          accentColor: tokens.success,
+                          badgeBg: tokens.successContainer,
+                        ),
+                      ),
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.emerald500.withValues(
-                                alpha: 0.12,
-                              ),
-                              borderRadius: BorderRadius.circular(6.r),
+                              color: tokens.bentoCompartment,
+                              borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              'Score: ${state.myScore} pts',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.5.sp,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.emerald500,
+                              'VS',
+                              style: textTheme.labelMedium?.copyWith(
+                                fontWeight: FontWeight.w900,
+                                color: tokens.textPrimary,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // VS Divider
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 4.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: (isDark
-                              ? AppColors.slate700
-                              : AppColors.slate200),
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                        child: Text(
-                          'VS',
-                          softWrap: true,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w800,
-                            color: textPrimary,
                           ),
                         ),
                       ),
-                    ),
-
-                    // Opponent Side
-                    Expanded(
-                      child: Column(
-                        children: [
-                          if ((state.session?.isGhostRival == true) &&
-                              (rivalPhoto == null || rivalPhoto!.isEmpty))
-                            Container(
-                              width: 50.r,
-                              height: 50.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: isDark
-                                    ? AppColors.slate700
-                                    : AppColors.slate100,
-                                border: Border.all(
-                                  color: AppColors.indigo500.withValues(
-                                    alpha: 0.25,
-                                  ),
-                                ),
-                              ),
-                              child: ClipOval(
-                                child: Image.asset(
-                                  'assets/images/vowl_logo.webp',
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            )
-                          else
-                            Container(
-                              width: 50.r,
-                              height: 50.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.rose500,
-                                  width: 2,
-                                ),
-                                image:
-                                    rivalPhoto != null && rivalPhoto!.isNotEmpty
-                                    ? DecorationImage(
-                                        image: NetworkImage(rivalPhoto!),
-                                        fit: BoxFit.cover,
-                                      )
-                                    : null,
-                                color: AppColors.rose500.withValues(
-                                  alpha: 0.15,
-                                ),
-                              ),
-                              alignment: Alignment.center,
-                              child: rivalPhoto == null || rivalPhoto!.isEmpty
-                                  ? Text(
-                                      rivalName.isNotEmpty
-                                          ? rivalName[0].toUpperCase()
-                                          : 'R',
-                                      style: TextStyle(
-                                        fontFamily: 'Outfit',
-                                        fontSize: 18.sp,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.rose500,
-                                      ),
-                                    )
-                                  : null,
-                            ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            rivalName,
-                            softWrap: true,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Outfit',
-                              fontSize: 13.5.sp,
-                              fontWeight: FontWeight.w700,
-                              color: textPrimary,
-                            ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 3.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.amber500.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(6.r),
-                            ),
-                            child: Text(
-                              'Opponent: ${state.rivalScore} pts',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 10.5.sp,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.amber500,
-                              ),
-                            ),
-                          ),
-                        ],
+                      Expanded(
+                        child: _WaitingPlayerColumn(
+                          name: rivalName,
+                          photoUrl: rivalPhoto,
+                          isGhost: isGhost,
+                          scoreLabel: '${state.rivalScore} pts',
+                          accentColor: goldAccent,
+                          badgeBg: tokens.rewardContainer,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-
-                SizedBox(height: 18.h),
-
-                // Linear Progress Indicator
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: LinearProgressIndicator(
-                    minHeight: 4.h,
-                    backgroundColor: isDark
-                        ? AppColors.slate700
-                        : AppColors.slate200,
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppColors.indigo500,
-                    ),
+                    ],
                   ),
                 ),
-                SizedBox(height: 8.h),
+                const SizedBox(height: 16),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    minHeight: 4,
+                    backgroundColor: tokens.bentoCompartment,
+                    valueColor: AlwaysStoppedAnimation<Color>(brandAccent),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Text(
                   'Finishing up...',
-                  softWrap: true,
-                  style: TextStyle(
-                    fontSize: 11.5.sp,
-                    color: textSecondary,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: tokens.textSecondary,
                   ),
                 ),
               ],
             ),
           ),
-
-          SizedBox(height: 20.h),
-
-          // Speed Tiebreaker Card
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.slate900 : AppColors.slate50,
-              borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(color: borderColor),
-            ),
+          const SizedBox(height: 14),
+          VowlBentoCard(
+            borderRadius: 14,
+            backgroundColor: tokens.bentoCompartment,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(LucideIcons.clock, size: 16.sp, color: AppColors.amber500),
-                SizedBox(width: 10.w),
+                Icon(LucideIcons.clock, size: 16, color: goldAccent),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,21 +182,17 @@ class ArenaWaitingView extends StatelessWidget {
                       Text(
                         'Speed tiebreaker',
                         softWrap: true,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.5.sp,
+                        style: textTheme.labelLarge?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: textPrimary,
+                          color: tokens.textPrimary,
                         ),
                       ),
-                      SizedBox(height: 2.h),
+                      const SizedBox(height: 2),
                       Text(
                         'If scores tie, the faster player wins.',
                         softWrap: true,
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          height: 1.35,
-                          color: textSecondary,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: tokens.textSecondary,
                         ),
                       ),
                     ],
@@ -406,7 +203,106 @@ class ArenaWaitingView extends StatelessWidget {
           ),
         ],
       ),
-      ),
+    );
+  }
+}
+
+class _WaitingPlayerColumn extends StatelessWidget {
+  final String name;
+  final String? photoUrl;
+  final bool isGhost;
+  final String scoreLabel;
+  final Color accentColor;
+  final Color badgeBg;
+
+  const _WaitingPlayerColumn({
+    required this.name,
+    this.photoUrl,
+    required this.isGhost,
+    required this.scoreLabel,
+    required this.accentColor,
+    required this.badgeBg,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (isGhost && (photoUrl == null || photoUrl!.isEmpty))
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: tokens.bentoCompartment,
+              border: Border.all(color: accentColor, width: 1.5),
+            ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/vowl_logo.webp',
+                cacheWidth: 192,
+                cacheHeight: 192,
+                fit: BoxFit.cover,
+              ),
+            ),
+          )
+        else
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: badgeBg,
+              border: Border.all(color: accentColor, width: 1.5),
+              image: photoUrl != null && photoUrl!.isNotEmpty
+                  ? DecorationImage(
+                      image: CachedNetworkImageProvider(photoUrl!, maxWidth: 200),
+                      fit: BoxFit.cover,
+                    )
+                  : null,
+            ),
+            alignment: Alignment.center,
+            child: (photoUrl == null || photoUrl!.isEmpty)
+                ? Text(
+                    name.isNotEmpty ? name[0].toUpperCase() : 'P',
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: accentColor,
+                    ),
+                  )
+                : null,
+          ),
+        const SizedBox(height: 8),
+        Text(
+          name,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          style: textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: tokens.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: badgeBg,
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Text(
+            scoreLabel,
+            style: textTheme.labelSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: accentColor,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

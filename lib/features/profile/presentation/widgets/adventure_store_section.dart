@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart' show NumberFormat;
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/presentation/widgets/uniform_height_column.dart';
-import 'package:vowl/core/presentation/widgets/vowl_button_spinner.dart';
-import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:vowl/core/theme/app_theme.dart';
-import 'package:vowl/core/theme/illustration_colors.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -17,465 +13,176 @@ import 'package:vowl/core/utils/locale_service.dart';
 import 'package:vowl/features/auth/domain/constants/user_game_constants.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/progression_bloc.dart';
+import 'package:vowl/features/profile/domain/utils/profile_rank_helper.dart';
+import 'package:vowl/features/profile/presentation/widgets/adventure_purchase_confirm_dialog.dart';
+import 'package:vowl/features/profile/presentation/widgets/adventure_xp_boost_row.dart';
 
-/// Adventure store section presenting uniform full-width Power-Up cards.
+/// Hairline-divided XP Multiplier Store & Curriculum Report portal for `/xp-details`.
 class AdventureStoreSection extends StatelessWidget {
-  /// Current authenticated [user] entity.
   final UserEntity user;
-
-  /// Creates an [AdventureStoreSection] for [user].
   const AdventureStoreSection({super.key, required this.user});
-
-  static Color _resolveButtonFill(Color accent) {
-    final hsl = HSLColor.fromColor(accent);
-    var current = accent;
-    var lightness = hsl.lightness;
-    while ((1.05 / (current.computeLuminance() + 0.05)) < 4.5 &&
-        lightness > 0.14) {
-      lightness = (lightness - 0.05).clamp(0.14, 1.0);
-      current = hsl
-          .withSaturation((hsl.saturation + 0.06).clamp(0.0, 1.0))
-          .withLightness(lightness)
-          .toColor();
-    }
-    return current;
-  }
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardSurface = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
+    final textTheme = Theme.of(context).textTheme;
+    final isDark = context.isDark;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final indigoAccent = isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final goldAccent = isDark ? AppColors.amber400 : AppColors.amber600;
+    final emeraldAccent = isDark ? AppColors.emerald400 : AppColors.emerald600;
 
-    final maxShields = UserGameConstants.kMaxStreakShields;
-    final hasMaxShields = user.streakFreezes >= maxShields;
-
-    final offers = [
-      {
-        'title': context.tr(
-          'adventure.streak_shield',
-          fallback: 'Streak Shield',
-        ),
-        'desc': user.streakFreezes > 0 && !hasMaxShields
-            ? '${user.streakFreezes}/$maxShields held · Add +1 Shield'
-            : context.tr(
-                'adventure.streak_shield_desc',
-                fallback: 'Protects progress (+1 Freeze)',
-              ),
-        'cost': UserGameConstants.kStreakShieldCost,
-        'icon': Icons.shield_rounded,
-        'color': AppColors.emerald500,
-        'type': 'shield',
-        'active': hasMaxShields,
-        'activeText':
-            'MAX (${user.streakFreezes}/$maxShields) ${context.tr('adventure.active', fallback: 'ACTIVE')}',
-      },
-      {
-        'title': context.tr('adventure.double_xp', fallback: 'Double XP'),
-        'desc': context.tr(
-          'adventure.double_xp_desc',
-          fallback: '2x Multiplier (24hr active)',
-        ),
-        'cost': UserGameConstants.kDoubleXpCost,
-        'icon': Icons.bolt_rounded,
-        'color': IllustrationColors.brightBlue,
-        'type': 'warp',
-        'active': user.isDoubleXPActive,
-        'activeText':
-            '2X ${context.tr('adventure.active', fallback: 'ACTIVE')}',
-      },
-      {
-        'title': context.tr(
-          'adventure.golden_scroll',
-          fallback: 'Golden Scroll',
-        ),
-        'desc': context.tr(
-          'adventure.golden_scroll_desc',
-          fallback: 'Permanent 1.1x XP boost',
-        ),
-        'cost': 2000,
-        'icon': Icons.auto_awesome,
-        'color': AppColors.violet500,
-        'type': 'scroll',
-        'locked': user.level < 200 || !user.isPremium,
-        'active': user.hasPermanentXPBoost,
-        'activeText': context.tr('adventure.owned', fallback: 'OWNED'),
-      },
-    ];
+    final doubleRem = _remainingLabel(user.doubleXPExpiry);
+    final scrollLocked = user.level < 200 || !user.isPremium;
+    final topSkill = ProfileRankHelper.resolveTopSkill(user);
 
     return BlocBuilder<ProgressionBloc, ProgressionState>(
       builder: (context, state) {
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ── Section header with coin balance ──
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: const EdgeInsets.symmetric(horizontal: 2),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.tr(
-                            'adventure.store_title',
-                            fallback: 'POWER-UPS',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w900,
-                            color: tokens.textSecondary,
-                            letterSpacing: 1.5,
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          context.tr(
-                            'adventure.store_subtitle',
-                            fallback: 'Boost your progress',
-                          ),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.w500,
-                            color: tokens.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.r,
-                      vertical: 6.r,
-                    ),
-                    decoration: BoxDecoration(
-                      color: cardSurface,
-                      borderRadius: BorderRadius.circular(16.r),
-                      border: Border.all(
-                        color: isMidnight
-                            ? Colors.white.withValues(alpha: 0.12)
-                            : tokens.borderSubtle,
+                    child: Text(
+                      context.tr('adventure.store_title', fallback: 'XP MULTIPLIERS'),
+                      softWrap: true,
+                      style: textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: tokens.textSecondary,
+                        letterSpacing: 1.1,
                       ),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        VowlCoinIcon(size: 15.r),
-                        SizedBox(width: 5.r),
-                        Text(
-                          NumberFormat('#,###').format(user.coins),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w900,
-                            color: isDark
-                                ? AppColors.goldLight
-                                : AppColors.goldInk,
-                          ),
-                        ),
-                      ],
+                  ),
+                  Text(
+                    'Stack up to 2.2x',
+                    style: textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: indigoAccent,
+                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 16.h),
-
-            // ── Store items (Uniform full-width cards, zero text truncation) ──
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: UniformHeightColumn(
-                spacing: 10.h,
+            const SizedBox(height: 8),
+            VowlBentoCard(
+              padding: EdgeInsets.zero,
+              borderRadius: 18,
+              child: Column(
                 children: [
-                  for (final item in offers)
-                    Builder(
-                      builder: (context) {
-                        final isLocked = item['locked'] as bool? ?? false;
-                        final isCurrentlyActive = item['active'] == true;
-                        final isProcessing =
-                            state.isLoading &&
-                            state.lastPurchaseType == item['type'];
-                        final accentColor = item['color'] as Color;
-                        final readableAccent =
-                            (!isDark && accentColor == AppColors.emerald500)
-                            ? AppColors.emerald600
-                            : accentColor;
-
-                        final Color statusColor;
-                        final Color statusBg;
-                        final String statusText;
-                        if (isLocked) {
-                          statusColor = isDark
-                              ? const Color(0xFFFB7185)
-                              : const Color(0xFFBE123C);
-                          statusBg = statusColor.withValues(
-                            alpha: isDark ? 0.16 : 0.10,
-                          );
-                          statusText = context.tr(
-                            'adventure.locked_premium_200',
-                            fallback: 'Premium + Lvl 200',
-                          );
-                        } else if (isCurrentlyActive) {
-                          statusColor = isDark
-                              ? AppColors.amber400
-                              : AppColors.goldInk;
-                          statusBg = AppColors.amber500.withValues(
-                            alpha: isDark ? 0.18 : 0.12,
-                          );
-                          statusText =
-                              item['activeText'] as String? ??
-                              context.tr(
-                                'adventure.item_active',
-                                fallback: 'ITEM ACTIVE',
-                              );
-                        } else {
-                          statusColor = isDark
-                              ? AppColors.emerald400
-                              : const Color(0xFF047857);
-                          statusBg = AppColors.emerald500.withValues(
-                            alpha: isDark ? 0.16 : 0.10,
-                          );
-                          statusText = NumberFormat('#,###').format(
-                            item['cost'] as int,
-                          );
-                        }
-
-                        return Semantics(
-                          label:
-                              '${item['title']}, ${isLocked
-                                  ? context.tr('adventure.locked', fallback: 'locked')
-                                  : isCurrentlyActive
-                                  ? item['activeText']
-                                  : '${item['cost']} ${context.tr('adventure.coins_label', fallback: 'Coins')}'}',
-                          child: Opacity(
-                            opacity: isLocked ? 0.68 : 1.0,
-                            child: ScaleButton(
-                              onTap: state.isLoading
-                                  ? null
-                                  : () async {
-                                      if (di.sl.isRegistered<HapticService>()) {
-                                        di.sl<HapticService>().selection();
-                                      }
-                                      if (isLocked) {
-                                        CustomSnackBar.show(
-                                          context: context,
-                                          message: context.tr(
-                                            'adventure.locked_requirement',
-                                            fallback:
-                                                'Requires Premium + Level 200',
-                                          ),
-                                          type: CustomSnackBarType.info,
-                                        );
-                                        return;
-                                      }
-
-                                      if (isCurrentlyActive) {
-                                        CustomSnackBar.show(
-                                          context: context,
-                                          message: item['type'] == 'shield'
-                                              ? context.tr(
-                                                  'adventure.shield_already_active',
-                                                  fallback:
-                                                      'Maximum Streak Shields already active!',
-                                                )
-                                              : context.tr(
-                                                  'adventure.boost_already_active',
-                                                  fallback:
-                                                      'You already have this boost!',
-                                                ),
-                                          type: CustomSnackBarType.info,
-                                        );
-                                        return;
-                                      }
-
-                                      final confirmed =
-                                          await _showPurchaseConfirmation(
-                                            context,
-                                            title: item['title'] as String,
-                                            description: item['desc'] as String,
-                                            cost: item['cost'] as int,
-                                            currentBalance: user.coins,
-                                            icon: item['icon'] as IconData,
-                                            color: readableAccent,
-                                          );
-
-                                      if (!confirmed || !context.mounted) {
-                                        return;
-                                      }
-
-                                      if (item['type'] == 'shield') {
-                                        context.read<ProgressionBloc>().add(
-                                          ProgressionPurchaseStreakFreezeRequested(
-                                            item['cost'] as int,
-                                          ),
-                                        );
-                                      } else if (item['type'] == 'warp') {
-                                        context.read<ProgressionBloc>().add(
-                                          ProgressionActivateDoubleXPRequested(
-                                            item['cost'] as int,
-                                          ),
-                                        );
-                                      } else if (item['type'] == 'scroll') {
-                                        context.read<ProgressionBloc>().add(
-                                          ProgressionPurchasePermanentXPBoostRequested(
-                                            item['cost'] as int,
-                                          ),
-                                        );
-                                      }
-                                    },
-                              child: Container(
-                                width: double.infinity,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 14.w,
-                                  vertical: 12.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: cardSurface,
-                                  borderRadius: BorderRadius.circular(20.r),
-                                  border: Border.all(
-                                    color: isMidnight
-                                        ? Colors.white.withValues(alpha: 0.12)
-                                        : tokens.borderSubtle,
-                                  ),
-                                ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      width: 42.r,
-                                      height: 42.r,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        color: readableAccent.withValues(
-                                          alpha: 0.12,
-                                        ),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: isProcessing
-                                          ? SizedBox(
-                                              width: 20.r,
-                                              height: 20.r,
-                                              child: VowlButtonSpinner(
-                                                size: 18.r,
-                                                color: readableAccent,
-                                              ),
-                                            )
-                                          : Icon(
-                                              item['icon'] as IconData,
-                                              size: 20.r,
-                                              color: readableAccent,
-                                            ),
-                                    ),
-                                    SizedBox(width: 12.w),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Expanded(
-                                                child: Text(
-                                                  item['title'] as String,
-                                                  style: TextStyle(
-                                                    fontFamily: 'Outfit',
-                                                    fontSize: 13.5.sp,
-                                                    fontWeight: FontWeight.w900,
-                                                    color: tokens.textPrimary,
-                                                  ),
-                                                ),
-                                              ),
-                                              SizedBox(width: 8.w),
-                                              ConstrainedBox(
-                                                constraints: BoxConstraints(
-                                                  maxWidth: 185.w,
-                                                ),
-                                                child: Container(
-                                                  padding: EdgeInsets.symmetric(
-                                                    horizontal: 8.w,
-                                                    vertical: 3.5.h,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: statusBg,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          10.r,
-                                                        ),
-                                                  ),
-                                                  child: Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      if (!isLocked &&
-                                                          !isCurrentlyActive) ...[
-                                                        VowlCoinIcon(
-                                                          size: 12.r,
-                                                        ),
-                                                        SizedBox(width: 4.w),
-                                                      ] else if (isLocked) ...[
-                                                        Icon(
-                                                          Icons.lock_rounded,
-                                                          size: 11.r,
-                                                          color: statusColor,
-                                                        ),
-                                                        SizedBox(width: 3.w),
-                                                      ],
-                                                      Flexible(
-                                                        child: Text(
-                                                          statusText,
-                                                          softWrap: true,
-                                                          style: TextStyle(
-                                                            fontFamily:
-                                                                'Outfit',
-                                                            fontSize: 10.sp,
-                                                            fontWeight:
-                                                                FontWeight.w800,
-                                                            color: statusColor,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(height: 4.h),
-                                          Text(
-                                            item['desc'] as String,
-                                            softWrap: true,
-                                            style: TextStyle(
-                                              fontFamily: 'Outfit',
-                                              fontSize: 11.sp,
-                                              fontWeight: FontWeight.w500,
-                                              height: 1.3,
-                                              color: tokens.textSecondary,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                  AdventureXpBoostRow(
+                    title: context.tr('adventure.double_xp', fallback: 'Double XP (24h)'),
+                    description: user.isDoubleXPActive
+                        ? (doubleRem != null ? 'Active · $doubleRem remaining' : '2x XP currently active')
+                        : context.tr('adventure.double_xp_desc', fallback: '2x XP multiplier across all quests'),
+                    cost: UserGameConstants.kDoubleXpCost,
+                    icon: LucideIcons.zap,
+                    accent: indigoAccent,
+                    isLocked: false,
+                    isActive: user.isDoubleXPActive,
+                    isProcessing: state.isLoading && state.lastPurchaseType == 'warp',
+                    statusLabel: user.isDoubleXPActive ? (doubleRem ?? 'ACTIVE') : null,
+                    activeColor: emeraldAccent,
+                    goldAccent: goldAccent,
+                    onTap: state.isLoading
+                        ? null
+                        : () => _handleBuy(
+                              context,
+                              title: context.tr('adventure.double_xp', fallback: 'Double XP (24h)'),
+                              desc: context.tr('adventure.double_xp_desc', fallback: '2x XP multiplier across all quests'),
+                              cost: UserGameConstants.kDoubleXpCost,
+                              icon: LucideIcons.zap,
+                              accent: indigoAccent,
+                              locked: false,
+                              active: user.isDoubleXPActive,
+                              lockReason: null,
+                              onDispatch: () => context.read<ProgressionBloc>().add(
+                                const ProgressionActivateDoubleXPRequested(UserGameConstants.kDoubleXpCost),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                  ),
+                  Divider(height: 1, thickness: 1, color: tokens.border),
+                  AdventureXpBoostRow(
+                    title: context.tr('adventure.golden_scroll', fallback: 'Golden Scroll'),
+                    description: context.tr(
+                      'adventure.golden_scroll_desc',
+                      fallback: 'Permanent 1.1x XP boost (stacks to 2.2x)',
                     ),
+                    cost: 2000,
+                    icon: LucideIcons.sparkles,
+                    accent: goldAccent,
+                    isLocked: scrollLocked,
+                    isActive: user.hasPermanentXPBoost,
+                    isProcessing: state.isLoading && state.lastPurchaseType == 'scroll',
+                    statusLabel: user.hasPermanentXPBoost
+                        ? context.tr('adventure.owned', fallback: 'OWNED')
+                        : (scrollLocked ? _resolveScrollLockBadge(user, context) : null),
+                    activeColor: emeraldAccent,
+                    goldAccent: goldAccent,
+                    onTap: state.isLoading
+                        ? null
+                        : () => _handleBuy(
+                              context,
+                              title: context.tr('adventure.golden_scroll', fallback: 'Golden Scroll'),
+                              desc: context.tr('adventure.golden_scroll_desc', fallback: 'Permanent 1.1x XP boost (stacks to 2.2x)'),
+                              cost: 2000,
+                              icon: LucideIcons.sparkles,
+                              accent: goldAccent,
+                              locked: scrollLocked,
+                              active: user.hasPermanentXPBoost,
+                              lockReason: _resolveScrollLockMessage(user, context),
+                              onDispatch: () => context.read<ProgressionBloc>().add(
+                                const ProgressionPurchasePermanentXPBoostRequested(2000),
+                              ),
+                            ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            VowlBentoCard(
+              borderRadius: 16,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              onTap: () => GoRouter.maybeOf(context)?.push(AppRouter.progressDashboardRoute),
+              child: Row(
+                children: [
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: indigoAccent.withValues(alpha: isDark ? 0.16 : 0.10),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: indigoAccent.withValues(alpha: 0.25)),
+                    ),
+                    child: Icon(LucideIcons.barChart3, size: 18, color: indigoAccent),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.tr('profile.learning_report', fallback: 'Curriculum Report'),
+                          softWrap: true,
+                          style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800, color: tokens.textPrimary),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Top: ${topSkill.label} (${topSkill.percent}%) · ${user.totalLevelsCompleted} levels cleared',
+                          softWrap: true,
+                          style: textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: tokens.textSecondary,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded, size: 18, color: tokens.textSecondary),
                 ],
               ),
             ),
@@ -485,201 +192,62 @@ class AdventureStoreSection extends StatelessWidget {
     );
   }
 
-  Future<bool> _showPurchaseConfirmation(
+  Future<void> _handleBuy(
     BuildContext context, {
     required String title,
-    required String description,
+    required String desc,
     required int cost,
-    required int currentBalance,
     required IconData icon,
-    required Color color,
+    required Color accent,
+    required bool locked,
+    required bool active,
+    required String? lockReason,
+    required VoidCallback onDispatch,
   }) async {
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        final tokens = dialogContext.tokens;
-        final isDark = Theme.of(dialogContext).brightness == Brightness.dark;
-        final isMidnight =
-            isDark &&
-            Theme.of(dialogContext).scaffoldBackgroundColor == Colors.black;
-        final dialogSurface = isMidnight
-            ? AppColors.midnightSurface
-            : (isDark ? AppColors.midnightNavy : Colors.white);
-        final canAfford = currentBalance >= cost;
-        final buttonFill = _resolveButtonFill(color);
-
-        return Dialog(
-          backgroundColor: Colors.transparent,
-          child: Container(
-            padding: EdgeInsets.all(AppSpacing.cardSpacious),
-            decoration: BoxDecoration(
-              color: dialogSurface,
-              borderRadius: BorderRadius.circular(28.r),
-              border: Border.all(
-                color: isMidnight
-                    ? Colors.white.withValues(alpha: 0.14)
-                    : tokens.borderSubtle,
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(16.r),
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: isDark ? 0.16 : 0.10),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, size: 32.r, color: color),
-                ),
-                SizedBox(height: 16.r),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w900,
-                    color: tokens.textPrimary,
-                  ),
-                ),
-                SizedBox(height: 8.r),
-                Text(
-                  description,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 13.sp,
-                    fontWeight: FontWeight.w500,
-                    color: tokens.textSecondary,
-                  ),
-                ),
-                SizedBox(height: 22.r),
-                // ── Cost ──
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    VowlCoinIcon.stack(size: 22.r),
-                    SizedBox(width: 6.r),
-                    Text(
-                      NumberFormat('#,###').format(cost),
-                      style: TextStyle(
-                        fontFamily: 'Outfit',
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.w900,
-                        color: canAfford
-                            ? (isDark ? AppColors.goldLight : AppColors.goldInk)
-                            : (isDark
-                                  ? const Color(0xFFFB7185)
-                                  : const Color(0xFFDC2626)),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4.r),
-                Text(
-                  dialogContext.tr(
-                    'adventure.your_balance',
-                    args: [NumberFormat('#,###').format(currentBalance)],
-                    fallback:
-                        'Balance: ${NumberFormat('#,###').format(currentBalance)}',
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 11.5.sp,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.textSecondary,
-                  ),
-                ),
-                if (!canAfford) ...[
-                  SizedBox(height: 8.r),
-                  Text(
-                    dialogContext.tr(
-                      'adventure.insufficient_coins',
-                      fallback: 'Insufficient Vowl Coins!',
-                    ),
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isDark
-                          ? const Color(0xFFFB7185)
-                          : const Color(0xFFDC2626),
-                    ),
-                  ),
-                ],
-                SizedBox(height: 22.r),
-                // ── Action buttons ──
-                Row(
-                  children: [
-                    Expanded(
-                      child: ScaleButton(
-                        onTap: () => Navigator.of(dialogContext).pop(false),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 12.r),
-                          decoration: BoxDecoration(
-                            color: isMidnight
-                                ? Colors.black
-                                : tokens.surfaceVariant,
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: tokens.borderSubtle),
-                          ),
-                          child: Center(
-                            child: Text(
-                              dialogContext.tr(
-                                'adventure.cancel',
-                                fallback: 'Cancel',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
-                                color: tokens.textPrimary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 12.r),
-                    Expanded(
-                      child: ScaleButton(
-                        onTap: canAfford
-                            ? () => Navigator.of(dialogContext).pop(true)
-                            : null,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 12.r),
-                          decoration: BoxDecoration(
-                            color: canAfford ? buttonFill : tokens.disabled,
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                          child: Center(
-                            child: Text(
-                              dialogContext.tr(
-                                'adventure.purchase',
-                                fallback: 'Purchase',
-                              ),
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
-                                color: canAfford
-                                    ? Colors.white
-                                    : tokens.textSecondary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    if (di.sl.isRegistered<HapticService>()) di.sl<HapticService>().selection();
+    if (locked) {
+      CustomSnackBar.show(context: context, message: lockReason ?? 'Requires VIP + Level 200', type: CustomSnackBarType.info);
+      return;
+    }
+    if (active) {
+      CustomSnackBar.show(
+        context: context,
+        message: context.tr('adventure.boost_already_active', fallback: 'This XP boost is already active!'),
+        type: CustomSnackBarType.info,
+      );
+      return;
+    }
+    final ok = await showAdventurePurchaseConfirmation(
+      context,
+      title: title,
+      description: desc,
+      cost: cost,
+      currentBalance: user.coins,
+      icon: icon,
+      color: accent,
     );
-    return result ?? false;
+    if (ok && context.mounted) onDispatch();
+  }
+
+  String _resolveScrollLockBadge(UserEntity user, BuildContext context) {
+    if (!user.isPremium && user.level < 200) return 'VIP · Lvl 200';
+    if (user.level < 200) return 'Lvl 200';
+    return context.tr('adventure.requires_vip', fallback: 'VIP');
+  }
+
+  String _resolveScrollLockMessage(UserEntity user, BuildContext context) {
+    if (!user.isPremium && user.level < 200) {
+      return context.tr('adventure.locked_requirement', fallback: 'Requires VIP + Level 200');
+    }
+    if (user.level < 200) return 'Reaching Level 200 unlocks the Golden Scroll.';
+    return 'Upgrade to VIP to unlock the Golden Scroll.';
+  }
+
+  String? _remainingLabel(DateTime? expiry) {
+    if (expiry == null) return null;
+    final diff = expiry.difference(DateTime.now());
+    if (diff.isNegative) return null;
+    if (diff.inHours >= 1) return '${diff.inHours}h';
+    return '${diff.inMinutes.clamp(1, 59)}m';
   }
 }

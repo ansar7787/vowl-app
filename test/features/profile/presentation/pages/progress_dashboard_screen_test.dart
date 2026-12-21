@@ -1,392 +1,305 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:vowl/core/domain/entities/game_quest.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
+import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/theme/app_theme.dart';
-import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/presentation/themes/level_theme_helper.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/profile/presentation/pages/progress_dashboard_screen.dart';
 
 class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 
-class MockHapticService extends Mock implements HapticService {}
-
 class MockLocaleService extends Mock implements LocaleService {}
+
+class MockHapticService extends Mock implements HapticService {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late MockAuthBloc mockAuthBloc;
-  late MockHapticService mockHapticService;
-  late MockLocaleService mockLocaleService;
-  late List<String> navigatedRoutes;
-
-  final now = DateTime.now();
-  final dayKeys = List.generate(7, (i) {
-    final day = now.subtract(Duration(days: 6 - i));
-    return DateFormat('yyyy-MM-dd').format(day);
-  });
-
-  final testUser = UserEntity(
-    id: 'test_user_progress',
-    email: 'learner@vowl.app',
-    displayName: 'Aria Stark',
-    isPremium: true,
-    totalExp: 1250,
-    dailyXpHistory: {
-      dayKeys[0]: 50,
-      dayKeys[1]: 80,
-      dayKeys[2]: 0,
-      dayKeys[3]: 120,
-      dayKeys[4]: 40,
-      dayKeys[5]: 90,
-      dayKeys[6]: 150,
-    },
-    completedLevels: {
-      'consonantClarity': [1, 2, 3, 4, 5],
-      'sentenceCorrection': [1, 2],
-      'pitchModulation': [1],
-    },
-    recentActivities: [
-      {
-        'type': 'quest',
-        'gameType': 'consonantClarity',
-        'timestamp': DateTime.now().toIso8601String(),
-      },
-      {
-        'type': 'quest',
-        'gameType': 'sentenceCorrection',
-        'timestamp': DateTime.now()
-            .subtract(const Duration(hours: 2))
-            .toIso8601String(),
-      },
-    ],
-  );
+  late MockLocaleService mockLocale;
+  late MockHapticService mockHaptic;
+  late List<String> pushedRoutes;
 
   setUpAll(() {
-    registerFallbackValue(const AuthReloadUser());
+    registerFallbackValue(const AuthRefreshUser());
   });
 
-  setUp(() async {
-    VowlMotion.lowAnimationModeOverride.value = true;
-    navigatedRoutes = [];
-
+  setUp(() {
+    pushedRoutes = [];
     mockAuthBloc = MockAuthBloc();
-    mockHapticService = MockHapticService();
-    mockLocaleService = MockLocaleService();
+    mockLocale = MockLocaleService();
+    mockHaptic = MockHapticService();
 
+    when(() => mockLocale.currentLocale).thenReturn(const Locale('en'));
+    when(() => mockHaptic.selection()).thenAnswer((_) async {});
     when(
-      () => mockAuthBloc.state,
-    ).thenReturn(AuthState.authenticated(testUser));
-
-    when(() => mockHapticService.selection()).thenAnswer((_) async {});
-    when(() => mockHapticService.light()).thenAnswer((_) async {});
-    when(() => mockHapticService.heavy()).thenAnswer((_) async {});
-
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl.unregister<HapticService>();
-    }
-    di.sl.registerSingleton<HapticService>(mockHapticService);
-
-    if (di.sl.isRegistered<LocaleService>()) {
-      di.sl.unregister<LocaleService>();
-    }
-    di.sl.registerSingleton<LocaleService>(mockLocaleService);
-    initLocaleServiceReference(mockLocaleService);
-    when(
-      () => mockLocaleService.tr(
+      () => mockLocale.tr(
         any(),
-        args: any(named: 'args'),
         fallback: any(named: 'fallback'),
+        args: any(named: 'args'),
       ),
-    ).thenAnswer((inv) {
-      final fallback = inv.namedArguments[const Symbol('fallback')] as String?;
-      final key = inv.positionalArguments[0] as String;
-      return fallback ?? key;
-    });
+    ).thenAnswer((inv) => inv.namedArguments[#fallback] as String? ?? '');
+
+    if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
+    di.sl.registerSingleton<LocaleService>(mockLocale);
+    di.sl.registerSingleton<HapticService>(mockHaptic);
   });
 
   tearDown(() {
-    VowlMotion.lowAnimationModeOverride.value = false;
-    if (di.sl.isRegistered<HapticService>()) {
-      di.sl.unregister<HapticService>();
-    }
-    if (di.sl.isRegistered<LocaleService>()) {
-      di.sl.unregister<LocaleService>();
-    }
+    if (di.sl.isRegistered<LocaleService>()) di.sl.unregister<LocaleService>();
+    if (di.sl.isRegistered<HapticService>()) di.sl.unregister<HapticService>();
   });
 
-  Widget buildTestWidget({
-    Size screenSize = const Size(360, 690),
-    double textScaleFactor = 1.0,
-    ThemeMode themeMode = ThemeMode.light,
-    bool isMidnight = false,
+  Widget buildHarness({
+    required UserEntity? user,
+    ThemeData? theme,
+    Size viewport = const Size(390, 844),
+    double textScale = 1.0,
+    TextDirection textDirection = TextDirection.ltr,
   }) {
+    when(() => mockAuthBloc.state).thenReturn(
+      user == null
+          ? const AuthState.unauthenticated()
+          : AuthState.authenticated(user),
+    );
+
     final router = GoRouter(
-      initialLocation: '/report',
+      initialLocation: AppRouter.progressDashboardRoute,
       routes: [
         GoRoute(
-          path: '/report',
-          builder: (context, state) => const ProgressDashboardScreen(),
+          path: AppRouter.profileRoute,
+          builder: (_, _) => const Scaffold(body: Text('PROFILE_SCREEN')),
         ),
         GoRoute(
-          path: '/home',
-          builder: (context, state) =>
-              const Scaffold(body: Text('Home Screen Placeholder')),
+          path: AppRouter.adventureXPRoute,
+          builder: (_, _) => const Scaffold(body: Text('XP_SCREEN')),
         ),
         GoRoute(
           path: AppRouter.categoryGamesRoute,
-          builder: (context, state) {
-            navigatedRoutes.add(
-              'categoryGames:${state.uri.queryParameters['category']}',
-            );
-            return Scaffold(
-              body: Text(
-                'Category Games: ${state.uri.queryParameters['category']}',
-              ),
-            );
+          builder: (_, state) {
+            final cat = state.uri.queryParameters['category'] ?? '';
+            pushedRoutes.add('category:$cat');
+            return Scaffold(body: Text('CAT:$cat'));
           },
         ),
         GoRoute(
           path: AppRouter.levelsRoute,
-          builder: (context, state) {
-            navigatedRoutes.add(
-              'levels:${state.uri.queryParameters['gameType']}',
-            );
-            return Scaffold(
-              body: Text('Levels: ${state.uri.queryParameters['gameType']}'),
-            );
+          builder: (_, state) {
+            final cat = state.uri.queryParameters['category'] ?? '';
+            final game = state.uri.queryParameters['gameType'] ?? '';
+            pushedRoutes.add('levels:$cat:$game');
+            return Scaffold(body: Text('LEVELS:$cat:$game'));
           },
+        ),
+        GoRoute(
+          path: AppRouter.progressDashboardRoute,
+          builder: (_, _) => const ProgressDashboardScreen(),
         ),
       ],
     );
 
-    ThemeData theme;
-    if (isMidnight) {
-      theme = ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black);
-    } else if (themeMode == ThemeMode.dark) {
-      theme = AppTheme.darkTheme;
-    } else {
-      theme = AppTheme.lightTheme;
-    }
-
-    return ScreenUtilInit(
-      designSize: screenSize,
-      builder: (context, child) => MediaQuery(
-        data: MediaQueryData(
-          size: screenSize,
-          textScaler: TextScaler.linear(textScaleFactor),
-        ),
-        child: BlocProvider<AuthBloc>.value(
-          value: mockAuthBloc,
-          child: MaterialApp.router(routerConfig: router, theme: theme),
-        ),
+    return BlocProvider<AuthBloc>.value(
+      value: mockAuthBloc,
+      child: MaterialApp.router(
+        theme: theme ?? AppTheme.lightTheme,
+        routerConfig: router,
+        builder: (context, child) {
+          final mq = MediaQuery.of(context).copyWith(
+            size: viewport,
+            textScaler: TextScaler.linear(textScale),
+            disableAnimations: true,
+          );
+          return Directionality(
+            textDirection: textDirection,
+            child: MediaQuery(data: mq, child: child!),
+          );
+        },
       ),
     );
   }
 
-  group('Group 1: Loading State', () {
-    testWidgets('renders CircularProgressIndicator when user is null', (
-      tester,
-    ) async {
-      when(
-        () => mockAuthBloc.state,
-      ).thenReturn(const AuthState.unauthenticated());
+  testWidgets('unauthenticated user sees signed-out fallback and clean back navigation', (
+    tester,
+  ) async {
+    await tester.pumpWidget(buildHarness(user: null));
+    await tester.pumpAndSettle();
 
-      await tester.pumpWidget(buildTestWidget());
-      await tester.pump();
-
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    });
-  });
-
-  group('Group 2: Header & Back Button', () {
-    testWidgets('renders title and popping back navigates out', (tester) async {
-      await tester.pumpWidget(buildTestWidget());
-      await tester.pumpAndSettle();
-
-      expect(find.text('Learning Report'), findsOneWidget);
-      expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-      await tester.pumpAndSettle();
-    });
-  });
-
-  group('Group 3: Weekly XP Trend Section', () {
-    testWidgets(
-      'renders weekly XP trend bar chart with active days and total XP',
-      (tester) async {
-        await tester.pumpWidget(buildTestWidget());
-        await tester.pumpAndSettle();
-
-        expect(find.text('WEEKLY XP TREND'), findsOneWidget);
-        // Total XP: 50 + 80 + 0 + 120 + 40 + 90 + 150 = 530 XP
-        expect(find.text('530 XP'), findsOneWidget);
-        expect(find.text('6 of 7 days active this week.'), findsOneWidget);
-
-        // Verify today's XP label
-        expect(find.text('150'), findsOneWidget);
-        expect(find.text('120'), findsOneWidget);
-      },
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Learning Report'), findsOneWidget);
+    expect(
+      find.text('Sign in to view your curriculum mastery report.'),
+      findsOneWidget,
     );
+
+    await tester.tap(find.byIcon(Icons.arrow_back_ios_new_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('PROFILE_SCREEN'), findsOneWidget);
   });
 
-  group('Group 4: Cross-Category Mastery Overview', () {
-    testWidgets('calculates overall mastery and renders category chips', (
-      tester,
-    ) async {
-      await tester.pumpWidget(buildTestWidget());
-      await tester.pumpAndSettle();
-
-      expect(find.text('TOTAL MASTERY'), findsOneWidget);
-      // 5 + 2 + 1 = 8 levels cleared
-      expect(
-        find.text('8 levels cleared across all categories.'),
-        findsOneWidget,
-      );
-
-      // Verify category chips exist
-      for (final cat in QuestType.values) {
-        final icon = LevelThemeHelper.getCategoryTheme(cat.name).icon;
-        expect(find.byIcon(icon), findsWidgets);
-      }
-
-      // Tap first category chip (Speaking)
-      final chipFinder = find.widgetWithText(ScaleButton, 'Speaking');
-      if (chipFinder.evaluate().isNotEmpty) {
-        await tester.scrollUntilVisible(chipFinder.first, 150);
-        await tester.pumpAndSettle();
-        await tester.tap(chipFinder.first);
-        await tester.pumpAndSettle();
-
-        verify(() => mockHapticService.selection()).called(1);
-        expect(
-          navigatedRoutes.any((r) => r.startsWith('categoryGames:')),
-          isTrue,
-        );
-      }
-    });
-  });
-
-  group('Group 5: Continue Learning Quick Actions', () {
-    testWidgets('renders empty state when user has zero completed levels', (
-      tester,
-    ) async {
-      final userZero = testUser.copyWith(
-        completedLevels: {},
-        recentActivities: [],
-      );
-      when(
-        () => mockAuthBloc.state,
-      ).thenReturn(AuthState.authenticated(userZero));
-
-      await tester.pumpWidget(buildTestWidget());
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(Icons.play_circle_outline_rounded), findsOneWidget);
-      expect(
-        find.text('Start playing to see your progress here!'),
-        findsOneWidget,
-      );
-
-      // Total Mastery bar has exact 0.0 value when 0 levels completed (no fake fill)
-      final indicator = tester.widget<LinearProgressIndicator>(
-        find.byType(LinearProgressIndicator).first,
-      );
-      expect(indicator.value, 0.0);
-    });
-
-    testWidgets(
-      'renders recent games and tapping a game card navigates to levels route',
-      (tester) async {
-        await tester.pumpWidget(buildTestWidget());
-        await tester.pumpAndSettle();
-
-        expect(find.text('CONTINUE LEARNING'), findsOneWidget);
-        expect(find.text('CONSONANT CLARITY'), findsOneWidget);
-        expect(find.text('SENTENCE CORRECTION'), findsOneWidget);
-
-        // Tap first game resume card
-        final consonantClarityCard = find.widgetWithText(
-          ScaleButton,
-          'CONSONANT CLARITY',
-        );
-        expect(consonantClarityCard, findsOneWidget);
-
-        await tester.scrollUntilVisible(consonantClarityCard, 200);
-        await tester.pumpAndSettle();
-
-        await tester.tap(consonantClarityCard);
-        await tester.pumpAndSettle();
-
-        verify(() => mockHapticService.selection()).called(1);
-        expect(
-          navigatedRoutes.any((r) => r.contains('consonantClarity')),
-          isTrue,
-        );
+  testWidgets('renders Hero Strongest/Focus split, stars, XP Log shortcut & Focus routing', (
+    tester,
+  ) async {
+    const activeUser = UserEntity(
+      id: 'rep-1',
+      email: 'rep@vowl.app',
+      displayName: 'Maya',
+      completedLevels: {
+        'flashcards': [1, 2, 3, 4],
       },
-    );
-  });
-
-  group('Group 6: Responsiveness & Themes', () {
-    testWidgets(
-      'renders cleanly on compact mobile (320x568) without overflow',
-      (tester) async {
-        await tester.pumpWidget(
-          buildTestWidget(screenSize: const Size(320, 568)),
-        );
-        await tester.pumpAndSettle();
-
-        expect(tester.takeException(), isNull);
+      starRatings: {
+        'flashcards': {'1': 3, '2': 2, '3': 3, '4': 3},
       },
     );
 
-    testWidgets(
-      'renders cleanly on tablet viewport (800x1280) without overflow',
-      (tester) async {
-        await tester.pumpWidget(
-          buildTestWidget(screenSize: const Size(800, 1280)),
-        );
-        await tester.pumpAndSettle();
+    await tester.pumpWidget(buildHarness(user: activeUser));
+    await tester.pumpAndSettle();
 
-        expect(tester.takeException(), isNull);
+    expect(find.text('CURRICULUM MASTERY'), findsOneWidget);
+    expect(find.text('STRONGEST'), findsOneWidget);
+    expect(find.text('FOCUS SKILL'), findsOneWidget);
+    expect(find.text('WEEKLY XP TREND'), findsNothing);
+    expect(find.byType(VowlTactileCard), findsNothing);
+
+    await tester.tap(find.text('XP Log'));
+    await tester.pumpAndSettle();
+    expect(find.text('XP_SCREEN'), findsOneWidget);
+  });
+
+  testWidgets('9-pillar card filters All/Active/Focus & pushes elitemastery serializedName', (
+    tester,
+  ) async {
+    const activeUser = UserEntity(
+      id: 'rep-2',
+      email: 'rep2@vowl.app',
+      displayName: 'Leo',
+      completedLevels: {
+        'flashcards': [1, 2],
+        'storyBuilder': [1],
+      },
+      starRatings: {
+        'storyBuilder': {'1': 3},
       },
     );
 
-    testWidgets('renders cleanly with 1.3x accessibility text scale', (
-      tester,
-    ) async {
-      await tester.pumpWidget(buildTestWidget(textScaleFactor: 1.3));
-      await tester.pumpAndSettle();
+    await tester.pumpWidget(buildHarness(user: activeUser));
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-    });
+    expect(find.text('All (9)'), findsOneWidget);
+    expect(find.text('Active (2)'), findsOneWidget);
 
-    testWidgets('renders cleanly in dark theme mode', (tester) async {
-      await tester.pumpWidget(buildTestWidget(themeMode: ThemeMode.dark));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Active (2)'));
+    await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isNull);
-    });
+    expect(find.text('Elite Mastery'), findsOneWidget);
+    expect(find.text('Listening'), findsNothing);
 
-    testWidgets('renders cleanly in midnight theme mode', (tester) async {
-      await tester.pumpWidget(buildTestWidget(isMidnight: true));
-      await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Elite Mastery'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Elite Mastery'));
+    await tester.pumpAndSettle();
+    expect(pushedRoutes, contains('category:elitemastery'));
+  });
 
-      expect(tester.takeException(), isNull);
-    });
+  testWidgets('newcomer with zero levels gets Start Lesson 1 CTA', (
+    tester,
+  ) async {
+    const newcomer = UserEntity(
+      id: 'rep-new',
+      email: 'new@vowl.app',
+      displayName: 'Zara',
+    );
+    await tester.pumpWidget(buildHarness(user: newcomer));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Start Lesson 1'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Start Lesson 1'), findsOneWidget);
+  });
+
+  testWidgets('returning learner sees active quests ordered by recency', (
+    tester,
+  ) async {
+    const returning = UserEntity(
+      id: 'rep-ret',
+      email: 'ret@vowl.app',
+      displayName: 'Kai',
+      completedLevels: {
+        'flashcards': [1, 2],
+        'sentenceBuilder': [1],
+      },
+      recentActivities: [
+        {'type': 'quest', 'gameType': 'sentenceBuilder'},
+      ],
+    );
+    await tester.pumpWidget(buildHarness(user: returning));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('2 Recent'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.scrollUntilVisible(
+      find.textContaining('Level 2 ·'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.scrollUntilVisible(
+      find.textContaining('Level 3 ·'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('2 Recent'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.textContaining('Level 2 ·')).dy,
+      lessThan(tester.getTopLeft(find.textContaining('Level 3 ·')).dy),
+    );
+  });
+
+  testWidgets('renders cleanly across 320x568@2.0x RTL Midnight & Dark Tablet 800x1280', (
+    tester,
+  ) async {
+    const user = UserEntity(
+      id: 'rep-edge',
+      email: 'edge@vowl.app',
+      displayName: 'Nadia',
+      completedLevels: {
+        'flashcards': [1, 2, 3],
+      },
+    );
+
+    await tester.pumpWidget(
+      buildHarness(
+        user: user,
+        theme: AppTheme.midnightTheme,
+        viewport: const Size(320, 568),
+        textScale: 2.0,
+        textDirection: TextDirection.rtl,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      buildHarness(
+        user: user,
+        theme: AppTheme.darkTheme,
+        viewport: const Size(800, 1280),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

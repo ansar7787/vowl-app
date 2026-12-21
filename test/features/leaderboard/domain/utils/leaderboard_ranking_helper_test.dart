@@ -3,7 +3,7 @@ import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 import 'package:vowl/features/leaderboard/domain/utils/leaderboard_ranking_helper.dart';
 
 void main() {
-  final todayKey = DateTime.now().toIso8601String().substring(0, 10);
+  final todayKey = DateTime.now().toUtc().toIso8601String().substring(0, 10);
 
   final userA = UserEntity(
     id: 'user_a',
@@ -145,5 +145,22 @@ void main() {
         expect(allTime.map((u) => u.id).toList(), ['slim_a', 'slim_b']);
       },
     );
+
+    test('computeXpToPass computes strict +1 overtake gap with floor of 1', () {
+      expect(
+        LeaderboardRankingHelper.computeXpToPass(
+          rivalScore: 112,
+          myScore: 100,
+        ),
+        13,
+      );
+      expect(
+        LeaderboardRankingHelper.computeXpToPass(
+          rivalScore: 100,
+          myScore: 100,
+        ),
+        1,
+      );
+    });
   });
 }

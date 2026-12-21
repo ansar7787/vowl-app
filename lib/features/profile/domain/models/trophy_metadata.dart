@@ -63,25 +63,25 @@ class TierVisuals {
     switch (tier) {
       case TrophyTier.novice:
         return TierVisuals(
-          ringColor: const Color(0xFFCD7F32), // Authentic Copper Bronze
+          ringColor: AppColors.bronze, // Authentic Copper Bronze
           innerRingColor: isDark
-              ? const Color(0xFF9A3412)
-              : const Color(0xFFC2410C),
+              ? AppColors.bronzeLip
+              : AppColors.bronze,
           fillColor: isDark ? const Color(0xFF23160D) : const Color(0xFFFFF7ED),
           centerFillColor: isDark
               ? const Color(0xFF351F10)
               : const Color(0xFFFED7AA),
-          iconColor: isDark ? const Color(0xFFFFD1A4) : const Color(0xFF9A3412),
-          glowColor: const Color(0xFFCD7F32),
+          iconColor: isDark ? AppColors.bronzeLight : AppColors.bronzeInk,
+          glowColor: AppColors.bronze,
           tierBadgeColor: isDark
-              ? const Color(0xFFFB923C)
-              : const Color(0xFFC2410C),
+              ? AppColors.bronzeLight
+              : AppColors.bronzeInk,
         );
       case TrophyTier.scholar:
         return TierVisuals(
           ringColor: const Color(0xFF94A3B8), // Platinum / Sterling Silver
           innerRingColor: isDark
-              ? const Color(0xFF64748B)
+              ? AppColors.silverFill
               : const Color(0xFFCBD5E1),
           fillColor: isDark ? const Color(0xFF131D2E) : const Color(0xFFF8FAFC),
           centerFillColor: isDark
@@ -90,8 +90,8 @@ class TierVisuals {
           iconColor: isDark ? Colors.white : const Color(0xFF1E293B),
           glowColor: const Color(0xFF94A3B8),
           tierBadgeColor: isDark
-              ? const Color(0xFFCBD5E1)
-              : const Color(0xFF475569),
+              ? AppColors.silverLight
+              : AppColors.silverInk,
         );
       case TrophyTier.expert:
         return TierVisuals(
@@ -133,7 +133,7 @@ class TierVisuals {
           glowColor: const Color(0xFFFF5722),
           tierBadgeColor: isDark
               ? const Color(0xFFFF7043)
-              : const Color(0xFF0F172A),
+              : const Color(0xFFC2410C),
         );
       case TrophyTier.milestone:
         return TierVisuals(
@@ -245,10 +245,7 @@ class TrophyMetadata {
     }
 
     if (id == 'unstoppable') {
-      final todayXP = user.dailyXpHistory.values.isNotEmpty
-          ? user.dailyXpHistory.values.last
-          : 0;
-      return (todayXP / 300).clamp(0.0, 1.0);
+      return (user.todayExp / 300).clamp(0.0, 1.0);
     }
 
     if (id == 'flawless_victory') {
@@ -304,6 +301,10 @@ class TrophyMetadata {
         }
       }
       return '${threeStars.clamp(0, 10)} / 10 Levels';
+    }
+
+    if (id == 'unstoppable') {
+      return '${user.todayExp.clamp(0, 300)} / 300 XP';
     }
 
     return 'In Progress';

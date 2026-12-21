@@ -31,6 +31,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/utils/onboarding_service.dart';
 import 'package:vowl/core/utils/pre_auth_onboarding_cache.dart';
 import 'package:vowl/core/utils/feature_badge_service.dart';
+import 'package:vowl/features/home/presentation/utils/home_vault_state.dart';
 import 'package:vowl/core/utils/tts_voice_helper.dart';
 import 'package:vowl/core/utils/user_preferences_sync.dart';
 import 'package:vowl/core/utils/voice_discovery_service.dart';
@@ -582,8 +583,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final userScopedBools = <String, bool>{};
       final userScopedStringLists = <String, List<String>>{};
 
+      const unscopedDailyKeys = <String>{
+        'daily_words_current_day',
+        'daily_words_completed_day',
+        'daily_words_last_open_date',
+        'daily_words_last_completed_date',
+        'daily_words_bank',
+        'daily_words_streak',
+        'daily_words_longest_streak',
+        'daily_words_total_learned',
+        'daily_words_unlocked_date',
+        'daily_words_unlocked_cap',
+      };
       if (!isAccountDeletion) {
         for (final key in prefs.getKeys()) {
+          if (unscopedDailyKeys.contains(key)) continue;
           if (key.startsWith('vowl_sequence_') ||
               key.startsWith('daily_words_') ||
               key.startsWith('scan_') ||
@@ -718,7 +732,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       }
     }
 
-    // 3. Reset in-memory DailyWordsService state so learned words don't leak across accounts
+    // 3. Reset in-memory DailyWords & Daily Vault state so progress never leaks across accounts
+    HomeVaultState.reset();
     try {
       if (di.sl.isRegistered<DailyWordsService>()) {
         if (isAccountDeletion) {

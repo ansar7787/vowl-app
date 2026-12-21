@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
 
@@ -81,5 +83,11 @@ final class LeaderboardRankingHelper {
     if (userId == null) return null;
     final idx = sortedUsers.indexWhere((u) => u.id == userId);
     return idx >= 0 ? idx + 1 : null;
+  }
+
+  /// Canonical XP needed to strictly pass a rival immediately above.
+  /// Shared identically by Home (`Pass #N` / `League KPI`) and Weekly League.
+  static int computeXpToPass({required int rivalScore, required int myScore}) {
+    return math.max(1, rivalScore - myScore + 1);
   }
 }

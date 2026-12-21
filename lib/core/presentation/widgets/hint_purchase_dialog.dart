@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/glass_tile.dart';
+import 'package:vowl/core/presentation/widgets/vowl_tactile_card.dart';
 import 'package:vowl/core/utils/custom_snack_bar.dart';
 import 'package:vowl/core/utils/haptic_service.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
@@ -63,112 +63,119 @@ class HintPurchaseDialog {
 
     showDialog(
       context: context,
-      builder: (ctx) => Center(
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
-          child: GlassTile(
-            borderRadius: BorderRadius.circular(32.r),
-            padding: EdgeInsets.all(AppSpacing.cardSpacious),
-            borderColor: AppColors.amber500.withValues(alpha: 0.3),
-            color: ctx.isMidnight
-                ? AppColors.midnightSurface
-                : (ctx.isDark ? AppColors.midnightNavy : Colors.white),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(20.r),
-                  decoration: BoxDecoration(
-                    color: AppColors.goldSolid.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.lightbulb_rounded,
-                    color: isDark ? AppColors.goldLight : AppColors.goldSolid,
-                    size: 40.r,
-                  ),
-                ).animate().scale(delay: 100.ms).fadeIn(),
-                SizedBox(height: 16.h),
-                Text(
-                  titleBuilder(amount),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w900,
-                    color: isDark ? Colors.white : AppColors.slate900,
-                    letterSpacing: 1,
-                  ),
-                ),
-                SizedBox(height: 12.h),
-                Text(
-                  bodyBuilder(cost, amount),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontSize: 14.sp,
-                    color: isDark ? Colors.white70 : AppColors.slate600,
-                    height: 1.5,
-                  ),
-                ),
-                SizedBox(height: 32.h),
-                Row(
+      builder: (ctx) {
+        final tokens = ctx.tokens;
+        return Center(
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+            constraints: BoxConstraints(maxWidth: 400.w),
+            child: VowlTactileCard(
+              borderRadius: 28.r,
+              lipThickness: 3.0,
+              padding: EdgeInsets.all(AppSpacing.cardSpacious),
+              backgroundColor: tokens.surface,
+              borderColor: tokens.border,
+              child: Material(
+                color: Colors.transparent,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () => Navigator.of(ctx).pop(),
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.symmetric(vertical: 16.h),
-                        ),
-                        child: Text(
-                          context
-                              .tr('common.cancel', fallback: 'CANCEL')
-                              .toUpperCase(),
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontWeight: FontWeight.w800,
-                            color: isDark ? Colors.white60 : AppColors.slate600,
-                            letterSpacing: 1,
-                          ),
-                        ),
+                    Container(
+                      padding: EdgeInsets.all(18.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldSolid.withValues(alpha: 0.14),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.lightbulb_rounded,
+                        color: isDark ? AppColors.goldLight : AppColors.goldSolid,
+                        size: 38.r,
+                      ),
+                    ).animate().scale(delay: 100.ms).fadeIn(),
+                    SizedBox(height: 16.h),
+                    Text(
+                      titleBuilder(amount),
+                      textAlign: TextAlign.center,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 19.sp,
+                        fontWeight: FontWeight.w900,
+                        color: tokens.textPrimary,
+                        letterSpacing: 0.4,
                       ),
                     ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.goldSolid,
-                          padding: EdgeInsets.symmetric(vertical: 16.h),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16.r),
-                          ),
-                        ),
-                        onPressed: () {
-                          Navigator.of(ctx).pop();
-                          onConfirm();
-                        },
-                        child: Text(
-                          context
-                              .tr('common.confirm', fallback: 'Confirm')
-                              .toUpperCase(),
-                          style: const TextStyle(
-                            fontFamily: 'Outfit',
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            letterSpacing: 1,
-                          ),
-                        ),
+                    SizedBox(height: 10.h),
+                    Text(
+                      bodyBuilder(cost, amount),
+                      textAlign: TextAlign.center,
+                      softWrap: true,
+                      style: TextStyle(
+                        fontFamily: 'Outfit',
+                        fontSize: 14.sp,
+                        color: tokens.textSecondary,
+                        height: 1.45,
                       ),
+                    ),
+                    SizedBox(height: 26.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: VowlTactileCard(
+                            onTap: () => Navigator.of(ctx).pop(),
+                            borderRadius: 14.r,
+                            lipThickness: 2.0,
+                            enableShadow: false,
+                            padding: EdgeInsets.symmetric(
+                              vertical: 13.h,
+                              horizontal: 8.w,
+                            ),
+                            backgroundColor: tokens.surfaceVariant,
+                            borderColor: tokens.border,
+                            child: Center(
+                              child: Text(
+                                context
+                                    .tr('common.cancel', fallback: 'CANCEL')
+                                    .toUpperCase(),
+                                softWrap: true,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Outfit',
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: tokens.textSecondary,
+                                  letterSpacing: 0.6,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: VowlTactileButton(
+                            label: context
+                                .tr('common.confirm', fallback: 'Confirm')
+                                .toUpperCase(),
+                            backgroundColor: AppColors.gold,
+                            lipColor: AppColors.goldLip,
+                            borderRadius: 14.r,
+                            expandWidth: true,
+                            fontSize: 13.sp,
+                            onTap: () {
+                              Navigator.of(ctx).pop();
+                              onConfirm();
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ).animate().scale(duration: 400.ms, curve: Curves.easeOutCubic).fadeIn(),
+          ).animate().scale(duration: 300.ms, curve: Curves.easeOutCubic).fadeIn(),
+        );
+      },
     );
   }
 

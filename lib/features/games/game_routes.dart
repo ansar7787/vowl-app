@@ -176,11 +176,27 @@ class GameRoutes {
     BuildContext context,
     GoRouterState state,
   ) {
-    final gameType = state.uri.queryParameters['gameType'] ?? 'flashcards';
+    final gameType =
+        state.uri.queryParameters['gameType'] ??
+        state.uri.queryParameters['subtype'] ??
+        'flashcards';
+    final category = state.uri.queryParameters['category'] ?? 'reading';
+    final level =
+        int.tryParse(state.uri.queryParameters['level'] ?? '1') ?? 1;
+
+    final authBloc =
+        di.sl.isRegistered<AuthBloc>() ? di.sl<AuthBloc>() : null;
+    final user = authBloc?.state.user;
+    if (TollGateHelper.isTollGate(
+      user: user,
+      gameType: gameType,
+      level: level,
+    )) {
+      return '${AppRouter.levelsRoute}?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(gameType)}';
+    }
+
     if (!QuestRegistry.isPhasedGame(gameType)) {
-      final category = state.uri.queryParameters['category'] ?? 'reading';
-      final level = state.uri.queryParameters['level'] ?? '1';
-      return '/game?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(gameType)}&level=${Uri.encodeQueryComponent(level)}';
+      return '/game?category=${Uri.encodeQueryComponent(category)}&gameType=${Uri.encodeQueryComponent(gameType)}&level=$level';
     }
     return null;
   }

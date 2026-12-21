@@ -18,10 +18,10 @@ class DailyWordsService {
   /// Total number of day files available in the corpus (75 files x 10 days = 750 days).
   static const int totalDays = 750;
 
-  /// Maximum words per day for free users.
+  /// Number of daily words unlocked free before progressive rewarded-ad gates.
   static const int freeWordLimit = 5;
 
-  /// Maximum words per day for premium users.
+  /// Total daily words included in each day's word set (10 words).
   static const int premiumWordLimit = 10;
 
   /// SharedPreferences keys.
@@ -33,6 +33,8 @@ class DailyWordsService {
   static const String _keyStreak = 'daily_words_streak';
   static const String _keyLongestStreak = 'daily_words_longest_streak';
   static const String _keyTotalWordsLearned = 'daily_words_total_learned';
+  static const String _keyUnlockedTodayDate = 'daily_words_unlocked_date';
+  static const String _keyUnlockedWordLimitToday = 'daily_words_unlocked_cap';
 
   /// Leitner box â†’ days until next review.
   static const List<int> _leitnerIntervals = [0, 1, 3, 7, 14, 30];
@@ -48,6 +50,8 @@ class DailyWordsService {
   int _totalWordsLearned = 0;
   String _lastOpenDate = '';
   String _lastCompletedDate = '';
+  String _unlockedTodayDate = '';
+  int _unlockedWordLimitToday = freeWordLimit;
   DailyWordSet? _cachedWordSet;
   Map<String, WordProgress> _wordBank = {};
 
@@ -83,10 +87,19 @@ class DailyWordsService {
   // â”€â”€ Public getters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   bool get isInitialized => _isInitialized;
+  String? get activeUserId => _userId;
   int get currentDay => _currentDay;
   int get completedDay => _completedDay;
   String get lastCompletedDate => _lastCompletedDate;
   bool get isTodayCompleted => _lastCompletedDate == _todayString();
+
+  /// Progressive free-user daily word allowance for today (`5 -> 7 -> 9 -> 10`).
+  int get unlockedWordLimitToday {
+    if (isTodayCompleted) return premiumWordLimit;
+    final today = _todayString();
+    if (_unlockedTodayDate != today) return freeWordLimit;
+    return _unlockedWordLimitToday.clamp(freeWordLimit, premiumWordLimit);
+  }
 
   /// Clamped/wrapped day guaranteed to fall in the range 1..[totalDays].
   static int calculateEffectiveDay(int day) => ((day - 1) % totalDays) + 1;
@@ -147,69 +160,93 @@ class DailyWordsService {
     return entries;
   }
 
-  /// Words due for spaced-repetition review today.
+  /// Words due for spaced-repetition review today (`box < 3` only).
+  /// Mastered words (`box >= 3`) require no further scheduled review.
   List<WordProgress> get wordsForReview {
     final today = _todayString();
     return _wordBank.values.where((wp) {
-      if (wp.box >= _leitnerIntervals.length) return false; // mastered
-      if (wp.nextReviewDate.isEmpty) return true; // never reviewed
+      if (wp.box >= 3) return false;
+      if (wp.nextReviewDate.isEmpty) return true; // Box 0..2 never scheduled
       return wp.nextReviewDate.compareTo(today) <= 0;
     }).toList();
   }
 
-  // â”€â”€ Initialisation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  /// Resolves the initial curriculum day matched to onboarding [skillTier]
+  /// or curriculum progress so placed/intermediate/advanced learners start with
+  /// real intermediate/advanced vocabulary rather than Day-1 "Saying Hello".
+  static int recommendedStartDay({
+    String? skillTier,
+    int totalLevelsCompleted = 0,
+  }) {
+    final tier = skillTier?.trim().toLowerCase();
+    if (tier == 'advanced' || totalLevelsCompleted >= 25) return 301;
+    if (tier == 'intermediate' || totalLevelsCompleted >= 5) return 101;
+    return 1;
+  }
+
+  // ── Initialisation ──────────────────────────────────────────────────────────
 
   /// Loads persisted state from SharedPreferences. Call once at app start or user change.
-  Future<void> init({String? userId}) async {
+  Future<void> init({
+    String? userId,
+    String? skillTier,
+    int totalLevelsCompleted = 0,
+  }) async {
     final effectiveUserId = _resolveUserId(userId);
-    if (_isInitialized && _userId == effectiveUserId) return;
+    if (_isInitialized && _userId == effectiveUserId) {
+      await applyPlacementIfFresh(
+        skillTier: skillTier,
+        totalLevelsCompleted: totalLevelsCompleted,
+      );
+      return;
+    }
+    if (_userId != effectiveUserId) {
+      _isInitialized = false;
+      _currentDay = 1;
+      _completedDay = 0;
+      _streak = 0;
+      _longestStreak = 0;
+      _totalWordsLearned = 0;
+      _lastOpenDate = '';
+      _lastCompletedDate = '';
+      _unlockedTodayDate = '';
+      _unlockedWordLimitToday = freeWordLimit;
+      _cachedWordSet = null;
+      _wordBank.clear();
+    }
     _userId = effectiveUserId;
+    final hasUser = effectiveUserId != null && effectiveUserId.isNotEmpty;
+    int? readInt(SharedPreferences prefs, String key) =>
+        hasUser ? prefs.getInt(_userKey(key)) : prefs.getInt(key);
+    String? readString(SharedPreferences prefs, String key) =>
+        hasUser ? prefs.getString(_userKey(key)) : prefs.getString(key);
     try {
       final prefs = await SharedPreferences.getInstance();
-      _currentDay =
-          prefs.getInt(_userKey(_keyCurrentDay)) ??
-          prefs.getInt(_keyCurrentDay) ??
-          1;
+      final savedDay = readInt(prefs, _keyCurrentDay);
+      _currentDay = savedDay ?? 1;
 
-      final scopedCompletedDay = prefs.getInt(_userKey(_keyCompletedDay));
-      final unscopedCompletedDay = prefs.getInt(_keyCompletedDay);
+      final scopedCompletedDay = readInt(prefs, _keyCompletedDay);
       _completedDay = (scopedCompletedDay != null && scopedCompletedDay > 0)
           ? scopedCompletedDay
-          : (unscopedCompletedDay ?? 0);
+          : 0;
 
-      _lastOpenDate =
-          prefs.getString(_userKey(_keyLastOpenDate)) ??
-          prefs.getString(_keyLastOpenDate) ??
-          '';
+      _lastOpenDate = readString(prefs, _keyLastOpenDate) ?? '';
 
-      final scopedCompletedDate =
-          prefs.getString(_userKey(_keyLastCompletedDate));
-      final unscopedCompletedDate = prefs.getString(_keyLastCompletedDate);
+      final scopedCompletedDate = readString(prefs, _keyLastCompletedDate);
       final today = _todayString();
-      if (scopedCompletedDate == today || unscopedCompletedDate == today) {
-        _lastCompletedDate = today;
-      } else {
-        _lastCompletedDate =
-            (scopedCompletedDate != null && scopedCompletedDate.isNotEmpty)
-                ? scopedCompletedDate
-                : (unscopedCompletedDate ?? '');
-      }
+      _lastCompletedDate = scopedCompletedDate ?? '';
 
-      _streak =
-          prefs.getInt(_userKey(_keyStreak)) ?? prefs.getInt(_keyStreak) ?? 0;
-      _longestStreak =
-          prefs.getInt(_userKey(_keyLongestStreak)) ??
-          prefs.getInt(_keyLongestStreak) ??
-          0;
-      _totalWordsLearned =
-          prefs.getInt(_userKey(_keyTotalWordsLearned)) ??
-          prefs.getInt(_keyTotalWordsLearned) ??
-          0;
+      _streak = readInt(prefs, _keyStreak) ?? 0;
+      _longestStreak = readInt(prefs, _keyLongestStreak) ?? 0;
+      _totalWordsLearned = readInt(prefs, _keyTotalWordsLearned) ?? 0;
+      _unlockedTodayDate = readString(prefs, _keyUnlockedTodayDate) ?? '';
+      _unlockedWordLimitToday = _unlockedTodayDate == today
+          ? (readInt(prefs, _keyUnlockedWordLimitToday) ?? freeWordLimit)
+                .clamp(freeWordLimit, premiumWordLimit)
+          : freeWordLimit;
 
       // Load word bank
-      final bankJson =
-          prefs.getString(_userKey(_keyWordBank)) ??
-          prefs.getString(_keyWordBank);
+      final bankJson = readString(prefs, _keyWordBank);
       if (bankJson != null && bankJson.isNotEmpty) {
         final Map<String, dynamic> decoded = jsonDecode(bankJson);
         _wordBank = decoded.map(
@@ -224,6 +261,21 @@ class DailyWordsService {
 
       // Handle daily rollover
       await _checkDailyRollover();
+      if (savedDay == null &&
+          _wordBank.isEmpty &&
+          _completedDay == 0 &&
+          _totalWordsLearned == 0 &&
+          _currentDay == 1) {
+        final placed = recommendedStartDay(
+          skillTier: skillTier,
+          totalLevelsCompleted: totalLevelsCompleted,
+        );
+        if (placed != 1) {
+          _currentDay = placed;
+          _cachedWordSet = null;
+          await _persist();
+        }
+      }
       _isInitialized = true;
       notifyChanged();
     } catch (e) {
@@ -231,6 +283,29 @@ class DailyWordsService {
         debugPrint('DailyWordsService: init failed: $e');
       }
     }
+  }
+
+  /// Advances Day-1 default to [recommendedStartDay] when auth/placement state
+  /// arrives after initial boot and no daily word progress exists yet.
+  Future<void> applyPlacementIfFresh({
+    String? skillTier,
+    int totalLevelsCompleted = 0,
+  }) async {
+    if (_currentDay != 1 ||
+        _completedDay != 0 ||
+        _totalWordsLearned != 0 ||
+        _wordBank.isNotEmpty) {
+      return;
+    }
+    final targetDay = recommendedStartDay(
+      skillTier: skillTier,
+      totalLevelsCompleted: totalLevelsCompleted,
+    );
+    if (targetDay == 1) return;
+    _currentDay = targetDay;
+    _cachedWordSet = null;
+    await _persist();
+    notifyChanged();
   }
 
   // â”€â”€ Day rollover â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -334,6 +409,19 @@ class DailyWordsService {
   }
 
   // â”€â”€ Word completion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+  /// Unlocks the next progressive ad tier (`5 -> 7 -> 9 -> 10`) for today and
+  /// notifies Home + Daily Words UI immediately.
+  Future<int> unlockNextAdTierToday() async {
+    final current = unlockedWordLimitToday;
+    final next = current < 7
+        ? 7
+        : (current < 9 ? 9 : premiumWordLimit);
+    _unlockedTodayDate = _todayString();
+    _unlockedWordLimitToday = next;
+    await _persist();
+    return next;
+  }
 
   /// Marks a word as learned (Box 1) or mastered (Box 3) and adds it to the Word Bank.
   ///
@@ -552,6 +640,8 @@ class DailyWordsService {
     _totalWordsLearned = 0;
     _lastOpenDate = '';
     _lastCompletedDate = '';
+    _unlockedTodayDate = '';
+    _unlockedWordLimitToday = freeWordLimit;
     _cachedWordSet = null;
     _wordBank.clear();
     notifyChanged();
@@ -567,6 +657,8 @@ class DailyWordsService {
     final currentScopedStreakKey = _userKey(_keyStreak);
     final currentScopedLongestKey = _userKey(_keyLongestStreak);
     final currentScopedTotalKey = _userKey(_keyTotalWordsLearned);
+    final currentScopedUnlockDateKey = _userKey(_keyUnlockedTodayDate);
+    final currentScopedUnlockCapKey = _userKey(_keyUnlockedWordLimitToday);
 
     resetInMemory();
 
@@ -580,6 +672,8 @@ class DailyWordsService {
       await prefs.remove(currentScopedStreakKey);
       await prefs.remove(currentScopedLongestKey);
       await prefs.remove(currentScopedTotalKey);
+      await prefs.remove(currentScopedUnlockDateKey);
+      await prefs.remove(currentScopedUnlockCapKey);
 
       await prefs.remove(_keyCurrentDay);
       await prefs.remove(_keyCompletedDay);
@@ -589,6 +683,8 @@ class DailyWordsService {
       await prefs.remove(_keyStreak);
       await prefs.remove(_keyLongestStreak);
       await prefs.remove(_keyTotalWordsLearned);
+      await prefs.remove(_keyUnlockedTodayDate);
+      await prefs.remove(_keyUnlockedWordLimitToday);
     } catch (e) {
       if (kDebugMode) {
         debugPrint('DailyWordsService: reset failed: $e');
@@ -628,18 +724,27 @@ class DailyWordsService {
         await prefs.setInt(_userKey(_keyStreak), _streak);
         await prefs.setInt(_userKey(_keyLongestStreak), _longestStreak);
         await prefs.setInt(_userKey(_keyTotalWordsLearned), _totalWordsLearned);
+        await prefs.setString(
+          _userKey(_keyUnlockedTodayDate),
+          _unlockedTodayDate,
+        );
+        await prefs.setInt(
+          _userKey(_keyUnlockedWordLimitToday),
+          _unlockedWordLimitToday,
+        );
         await prefs.setString(_userKey(_keyWordBank), bankJson);
+      } else {
+        await prefs.setInt(_keyCurrentDay, _currentDay);
+        await prefs.setInt(_keyCompletedDay, _completedDay);
+        await prefs.setString(_keyLastOpenDate, _lastOpenDate);
+        await prefs.setString(_keyLastCompletedDate, _lastCompletedDate);
+        await prefs.setInt(_keyStreak, _streak);
+        await prefs.setInt(_keyLongestStreak, _longestStreak);
+        await prefs.setInt(_keyTotalWordsLearned, _totalWordsLearned);
+        await prefs.setString(_keyUnlockedTodayDate, _unlockedTodayDate);
+        await prefs.setInt(_keyUnlockedWordLimitToday, _unlockedWordLimitToday);
+        await prefs.setString(_keyWordBank, bankJson);
       }
-
-      // ALWAYS ALSO write to un-scoped keys as fallback for cold startup & pre-auth rendering
-      await prefs.setInt(_keyCurrentDay, _currentDay);
-      await prefs.setInt(_keyCompletedDay, _completedDay);
-      await prefs.setString(_keyLastOpenDate, _lastOpenDate);
-      await prefs.setString(_keyLastCompletedDate, _lastCompletedDate);
-      await prefs.setInt(_keyStreak, _streak);
-      await prefs.setInt(_keyLongestStreak, _longestStreak);
-      await prefs.setInt(_keyTotalWordsLearned, _totalWordsLearned);
-      await prefs.setString(_keyWordBank, bankJson);
 
       notifyChanged();
     } catch (e) {

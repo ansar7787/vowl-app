@@ -1,19 +1,16 @@
-import 'package:vowl/core/constants/app_urls.dart';
-import 'package:vowl/core/theme/app_colors.dart';
-import 'package:vowl/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vowl/core/utils/app_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
-import 'package:vowl/core/utils/injection_container.dart' as di;
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/app_router.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/core/utils/review_service.dart';
+import 'package:vowl/features/settings/presentation/widgets/settings_actions_helper.dart';
+import 'package:vowl/features/settings/presentation/widgets/settings_pinned_header.dart';
+import 'package:vowl/features/settings/presentation/widgets/settings_widgets.dart';
 
-/// Informational screen presenting application version details, legal terms,
-/// privacy policies, and developer contact channels.
+/// Clean-White Swiss Bento About hub (`/about`, `<= 210` lines).
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
 
@@ -31,363 +28,170 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 
   Future<void> _loadPackageInfo() async {
-    final info = await PackageInfo.fromPlatform();
-    if (!mounted) return;
-    setState(() {
-      _appVersion = info.version;
-    });
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (mounted && info.version.trim().isNotEmpty) {
+        setState(() => _appVersion = info.version.trim());
+      }
+    } catch (_) {}
   }
 
-  Future<void> _launchUrl(String urlString) async {
-    final Uri url = Uri.parse(urlString);
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
+  void _navigateBack(BuildContext context) {
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.canPop() ? context.pop() : context.go(AppRouter.settingsRoute);
+      return;
     }
+    Navigator.of(context).maybePop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? AppColors.slate900 : AppColors.white;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final indigo = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
+    final iconAsset = context.isDark
+        ? 'assets/images/appstore/app_store_dark.png'
+        : 'assets/images/appstore/app_store_light.png';
 
     return Scaffold(
-      backgroundColor: bgColor,
-      body: Stack(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: Column(
         children: [
-          const MeshGradientBackground(),
-          CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
-            slivers: [
-              _buildAppBar(context, isDark),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    AppSpacing.screen,
-                    40.h,
-                    AppSpacing.screen,
-                    MediaQuery.of(context).padding.bottom + 32.h,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 96.r,
-                        height: 96.r,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24.r),
-                          boxShadow: [
-                            BoxShadow(
-                              color: isDark
-                                  ? Colors.black.withValues(alpha: 0.35)
-                                  : AppColors.indigo500.withValues(alpha: 0.2),
-                              blurRadius: 18.r,
-                              offset: Offset(0, 6.h),
+          SettingsPinnedHeaderBar(
+            title: context.tr('settings.about', fallback: 'About'),
+            onBack: () => _navigateBack(context),
+          ),
+          Expanded(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                  padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.paddingOf(context).bottom + 32),
+                  children: [
+                    VowlBentoCard(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+                      borderRadius: 16,
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(color: tokens.border),
+                              color: tokens.bentoCompartment,
                             ),
-                          ],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(24.r),
-                          child: Image.asset(
-                            isDark
-                                ? 'assets/images/appstore/app_store_dark.png'
-                                : 'assets/images/appstore/app_store_light.png',
-                            fit: BoxFit.contain,
-                            semanticLabel: 'Vowl Logo',
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 24.h),
-                      Text(
-                        'Vowl',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 32.sp,
-                          fontWeight: FontWeight.w900,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
-                      ),
-                      SizedBox(height: 8.h),
-                      Text(
-                        'English Language Learning App',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 16.sp,
-                          color: isDark ? Colors.white70 : Colors.black54,
-                        ),
-                      ),
-                      SizedBox(height: 4.h),
-                      Text(
-                        'Version $_appVersion',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 14.sp,
-                          color: isDark ? Colors.white54 : Colors.black38,
-                        ),
-                      ),
-                      SizedBox(height: 40.h),
-                      _buildInfoTile(
-                        context,
-                        title: 'Developer',
-                        subtitle: 'Vowl Team',
-                        icon: Icons.person_rounded,
-                        isDark: isDark,
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildInfoTile(
-                        context,
-                        title: 'Contact',
-                        subtitle: 'support.vowl.app@gmail.com',
-                        icon: Icons.email_rounded,
-                        isDark: isDark,
-                        onTap: () =>
-                            _launchUrl('mailto:support.vowl.app@gmail.com'),
-                      ),
-                      SizedBox(height: 40.h),
-                      _buildActionBtn(
-                        context,
-                        title: 'View Open Source Licenses',
-                        icon: Icons.assignment_rounded,
-                        isDark: isDark,
-                        onTap: () {
-                          showLicensePage(
-                            context: context,
-                            applicationName: 'Vowl',
-                            applicationVersion: _appVersion,
-                            applicationIcon: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 8.h),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12.r),
-                                child: Image.asset(
-                                  isDark
-                                      ? 'assets/images/appstore/app_store_dark.png'
-                                      : 'assets/images/appstore/app_store_light.png',
-                                  width: 48.r,
-                                  height: 48.r,
-                                  fit: BoxFit.contain,
-                                  semanticLabel: 'Vowl Logo',
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(17),
+                              child: Image.asset(
+                                iconAsset,
+                                width: 72,
+                                height: 72,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) => Icon(
+                                  Icons.auto_stories_rounded,
+                                  size: 34,
+                                  color: indigo,
                                 ),
                               ),
                             ),
-                          );
-                        },
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Vowl',
+                            softWrap: true,
+                            style: textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: tokens.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            context.tr(
+                              'about.tagline',
+                              fallback: 'Focused vocabulary, voice practice, and daily mastery.',
+                            ),
+                            softWrap: true,
+                            textAlign: TextAlign.center,
+                            style: textTheme.bodySmall?.copyWith(color: tokens.textSecondary),
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: tokens.bentoCompartment,
+                              borderRadius: BorderRadius.circular(999),
+                              border: Border.all(color: tokens.border),
+                            ),
+                            child: Text(
+                              'v$_appVersion',
+                              style: textTheme.labelMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: tokens.textPrimary,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      SizedBox(height: 16.h),
-                      _buildActionBtn(
-                        context,
-                        title: 'Privacy Policy',
-                        icon: Icons.policy_rounded,
-                        isDark: isDark,
-                        onTap: () => _launchUrl(
-                          AppUrls.privacyPolicy,
+                    ),
+                    const SizedBox(height: 18),
+                    SettingsSectionTitle(title: context.tr('about.app_info', fallback: 'App Info')),
+                    SettingsGroup(
+                      children: [
+                        SettingsTile(
+                          icon: Icons.groups_outlined,
+                          title: context.tr('about.developer', fallback: 'Developer'),
+                          trailingText: 'Vowl Team',
+                          showChevron: false,
                         ),
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildActionBtn(
-                        context,
-                        title: 'Terms of Service',
-                        icon: Icons.description_rounded,
-                        isDark: isDark,
-                        onTap: () => _launchUrl(
-                          AppUrls.termsOfService,
+                        SettingsTile(
+                          icon: Icons.star_outline_rounded,
+                          title: context.tr('settings.rate_vowl', fallback: 'Rate Vowl'),
+                          onTap: () => SettingsActionsHelper.openRateStore(context),
                         ),
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildActionBtn(
-                        context,
-                        title: context.tr(
-                          'settings.rate_app',
-                          fallback: 'Rate Vowl',
+                        SettingsTile(
+                          icon: Icons.mail_outline_rounded,
+                          title: context.tr('about.contact_support', fallback: 'Contact Support'),
+                          onTap: () => SettingsActionsHelper.openSupportEmail(context, appVersion: _appVersion),
                         ),
-                        icon: Icons.star_rounded,
-                        isDark: isDark,
-                        onTap: () async {
-                          if (di.sl.isRegistered<ReviewService>()) {
-                            await di.sl<ReviewService>().openStoreListing();
-                          } else {
-                            await _launchUrl(AppUrls.playStoreWebUrl);
-                          }
-                        },
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    SettingsSectionTitle(
+                      title: context.tr('about.legal_licenses', fallback: 'Legal & Open Source'),
+                    ),
+                    SettingsGroup(
+                      children: [
+                        SettingsTile(
+                          icon: Icons.privacy_tip_outlined,
+                          title: context.tr('settings.privacy_policy', fallback: 'Privacy Policy'),
+                          onTap: () => SettingsActionsHelper.openLegalUrl(context, isTerms: false),
+                        ),
+                        SettingsTile(
+                          icon: Icons.description_outlined,
+                          title: context.tr('settings.terms_of_service', fallback: 'Terms of Service'),
+                          onTap: () => SettingsActionsHelper.openLegalUrl(context, isTerms: true),
+                        ),
+                        SettingsTile(
+                          icon: Icons.code_rounded,
+                          title: context.tr('about.licenses', fallback: 'Open-Source Licenses'),
+                          onTap: () => showLicensePage(
+                            context: context,
+                            applicationName: 'Vowl',
+                            applicationVersion: 'v$_appVersion',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildAppBar(BuildContext context, bool isDark) {
-    return SliverAppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      pinned: true,
-      centerTitle: true,
-      flexibleSpace: Container(
-        color: (isDark ? AppColors.slate900 : AppColors.white).withValues(
-          alpha: 0.94,
-        ),
-      ),
-      leading: IconButton(
-        icon: Container(
-          padding: EdgeInsets.all(8.r),
-          decoration: BoxDecoration(
-            color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.white,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 10,
-              ),
-            ],
-          ),
-          child: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 16.r,
-            color: isDark ? Colors.white : Colors.black,
-          ),
-        ),
-        onPressed: () => context.canPop()
-            ? context.pop()
-            : context.go(AppRouter.settingsRoute),
-      ),
-      title: Text(
-        context.tr('settings.about', fallback: 'About'),
-        style: TextStyle(
-          fontFamily: 'Outfit',
-          fontSize: 22.sp,
-          fontWeight: FontWeight.w800,
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoTile(
-    BuildContext context, {
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    required bool isDark,
-    VoidCallback? onTap,
-  }) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.card,
-          vertical: 12.h,
-        ),
-        decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: cardBorder),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: EdgeInsets.all(10.r),
-              decoration: BoxDecoration(
-                color: AppColors.indigo500.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: AppColors.indigo500, size: 20.w),
-            ),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 14.sp,
-                      color: isDark ? Colors.white70 : Colors.black54,
-                    ),
-                  ),
-                  SizedBox(height: 4.h),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontFamily: 'Outfit',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildActionBtn(
-    BuildContext context, {
-    required String title,
-    required IconData icon,
-    required bool isDark,
-    required VoidCallback onTap,
-  }) {
-    final isMidnight =
-        isDark && Theme.of(context).scaffoldBackgroundColor == Colors.black;
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final cardBorder = isMidnight
-        ? Colors.white.withValues(alpha: 0.12)
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : AppColors.slate200);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.card,
-          vertical: 16.h,
-        ),
-        decoration: BoxDecoration(
-          color: cardBg,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: cardBorder),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: AppColors.slate500, size: 22.w),
-            SizedBox(width: 16.w),
-            Expanded(
-              child: Text(
-                title,
-                style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-            ),
-            Icon(
-              Icons.chevron_right_rounded,
-              color: isDark ? Colors.white54 : Colors.black38,
-              size: 24.w,
-            ),
-          ],
-        ),
       ),
     );
   }

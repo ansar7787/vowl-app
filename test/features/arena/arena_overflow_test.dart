@@ -6,7 +6,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
-import 'package:vowl/features/arena/presentation/widgets/arena_result_dialog.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_score_hud.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_rapid_judge_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_speed_spell_mechanic.dart';
@@ -111,116 +110,6 @@ void main() {
           find.text('Muhammad Khan'),
         );
         expect(nameRender.didExceedMaxLines, isFalse);
-      },
-    );
-
-    testWidgets(
-      'ArenaResultDialog never overflows with long names and extreme content on small screen',
-      (tester) async {
-        const size = Size(320, 640);
-        setupScreen(tester, size);
-
-        await tester.pumpWidget(
-          buildTestWidget(
-            screenSize: size,
-            child: ArenaResultDialog(
-              isWinner: true,
-              isSpeedTieBreak: true,
-              speedDiffSeconds: 2.45,
-              myScore: 450,
-              rivalScore: 450,
-              myCorrectCount: 5,
-              rivalCorrectCount: 5,
-              myTotalTimeMs: 7200,
-              rivalTotalTimeMs: 9650,
-              myName: 'Alexander the Great of Macedon',
-              rivalName: 'Emperor Napoleon Bonaparte the Emperor',
-              payoutCoins: 50,
-              roomCode: 'VOWL-DUEL-999',
-              showConfetti: false,
-              onWatchBonusAd: () async => 50,
-              onRematch: () {},
-              onClose: () {},
-            ),
-          ),
-        );
-
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'ArenaResultDialog renders cleanly on standard 390x844 device without overflow',
-      (tester) async {
-        const size = Size(390, 844);
-        setupScreen(tester, size);
-
-        await tester.pumpWidget(
-          buildTestWidget(
-            screenSize: size,
-            child: ArenaResultDialog(
-              isWinner: false,
-              isSpeedTieBreak: false,
-              myScore: 300,
-              rivalScore: 420,
-              myCorrectCount: 3,
-              rivalCorrectCount: 5,
-              myTotalTimeMs: 14200,
-              rivalTotalTimeMs: 8650,
-              myName: 'Lexicon Master',
-              rivalName: 'Sophia Chen',
-              payoutCoins: 10,
-              roomCode: 'VOWL-DUEL-123',
-              onRematch: () {},
-              onClose: () {},
-            ),
-          ),
-        );
-
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        final myNameRender = tester.renderObject<RenderParagraph>(
-          find.text('Lexicon Master'),
-        );
-        final rivalNameRender = tester.renderObject<RenderParagraph>(
-          find.text('Sophia Chen'),
-        );
-        expect(myNameRender.didExceedMaxLines, isFalse);
-        expect(rivalNameRender.didExceedMaxLines, isFalse);
-      },
-    );
-
-    testWidgets(
-      'ArenaResultDialog renders cleanly on large 430x932 Max device without overflow',
-      (tester) async {
-        const size = Size(430, 932);
-        setupScreen(tester, size);
-
-        await tester.pumpWidget(
-          buildTestWidget(
-            screenSize: size,
-            child: ArenaResultDialog(
-              isWinner: true,
-              isSpeedTieBreak: false,
-              myScore: 500,
-              rivalScore: 380,
-              myCorrectCount: 5,
-              rivalCorrectCount: 4,
-              myTotalTimeMs: 6500,
-              rivalTotalTimeMs: 9100,
-              myName: 'Athena Pro',
-              rivalName: 'Hermes Speedy',
-              payoutCoins: 50,
-              roomCode: 'VOWL-DUEL-MAX',
-              onRematch: () {},
-              onClose: () {},
-            ),
-          ),
-        );
-
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
       },
     );
 

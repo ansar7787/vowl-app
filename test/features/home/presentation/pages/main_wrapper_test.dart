@@ -1,22 +1,18 @@
-import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:vowl/core/theme/app_color_tokens.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/injection_container.dart' as di;
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/features/auth/domain/entities/user_entity.dart';
-import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:vowl/features/home/presentation/pages/main_wrapper.dart';
 
 class MockLocaleService extends Mock implements LocaleService {}
-
-class MockAuthBloc extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -262,12 +258,74 @@ void main() {
     );
 
     testWidgets(
-      'renders glass container and background blur decoration in bottomNavigationBar',
+      'renders Clean Swiss Bento docked rail with 1px top hairline across Light, Dark, and Midnight without blur or tactile lip',
       (tester) async {
-        await pumpMainWrapper(tester);
+        for (final entry in [
+          (theme: AppTheme.lightTheme, tokens: AppColorTokens.light),
+          (theme: AppTheme.darkTheme, tokens: AppColorTokens.dark),
+          (theme: AppTheme.midnightTheme, tokens: AppColorTokens.midnight),
+        ]) {
+          await pumpMainWrapper(tester, theme: entry.theme);
 
-        expect(find.byType(BackdropFilter), findsOneWidget);
-        expect(find.byType(ClipRRect), findsWidgets);
+          final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+          expect(scaffold.extendBody, isFalse);
+          expect(find.byType(BackdropFilter), findsNothing);
+          expect(tester.takeException(), isNull);
+
+          final navMaterial = tester
+              .widgetList<Material>(
+                find.descendant(
+                  of: find.byKey(const ValueKey('vowl_bottom_nav_bar_root')),
+                  matching: find.byType(Material),
+                ),
+              )
+              .firstOrNull;
+          if (navMaterial != null) {
+            expect(navMaterial.color, entry.tokens.surface);
+          }
+
+          final barMat = tester.widget<Material>(
+            find
+                .ancestor(
+                  of: find.text('Home'),
+                  matching: find.byType(Material),
+                )
+                .first,
+          );
+          expect(barMat.color, entry.tokens.surface);
+
+          final hairlineBox = tester.widget<DecoratedBox>(
+            find
+                .descendant(
+                  of: find.byWidget(barMat),
+                  matching: find.byType(DecoratedBox),
+                )
+                .first,
+          );
+          final dec = hairlineBox.decoration as BoxDecoration;
+          expect(dec.border, Border(top: BorderSide(color: entry.tokens.border, width: 1.0)));
+
+          final activeIndigo = entry.theme.brightness == Brightness.dark
+              ? AppColors.indigo400
+              : AppColors.indigo600;
+          final topBarFinder = find.byWidgetPredicate((w) {
+            if (w is! Container) return false;
+            final d = w.decoration;
+            return d is BoxDecoration &&
+                d.color == activeIndigo &&
+                w.constraints?.maxWidth == 32.0 &&
+                w.constraints?.maxHeight == 2.5;
+          });
+          expect(topBarFinder, findsOneWidget);
+
+          final microDividers = find.byWidgetPredicate((w) {
+            if (w is! Container) return false;
+            return w.color == entry.tokens.divider &&
+                w.constraints?.maxWidth == 1.0 &&
+                w.constraints?.maxHeight == 16.0;
+          });
+          expect(microDividers, findsNWidgets(3));
+        }
       },
     );
   });
@@ -601,23 +659,29 @@ void main() {
     });
 
     testWidgets(
-      'renders cleanly under 1.3x accessibility text scaling without overflow',
+      'renders cleanly under 2.0x accessibility text scaling in 320x568 RTL without overflow or ellipsis',
       (tester) async {
-        tester.view.physicalSize = const Size(390, 844);
+        tester.view.physicalSize = const Size(320, 568);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() => tester.view.resetPhysicalSize());
         addTearDown(() => tester.view.resetDevicePixelRatio());
 
         await tester.pumpWidget(
           MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-            child: createWidgetUnderTest(),
+            data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
+            child: Directionality(
+              textDirection: TextDirection.rtl,
+              child: createWidgetUnderTest(theme: AppTheme.darkTheme),
+            ),
           ),
         );
         await tester.pumpAndSettle();
 
         expect(find.byType(MainWrapper), findsOneWidget);
         expect(tester.takeException(), isNull);
+        for (final text in tester.widgetList<Text>(find.byType(Text))) {
+          expect(text.overflow, isNot(TextOverflow.ellipsis));
+        }
       },
     );
 
@@ -644,92 +708,29 @@ void main() {
     );
   });
 
-  group('Group 6: Arena First-Duel Indicator Badge', () {
-    Finder findGamesDot() => find.byWidgetPredicate((w) {
-      if (w is! Container) return false;
-      final dec = w.decoration;
-      if (dec is! BoxDecoration) return false;
-      return dec.shape == BoxShape.circle &&
-          dec.color == AppColors.indigo500 &&
-          w.constraints?.maxWidth == 7.0;
+  group('Group 6: Navigation Hygiene & System Back', () {
+    testWidgets('keeps nav icons free of notification dots and switches back to Home on system pop', (
+      tester,
+    ) async {
+      final router = createTestRouter(initialLocation: '/ranks');
+      await pumpMainWrapper(tester, router: router);
+
+      final strayDot = find.byWidgetPredicate((w) {
+        if (w is! Container) return false;
+        final d = w.decoration;
+        return d is BoxDecoration &&
+            d.shape == BoxShape.circle &&
+            w.constraints?.maxWidth != null &&
+            w.constraints!.maxWidth <= 10.0;
+      });
+      expect(strayDot, findsNothing);
+      expect(find.text('Ranks Screen Content'), findsOneWidget);
+
+      final handled = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(handled, isTrue);
+      expect(find.text('Home Item 0'), findsOneWidget);
     });
-
-    testWidgets(
-      'shows 7dp indigo indicator dot on Games tab when totalDuelsPlayed == 0',
-      (tester) async {
-        final mockAuthBloc = MockAuthBloc();
-        const freshUser = UserEntity(
-          id: 'u_0',
-          email: 'u0@vowl.app',
-          displayName: 'New Duelist',
-          duelWins: 0,
-          duelLosses: 0,
-        );
-        when(() => mockAuthBloc.state)
-            .thenReturn(AuthState.authenticated(freshUser));
-
-        tester.view.physicalSize = const Size(390, 844);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(() => tester.view.resetPhysicalSize());
-        addTearDown(() => tester.view.resetDevicePixelRatio());
-
-        await tester.pumpWidget(
-          BlocProvider<AuthBloc>.value(
-            value: mockAuthBloc,
-            child: createWidgetUnderTest(),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        expect(findGamesDot(), findsOneWidget);
-      },
-    );
-
-    testWidgets(
-      'hides indigo indicator dot on Games tab once totalDuelsPlayed > 0',
-      (tester) async {
-        final mockAuthBloc = MockAuthBloc();
-        const veteranUser = UserEntity(
-          id: 'u_1',
-          email: 'u1@vowl.app',
-          displayName: 'Veteran Duelist',
-          duelWins: 1,
-          duelLosses: 1,
-        );
-        when(() => mockAuthBloc.state)
-            .thenReturn(AuthState.authenticated(veteranUser));
-
-        tester.view.physicalSize = const Size(390, 844);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(() => tester.view.resetPhysicalSize());
-        addTearDown(() => tester.view.resetDevicePixelRatio());
-
-        await tester.pumpWidget(
-          BlocProvider<AuthBloc>.value(
-            value: mockAuthBloc,
-            child: createWidgetUnderTest(),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        expect(findGamesDot(), findsNothing);
-      },
-    );
-
-    testWidgets(
-      'system back on non-Home tab switches back to Home tab instead of exiting',
-      (tester) async {
-        final router = createTestRouter(initialLocation: '/ranks');
-        await pumpMainWrapper(tester, router: router);
-
-        expect(find.text('Ranks Screen Content'), findsOneWidget);
-
-        final handled = await tester.binding.handlePopRoute();
-        await tester.pumpAndSettle();
-
-        expect(handled, isTrue);
-        expect(find.text('Home Item 0'), findsOneWidget);
-      },
-    );
   });
 }

@@ -45,6 +45,8 @@ class VowlBrandBadge extends StatelessWidget {
       ),
       child: Image.asset(
         'assets/images/vowl_logo.webp',
+        cacheWidth: 192,
+        cacheHeight: 192,
         fit: BoxFit.contain,
         semanticLabel: context.tr(
           'auth.brand_logo_label',

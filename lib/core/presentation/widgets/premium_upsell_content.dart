@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vowl/core/presentation/widgets/scale_button.dart';
-import 'package:vowl/core/utils/locale_service.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
+import 'package:vowl/core/utils/locale_service.dart';
 
-/// Reusable upsell content layout presenting premium benefits and rewarded-ad watch options.
+/// Clean Swiss Bento upsell content presenting Pro upgrade vs rewarded-ad CTA (`<= 90` lines).
 class PremiumUpsellContent extends StatelessWidget {
   final String titleKey;
   final String titleFallback;
@@ -29,151 +29,60 @@ class PremiumUpsellContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
+    final indigoAccent = context.isDark ? AppColors.indigo400 : AppColors.indigo600;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Icon
-        Container(
-          padding: EdgeInsets.all(16.r),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [AppColors.indigo500, AppColors.violet500],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+        Center(
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: indigoAccent,
+              borderRadius: BorderRadius.circular(12),
             ),
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.indigo500.withValues(alpha: 0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Icon(
-            Icons.g_translate_rounded,
-            color: Colors.white,
-            size: 28.r,
+            child: const Icon(Icons.g_translate_rounded, color: Colors.white, size: 22),
           ),
         ),
-        SizedBox(height: 16.h),
-
-        // Title
+        const SizedBox(height: 12),
         Text(
           context.tr(titleKey, fallback: titleFallback),
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 20.sp,
+          softWrap: true,
+          style: textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w900,
-            color: isDark ? Colors.white : Colors.black87,
-            letterSpacing: -0.5,
+            color: tokens.textPrimary,
           ),
         ),
-        SizedBox(height: 8.h),
-
-        // Subtitle
+        const SizedBox(height: 4),
         Text(
           context.tr(subtitleKey, fallback: subtitleFallback),
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'Outfit',
-            fontSize: 14.sp,
-            color: isDark ? Colors.white70 : Colors.black54,
-            height: 1.4,
+          softWrap: true,
+          style: textTheme.bodySmall?.copyWith(
+            color: tokens.textSecondary,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        SizedBox(height: 24.h),
-
-        // Primary Premium Button
-        ScaleButton(
+        const SizedBox(height: 16),
+        VowlBentoButton(
+          label: context.tr('translation.get_premium_button', fallback: 'Get Vowl Premium'),
+          leadingIcon: Icons.workspace_premium_rounded,
+          backgroundColor: indigoAccent,
           onTap: onPremiumTap,
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(vertical: 14.h),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.indigo500, AppColors.violet500],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16.r),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.indigo500.withValues(alpha: 0.4),
-                  blurRadius: 12,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.workspace_premium_rounded,
-                  color: Colors.white,
-                  size: 18.r,
-                ),
-                SizedBox(width: 8.w),
-                Text(
-                  context.tr(
-                    'translation.get_premium_button',
-                    fallback: 'Get Vowl Premium',
-                  ),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontWeight: FontWeight.w900,
-                    fontSize: 15.sp,
-                    color: Colors.white,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
-        SizedBox(height: 12.h),
-
-        // Secondary Ad Button
-        ScaleButton(
+        const SizedBox(height: 8),
+        VowlBentoButton(
+          label: context.tr(adButtonTextKey, fallback: adButtonTextFallback),
+          leadingIcon: Icons.play_circle_fill_rounded,
+          backgroundColor: tokens.bentoCompartment,
+          foregroundColor: tokens.textPrimary,
+          borderColor: tokens.border,
           onTap: onAdTap,
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(vertical: 14.h),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.05)
-                  : Colors.black.withValues(alpha: 0.05),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.1)
-                    : Colors.black.withValues(alpha: 0.1),
-              ),
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.play_circle_fill_rounded,
-                  color: isDark ? Colors.white70 : Colors.black87,
-                  size: 18.r,
-                ),
-                SizedBox(width: 8.w),
-                Text(
-                  context.tr(adButtonTextKey, fallback: adButtonTextFallback),
-                  style: TextStyle(
-                    fontFamily: 'Outfit',
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
-                    color: isDark ? Colors.white70 : Colors.black87,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
       ],
     );

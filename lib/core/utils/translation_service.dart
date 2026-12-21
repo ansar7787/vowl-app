@@ -35,6 +35,7 @@ class TranslationService {
   OnDeviceTranslator? _translator;
   TranslateLanguage? _currentSourceLanguage;
   TranslateLanguage? _currentTargetLanguage;
+  bool _isTranslating = false;
 
   /// Reactive notifier for all languages currently downloaded and ready offline.
   final ValueNotifier<Set<String>> downloadedLanguagesNotifier =
@@ -554,57 +555,62 @@ class TranslationService {
 
     if (source == target) return text;
 
-    // Initialize or recreate translator if needed
-    if (_translator == null ||
-        _currentSourceLanguage != source ||
-        _currentTargetLanguage != target) {
-      await _translator?.close();
-      _translator = OnDeviceTranslator(
-        sourceLanguage: source,
-        targetLanguage: target,
-      );
-      _currentSourceLanguage = source;
-      _currentTargetLanguage = target;
-    }
-
-    // Ensure models are fully downloaded before translating
-    await Future.wait(
-      {
-        source.bcpCode,
-        target.bcpCode,
-        TranslateLanguage.english.bcpCode,
-      }.map(_ensureModelDownloadedInternal),
-    );
-
+    _isTranslating = true;
     try {
-      var result = await _translator!.translateText(text);
-      if (result == text && source != target) {
-        await Future.delayed(const Duration(milliseconds: 600));
-        result = await _translator!.translateText(text);
+      // Initialize or recreate translator if needed
+      if (_translator == null ||
+          _currentSourceLanguage != source ||
+          _currentTargetLanguage != target) {
+        await _translator?.close();
+        _translator = OnDeviceTranslator(
+          sourceLanguage: source,
+          targetLanguage: target,
+        );
+        _currentSourceLanguage = source;
+        _currentTargetLanguage = target;
       }
-      return result;
-    } catch (e) {
-      await _translator?.close();
-      _translator = OnDeviceTranslator(
-        sourceLanguage: source,
-        targetLanguage: target,
+
+      // Ensure models are fully downloaded before translating
+      await Future.wait(
+        {
+          source.bcpCode,
+          target.bcpCode,
+          TranslateLanguage.english.bcpCode,
+        }.map(_ensureModelDownloadedInternal),
       );
-      _currentSourceLanguage = source;
-      _currentTargetLanguage = target;
 
       try {
-        var result2 = await _translator!.translateText(text);
-        if (result2 == text && source != target) {
+        var result = await _translator!.translateText(text);
+        if (result == text && source != target) {
           await Future.delayed(const Duration(milliseconds: 600));
-          result2 = await _translator!.translateText(text);
+          result = await _translator!.translateText(text);
         }
-        return result2;
-      } catch (e2) {
-        await _modelManager.deleteModel(target.bcpCode);
-        throw Exception(
-          'Model error encountered. Corrupted model reset. Please try again to reload.',
+        return result;
+      } catch (e) {
+        await _translator?.close();
+        _translator = OnDeviceTranslator(
+          sourceLanguage: source,
+          targetLanguage: target,
         );
+        _currentSourceLanguage = source;
+        _currentTargetLanguage = target;
+
+        try {
+          var result2 = await _translator!.translateText(text);
+          if (result2 == text && source != target) {
+            await Future.delayed(const Duration(milliseconds: 600));
+            result2 = await _translator!.translateText(text);
+          }
+          return result2;
+        } catch (e2) {
+          await _modelManager.deleteModel(target.bcpCode);
+          throw Exception(
+            'Model error encountered. Corrupted model reset. Please try again to reload.',
+          );
+        }
       }
+    } finally {
+      _isTranslating = false;
     }
   }
 
@@ -689,8 +695,17 @@ class TranslationService {
     }
   }
 
+  /// Releases native ML Kit translator buffers when idle (e.g. app hidden or
+  /// memory pressure); the next [translate] call recreates it lazily.
+  Future<void> releaseTranslator() async {
+    if (_isTranslating || _translator == null) return;
+    await dispose();
+  }
+
   Future<void> dispose() async {
     await _translator?.close();
     _translator = null;
+    _currentSourceLanguage = null;
+    _currentTargetLanguage = null;
   }
 }

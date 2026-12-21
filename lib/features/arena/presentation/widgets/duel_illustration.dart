@@ -179,7 +179,12 @@ class _DuelIllustrationState extends State<DuelIllustration>
     final Widget defaultOpponentFallback =
         widget.opponentFallback ??
         (widget.isOpponentAi
-            ? Image.asset(_defaultMe, fit: BoxFit.cover)
+            ? Image.asset(
+                _defaultMe,
+                cacheWidth: 192,
+                cacheHeight: 192,
+                fit: BoxFit.cover,
+              )
             : const ColoredBox(
                 color: AppColors.indigo50,
                 child: Icon(
@@ -246,7 +251,12 @@ class _DuelIllustrationState extends State<DuelIllustration>
                   _meCenter,
                   _avatar(
                     widget.meAvatar,
-                    Image.asset(_defaultMe, fit: BoxFit.cover),
+                    Image.asset(
+                      _defaultMe,
+                      cacheWidth: 192,
+                      cacheHeight: 192,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 _card(

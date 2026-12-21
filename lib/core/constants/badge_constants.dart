@@ -4,8 +4,6 @@ import 'package:vowl/core/theme/app_colors.dart';
 
 class _LocalPalette {
   _LocalPalette._();
-  static const Color colorCd7f32 = Color(0xFFCD7F32);
-  static const Color color9A3412 = Color(0xFF9A3412);
   static const Color color22d3ee = Color(0xFF22D3EE);
   static const Color color0E7490 = Color(0xFF0E7490);
   static const Color color3b82f6 = Color(0xFF3B82F6);
@@ -79,9 +77,9 @@ abstract class BadgeConstants {
       nameKey: 'badges.bronze_wings',
       fallbackTitle: 'Bronze Wings',
       icon: LucideIcons.feather,
-      color: _LocalPalette.colorCd7f32,
-      lightInkColor: _LocalPalette.color9A3412,
-      darkInkColor: Color(0xFFFB923C),
+      color: AppColors.bronze,
+      lightInkColor: AppColors.bronzeInk,
+      darkInkColor: AppColors.bronzeLight,
       minLevel: 3,
     ),
     BadgeData(
@@ -89,9 +87,9 @@ abstract class BadgeConstants {
       nameKey: 'badges.silver_vanguard',
       fallbackTitle: 'Silver Vanguard',
       icon: LucideIcons.shield,
-      color: AppColors.slate400,
-      lightInkColor: AppColors.slate700,
-      darkInkColor: AppColors.slate200,
+      color: AppColors.silverFill,
+      lightInkColor: AppColors.silverInk,
+      darkInkColor: AppColors.silverLight,
       minLevel: 8,
     ),
     BadgeData(
@@ -99,8 +97,8 @@ abstract class BadgeConstants {
       nameKey: 'badges.gold_legend',
       fallbackTitle: 'Gold Legend',
       icon: LucideIcons.sparkles,
-      color: AppColors.amber400,
-      lightInkColor: AppColors.goldSolid,
+      color: AppColors.gold,
+      lightInkColor: AppColors.goldInk,
       darkInkColor: AppColors.goldLight,
       minLevel: 15,
     ),

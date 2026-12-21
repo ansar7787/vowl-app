@@ -1,185 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/presentation/widgets/vowl_bento_card.dart';
 import 'package:vowl/core/presentation/widgets/vowl_coin_icon.dart';
-import 'package:vowl/core/utils/coin_ledger_helper.dart';
+import 'package:vowl/core/theme/app_colors.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/utils/locale_service.dart';
-import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
-import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/arena/presentation/utils/arena_ledger_history_helper.dart';
 
-enum ArenaLedgerMatchOutcome { win, loss, draw, stake }
+export 'package:vowl/features/arena/presentation/utils/arena_ledger_history_helper.dart';
 
-@immutable
-class ArenaLedgerMatchEntry {
-  final ArenaLedgerMatchOutcome outcome;
-  final bool isPerfect;
-  final int amount;
-  final DateTime? timestamp;
-
-  const ArenaLedgerMatchEntry({
-    required this.outcome,
-    required this.amount,
-    this.isPerfect = false,
-    this.timestamp,
-  });
-
-  static const int defaultEntryStake = 30;
-
-  int get netCoins {
-    switch (outcome) {
-      case ArenaLedgerMatchOutcome.win:
-      case ArenaLedgerMatchOutcome.loss:
-        return amount - defaultEntryStake;
-      case ArenaLedgerMatchOutcome.draw:
-        return amount - defaultEntryStake;
-      case ArenaLedgerMatchOutcome.stake:
-        return -amount.abs();
-    }
-  }
-}
-
-/// Shared helper extracting Arena match outcomes from [UserEntity.coinHistory]
-/// and legacy win/loss counters so Recent Matches and Match History stay aligned.
-abstract final class ArenaLedgerHistoryHelper {
-  static List<ArenaLedgerMatchEntry> extractFromUser(
-    UserEntity user, {
-    int limit = 50,
-  }) {
-    final outcomeEntries = <ArenaLedgerMatchEntry>[];
-    final stakeEntries = <ArenaLedgerMatchEntry>[];
-
-    for (final raw in user.coinHistory) {
-      final titleKey = (raw['titleKey'] as String? ?? '').toLowerCase();
-      final amount = (raw['amount'] as num?)?.toInt() ?? 0;
-      final dt = CoinLedgerHelper.parseTransactionDate(raw)?.toLocal();
-
-      if (titleKey.contains('arena_duel_perfect') ||
-          titleKey.contains('arena_duel_win')) {
-        outcomeEntries.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.win,
-            isPerfect: titleKey.contains('perfect'),
-            amount: amount,
-            timestamp: dt,
-          ),
-        );
-      } else if (titleKey.contains('arena_duel_consolation')) {
-        outcomeEntries.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.loss,
-            amount: amount,
-            timestamp: dt,
-          ),
-        );
-      } else if (titleKey.contains('arena_duel_refund') ||
-          titleKey.contains('arena_duel_draw')) {
-        outcomeEntries.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.draw,
-            amount: amount,
-            timestamp: dt,
-          ),
-        );
-      } else if (titleKey.contains('arena_duel_stake') ||
-          (titleKey.contains('arena_duel') && amount < 0)) {
-        stakeEntries.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.stake,
-            amount: amount,
-            timestamp: dt,
-          ),
-        );
-      }
-    }
-
-    if (outcomeEntries.isNotEmpty) {
-      return outcomeEntries.take(limit).toList();
-    }
-
-    // Legacy user accounts that hold duelWins/duelLosses without outcome ledger rows.
-    if (user.duelWins > 0 || user.duelLosses > 0) {
-      final synthetic = <ArenaLedgerMatchEntry>[];
-      final fallbackDate = user.lastDuelDate?.toLocal();
-      for (int i = 0; i < user.duelWins && synthetic.length < limit; i++) {
-        synthetic.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.win,
-            amount: 50,
-            timestamp: fallbackDate,
-          ),
-        );
-      }
-      for (int i = 0; i < user.duelLosses && synthetic.length < limit; i++) {
-        synthetic.add(
-          ArenaLedgerMatchEntry(
-            outcome: ArenaLedgerMatchOutcome.loss,
-            amount: 10,
-            timestamp: fallbackDate,
-          ),
-        );
-      }
-      return synthetic.take(limit).toList();
-    }
-
-    if (stakeEntries.isNotEmpty) {
-      return stakeEntries.take(limit).toList();
-    }
-
-    return const [];
-  }
-
-  /// Removes coin-ledger summary rows already represented by a rich
-  /// [ArenaMatchRecord] (matched by outcome and timestamp within ±3 minutes).
-  static List<ArenaLedgerMatchEntry> filterUnrecorded(
-    List<ArenaLedgerMatchEntry> ledgerEntries,
-    List<ArenaMatchRecord> richRecords,
-  ) {
-    if (richRecords.isEmpty) return ledgerEntries;
-    return ledgerEntries.where((entry) {
-      final entryDt = entry.timestamp;
-      if (entryDt == null) return true;
-      final alreadyRecorded = richRecords.any((record) {
-        final matchesOutcome = switch (entry.outcome) {
-          ArenaLedgerMatchOutcome.win => record.isWin,
-          ArenaLedgerMatchOutcome.loss => !record.isWin && !record.isDraw,
-          ArenaLedgerMatchOutcome.draw => record.isDraw,
-          ArenaLedgerMatchOutcome.stake => true,
-        };
-        if (!matchesOutcome) return false;
-        return record.timestamp.toLocal().difference(entryDt).abs() <=
-            const Duration(minutes: 3);
-      });
-      return !alreadyRecorded;
-    }).toList();
-  }
-
-  static String formatRelativeTime(BuildContext context, DateTime? dt) {
-    if (dt == null) return '';
-    final diff = DateTime.now().difference(dt.toLocal());
-    if (diff.isNegative || diff.inSeconds < 60) {
-      return context.tr('arena.just_now', fallback: 'Just now');
-    }
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return '${diff.inHours}h ago';
-    if (diff.inDays < 7) return '${diff.inDays}d ago';
-    return '${dt.day}/${dt.month}/${dt.year}';
-  }
-
-  static String formatDateTime(DateTime? dt) {
-    if (dt == null) return '';
-    final local = dt.toLocal();
-    final hh = local.hour.toString().padLeft(2, '0');
-    final mm = local.minute.toString().padLeft(2, '0');
-    return '${local.day}/${local.month}/${local.year} · $hh:$mm';
-  }
-}
-
-/// Interactive card representing a coin-ledger match summary entry.
-///
-/// When [onTap] is provided (e.g. in Recent Matches), tapping navigates to the
-/// full Match History view. When [expandable] is true (e.g. in Match History),
-/// tapping expands an inline payout and entry-stake breakdown.
+/// Clean Swiss Bento card representing one coin-ledger Arena match entry.
 class ArenaLedgerMatchCard extends StatefulWidget {
   final ArenaLedgerMatchEntry entry;
   final bool isDark;
@@ -213,20 +43,15 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final textTheme = Theme.of(context).textTheme;
     final entry = widget.entry;
-    final isDark = widget.isDark;
-    final isMidnight = widget.isMidnight;
-
-    final cardBg = isMidnight
-        ? AppColors.midnightSurface
-        : (isDark ? AppColors.midnightNavy : Colors.white);
-    final borderColor = _expanded
-        ? AppColors.indigo500.withValues(alpha: 0.45)
-        : (isMidnight
-              ? Colors.white.withValues(alpha: 0.10)
-              : (isDark
-                    ? Colors.white.withValues(alpha: 0.08)
-                    : AppColors.slate200));
+    final goldAccent = context.isDark
+        ? AppColors.amber400
+        : AppColors.amber600;
+    final brandAccent = context.isDark
+        ? AppColors.indigo400
+        : AppColors.indigo600;
 
     final String label;
     final String subtitle;
@@ -240,26 +65,26 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
             ? 'Perfect Win'
             : context.tr('arena.victory', fallback: 'Victory');
         subtitle = '+${entry.amount} Coins · +5 XP';
-        amountText = '+${entry.amount} coins';
-        statusColor = AppColors.emerald500;
+        amountText = '+${entry.amount}';
+        statusColor = tokens.success;
         statusIcon = entry.isPerfect ? LucideIcons.medal : LucideIcons.trophy;
       case ArenaLedgerMatchOutcome.loss:
         label = context.tr('arena.defeat', fallback: 'Defeat');
-        subtitle = '+${entry.amount} Coins Consolation';
-        amountText = '+${entry.amount} coins';
-        statusColor = AppColors.rose500;
+        subtitle = '+${entry.amount} Coins consolation';
+        amountText = '+${entry.amount}';
+        statusColor = tokens.error;
         statusIcon = LucideIcons.shieldAlert;
       case ArenaLedgerMatchOutcome.draw:
         label = context.tr('arena.draw', fallback: 'Draw');
-        subtitle = '+${entry.amount} Coins Refunded';
-        amountText = '+${entry.amount} coins';
-        statusColor = AppColors.amber500;
+        subtitle = '+${entry.amount} Coins refunded';
+        amountText = '+${entry.amount}';
+        statusColor = goldAccent;
         statusIcon = LucideIcons.equal;
       case ArenaLedgerMatchOutcome.stake:
         label = 'Match Entry';
-        subtitle = '${entry.amount.abs()} Coins Deducted';
-        amountText = '-${entry.amount.abs()} coins';
-        statusColor = AppColors.rose500;
+        subtitle = '${entry.amount.abs()} Coins staked';
+        amountText = '-${entry.amount.abs()}';
+        statusColor = tokens.error;
         statusIcon = LucideIcons.arrowDownRight;
     }
 
@@ -271,171 +96,143 @@ class _ArenaLedgerMatchCardState extends State<ArenaLedgerMatchCard> {
       entry.timestamp,
     );
     final net = entry.netCoins;
-    final netLabel = net >= 0 ? '+$net coins' : '$net coins';
+    final netLabel = net >= 0 ? '+$net net' : '$net net';
 
     final VoidCallback? effectiveTap = widget.onTap ??
         (widget.expandable
             ? () => setState(() => _expanded = !_expanded)
             : null);
 
-    return Material(
-      color: cardBg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14.r),
-        side: BorderSide(color: borderColor, width: _expanded ? 1.4 : 1.0),
-      ),
-      child: InkWell(
-        onTap: effectiveTap,
-        borderRadius: BorderRadius.circular(14.r),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return VowlBentoCard(
+      onTap: effectiveTap,
+      borderRadius: 14,
+      borderColor: _expanded
+          ? brandAccent.withValues(alpha: 0.45)
+          : tokens.border,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(statusIcon, size: 16, color: statusColor),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      softWrap: true,
+                      style: textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: statusColor,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      subtitle,
+                      softWrap: true,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: tokens.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Container(
-                    padding: EdgeInsets.all(7.r),
-                    decoration: BoxDecoration(
-                      color: statusColor.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Icon(statusIcon, size: 15.r, color: statusColor),
-                  ),
-                  SizedBox(width: 10.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 12.5.sp,
-                            fontWeight: FontWeight.w900,
-                            color: statusColor,
-                          ),
-                        ),
-                        SizedBox(height: 1.h),
-                        Text(
-                          subtitle,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.5.sp,
-                            fontWeight: FontWeight.w500,
-                            color: isDark ? Colors.white60 : AppColors.slate500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                  Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      const VowlCoinIcon(size: 12),
+                      const SizedBox(width: 3),
                       Text(
                         amountText,
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 12.sp,
+                        style: textTheme.labelLarge?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: statusColor,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                      if (timeAgo.isNotEmpty) ...[
-                        SizedBox(height: 1.h),
-                        Text(
-                          timeAgo,
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 8.5.sp,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.white38 : AppColors.slate400,
-                          ),
-                        ),
-                      ],
                     ],
                   ),
-                  if (effectiveTap != null) ...[
-                    SizedBox(width: 6.w),
-                    Icon(
-                      widget.expandable
-                          ? (_expanded
-                                ? LucideIcons.chevronUp
-                                : LucideIcons.chevronDown)
-                          : LucideIcons.chevronRight,
-                      size: 14.r,
-                      color: isDark ? Colors.white38 : AppColors.slate400,
+                  if (timeAgo.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      timeAgo,
+                      style: textTheme.labelSmall?.copyWith(
+                        fontSize: 10.5,
+                        color: tokens.textSecondary,
+                      ),
                     ),
                   ],
                 ],
               ),
-              if (widget.expandable && _expanded) ...[
-                SizedBox(height: 10.h),
-                Container(
-                  padding: EdgeInsets.all(10.r),
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.slate900 : AppColors.slate50,
-                    borderRadius: BorderRadius.circular(10.r),
-                    border: Border.all(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.06)
-                          : AppColors.slate200,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          VowlCoinIcon(size: 13.r),
-                          SizedBox(width: 6.w),
-                          Expanded(
-                            child: Text(
-                              'Entry: ${ArenaLedgerMatchEntry.defaultEntryStake} coins  ·  Reward: +${entry.amount} coins  ·  Net: $netLabel',
-                              style: TextStyle(
-                                fontFamily: 'Outfit',
-                                fontSize: 11.sp,
-                                fontWeight: FontWeight.w700,
-                                color: isDark
-                                    ? Colors.white
-                                    : AppColors.slate800,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (fullDateTime.isNotEmpty) ...[
-                        SizedBox(height: 4.h),
-                        Text(
-                          'Completed: $fullDateTime',
-                          style: TextStyle(
-                            fontFamily: 'Outfit',
-                            fontSize: 10.sp,
-                            color: isDark
-                                ? AppColors.slate400
-                                : AppColors.slate600,
-                          ),
-                        ),
-                      ],
-                      SizedBox(height: 4.h),
-                      Text(
-                        'Saved from your coin ledger. Round-by-round breakdown is recorded for new 7-round matches.',
-                        style: TextStyle(
-                          fontFamily: 'Outfit',
-                          fontSize: 10.sp,
-                          color: isDark
-                              ? AppColors.slate400
-                              : AppColors.slate500,
-                        ),
-                      ),
-                    ],
-                  ),
+              if (effectiveTap != null) ...[
+                const SizedBox(width: 6),
+                Icon(
+                  widget.expandable
+                      ? (_expanded
+                            ? LucideIcons.chevronUp
+                            : LucideIcons.chevronDown)
+                      : LucideIcons.chevronRight,
+                  size: 14,
+                  color: tokens.textTertiary,
                 ),
               ],
             ],
           ),
-        ),
+          if (widget.expandable && _expanded) ...[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: tokens.bentoCompartment,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: tokens.borderSubtle),
+              ),
+              child: Row(
+                children: [
+                  const VowlCoinIcon(size: 13),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      entry.outcome == ArenaLedgerMatchOutcome.stake
+                          ? '30 coins staked'
+                          : 'Entry 30 · Payout +${entry.amount} ($netLabel)',
+                      softWrap: true,
+                      style: textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: tokens.textPrimary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                  if (fullDateTime.isNotEmpty)
+                    Text(
+                      fullDateTime,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: tokens.textSecondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

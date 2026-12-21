@@ -61,6 +61,10 @@ Future<void> initExternalAndCore(GetIt sl) async {
       checkInterval: const Duration(seconds: 5),
       customCheckOptions: [
         InternetCheckOption(
+          uri: Uri.parse('https://connectivitycheck.gstatic.com/generate_204'),
+          timeout: const Duration(seconds: 3),
+        ),
+        InternetCheckOption(
           uri: Uri.parse('https://1.1.1.1'),
           timeout: const Duration(seconds: 3),
         ),

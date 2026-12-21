@@ -179,7 +179,7 @@ class LevelThemeHelper {
 
     return ThemeResult(
       primaryColor: base,
-      accentColor: hsl.withLightness(0.7).toColor(),
+      accentColor: CategoryColors.accessibleAccent(base, isDark: isDark),
       backgroundColors: [bgTop, bgBottom],
       title: _getCategoryTitle(normalized).toUpperCase(),
       icon: _getCategoryIcon(normalized),
@@ -236,19 +236,10 @@ class LevelThemeHelper {
     final categoryName = subtype.category.name;
     final Color baseColor = getCategoryBaseColor(categoryName);
 
-    // 2. LEVEL SHADING LOGIC (The "Journey" feel)
-    // We adjust Lightness based on level (1-100+)
-    // Level 1 is lighter, Level 100 is deeper/richer
-    final HSLColor baseHsl = HSLColor.fromColor(baseColor);
-
-    // Level 1 starts at base color. Level 100 gets deeper/richer (-0.15).
-    // This ensures new games perfectly match their Category card color!
-    final double levelFactor = ((level.clamp(1, 100) - 1) / 99.0) * -0.15;
-
-    final primaryHsl = baseHsl.withLightness(
-      (baseHsl.lightness + levelFactor).clamp(0.1, 0.9),
-    );
-    final Color primary = primaryHsl.toColor();
+    // Keep exact canonical category color across all levels (1-200) so the same
+    // category never drifts muddy or washed-out across different game screens.
+    final HSLColor primaryHsl = HSLColor.fromColor(baseColor);
+    final Color primary = baseColor;
 
     // 3. Background Gradient Creation
     Color bgTop;
@@ -265,7 +256,7 @@ class LevelThemeHelper {
       bgBottom = primaryHsl.withLightness(0.82).toColor();
     }
 
-    final accent = primaryHsl.withLightness(isDark ? 0.7 : 0.4).toColor();
+    final accent = CategoryColors.accessibleAccent(baseColor, isDark: isDark);
 
     // 4. Title Mapping
     String title = "Quest";

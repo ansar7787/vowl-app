@@ -31,63 +31,98 @@ class ImageUtils {
         return sourceFile;
       }
 
-      final codec = await ui.instantiateImageCodec(bytes);
-      final frame = await codec.getNextFrame();
-      final image = frame.image;
+      ui.ImmutableBuffer? buffer;
+      ui.ImageDescriptor? descriptor;
+      ui.Codec? codec;
+      ui.Image? image;
+      ui.Picture? picture;
+      ui.Image? croppedImage;
+      try {
+        buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+        descriptor = await ui.ImageDescriptor.encoded(buffer);
+        final rawWidth = descriptor.width;
+        final rawHeight = descriptor.height;
+        final minDim = math.min(rawWidth, rawHeight);
 
-      final srcWidth = image.width;
-      final srcHeight = image.height;
+        // Downsample during native decode so high-MP camera photos never allocate full-res bitmaps in RAM.
+        int? targetDecodeWidth;
+        int? targetDecodeHeight;
+        if (minDim > targetDimension && minDim > 0) {
+          if (rawWidth <= rawHeight) {
+            targetDecodeWidth = targetDimension;
+          } else {
+            targetDecodeHeight = targetDimension;
+          }
+        }
 
-      // Determine the largest centered square
-      final squareSize = math.min(srcWidth, srcHeight);
-      final srcX = (srcWidth - squareSize) / 2.0;
-      final srcY = (srcHeight - squareSize) / 2.0;
+        codec = await descriptor.instantiateCodec(
+          targetWidth: targetDecodeWidth,
+          targetHeight: targetDecodeHeight,
+        );
+        final frame = await codec.getNextFrame();
+        image = frame.image;
 
-      final recorder = ui.PictureRecorder();
-      final canvas = Canvas(recorder);
+        final srcWidth = image.width;
+        final srcHeight = image.height;
 
-      final srcRect = Rect.fromLTWH(
-        srcX,
-        srcY,
-        squareSize.toDouble(),
-        squareSize.toDouble(),
-      );
-      final dstRect = Rect.fromLTWH(
-        0,
-        0,
-        targetDimension.toDouble(),
-        targetDimension.toDouble(),
-      );
+        // Determine the largest centered square
+        final squareSize = math.min(srcWidth, srcHeight);
+        final srcX = (srcWidth - squareSize) / 2.0;
+        final srcY = (srcHeight - squareSize) / 2.0;
 
-      final paint = Paint()
-        ..filterQuality = FilterQuality.high
-        ..isAntiAlias = true;
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder);
 
-      canvas.drawImageRect(image, srcRect, dstRect, paint);
+        final srcRect = Rect.fromLTWH(
+          srcX,
+          srcY,
+          squareSize.toDouble(),
+          squareSize.toDouble(),
+        );
+        final dstRect = Rect.fromLTWH(
+          0,
+          0,
+          targetDimension.toDouble(),
+          targetDimension.toDouble(),
+        );
 
-      final picture = recorder.endRecording();
-      final croppedImage = await picture.toImage(
-        targetDimension,
-        targetDimension,
-      );
-      final byteData = await croppedImage.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
+        final paint = Paint()
+          ..filterQuality = FilterQuality.high
+          ..isAntiAlias = true;
 
-      if (byteData == null) {
-        return sourceFile;
+        canvas.drawImageRect(image, srcRect, dstRect, paint);
+
+        picture = recorder.endRecording();
+        croppedImage = await picture.toImage(
+          targetDimension,
+          targetDimension,
+        );
+        final byteData = await croppedImage.toByteData(
+          format: ui.ImageByteFormat.png,
+        );
+
+        if (byteData == null) {
+          return sourceFile;
+        }
+
+        final tempDir = await getTemporaryDirectory();
+        final fileName =
+            'avatar_square_${DateTime.now().millisecondsSinceEpoch}.png';
+        final croppedFile = File('${tempDir.path}/$fileName');
+
+        await croppedFile.writeAsBytes(
+          byteData.buffer.asUint8List(),
+          flush: true,
+        );
+        return croppedFile;
+      } finally {
+        croppedImage?.dispose();
+        picture?.dispose();
+        image?.dispose();
+        codec?.dispose();
+        descriptor?.dispose();
+        buffer?.dispose();
       }
-
-      final tempDir = await getTemporaryDirectory();
-      final fileName =
-          'avatar_square_${DateTime.now().millisecondsSinceEpoch}.png';
-      final croppedFile = File('${tempDir.path}/$fileName');
-
-      await croppedFile.writeAsBytes(
-        byteData.buffer.asUint8List(),
-        flush: true,
-      );
-      return croppedFile;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('ImageUtils.cropToSquare fallback due to error: $e');

@@ -3,11 +3,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:vowl/core/presentation/utils/vowl_assets.dart';
 import 'package:vowl/core/presentation/widgets/mesh_gradient_background.dart';
 import 'package:vowl/core/presentation/widgets/scale_button.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/core/theme/app_spacing.dart';
+import 'package:vowl/core/theme/app_theme.dart';
 import 'package:vowl/core/theme/vowl_motion.dart';
 import 'package:vowl/core/utils/locale_service.dart';
 
@@ -245,19 +246,22 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     }
     _warmedSlides.add(index);
     for (final path in _slideLayers[index]) {
-      try {
-        final loader = SvgAssetLoader(path);
-        vg.loadPicture(loader, null, onError: (e, stack) {});
-      } catch (_) {}
+      unawaited(VowlAssets.prewarmSvg(path));
     }
     if (index == 0 && mounted) {
       try {
-        precacheImage(const AssetImage(kVowlLogo), context);
+        precacheImage(
+          ResizeImage(const AssetImage(kVowlLogo), width: 128, height: 128),
+          context,
+        );
       } catch (_) {}
     }
     if (index == 3 && mounted) {
       try {
-        precacheImage(const AssetImage(kVowlLogo), context);
+        precacheImage(
+          ResizeImage(const AssetImage(kVowlLogo), width: 192, height: 192),
+          context,
+        );
       } catch (_) {}
     }
   }
@@ -434,15 +438,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         : (isDark ? AppColors.slate900 : Colors.white);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-        systemNavigationBarColor: Colors.transparent,
-        systemNavigationBarIconBrightness: isDark
-            ? Brightness.light
-            : Brightness.dark,
-      ),
+      value: AppTheme.systemUiOverlayStyle(isDark: isDark),
       child: ValueListenableBuilder<int>(
         valueListenable: _pageNotifier,
         builder: (context, currentPage, scaffoldChild) {
@@ -677,6 +673,8 @@ class _TopStoryHeader extends StatelessWidget {
                           kVowlLogo,
                           width: 22,
                           height: 22,
+                          cacheWidth: 128,
+                          cacheHeight: 128,
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) => Container(
                             width: 22,

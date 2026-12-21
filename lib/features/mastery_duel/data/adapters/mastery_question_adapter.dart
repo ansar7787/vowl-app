@@ -25,7 +25,8 @@ class MasteryQuestionAdapter {
     final normalizedCategory = CategoryGamesLogic.normalizeCategoryKey(
       categoryId,
     );
-    if (normalizedCategory != 'vocabulary') {
+    if (normalizedCategory != 'vocabulary' &&
+        normalizedCategory != 'elitemastery') {
       return const [];
     }
 
@@ -36,13 +37,27 @@ class MasteryQuestionAdapter {
     }
 
     final rng = random ?? Random();
+    final questMaps = <Map<String, dynamic>>[
+      for (final item in rawQuests)
+        if (item is Map) Map<String, dynamic>.from(item),
+    ];
     final results = <MasteryDuelQuestion>[];
 
-    for (final item in rawQuests) {
-      if (item is! Map) continue;
-      final quest = Map<String, dynamic>.from(item);
+    for (final quest in questMaps) {
       final level = (quest['level'] as num?)?.toInt();
       if (level == null || !allowedLevels.contains(level)) continue;
+
+      if (normalizedCategory == 'elitemastery') {
+        final parsed = _parseEliteMasteryQuest(
+          quest: quest,
+          allBatchQuests: questMaps,
+          gameTypeName: gameTypeName,
+          level: level,
+          rng: rng,
+        );
+        if (parsed != null) results.add(parsed);
+        continue;
+      }
 
       if (gameTypeName == 'topicVocab') {
         results.addAll(_parseTopicVocabQuest(quest, gameTypeName, level, rng));
@@ -56,6 +71,281 @@ class MasteryQuestionAdapter {
     }
 
     return results;
+  }
+
+  MasteryDuelQuestion? _parseEliteMasteryQuest({
+    required Map<String, dynamic> quest,
+    required List<Map<String, dynamic>> allBatchQuests,
+    required String gameTypeName,
+    required int level,
+    required Random rng,
+  }) {
+    switch (gameTypeName) {
+      case 'idiomMatch':
+        return _parseBatchDistractorQuest(
+          quest: quest,
+          allBatchQuests: allBatchQuests,
+          gameTypeName: gameTypeName,
+          level: level,
+          rng: rng,
+          answerExtractor: (q) => _firstNonEmpty([q['correctAnswer'], q['idiom']]),
+          promptBuilder: (q, correct) {
+            final raw =
+                _firstNonEmpty([q['question'], q['usageContext']]) ??
+                'Choose the matching idiom:';
+            return _sanitizePrompt(raw, correct);
+          },
+          explanationBuilder: (q, correct) =>
+              _firstNonEmpty([
+                q['explanation'],
+                q['idiomOrigin'],
+                q['usageContext'],
+              ]) ??
+              'Correct idiom: "$correct".',
+        );
+      case 'speedSpelling':
+        return _parseBatchDistractorQuest(
+          quest: quest,
+          allBatchQuests: allBatchQuests,
+          gameTypeName: gameTypeName,
+          level: level,
+          rng: rng,
+          answerExtractor: (q) => _firstNonEmpty([q['word'], q['correctAnswer']]),
+          promptBuilder: (q, correct) {
+            final rawQuestion = (q['question'] as String? ?? '').trim();
+            return rawQuestion.isNotEmpty
+                ? _sanitizePrompt(rawQuestion, correct)
+                : 'Choose the correctly spelled word:';
+          },
+          explanationBuilder: (q, correct) =>
+              _firstNonEmpty([
+                q['explanation'],
+                q['spellingRule'],
+                q['usageContext'],
+              ]) ??
+              'Correct spelling: "$correct".',
+        );
+      case 'storyBuilder':
+        return _parseStoryBuilderQuest(quest, gameTypeName, level, rng);
+      case 'accentShadowing':
+        return _parseAccentShadowingQuest(
+          quest,
+          allBatchQuests,
+          gameTypeName,
+          level,
+          rng,
+        );
+      default:
+        return _parseStandardQuest(quest, gameTypeName, level, rng);
+    }
+  }
+
+  MasteryDuelQuestion? _parseBatchDistractorQuest({
+    required Map<String, dynamic> quest,
+    required List<Map<String, dynamic>> allBatchQuests,
+    required String gameTypeName,
+    required int level,
+    required Random rng,
+    required String? Function(Map<String, dynamic>) answerExtractor,
+    required String Function(Map<String, dynamic>, String) promptBuilder,
+    required String Function(Map<String, dynamic>, String) explanationBuilder,
+  }) {
+    final id = (quest['id'] as String? ?? '').trim();
+    final correct = answerExtractor(quest)?.trim() ?? '';
+    if (id.isEmpty || correct.isEmpty) return null;
+
+    final distractors = _collectDistractors(
+      allBatchQuests: allBatchQuests,
+      excludeValue: correct,
+      extractor: answerExtractor,
+      rng: rng,
+    );
+    final options = _dedupeOptions([correct, ...distractors]);
+    if (options.length < 2 || options.length > 4) return null;
+
+    final prompt = promptBuilder(quest, correct);
+    if (prompt.isEmpty) return null;
+
+    return shuffleOptions(
+      MasteryDuelQuestion(
+        id: id,
+        gameTypeName: gameTypeName,
+        level: level,
+        prompt: prompt,
+        options: options,
+        correctIndex: 0,
+        explanation: explanationBuilder(quest, correct),
+        ttsText: null,
+      ),
+      rng,
+    );
+  }
+
+  MasteryDuelQuestion? _parseStoryBuilderQuest(
+    Map<String, dynamic> quest,
+    String gameTypeName,
+    int level,
+    Random rng,
+  ) {
+    final id = (quest['id'] as String? ?? '').trim();
+    final rawSentences = quest['sentences'];
+    final rawOrder = quest['correctOrder'];
+    if (id.isEmpty || rawSentences is! List || rawOrder is! List) {
+      return null;
+    }
+
+    final sentences = [
+      for (final s in rawSentences) s.toString().trim(),
+    ];
+    if (sentences.any((s) => s.isEmpty) ||
+        sentences.length < 2 ||
+        sentences.length > 4) {
+      return null;
+    }
+    final deduped = _dedupeOptions(sentences);
+    if (deduped.length != sentences.length) return null;
+
+    final order = [
+      for (final i in rawOrder)
+        if (i is num) i.toInt(),
+    ];
+    if (order.isEmpty ||
+        order.any((i) => i < 0 || i >= sentences.length)) {
+      return null;
+    }
+
+    final askLast = order.length >= 2 && rng.nextBool();
+    final correctIndex = askLast ? order.last : order.first;
+    final title = (quest['question'] as String? ?? '').trim();
+    final header = title.isNotEmpty ? 'Story: "$title"\n' : '';
+    final prompt = askLast
+        ? '${header}Which sentence concludes the story?'
+        : '${header}Which sentence comes first in the story?';
+
+    final explanation =
+        _firstNonEmpty([
+          quest['explanation'],
+          quest['sequenceLogic'],
+          quest['usageContext'],
+        ]) ??
+        'Correct sentence: "${sentences[correctIndex]}".';
+
+    return shuffleOptions(
+      MasteryDuelQuestion(
+        id: id,
+        gameTypeName: gameTypeName,
+        level: level,
+        prompt: prompt,
+        options: sentences,
+        correctIndex: correctIndex,
+        explanation: explanation,
+        ttsText: null,
+      ),
+      rng,
+    );
+  }
+
+  MasteryDuelQuestion? _parseAccentShadowingQuest(
+    Map<String, dynamic> quest,
+    List<Map<String, dynamic>> allBatchQuests,
+    String gameTypeName,
+    int level,
+    Random rng,
+  ) {
+    final id = (quest['id'] as String? ?? '').trim();
+    final phrase =
+        _firstNonEmpty([quest['text'], quest['textToSpeak'], quest['word']]) ??
+        '';
+    if (id.isEmpty || phrase.isEmpty) return null;
+
+    final explanation =
+        _firstNonEmpty([quest['explanation'], quest['shadowingFocus']]) ??
+        'Natural phrase: "$phrase".';
+
+    final usageContext = (quest['usageContext'] as String? ?? '').trim();
+    if (usageContext.isNotEmpty) {
+      final distractors = _collectDistractors(
+        allBatchQuests: allBatchQuests,
+        excludeValue: usageContext,
+        extractor: (q) => q['usageContext'] as String?,
+        rng: rng,
+      );
+      final options = _dedupeOptions([usageContext, ...distractors]);
+      if (options.length >= 2 && options.length <= 4) {
+        return shuffleOptions(
+          MasteryDuelQuestion(
+            id: id,
+            gameTypeName: gameTypeName,
+            level: level,
+            prompt: '"$phrase"\n\nWhen is this phrase most naturally used?',
+            options: options,
+            correctIndex: 0,
+            explanation: explanation,
+            ttsText: phrase,
+          ),
+          rng,
+        );
+      }
+    }
+
+    // Fallback when batch has no distinct usageContext distractors: key stressed word.
+    final rawWords = quest['sentences'];
+    final rawAnchors = quest['correctOrder'];
+    if (rawWords is List && rawAnchors is List && rawAnchors.isNotEmpty) {
+      final words = [for (final w in rawWords) w.toString().trim()];
+      final firstAnchor = (rawAnchors.first as num?)?.toInt();
+      if (firstAnchor != null &&
+          firstAnchor >= 0 &&
+          firstAnchor < words.length &&
+          words[firstAnchor].isNotEmpty) {
+        final targetWord = words[firstAnchor];
+        final otherWords = _dedupeOptions(words)
+            .where((w) => w.toLowerCase() != targetWord.toLowerCase())
+            .take(3)
+            .toList();
+        final options = _dedupeOptions([targetWord, ...otherWords]);
+        if (options.length >= 2 && options.length <= 4) {
+          return shuffleOptions(
+            MasteryDuelQuestion(
+              id: id,
+              gameTypeName: gameTypeName,
+              level: level,
+              prompt: 'In "$phrase", which word carries key stress?',
+              options: options,
+              correctIndex: 0,
+              explanation: explanation,
+              ttsText: phrase,
+            ),
+            rng,
+          );
+        }
+      }
+    }
+
+    return null;
+  }
+
+  List<String> _collectDistractors({
+    required List<Map<String, dynamic>> allBatchQuests,
+    required String excludeValue,
+    required String? Function(Map<String, dynamic>) extractor,
+    required Random rng,
+    int count = 3,
+  }) {
+    final normalizedExclude = excludeValue.trim().toLowerCase();
+    final seen = <String>{normalizedExclude};
+    final candidates = <String>[];
+
+    for (final q in allBatchQuests) {
+      final raw = extractor(q)?.trim() ?? '';
+      if (raw.isEmpty) continue;
+      if (seen.add(raw.toLowerCase())) {
+        candidates.add(raw);
+      }
+    }
+
+    candidates.shuffle(rng);
+    return candidates.take(count).toList();
   }
 
   List<MasteryDuelQuestion> _parseTopicVocabQuest(

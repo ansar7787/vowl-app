@@ -13,9 +13,9 @@ import 'package:vowl/features/auth/presentation/bloc/auth_bloc.dart';
 /// Reusable circular badge displaying the user's active companion buddy
 /// and equipped accessory inside an elegant translucent circle.
 ///
-/// Designed to DRY up buddy pin rendering across the app (e.g. [HomeHeroHeader],
-/// [DailyMotivationCard], etc.), ensuring identical sizing, visual styling,
-/// and slot-aware accessory placement.
+/// Designed to DRY up buddy pin rendering across the app (e.g.
+/// [ContinueLearningCard], `GamesArenaHubCard`, etc.), ensuring identical sizing,
+/// visual styling, and slot-aware accessory placement.
 class VowlBuddyBadge extends StatelessWidget {
   /// Diameter of the circular badge container. Defaults to `24.r`.
   final double? size;

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
+import 'package:vowl/core/data/constants/quest_registry.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/core/utils/category_games_logic.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
@@ -278,8 +279,9 @@ class MasteryDuelRepositoryImpl implements MasteryDuelRepository {
     required MasteryDuelTier tier,
     required Random random,
   }) async {
+    final folder = QuestRegistry.gameToCategory[gameType.name] ?? categoryId;
     final path =
-        'assets/curriculum/$categoryId/${gameType.name}_mastery_${tier.startLevel}_${tier.endLevel}.json';
+        'assets/curriculum/$folder/${gameType.name}_mastery_${tier.startLevel}_${tier.endLevel}.json';
     try {
       final cached = _decodedBatchCache[path];
       final Map<String, dynamic> decoded;

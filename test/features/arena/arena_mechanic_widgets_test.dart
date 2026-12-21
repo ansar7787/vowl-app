@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vowl/core/theme/app_colors.dart';
 import 'package:vowl/features/arena/domain/entities/arena_challenge.dart';
 import 'package:vowl/features/arena/domain/entities/arena_match_record.dart';
@@ -10,7 +9,6 @@ import 'package:vowl/features/arena/presentation/bloc/arena_duel_state.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_match_history_tile.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_rank_badge.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_rematch_overlay.dart';
-import 'package:vowl/features/arena/presentation/widgets/arena_result_dialog.dart';
 import 'package:vowl/features/arena/presentation/widgets/arena_round_strip.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_mcq_mechanic.dart';
 import 'package:vowl/features/arena/presentation/widgets/mechanics/arena_rapid_judge_mechanic.dart';
@@ -625,7 +623,7 @@ void main() {
       expect(find.text('Type the word from memory'), findsOneWidget);
     });
 
-    testWidgets('ArenaRankBadge, ArenaRematchOverlay, ArenaMatchHistoryTile & ArenaResultDialog breakdown render cleanly', (
+    testWidgets('ArenaRankBadge, ArenaRematchOverlay & ArenaMatchHistoryTile render cleanly', (
       tester,
     ) async {
       final record = ArenaMatchRecord(
@@ -671,207 +669,6 @@ void main() {
       expect(find.text('LexiconKing'), findsOneWidget);
       expect(find.text('520 vs 410'), findsOneWidget);
       expect(find.text('LexiconKing wants a rematch'), findsOneWidget);
-
-      await tester.pumpWidget(
-        _wrap(
-          ArenaResultDialog(
-            isWinner: true,
-            myScore: 520,
-            rivalScore: 410,
-            myCorrectCount: 7,
-            rivalCorrectCount: 5,
-            myTotalTimeMs: 32000,
-            rivalTotalTimeMs: 41000,
-            rivalName: 'LexiconKing',
-            payoutCoins: 60,
-            totalRounds: 7,
-            myDuelWins: 18,
-            rivalDuelWins: 35,
-            showConfetti: false,
-            roundResults: const [
-              ArenaRoundResult(
-                mechanic: ArenaMechanicType.wordSnap,
-                isCorrect: false,
-                myTimeMs: 4000,
-                myPoints: 0,
-                prompt: 'Unscramble: very large',
-                correctAnswer: 'enormous',
-                explanation: 'Enormous means very large.',
-              ),
-              ArenaRoundResult(
-                mechanic: ArenaMechanicType.rapidJudge,
-                isCorrect: true,
-                myTimeMs: 12000,
-                myPoints: 50,
-                rapidCorrectItems: 5,
-                rapidTotalItems: 6,
-              ),
-            ],
-            onRematch: () {},
-            onClose: () {},
-          ),
-        ),
-      );
-
-      expect(find.text('Round breakdown'), findsOneWidget);
-      expect(find.textContaining('7/7'), findsAtLeastNWidgets(1));
-      expect(find.text('Victory'), findsOneWidget);
-      expect(find.text('You won +60 coins.'), findsNothing);
-      expect(find.byIcon(LucideIcons.trophy), findsNWidgets(2));
-      expect(find.byIcon(LucideIcons.shieldAlert), findsNothing);
-      expect(find.byIcon(LucideIcons.crown), findsNothing);
-
-      // Tapping a round breakdown chip expands the mistake/explanation review card
-      final chipFinder = find.textContaining('Word Snap');
-      await tester.ensureVisible(chipFinder);
-      await tester.pump();
-      await tester.tap(chipFinder);
-      await tester.pump();
-      expect(find.text('Answer: enormous'), findsOneWidget);
-      expect(find.text('Enormous means very large.'), findsOneWidget);
-    });
-
-    testWidgets('ArenaResultDialog Defeat card places outcome badge in center and coins once in rewards', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          ArenaResultDialog(
-            isWinner: false,
-            myScore: 310,
-            rivalScore: 480,
-            myCorrectCount: 4,
-            rivalCorrectCount: 6,
-            myTotalTimeMs: 28000,
-            rivalTotalTimeMs: 24000,
-            myName: 'Muhammad Khan',
-            rivalName: 'Sophia Chen',
-            payoutCoins: 10,
-            totalRounds: 7,
-            showConfetti: false,
-            onRematch: () {},
-            onClose: () {},
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.text('Defeat'), findsOneWidget);
-      expect(find.text('+10 coins returned.'), findsNothing);
-      expect(find.text('Coins Returned'), findsOneWidget);
-      expect(find.text('+10 coins'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
-      expect(find.byIcon(LucideIcons.shieldAlert), findsNothing);
-      expect(find.byIcon(LucideIcons.crown), findsNothing);
-    });
-
-    testWidgets('ArenaResultDialog keeps avatars, scores, and badges aligned even when one name wraps to 2 lines', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        _wrap(
-          ArenaResultDialog(
-            isWinner: false,
-            myScore: 310,
-            rivalScore: 480,
-            myCorrectCount: 4,
-            rivalCorrectCount: 6,
-            myTotalTimeMs: 28000,
-            rivalTotalTimeMs: 24000,
-            myName: 'Alexander Hamilton Senior Junior III',
-            rivalName: 'Bot',
-            payoutCoins: 10,
-            totalRounds: 7,
-            showConfetti: false,
-            onRematch: () {},
-            onClose: () {},
-          ),
-        ),
-      );
-      await tester.pump();
-
-      final myAvatarCenter = tester.getCenter(find.byType(CircleAvatar).first);
-      final trophyCenter = tester.getCenter(find.byIcon(LucideIcons.trophy));
-      expect(myAvatarCenter.dy, closeTo(trophyCenter.dy, 1.0));
-
-      final myScoreCenter = tester.getCenter(find.text('310'));
-      final rivalScoreCenter = tester.getCenter(find.text('480'));
-      expect(myScoreCenter.dy, closeTo(rivalScoreCenter.dy, 1.0));
-
-      final longNameParagraph = tester.widget<Text>(
-        find.text('Alexander Hamilton Senior Junior III'),
-      );
-      expect(longNameParagraph.maxLines, 2);
-    });
-
-    testWidgets('ArenaResultDialog shows post-match rewarded ad boost for free users and hides ads for VIP', (
-      tester,
-    ) async {
-      var watchCalls = 0;
-      await tester.pumpWidget(
-        _wrap(
-          ArenaResultDialog(
-            isWinner: true,
-            myScore: 510,
-            rivalScore: 400,
-            myCorrectCount: 6,
-            rivalCorrectCount: 5,
-            myName: 'Aria',
-            rivalName: 'Bot',
-            payoutCoins: 50,
-            totalRounds: 7,
-            showConfetti: false,
-            isPremium: false,
-            onWatchBonusAd: () async {
-              watchCalls++;
-              return 50;
-            },
-            onRematch: () {},
-            onClose: () {},
-          ),
-        ),
-      );
-      await tester.pump();
-
-      final adCta = find.text('Double Coins');
-      expect(adCta, findsOneWidget);
-      expect(find.text('+50 coins'), findsNWidgets(2));
-      await tester.ensureVisible(adCta);
-      await tester.tap(adCta);
-      await tester.pumpAndSettle();
-
-      expect(watchCalls, 1);
-      expect(find.text('Bonus Claimed (+50 coins)'), findsOneWidget);
-
-      // Second tap must be ignored once claimed.
-      await tester.tap(find.text('Bonus Claimed (+50 coins)'));
-      await tester.pump();
-      expect(watchCalls, 1);
-
-      // VIP users never see rewarded ad buttons.
-      await tester.pumpWidget(
-        _wrap(
-          ArenaResultDialog(
-            isWinner: false,
-            myScore: 300,
-            rivalScore: 450,
-            myName: 'VIP User',
-            rivalName: 'Bot',
-            payoutCoins: 10,
-            totalRounds: 7,
-            showConfetti: false,
-            isPremium: true,
-            onWatchBonusAd: () async => 20,
-            onRematch: () {},
-            onClose: () {},
-          ),
-        ),
-      );
-      await tester.pump();
-
-      expect(find.text('Double Coins'), findsNothing);
-      expect(find.text('Get 20 Coins Back'), findsNothing);
-      expect(find.text('Watch short video'), findsNothing);
     });
   });
 }

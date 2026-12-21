@@ -27,6 +27,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     required this.surface,
     required this.surfaceVariant,
     required this.surfaceDim,
+    required this.bentoCompartment,
+    required this.brandTint,
     // ── Text ──
     required this.textPrimary,
     required this.textSecondary,
@@ -78,6 +80,12 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
 
   /// Deeply recessed surface (dialog backdrop, nested containers).
   final Color surfaceDim;
+
+  /// Soft secondary compartment fill inside multi-cell Swiss Bento cards.
+  final Color bentoCompartment;
+
+  /// Crisp tinted Brand Indigo container background for active Bento chips/strips.
+  final Color brandTint;
 
   // ── Text Hierarchy ──────────────────────────────────────────────────────
   /// Primary body text — highest contrast.
@@ -189,6 +197,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     Color? surface,
     Color? surfaceVariant,
     Color? surfaceDim,
+    Color? bentoCompartment,
+    Color? brandTint,
     Color? textPrimary,
     Color? textSecondary,
     Color? textTertiary,
@@ -224,6 +234,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       surface: surface ?? this.surface,
       surfaceVariant: surfaceVariant ?? this.surfaceVariant,
       surfaceDim: surfaceDim ?? this.surfaceDim,
+      bentoCompartment: bentoCompartment ?? this.bentoCompartment,
+      brandTint: brandTint ?? this.brandTint,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       textTertiary: textTertiary ?? this.textTertiary,
@@ -264,6 +276,12 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceVariant: Color.lerp(surfaceVariant, other.surfaceVariant, t)!,
       surfaceDim: Color.lerp(surfaceDim, other.surfaceDim, t)!,
+      bentoCompartment: Color.lerp(
+        bentoCompartment,
+        other.bentoCompartment,
+        t,
+      )!,
+      brandTint: Color.lerp(brandTint, other.brandTint, t)!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textTertiary: Color.lerp(textTertiary, other.textTertiary, t)!,
@@ -315,6 +333,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surface: AppColors.white,
     surfaceVariant: AppColors.slate100,
     surfaceDim: AppColors.canvasLight,
+    bentoCompartment: AppColors.slate50,
+    brandTint: AppColors.indigo50,
     // Text
     textPrimary: AppColors.slate900,
     textSecondary: AppColors.slate600,
@@ -363,6 +383,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surface: AppColors.midnightNavy,
     surfaceVariant: Color(0xFF242833),
     surfaceDim: AppColors.canvasDark,
+    bentoCompartment: Color(0xFF161B24),
+    brandTint: Color(0xFF1D2342),
     // Text
     textPrimary: AppColors.slate50,
     textSecondary: Color(0xC7FFFFFF), // white 78% — crisp neutral readability
@@ -411,6 +433,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surface: AppColors.midnightSurface,
     surfaceVariant: Color(0xFF181D27),
     surfaceDim: AppColors.black,
+    bentoCompartment: Color(0xFF131720),
+    brandTint: Color(0xFF171C36),
     // Text
     textPrimary: AppColors.white,
     textSecondary: Color(0xCCFFFFFF), // white 80%

@@ -107,9 +107,15 @@ class _DailyWordsScreenState extends State<DailyWordsScreen>
         );
     _entranceController.value = 1.0; // Start at final position
 
-    final isPremium = context.read<AuthBloc>().state.user?.isPremium ?? false;
+    final authUser = context.read<AuthBloc>().state.user;
+    final isPremium = authUser?.isPremium ?? false;
     _translationUnlocked.value = isPremium;
-    final isTodayDone = di.sl<DailyWordsService>().isTodayCompleted;
+    final dailyService = di.sl<DailyWordsService>();
+    final isTodayDone = dailyService.isTodayCompleted;
+    final persistedCapIndex = (dailyService.unlockedWordLimitToday - 1).clamp(
+      4,
+      9,
+    );
     final blocState = context.read<DailyWordsBloc>().state;
     if (isPremium ||
         isTodayDone ||
@@ -117,15 +123,20 @@ class _DailyWordsScreenState extends State<DailyWordsScreen>
         blocState.currentIndex >= 9) {
       _unlockedUpToIndex.value = 9;
     } else if (blocState.currentIndex >= 7) {
-      _unlockedUpToIndex.value = 8;
+      _unlockedUpToIndex.value = persistedCapIndex > 8 ? persistedCapIndex : 8;
     } else if (blocState.currentIndex >= 5) {
-      _unlockedUpToIndex.value = 6;
+      _unlockedUpToIndex.value = persistedCapIndex > 6 ? persistedCapIndex : 6;
     } else {
-      _unlockedUpToIndex.value = 4;
+      _unlockedUpToIndex.value = persistedCapIndex;
     }
 
     context.read<DailyWordsBloc>().add(
-      DailyWordsLoadRequested(isPremium: isPremium),
+      DailyWordsLoadRequested(
+        isPremium: isPremium,
+        userId: authUser?.id,
+        skillTier: authUser?.skillTier,
+        totalLevelsCompleted: authUser?.totalLevelsCompleted ?? 0,
+      ),
     );
 
     // Audio Pre-caching: Warm up TTS voice engine for instantaneous pronunciation on low-budget devices
@@ -385,6 +396,12 @@ class _DailyWordsScreenState extends State<DailyWordsScreen>
                               isPremium: false,
                               onUserEarnedReward: (_) {
                                 earned = true;
+                                if (di.sl.isRegistered<DailyWordsService>()) {
+                                  unawaited(
+                                    di.sl<DailyWordsService>()
+                                        .unlockNextAdTierToday(),
+                                  );
+                                }
                                 if (!completer.isCompleted) {
                                   completer.complete(true);
                                 }

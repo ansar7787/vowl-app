@@ -1,6 +1,8 @@
+import 'package:vowl/core/data/constants/category_journey_catalog.dart';
 import 'package:vowl/core/data/constants/curriculum_manifest.dart';
 import 'package:vowl/core/domain/entities/game_quest.dart';
 import 'package:vowl/features/auth/domain/entities/user_entity.dart';
+import 'package:vowl/features/onboarding/domain/placement_engine.dart';
 
 /// Helper coordinator to calculate curriculum-synced sequence paths and
 /// custom quest mixes for the discovery hub.
@@ -166,35 +168,116 @@ class DiscoveryHelper {
 
   static List<GameQuest> _generateSmartRecommendation(UserEntity user) {
     QuestType lowestType = QuestType.speaking;
-    int lowestProgress = 999999;
     QuestType favoriteType = QuestType.vocabulary;
     int highestProgress = -1;
     bool allZero = true;
 
-    for (final type in QuestType.values) {
-      final cleared = user.getTotalCategoryLevelsCleared(type);
-      if (cleared > 0) allZero = false;
+    final Map<QuestType, double> weakScores = {};
+    final Map<QuestType, GameSubtype> weakSubtypeByCategory = {};
 
-      if (cleared < lowestProgress) {
-        lowestProgress = cleared;
-        lowestType = type;
+    for (final type in CategoryJourneyCatalog.journeySteps) {
+      final cleared = user.getTotalCategoryLevelsCleared(type);
+      final maxLevels = user.getMaxCategoryLevels(type);
+      final subtypes = type.subtypes.where((s) => !s.isLegacy).toList();
+
+      int starSum = 0;
+      int starCount = 0;
+      int partialPhaseCount = 0;
+      GameSubtype? bestWeakSubtype;
+      double lowestSubtypeStar = 99.0;
+
+      for (final sub in subtypes) {
+        final ratings = user.starRatings[sub.name];
+        if (ratings != null && ratings.isNotEmpty) {
+          allZero = false;
+          int subSum = 0;
+          int subCnt = 0;
+          for (final stars in ratings.values) {
+            if (stars > 0) {
+              subSum += stars;
+              subCnt++;
+            }
+          }
+          if (subCnt > 0) {
+            starSum += subSum;
+            starCount += subCnt;
+            final subAvg = subSum / subCnt;
+            if (subAvg < lowestSubtypeStar) {
+              lowestSubtypeStar = subAvg;
+              bestWeakSubtype = sub;
+            }
+          }
+        }
+        final phases = user.phaseProgress[sub.name];
+        if (phases != null && phases.isNotEmpty) {
+          for (final entry in phases.values) {
+            if (entry.isNotEmpty && !entry.contains('test')) {
+              partialPhaseCount++;
+              allZero = false;
+              bestWeakSubtype ??= sub;
+            }
+          }
+        }
       }
+
+      if (cleared > 0) allZero = false;
+      if (bestWeakSubtype != null) {
+        weakSubtypeByCategory[type] = bestWeakSubtype;
+      }
+
       if (cleared > highestProgress) {
         highestProgress = cleared;
         favoriteType = type;
       }
+
+      // Skip already-100%-mastered categories with 3-star average
+      if (maxLevels > 0 && cleared >= maxLevels && (starCount == 0 || starSum / starCount >= 2.95)) {
+        continue;
+      }
+
+      // Lower score = higher priority for Smart Focus remediation:
+      // 1) Categories with active incomplete phases (-10 penalty) or < 2.8 avg stars
+      // 2) Played categories with low star ratings (starAvg)
+      // 3) Unplayed categories (fallback neutral score ~3.2 + tiny cleared tie-break)
+      double score;
+      if (starCount > 0) {
+        score = starSum / starCount;
+      } else if (cleared > 0) {
+        score = 2.6;
+      } else {
+        score = 3.2;
+      }
+      if (partialPhaseCount > 0) {
+        score -= 1.0;
+      }
+      score += (cleared * 0.001);
+      weakScores[type] = score;
     }
 
     if (allZero) {
+      final tier = SkillTier.tryParse(user.skillTier);
+      final firstSubtype = switch (tier) {
+        SkillTier.advanced => GameSubtype.situationalResponse,
+        SkillTier.intermediate => GameSubtype.tenseMastery,
+        _ => GameSubtype.flashcards,
+      };
+      final secondSubtype = firstSubtype.category == QuestType.listening
+          ? GameSubtype.readAndAnswer
+          : GameSubtype.audioMultipleChoice;
+      final thirdSubtype = firstSubtype.category == QuestType.speaking
+          ? GameSubtype.minimalPairs
+          : GameSubtype.repeatSentence;
       return [
-        _getQuestForSubtype(user, GameSubtype.flashcards, _kPlayToStrengths),
-        _getQuestForSubtype(
-          user,
-          GameSubtype.audioMultipleChoice,
-          _kEarTraining,
-        ),
-        _getQuestForSubtype(user, GameSubtype.repeatSentence, _kSpeakingWarmUp),
+        _getQuestForSubtype(user, firstSubtype, _kPlayToStrengths),
+        _getQuestForSubtype(user, secondSubtype, _kEarTraining),
+        _getQuestForSubtype(user, thirdSubtype, _kSpeakingWarmUp),
       ];
+    }
+
+    if (weakScores.isNotEmpty) {
+      lowestType = weakScores.entries
+          .reduce((a, b) => a.value <= b.value ? a : b)
+          .key;
     }
 
     if (favoriteType == lowestType) {
@@ -214,10 +297,13 @@ class DiscoveryHelper {
         ? challengeTypes.first
         : QuestType.writing;
 
+    final weakSubtype =
+        weakSubtypeByCategory[lowestType] ?? primarySubtypeForCategory(lowestType);
+
     return [
       _getQuestForSubtype(
         user,
-        primarySubtypeForCategory(lowestType),
+        weakSubtype,
         _kStrengthenWeakSpots,
       ),
       _getQuestForSubtype(
