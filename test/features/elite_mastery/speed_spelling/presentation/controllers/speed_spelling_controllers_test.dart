@@ -133,7 +133,7 @@ void main() {
 
         expect(controller.isLoading.value, isFalse);
         expect(controller.items.value.length, 3);
-        expect(controller.currentItem!.word, 'pen');
+        expect(controller.currentItem!.word, 'know');
         expect(controller.currentItem!.relatedWords, isNotEmpty);
 
         controller.toggleAudioSpeed();
@@ -142,11 +142,11 @@ void main() {
         controller.toggleShutter();
         expect(controller.isShutterClosed.value, isTrue);
 
-        controller.answerShutterPrompt('a');
+        controller.answerShutterPrompt('n');
         expect(controller.isShutterCorrect.value, isFalse);
         expect(controller.shutterShakeCount.value, 1);
 
-        controller.answerShutterPrompt('e');
+        controller.answerShutterPrompt('kn');
         expect(controller.isShutterCorrect.value, isTrue);
         expect(controller.isShutterClosed.value, isFalse);
         expect(
@@ -197,31 +197,32 @@ void main() {
         );
 
         final item = controller.currentItem!;
-        expect(item.word, 'pen');
-        expect(item.confusableTrap, 'pan vs. pen');
-        expect(item.completedSentence, 'Sign your name with a black pen.');
+        expect(item.word, 'know');
+        expect(item.confusableTrap, 'know vs. no');
+        expect(
+          item.completedSentence,
+          'Do you know where the nearest pharmacy is?',
+        );
 
-        // Find indices in chunkPool: 'p', 'e', 'n', trap 'a'
-        final pIdx = item.chunkPool.indexOf('p');
-        final aIdx = item.chunkPool.indexOf('a');
-        final eIdx = item.chunkPool.indexOf('e');
+        // Find indices in chunkPool: 'ow', 'oh', 'kn', 'n', 'no'
+        final knIdx = item.chunkPool.indexOf('kn');
         final nIdx = item.chunkPool.indexOf('n');
+        final owIdx = item.chunkPool.indexOf('ow');
 
-        controller.tapPoolChunk(pIdx);
-        controller.tapPoolChunk(aIdx); // wrong middle vowel
-        controller.tapPoolChunk(nIdx);
+        controller.tapPoolChunk(nIdx); // wrong silent-k opening beat
+        controller.tapPoolChunk(owIdx);
         expect(controller.isAllBeatsFilled, isTrue);
 
         controller.checkAnswer();
         expect(controller.isVerifiedCorrect.value, isFalse);
         expect(controller.shakeCount.value, 1);
-        expect(controller.lockedCorrectBeats.value, containsAll([0, 2]));
-        expect(controller.highlightedWrongBeats.value, equals({1}));
-        expect(controller.placedPoolIndices.value[1], isNull);
+        expect(controller.lockedCorrectBeats.value, containsAll([1]));
+        expect(controller.highlightedWrongBeats.value, equals({0}));
+        expect(controller.placedPoolIndices.value[0], isNull);
         expect(controller.coachingNote.value, isNotEmpty);
 
-        // Repair beat 1 with 'e'
-        controller.tapPoolChunk(eIdx);
+        // Repair beat 0 with 'kn'
+        controller.tapPoolChunk(knIdx);
         controller.checkAnswer();
         expect(controller.isVerifiedCorrect.value, isTrue);
         expect(controller.coachingNote.value, isNull);

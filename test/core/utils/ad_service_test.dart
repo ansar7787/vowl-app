@@ -579,7 +579,7 @@ void main() {
         await tester.tap(find.text('Show Rewarded'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 3600));
-        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 250));
 
         expect(earnedReward, isNull);
         expect(dismissed, isTrue);
@@ -587,6 +587,9 @@ void main() {
           find.text('Ad is still loading. Please try again in a few moments.'),
           findsOneWidget,
         );
+
+        // Drain CustomSnackBar's auto-dismiss countdown so no timers remain pending.
+        await tester.pumpAndSettle();
       },
     );
 
